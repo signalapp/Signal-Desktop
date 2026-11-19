@@ -50,7 +50,7 @@
   "devDependencies": {
     "@arethetypeswrong/core": "0.18.5",
     "publint": "0.3.21",
-    "tsdown": "0.22.14",
+    "tsdown": "0.23.7",
     "typescript": "7.0.2"
   }
 }
