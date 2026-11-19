@@ -12,13 +12,35 @@ function getLinuxName(): string | undefined {
     return undefined;
   }
 
-  const etcOsRelease = readFileSync('/etc/os-release', 'utf-8');
-  const match = etcOsRelease.match(/^PRETTY_NAME=(.+?)$/m);
-  if (!match) {
-    return undefined;
+  // Parse name from os-release or default to 'Linux' per spec
+  // https://www.linux.org/docs/man5/os-release.html
+  let osRelease: string | undefined;
+  let name: string | undefined;
+  try {
+    osRelease = readFileSync('/etc/os-release', 'utf-8');
+  } catch {
+    // fall back
   }
 
-  const name = match[1];
+  if (!osRelease) {
+    try {
+      osRelease = readFileSync('/usr/lib/os-release', 'utf-8');
+    } catch {
+      // use default
+    }
+  }
+
+  if (osRelease) {
+    const match = osRelease.match(/^PRETTY_NAME=(.+?)$/m);
+    if (match && match[1]) {
+      name = match[1];
+    }
+  }
+
+  if (!name) {
+    name = 'Linux';
+  }
+
   if (isAppImage()) {
     return `${name} (AppImage)`;
   }
