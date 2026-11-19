@@ -12,7 +12,11 @@ import OS from '../ts/util/os/osMain.node.ts';
 
 let userData: string | undefined;
 // Use separate data directory for benchmarks & development
-if (config.has('storagePath')) {
+if (process.env.SIGNAL_TEST_INFRA_TEST) {
+  // Signal-Test-Infra-Private uses this
+  // oxlint-disable-next-line no-console
+  console.info('skipping user data override for test');
+} else if (config.has('storagePath')) {
   userData = String(config.get('storagePath'));
 } else if (config.has('storageProfile')) {
   userData = join(
