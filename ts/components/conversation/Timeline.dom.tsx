@@ -436,7 +436,12 @@ export class Timeline extends Component<PropsType, StateType, SnapshotType> {
         //   (1) another message is partly visible right below it, or (2) you're near the
         //   bottom of the scrollable container.
         let newestBottomVisible: undefined | Element;
-        if (newestFullyVisible) {
+
+        // We don't show the scroll-down indicator when near the bottom, so let's consider
+        // the newest message read at that same point as well
+        if (newIsNearBottom && newestPartiallyVisible) {
+          newestBottomVisible = newestPartiallyVisible;
+        } else if (newestFullyVisible) {
           newestBottomVisible = newestFullyVisible;
         } else if (
           newIsNearBottom ||
