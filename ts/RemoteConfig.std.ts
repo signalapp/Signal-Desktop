@@ -70,6 +70,7 @@ const ScalarKeys = [
   'desktop.calling.dredDuration.beta',
   'desktop.calling.dredDuration.prod',
   'desktop.calling.enableSvc',
+  'desktop.calling.smartFlushing',
   'desktop.calling.svcMode',
   'desktop.calling.svcModeForScreenshare',
   'desktop.calling.svcMaxBitrateBps',
