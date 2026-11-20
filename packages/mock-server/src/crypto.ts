@@ -19,16 +19,9 @@ import { NEVER_EXPIRES, SERVER_CERTIFICATE_ID } from './constants';
 import { AciString, DeviceId, KyberPreKey, SignedPreKey } from './types';
 import { ReadonlyDeep } from 'type-fest';
 
-const AES_KEY_SIZE = 32;
-const MAC_KEY_SIZE = 32;
 const AESGCM_IV_SIZE = 12;
 const AUTH_TAG_SIZE = 16;
 const MASTER_KEY_SIZE = 32;
-
-export type EncryptedProvisionMessage = {
-  body: Buffer<ArrayBuffer>;
-  ephemeralKey: Buffer<ArrayBuffer>;
-};
 
 export type ServerCertificate = {
   privateKey: PrivateKey;
@@ -42,44 +35,6 @@ export type Sender = {
   readonly identityKey: PublicKey;
   readonly expires?: number;
 };
-
-export function encryptProvisionMessage(
-  data: Buffer<ArrayBuffer>,
-  remotePubKey: PublicKey,
-): EncryptedProvisionMessage {
-  const privateKey = PrivateKey.generate();
-  const publicKey = privateKey.getPublicKey();
-
-  const agreement = privateKey.agree(remotePubKey);
-
-  const secrets = hkdf(
-    AES_KEY_SIZE + MAC_KEY_SIZE,
-    agreement,
-    Buffer.from('TextSecure Provisioning Message'),
-    null,
-  );
-
-  const aesKey = secrets.slice(0, AES_KEY_SIZE);
-  const macKey = secrets.slice(AES_KEY_SIZE);
-
-  const iv = crypto.randomBytes(16);
-
-  const cipher = crypto.createCipheriv('aes-256-cbc', aesKey, iv);
-  const encrypted = Buffer.concat([cipher.update(data), cipher.final()]);
-
-  const version = Buffer.from([1]);
-
-  const ciphertext = Buffer.concat([version, iv, encrypted]);
-
-  const mac = crypto.createHmac('sha256', macKey).update(ciphertext).digest();
-
-  const body = Buffer.concat([ciphertext, mac]);
-
-  return {
-    body,
-    ephemeralKey: Buffer.from(publicKey.serialize()),
-  };
-}
 
 export type EncryptAttachmentOptions = Readonly<{
   aesKey: Buffer<ArrayBuffer>;

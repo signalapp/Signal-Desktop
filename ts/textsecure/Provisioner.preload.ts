@@ -18,7 +18,6 @@ import { normalizeDeviceName } from '../util/normalizeDeviceName.std.ts';
 import { linkDeviceRoute } from '../util/signalRoutes.std.ts';
 import { sleep } from '../util/sleep.std.ts';
 import * as Bytes from '../Bytes.std.ts';
-import { SignalService as Proto } from '../protobuf/index.std.ts';
 
 import {
   type CreateLinkedDeviceOptionsType,
@@ -383,8 +382,7 @@ export class Provisioner {
             return;
           }
 
-          const ciphertext = Proto.ProvisionEnvelope.decode(body);
-          const envelope = cipher.decrypt(ciphertext);
+          const envelope = cipher.decryptEnvelope(body);
 
           state = SocketState.Done;
           this.#notify({

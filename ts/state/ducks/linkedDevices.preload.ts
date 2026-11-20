@@ -37,7 +37,7 @@ import { assembleProvisioningEnvelope } from '../../util/assembleProvisioningEnv
 import { assertDev, strictAssert } from '../../util/assert.std.ts';
 import { promptOSAuth } from '../../util/promptOSAuth.sandbox.ts';
 import { toLogFormat } from '../../types/errors.std.ts';
-import { PublicKey } from '@signalapp/libsignal-client';
+import { ProvisioningPublicKey } from '@signalapp/libsignal-client/dist/Provisioning.js';
 import { ToastType } from '../../types/Toast.std.ts';
 import { showToast, type ShowToastActionType } from './toast.dom.ts';
 import { getIntl } from '../selectors/user.std.ts';
@@ -371,7 +371,7 @@ export function sendInfoForLink({
 
       const protoBytes = assembleProvisioningEnvelope({
         ephemeralBackupKey,
-        theirPublicKey: PublicKey.deserialize(publicKey),
+        theirPublicKey: ProvisioningPublicKey.deserialize(publicKey),
         verificationCode,
       });
       await sendProvisioningMessage({

@@ -2,24 +2,13 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // oxlint-disable max-classes-per-file
 
-import { PublicKey, Aci, Pni } from '@signalapp/libsignal-client';
-
-import type { Bytes } from '@signalapp/types';
-
+import { Aci, Pni } from '@signalapp/libsignal-client';
+import {
+  type ProvisioningPublicKey,
+  RecvProvisionCiphertextState,
+} from '@signalapp/libsignal-client/dist/Provisioning.js';
 import type { KeyPairType } from './Types.d.ts';
-import {
-  decryptAes256CbcPkcsPadding,
-  deriveSecrets,
-  encryptAes256CbcPkcsPadding,
-  getRandomBytes,
-  hmacSha256,
-  verifyHmacSha256,
-} from '../Crypto.node.ts';
-import {
-  calculateAgreement,
-  createKeyPair,
-  generateKeyPair,
-} from '../Curve.node.ts';
+import { createKeyPair } from '../Curve.node.ts';
 import { SignalService as Proto } from '../protobuf/index.std.ts';
 import { strictAssert } from '../util/assert.std.ts';
 import { dropNull } from '../util/dropNull.std.ts';
@@ -33,12 +22,7 @@ import {
   fromAciObject,
   fromPniObject,
 } from '../types/ServiceId.std.ts';
-import { concatenate, fromString, isNotEmpty } from '../Bytes.std.ts';
-
-const PROVISIONING_STRING = 'TextSecure Provisioning Message';
-const MAC_LENGTH = 32;
-export const IV_LENGTH = 16;
-export const VERSION_BYTE = 1;
+import { isNotEmpty } from '../Bytes.std.ts';
 
 export type ProvisionDecryptResult = Readonly<{
   aciKeyPair: KeyPairType;
@@ -58,44 +42,14 @@ export type ProvisionDecryptResult = Readonly<{
 }>;
 
 class ProvisioningCipherInner {
-  keyPair?: KeyPairType;
+  readonly #state = RecvProvisionCiphertextState.generate();
+  readonly #publicKey = this.#state.publicKey;
 
-  decrypt(provisionEnvelope: Proto.ProvisionEnvelope): ProvisionDecryptResult {
-    strictAssert(
-      provisionEnvelope.publicKey,
-      'Missing publicKey in ProvisionEnvelope'
-    );
-    strictAssert(provisionEnvelope.body, 'Missing body in ProvisionEnvelope');
-    const message = provisionEnvelope.body;
-    if (new Uint8Array(message)[0] !== 1) {
-      throw new Error('Bad version number on ProvisioningMessage');
-    }
-
-    const iv = message.subarray(1, IV_LENGTH + 1);
-    const mac = message.subarray(
-      message.byteLength - MAC_LENGTH,
-      message.byteLength
-    );
-    const ivAndCiphertext = message.subarray(
-      0,
-      message.byteLength - MAC_LENGTH
-    );
-    const ciphertext = message.subarray(
-      IV_LENGTH + 1,
-      message.byteLength - MAC_LENGTH
-    );
-
-    if (!this.keyPair) {
-      throw new Error('ProvisioningCipher.decrypt: No keypair!');
-    }
-
-    const ourPrivateKey = this.keyPair.privateKey;
-    const theirPublicKey = PublicKey.deserialize(provisionEnvelope.publicKey);
-    const { cipherKey, macKey } = deriveKeys(theirPublicKey, ourPrivateKey);
-
-    verifyHmacSha256(ivAndCiphertext, macKey, mac, MAC_LENGTH);
-
-    const plaintext = decryptAes256CbcPkcsPadding(cipherKey, ciphertext, iv);
+  /**
+   * Decrypts a serialized `ProvisionEnvelope` and parses the `ProvisionMessage` inside it.
+   */
+  decryptEnvelope(envelope: Uint8Array<ArrayBuffer>): ProvisionDecryptResult {
+    const plaintext = this.#state.decryptEnvelope(envelope);
     const provisionMessage = Proto.ProvisionMessage.decode(plaintext);
     const aciPrivKey = provisionMessage.aciIdentityKeyPrivate;
     const pniPrivKey = provisionMessage.pniIdentityKeyPrivate;
@@ -168,39 +122,11 @@ class ProvisioningCipherInner {
     };
   }
 
-  encrypt(message: Proto.ProvisionMessage, theirPublicKey: PublicKey): Bytes {
-    if (!this.keyPair) {
-      throw new Error('ProvisioningCipher.encrypt: No keypair!');
-    }
-
-    const iv = getRandomBytes(IV_LENGTH);
-    const plaintext = Proto.ProvisionMessage.encode(message);
-
-    const ourPrivateKey = this.keyPair.privateKey;
-    const { cipherKey, macKey } = deriveKeys(theirPublicKey, ourPrivateKey);
-
-    const versionByte = new Uint8Array([VERSION_BYTE]);
-    const ciphertext = encryptAes256CbcPkcsPadding(cipherKey, plaintext, iv);
-    const ivAndCiphertext = concatenate([versionByte, iv, ciphertext]);
-    const mac = hmacSha256(macKey, ivAndCiphertext);
-    strictAssert(
-      mac.byteLength === MAC_LENGTH,
-      `Mac was ${mac.byteLength} bytes instead of ${MAC_LENGTH}!`
-    );
-
-    return concatenate([versionByte, iv, ciphertext, mac]);
-  }
-
-  getPublicKey(): PublicKey {
-    if (!this.keyPair) {
-      this.keyPair = generateKeyPair();
-    }
-
-    if (!this.keyPair) {
-      throw new Error('ProvisioningCipher.decrypt: No keypair!');
-    }
-
-    return this.keyPair.publicKey;
+  /**
+   * The public key that goes in the provisioning QR code.
+   */
+  getPublicKey(): ProvisioningPublicKey {
+    return this.#publicKey;
   }
 }
 
@@ -208,32 +134,13 @@ export default class ProvisioningCipher {
   constructor() {
     const inner = new ProvisioningCipherInner();
 
-    this.decrypt = inner.decrypt.bind(inner);
-    this.encrypt = inner.encrypt.bind(inner);
+    this.decryptEnvelope = inner.decryptEnvelope.bind(inner);
     this.getPublicKey = inner.getPublicKey.bind(inner);
   }
 
-  decrypt: (
-    provisionEnvelope: Proto.ProvisionEnvelope
+  decryptEnvelope: (
+    envelope: Uint8Array<ArrayBuffer>
   ) => ProvisionDecryptResult;
-  encrypt: (
-    provisionMessage: Proto.ProvisionMessage,
-    theirPublicKey: PublicKey
-  ) => Bytes;
 
-  getPublicKey: () => PublicKey;
-}
-
-export function deriveKeys(
-  publicKey: PublicKey,
-  privateKey: KeyPairType['privateKey']
-): { cipherKey: Uint8Array<ArrayBuffer>; macKey: Uint8Array<ArrayBuffer> } {
-  const agreement = calculateAgreement(publicKey, privateKey);
-  const [cipherKey, macKey] = deriveSecrets(
-    agreement,
-    new Uint8Array(32),
-    fromString(PROVISIONING_STRING)
-  );
-
-  return { cipherKey, macKey };
+  getPublicKey: () => ProvisioningPublicKey;
 }

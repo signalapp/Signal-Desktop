@@ -385,7 +385,7 @@ export function verifyHmacSha256(
   }
 }
 
-export function encryptAes256CbcPkcsPadding(
+function encryptAes256CbcPkcsPadding(
   key: Uint8Array<ArrayBuffer>,
   plaintext: Uint8Array<ArrayBuffer>,
   iv: Uint8Array<ArrayBuffer>
@@ -397,7 +397,7 @@ export function encryptAes256CbcPkcsPadding(
   });
 }
 
-export function decryptAes256CbcPkcsPadding(
+function decryptAes256CbcPkcsPadding(
   key: Uint8Array<ArrayBuffer>,
   ciphertext: Uint8Array<ArrayBuffer>,
   iv: Uint8Array<ArrayBuffer>
