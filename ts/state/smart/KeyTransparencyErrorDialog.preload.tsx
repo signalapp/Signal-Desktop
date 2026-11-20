@@ -3,28 +3,12 @@
 
 import { memo, useCallback, useState, type JSX } from 'react';
 import { useSelector } from 'react-redux';
-import { ipcRenderer } from 'electron';
 import { KeyTransparencyErrorDialog } from '../../components/KeyTransparencyErrorDialog.dom.tsx';
 import { createSupportUrl } from '../../util/createSupportUrl.std.ts';
 import { openLinkInWebBrowser } from '../../util/openLinkInWebBrowser.dom.ts';
 import { useGlobalModalActions } from '../ducks/globalModals.preload.ts';
 import { getIntl } from '../selectors/user.std.ts';
-
-async function uploadDebugLogs(): Promise<string | null> {
-  try {
-    const logData = await ipcRenderer.invoke('fetch-log');
-    const logs: string = await ipcRenderer.invoke(
-      'DebugLogs.getLogs',
-      logData,
-      window.navigator.userAgent
-    );
-    const debugLogUrl = await ipcRenderer.invoke('DebugLogs.upload', logs);
-    return debugLogUrl;
-  } catch {
-    // Ignore
-    return null;
-  }
-}
+import { uploadDebugLogs } from '../../util/uploadDebugLogs.preload.ts';
 
 export const SmartKeyTransparencyErrorDialog = memo(
   function SmartKeyTransparencyErrorDialog(): JSX.Element | null {

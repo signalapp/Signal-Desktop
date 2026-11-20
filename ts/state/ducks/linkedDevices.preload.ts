@@ -135,19 +135,24 @@ function addDevice(device: LinkedDevice): AsyncStateThunk<AddDeviceActionType> {
   };
 }
 
-export function renameDevice(
-  deviceId: number,
-  name: string
-): AsyncStateThunk<AddDeviceActionType | ShowToastActionType> {
+export function renameDevice({
+  id,
+  name,
+  onComplete,
+}: {
+  id: number;
+  name: string;
+  onComplete: (status: 'error' | 'success') => void;
+}): AsyncStateThunk<AddDeviceActionType | ShowToastActionType> {
   return async (dispatch, getState) => {
-    const logId = `renameDevice/${deviceId}`;
+    const logId = `renameDevice/${id}`;
     log.info(logId);
 
     const existingDevice = getState().linkedDevices.devices?.find(
-      device => device.id === deviceId
+      device => device.id === id
     );
     if (!existingDevice) {
-      throw new Error(`${logId}: Device ${deviceId} not found!`);
+      throw new Error(`${logId}: Device ${id} not found!`);
     }
 
     const ourAci = itemStorage.user.getCheckedAci();
@@ -163,7 +168,7 @@ export function renameDevice(
     );
 
     try {
-      await updateDeviceName({ deviceId, encryptedName });
+      await updateDeviceName({ deviceId: id, encryptedName });
       const device = {
         ...existingDevice,
         name,
@@ -183,35 +188,42 @@ export function renameDevice(
 
       drop(
         singleProtoJobQueue.add(
-          MessageSender.getDeviceNameChangeSyncMessage(deviceId)
+          MessageSender.getDeviceNameChangeSyncMessage(id)
         )
       );
+
+      onComplete('success');
     } catch (error) {
       log.error(`${logId}: Failed to update device name`, toLogFormat(error));
-      // TODO: show toast that we failed to update the device name
+      onComplete('error');
     }
   };
 }
-export function removeDevice(
-  deviceId: number,
-  deviceName: string | null
-): AsyncStateThunk<RemoveDeviceActionType | ShowToastActionType> {
+export function removeDevice({
+  id,
+  name,
+  onComplete,
+}: {
+  id: number;
+  name: string | null;
+  onComplete: (status: 'error' | 'success') => void;
+}): AsyncStateThunk<RemoveDeviceActionType | ShowToastActionType> {
   return async (dispatch, getState) => {
-    const logId = `removeDevice/${deviceId}`;
+    const logId = `removeDevice/${id}`;
     log.info(logId);
 
     const i18n = getIntl(getState());
 
     try {
-      await unlink(deviceId);
-      await removeLinkedDeviceById(deviceId);
+      await unlink(id);
+      await removeLinkedDeviceById(id);
 
       dispatch(
         showToast({
           toastType: ToastType.LinkedDeviceRemoved,
           parameters: {
             name:
-              deviceName ||
+              name ||
               i18n('icu:Preferences--LinkedDevices--DeviceList--defaultName'),
           },
         })
@@ -219,11 +231,13 @@ export function removeDevice(
 
       dispatch({
         type: REMOVE_DEVICE,
-        deviceId,
+        deviceId: id,
       });
+
+      onComplete('success');
     } catch (error) {
       log.error(`${logId}: Failed to remove device:`, toLogFormat(error));
-      // TODO: show toast that we failed to remove device
+      onComplete('error');
     }
   };
 }
@@ -297,13 +311,13 @@ export function startLinking(): AsyncStateThunk<
   };
 }
 
-// export function goToQRCodeScanning(): UpdateWorkflowActionType {
-//   const workflow: ScanningQRCodeStage = {
-//     stage: LinkDeviceWorkflowStage.ScanningQRCode,
-//   };
+export function goToQRCodeScanning(): UpdateWorkflowActionType {
+  const workflow: ScanningQRCodeStage = {
+    stage: LinkDeviceWorkflowStage.ScanningQRCode,
+  };
 
-//   return updateWorkflow(workflow);
-// }
+  return updateWorkflow(workflow);
+}
 
 export function cancelLinking(): CancelWorkflowActionType {
   const logId = `cancelLinking`;
@@ -580,23 +594,21 @@ function transferMessages({
     dispatch(updateWorkflow(workflow));
 
     try {
-      // TODO: Make backup, updating progress as we do it, honor abortSignal
-      // TODO: Upload it, updating progress as we do it, honor abortSignal
-      // const transferArchive = {
-      //   cdn: 3,
-      //   key: 'randomKey',
-      // };
+      // TODO: Make backup, updating progress field on workflow as we do it, honor abortSignal
+      // TODO: Upload it, updating progress field on workflow as we do it, honor abortSignal
 
-      // The errors we'll hydrate here:
-      // 'not-enough-space' - check space before generating payload, not recoverable
-      // 'failed-to-make-backup' - creation or validation error, not recoverable
-      // 'failed-to-upload' - failure when uploading, recoverable
-
-      // For now, we tell the linked device to continue without link'n'sync
+      // NOTE: this is broken until proper link'n'sync payloads are generated and uploaded
       const transferArchive = {
-        error: 'CONTINUE_WITHOUT_UPLOAD' as const,
+        cdn: 3,
+        key: 'randomKey',
       };
 
+      // The errors we'll hydrate here - note, we don't want to sendTransferArchive for any of these
+      // 'not-enough-space' - check space before generating payload, not recoverable
+      // 'failed-to-make-backup' - creation or validation error, not recoverable
+      // 'failed-to-upload' - failure when uploading, recoverable. See recoverFromFailedTransferMessagesUpload below
+
+      // Note: this call should only send the success case, with cdn/key
       await sendTransferArchive(
         {
           destinationDeviceId: device.id,
@@ -629,7 +641,67 @@ function transferMessages({
   };
 }
 
-function finishLinking({
+export function recoverFromFailedTransferMessagesUpload({
+  status,
+  workflow,
+}: {
+  status: 'continue' | 'retry';
+  workflow: TransferringMessagesStage;
+}): AsyncStateThunk<UpdateWorkflowActionType> {
+  return async (dispatch, getState) => {
+    const logId = `recoverFromFailedTransferMessagesUpload(status=${status})`;
+    log.info(logId);
+
+    if (workflow.error !== 'failed-to-upload') {
+      log.error(`${logId}: error state was unexpectedly '${workflow.error}'`);
+    }
+
+    try {
+      const abortController = new AbortController();
+      const newWorkflow: TransferringMessagesStage = {
+        ...workflow,
+        abortController,
+      };
+      dispatch(updateWorkflow(newWorkflow));
+
+      let transferArchive;
+      if (status === 'continue') {
+        transferArchive = {
+          error: 'CONTINUE_WITHOUT_UPLOAD' as const,
+        };
+      } else if (status === 'retry') {
+        transferArchive = {
+          error: 'RELINK_REQUESTED' as const,
+        };
+      } else {
+        throw missingCaseError(status);
+      }
+
+      // Note: this call should only be used to send error cases
+      await sendTransferArchive(
+        {
+          destinationDeviceId: workflow.deviceId,
+          destinationDeviceRegistrationId: workflow.deviceRegistrationId,
+          transferArchive,
+        },
+        abortController.signal
+      );
+    } catch (error) {
+      log.error(`${logId}: Error`, toLogFormat(error));
+    } finally {
+      if (status === 'continue') {
+        drop(finishLinking({ workflow })(dispatch, getState));
+      } else if (status === 'retry') {
+        dispatch(goToQRCodeScanning());
+      } else {
+        const error = missingCaseError(status);
+        log.error(`${logId}: Unexpected status`, toLogFormat(error));
+      }
+    }
+  };
+}
+
+export function finishLinking({
   workflow: previousWorkflow,
 }: {
   workflow: TransferringMessagesStage | WaitingForLinkCompleteStage;
@@ -651,8 +723,9 @@ export const actions = {
   addDevice,
   cancelLinking,
   finishLinking,
-  // goToQRCodeScanning,
+  goToQRCodeScanning,
   moveToChoosingTransferMessages,
+  recoverFromFailedTransferMessagesUpload,
   refreshDevices,
   removeDevice,
   renameDevice,

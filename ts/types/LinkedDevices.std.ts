@@ -35,7 +35,9 @@ export const ValidNextStages: Record<
   [LinkDeviceWorkflowStage.WaitingForLinkComplete]: new Set([
     LinkDeviceWorkflowStage.TransferringMessages,
   ]),
-  [LinkDeviceWorkflowStage.TransferringMessages]: new Set([]),
+  [LinkDeviceWorkflowStage.TransferringMessages]: new Set([
+    LinkDeviceWorkflowStage.ScanningQRCode, // If the user chooses to Retry, we skip OS validation
+  ]),
   [LinkDeviceWorkflowStage.Error]: new Set([
     LinkDeviceWorkflowStage.ScanningQRCode, // If the user chooses Retry, we skip OS validation
   ]),

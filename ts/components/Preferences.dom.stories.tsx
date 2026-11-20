@@ -401,15 +401,22 @@ function renderPreferencesLinkedDevicesPage() {
   return (
     <PreferencesLinkedDevicesPage
       cancelLinking={action('cancelLinking')}
+      contactSupport={async (...props) => action('contactSupport')(...props)}
       devices={[]}
+      finishLinking={action('finishLinking')}
+      goToQRCodeScanning={action('goToQRCodeScanning')}
       i18n={i18n}
       moveToChoosingTransferMessages={action('moveToChoosingTransferMessages')}
+      recoverFromFailedTransferMessagesUpload={action(
+        'recoverFromFailedTransferMessagesUpload'
+      )}
       refreshDevices={action('refreshDevices')}
       removeDevice={action('removeDevice')}
       renameDevice={action('renameDevice')}
       sendInfoForLink={action('sendInfoForLink')}
       startLinking={action('startLinking')}
       theme={ThemeType.light}
+      viewDebugLog={action('viewDebugLog')}
       workflow={undefined}
     />
   );

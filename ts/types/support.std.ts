@@ -16,3 +16,5 @@ export const SYNCING_MESSAGES_SECURITY_URL =
 export const RESTORE_ACCOUNT_URL =
   'https://support.signal.org/hc/articles/11197884108826/';
 export const SEALED_SENDER_URL = 'https://signal.org/blog/sealed-sender/';
+export const LINKED_DEVICES_URL =
+  'https://support.signal.org/hc/articles/360007320551-Linked-Devices';

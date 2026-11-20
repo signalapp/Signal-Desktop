@@ -8544,6 +8544,14 @@
     "messageformat": "Edit device name",
     "description": "Title of the dialog shown when the user chooses to rename one of their devices"
   },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t change device name",
+    "description": "Title of the dialog shown when we failed to edit device name"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Unable to change device name. Check your connection and try again.",
+    "description": "Description of the dialog shown when we failed to edit device name"
+  },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "Unlink \"{name}\"",
     "description": "Title of the dialog shown when the user chooses to remove one of their devices"
@@ -8555,6 +8563,14 @@
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
     "messageformat": "Unlink",
     "description": "Button to unlink device, shown on the dialog to confirm the unlink"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t unlink device",
+    "description": "Title of the dialog shown when we failed to unlink device"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Unable to unlink device. Check your connection and try again.",
+    "description": "Description of the dialog shown when we failed to unlink device"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "Scan QR code",
