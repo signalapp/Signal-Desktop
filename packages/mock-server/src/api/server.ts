@@ -16,10 +16,13 @@ import http2, {
 import { parse as parseURL } from 'url';
 import {
   PrivateKey,
-  PublicKey,
   initLogger,
   LogLevel as SignalClientLogLevel,
 } from '@signalapp/libsignal-client';
+import {
+  encryptProvisionMessage,
+  ProvisioningPublicKey,
+} from '@signalapp/libsignal-client/dist/Provisioning.js';
 import {
   GenericServerSecretParams,
   ServerSecretParams,
@@ -44,7 +47,6 @@ import {
   decryptStorageItem,
   decryptStorageManifest,
   encryptAttachment,
-  encryptProvisionMessage,
   generateServerCertificate,
 } from '../crypto';
 import { signalservice as Proto } from '../../protos/compiled';
@@ -682,7 +684,7 @@ export class Server extends BaseServer {
       throw new Error('Expected `pub_key` in provision URL');
     }
 
-    const publicKey = PublicKey.deserialize(
+    const publicKey = ProvisioningPublicKey.deserialize(
       Buffer.from(query.pub_key, 'base64'),
     );
 
@@ -722,15 +724,7 @@ export class Server extends BaseServer {
       authCredentialSalt: primaryDevice.device.authCredentialSalt,
     });
 
-    const { body, ephemeralKey } = encryptProvisionMessage(
-      Buffer.from(envelopeData),
-      publicKey,
-    );
-
-    const envelope = Proto.ProvisionEnvelope.encode({
-      publicKey: ephemeralKey,
-      body,
-    });
+    const envelope = encryptProvisionMessage(publicKey, envelopeData);
 
     return { envelope: Buffer.from(envelope) };
   }

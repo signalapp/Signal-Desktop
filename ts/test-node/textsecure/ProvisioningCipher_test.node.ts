@@ -3,19 +3,13 @@
 
 import { assert } from 'chai';
 
-import ProvisioningCipher, {
-  deriveKeys,
-  IV_LENGTH,
-  VERSION_BYTE,
-} from '../../textsecure/ProvisioningCipher.node.ts';
+import { ErrorCode, LibSignalErrorBase } from '@signalapp/libsignal-client';
+import { encryptProvisionMessage } from '@signalapp/libsignal-client/dist/Provisioning.js';
+
+import ProvisioningCipher from '../../textsecure/ProvisioningCipher.node.ts';
 import { SignalService as Proto } from '../../protobuf/index.std.ts';
 import { generateKeyPair } from '../../Curve.node.ts';
-import {
-  encryptAes256CbcPkcsPadding,
-  getRandomBytes,
-  hmacSha256,
-} from '../../Crypto.node.ts';
-import { concatenate } from '../../Bytes.std.ts';
+import { getRandomBytes } from '../../Crypto.node.ts';
 import {
   generateAci,
   generatePni,
@@ -27,8 +21,6 @@ import {
   toUntaggedPni,
 } from '../../types/ServiceId.std.ts';
 import { strictAssert } from '../../util/assert.std.ts';
-
-import type { PublicKey } from '@signalapp/libsignal-client';
 
 function buildProvisionMessage(
   overrides: Partial<Proto.ProvisionMessage> = {}
@@ -63,58 +55,38 @@ function buildProvisionMessage(
   };
 }
 
-function encryptWithMacMissingVersionByte(
-  message: Proto.ProvisionMessage,
-  theirPublicKey: PublicKey
-): Proto.ProvisionEnvelope {
-  const ourKeyPair = generateKeyPair();
-  const { cipherKey, macKey } = deriveKeys(
-    theirPublicKey,
-    ourKeyPair.privateKey
-  );
-
-  const iv = getRandomBytes(IV_LENGTH);
-  const ciphertext = encryptAes256CbcPkcsPadding(
-    cipherKey,
-    Proto.ProvisionMessage.encode(message),
-    iv
-  );
-  const mac = hmacSha256(macKey, concatenate([iv, ciphertext]));
-
-  return {
-    $unknown: [],
-    publicKey: ourKeyPair.publicKey.serialize(),
-    body: concatenate([new Uint8Array([VERSION_BYTE]), iv, ciphertext, mac]),
-  };
-}
-
-function encodeAndDecodeProto(
-  envelope: Proto.ProvisionEnvelope
-): Proto.ProvisionEnvelope {
-  return Proto.ProvisionEnvelope.decode(
-    Proto.ProvisionEnvelope.encode(envelope)
-  );
-}
-
 function provision(message: Proto.ProvisionMessage): {
   secondary: ProvisioningCipher;
-  envelope: Proto.ProvisionEnvelope;
+  envelope: Uint8Array<ArrayBuffer>;
 } {
   const secondary = new ProvisioningCipher();
-  const secondaryPublicKey = secondary.getPublicKey();
+  const envelope = encryptProvisionMessage(
+    secondary.getPublicKey(),
+    Proto.ProvisionMessage.encode(message)
+  );
 
-  const primary = new ProvisioningCipher();
-  const primaryPublicKey = primary.getPublicKey();
-  const body = primary.encrypt(message, secondaryPublicKey);
+  return { secondary, envelope };
+}
 
-  return {
-    secondary,
-    envelope: encodeAndDecodeProto({
-      $unknown: [],
-      publicKey: primaryPublicKey.serialize(),
-      body,
-    }),
-  };
+function flipBit(
+  envelope: Uint8Array<ArrayBuffer>,
+  index: number
+): Uint8Array<ArrayBuffer> {
+  const tampered = new Uint8Array(envelope);
+  // oxlint-disable-next-line typescript/no-non-null-assertion operator-assignment no-bitwise
+  tampered[index] = tampered[index]! ^ 0x01;
+  return tampered;
+}
+
+function assertRejected(fn: () => unknown): void {
+  try {
+    fn();
+  } catch (error) {
+    assert.instanceOf(error, LibSignalErrorBase);
+    assert.strictEqual(error.code, ErrorCode.InvalidProvisioningMessage);
+    return;
+  }
+  assert.fail('expected an InvalidProvisioningMessage error');
 }
 
 describe('textsecure/ProvisioningCipher', () => {
@@ -123,7 +95,7 @@ describe('textsecure/ProvisioningCipher', () => {
       const message = buildProvisionMessage();
       const { secondary, envelope } = provision(message);
 
-      const result = secondary.decrypt(envelope);
+      const result = secondary.decryptEnvelope(envelope);
 
       assert.deepEqual(
         result.aciKeyPair.privateKey.serialize(),
@@ -182,7 +154,7 @@ describe('textsecure/ProvisioningCipher', () => {
       });
 
       const { secondary, envelope } = provision(message);
-      const result = secondary.decrypt(envelope);
+      const result = secondary.decryptEnvelope(envelope);
 
       assert.isUndefined(result.number);
       assert.isUndefined(result.pni);
@@ -199,7 +171,7 @@ describe('textsecure/ProvisioningCipher', () => {
       });
 
       const { secondary, envelope } = provision(message);
-      const result = secondary.decrypt(envelope);
+      const result = secondary.decryptEnvelope(envelope);
 
       assert.deepEqual(result.ephemeralBackupKey, ephemeralBackupKey);
       assert.deepEqual(result.mediaRootBackupKey, mediaRootBackupKey);
@@ -212,7 +184,7 @@ describe('textsecure/ProvisioningCipher', () => {
       });
 
       const { secondary, envelope } = provision(message);
-      const result = secondary.decrypt(envelope);
+      const result = secondary.decryptEnvelope(envelope);
 
       assert.isUndefined(result.ephemeralBackupKey);
       assert.isUndefined(result.mediaRootBackupKey);
@@ -226,113 +198,46 @@ describe('textsecure/ProvisioningCipher', () => {
       });
 
       const { secondary, envelope } = provision(message);
-      const result = secondary.decrypt(envelope);
+      const result = secondary.decryptEnvelope(envelope);
 
       assert.strictEqual(result.pni, pni);
     });
   });
 
   describe('rejects', () => {
-    it('a mac computed without the version byte', () => {
-      const secondary = new ProvisioningCipher();
-      const envelope = encodeAndDecodeProto(
-        encryptWithMacMissingVersionByte(
-          buildProvisionMessage(),
-          secondary.getPublicKey()
+    it('a tampered envelope', () => {
+      const { secondary, envelope } = provision(buildProvisionMessage());
+
+      assertRejected(() => secondary.decryptEnvelope(flipBit(envelope, 0)));
+      assertRejected(() =>
+        secondary.decryptEnvelope(
+          flipBit(envelope, Math.floor(envelope.byteLength / 2))
         )
       );
-
-      assert.throws(() => secondary.decrypt(envelope), 'Bad MAC');
-    });
-
-    it('a tampered ciphertext', () => {
-      const { secondary, envelope } = provision(buildProvisionMessage());
-      const { body } = envelope;
-      strictAssert(body, 'expected a body');
-
-      // Flip a bit in the middle of the ciphertext.
-      const tampered = new Uint8Array(body);
-      const target = 1 + IV_LENGTH;
-      // oxlint-disable-next-line typescript/no-non-null-assertion operator-assignment no-bitwise
-      tampered[target] = tampered[target]! ^ 0x01;
-
-      assert.throws(
-        () => secondary.decrypt({ ...envelope, body: tampered }),
-        'Bad MAC'
+      assertRejected(() =>
+        secondary.decryptEnvelope(flipBit(envelope, envelope.byteLength - 1))
       );
     });
 
-    it('a tampered mac', () => {
+    it('a truncated envelope', () => {
       const { secondary, envelope } = provision(buildProvisionMessage());
-      const { body } = envelope;
-      strictAssert(body, 'expected a body');
 
-      const tampered = new Uint8Array(body);
-      const target = tampered.byteLength - 1;
-      // oxlint-disable-next-line typescript/no-non-null-assertion operator-assignment no-bitwise
-      tampered[target] = tampered[target]! ^ 0x01;
-
-      assert.throws(
-        () => secondary.decrypt({ ...envelope, body: tampered }),
-        'Bad MAC'
-      );
-    });
-
-    it('an unexpected version byte', () => {
-      const { secondary, envelope } = provision(buildProvisionMessage());
-      const { body } = envelope;
-      strictAssert(body, 'expected a body');
-
-      const tampered = new Uint8Array(body);
-      tampered[0] = 2;
-
-      assert.throws(
-        () => secondary.decrypt({ ...envelope, body: tampered }),
-        'Bad version number'
+      assertRejected(() =>
+        secondary.decryptEnvelope(envelope.subarray(0, envelope.byteLength - 1))
       );
     });
 
     it('an envelope sealed to a different device', () => {
-      const message = buildProvisionMessage();
-
-      const otherSecondary = new ProvisioningCipher();
-      const primary = new ProvisioningCipher();
-      const primaryPublicKey = primary.getPublicKey();
-      const body = primary.encrypt(message, otherSecondary.getPublicKey());
-
-      const secondary = new ProvisioningCipher();
-      secondary.getPublicKey();
-
-      const envelope = encodeAndDecodeProto({
-        $unknown: [],
-        publicKey: primaryPublicKey.serialize(),
-        body,
-      });
-
-      assert.throws(() => secondary.decrypt(envelope), 'Bad MAC');
-    });
-
-    it('an envelope with no body', () => {
+      const { envelope } = provision(buildProvisionMessage());
       const secondary = new ProvisioningCipher();
 
-      assert.throws(
-        () =>
-          secondary.decrypt({
-            $unknown: [],
-            publicKey: new ProvisioningCipher().getPublicKey().serialize(),
-            body: null,
-          }),
-        'Missing body'
-      );
+      assertRejected(() => secondary.decryptEnvelope(envelope));
     });
 
-    it('an envelope with no publicKey', () => {
-      const { secondary, envelope } = provision(buildProvisionMessage());
+    it('bytes that are not an envelope', () => {
+      const secondary = new ProvisioningCipher();
 
-      assert.throws(
-        () => secondary.decrypt({ ...envelope, publicKey: null }),
-        'Missing publicKey'
-      );
+      assertRejected(() => secondary.decryptEnvelope(new Uint8Array(64)));
     });
   });
 });

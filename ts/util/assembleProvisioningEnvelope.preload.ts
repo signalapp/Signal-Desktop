@@ -2,14 +2,16 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { Bytes } from '@signalapp/types';
-import type { PublicKey } from '@signalapp/libsignal-client';
+import {
+  encryptProvisionMessage,
+  type ProvisioningPublicKey,
+} from '@signalapp/libsignal-client/dist/Provisioning.js';
 
 import { strictAssert } from './assert.std.ts';
 import { toAciObject, toPniObject } from './ServiceId.node.ts';
 import { SignalService as Proto } from '../protobuf/index.std.ts';
 import { itemStorage } from '../textsecure/Storage.preload.ts';
 import { signalProtocolStore } from '../SignalProtocolStore.preload.ts';
-import ProvisioningCipher from '../textsecure/ProvisioningCipher.node.ts';
 import { toUntaggedPni } from '../types/ServiceId.std.ts';
 
 export function assembleProvisioningEnvelope({
@@ -18,7 +20,7 @@ export function assembleProvisioningEnvelope({
   verificationCode: provisioningCode,
 }: {
   ephemeralBackupKey: Uint8Array<ArrayBuffer> | undefined;
-  theirPublicKey: PublicKey;
+  theirPublicKey: ProvisioningPublicKey;
   verificationCode: string;
 }): Bytes {
   const aci = itemStorage.user.getCheckedAci();
@@ -67,14 +69,8 @@ export function assembleProvisioningEnvelope({
     authCredentialSalt,
     $unknown: [],
   };
-  const cipher = new ProvisioningCipher();
-  const ourPublicKey = cipher.getPublicKey().serialize();
-  const body = cipher.encrypt(message, theirPublicKey);
-
-  const envelope: Proto.ProvisionEnvelope = {
-    publicKey: ourPublicKey,
-    body,
-    $unknown: [],
-  };
-  return Proto.ProvisionEnvelope.encode(envelope);
+  return encryptProvisionMessage(
+    theirPublicKey,
+    Proto.ProvisionMessage.encode(message)
+  );
 }
