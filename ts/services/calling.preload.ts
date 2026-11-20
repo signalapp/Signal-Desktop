@@ -3674,6 +3674,7 @@ class CallingClass {
       this.#reduxInterface?.peekNotConnectedGroupCall({
         callMode: CallMode.Group,
         conversationId: conversation.id,
+        callIdAwaitingPeek: getCallIdFromRing(ringId),
       });
     }
 

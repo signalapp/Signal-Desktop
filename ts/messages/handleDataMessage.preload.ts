@@ -887,6 +887,7 @@ async function handleGroupCallUpdateMessage({
   window.reduxActions.calling.peekNotConnectedGroupCall({
     callMode: CallMode.Group,
     conversationId,
+    callIdAwaitingPeek: callId ?? undefined,
   });
   if (callId != null) {
     const senderServiceId = sender.getServiceId();

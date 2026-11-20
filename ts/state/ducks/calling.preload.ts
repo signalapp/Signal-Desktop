@@ -204,6 +204,7 @@ export type GroupCallStateType = {
   localDemuxId: number | undefined;
   joinState: GroupCallJoinState;
   peekInfo?: GroupCallPeekInfoType;
+  callIdAwaitingPeek?: string;
   raisedHands?: Array<number>;
   remoteParticipants: Array<GroupCallParticipantInfoType>;
   remoteAudioLevels?: Map<number, number>;
@@ -378,6 +379,7 @@ type SendGroupCallReactionLocalCopyType = ReadonlyDeep<{
 export type PeekNotConnectedGroupCallType = ReadonlyDeep<{
   callMode: CallMode.Group | CallMode.Adhoc;
   conversationId: string;
+  callIdAwaitingPeek?: string;
 }>;
 
 export type StartCallType = ReadonlyDeep<{
@@ -528,12 +530,14 @@ const peekQueueByConversation = new Map<string, LatestQueue>();
 const doGroupCallPeek = ({
   conversationId,
   callMode,
+  callIdAwaitingPeek,
   dispatch,
   getState,
 }: {
   conversationId: string;
   callMode: CallMode.Group | CallMode.Adhoc;
-  dispatch: StateDispatch<PeekGroupCallFulfilledActionType>;
+  callIdAwaitingPeek?: string;
+  dispatch: StateDispatch<GroupCallPeekActionType>;
   getState: () => RootStateType;
 }) => {
   let logId: string;
@@ -564,8 +568,22 @@ const doGroupCallPeek = ({
     queue = new LatestQueue();
     queue.onceEmpty(() => {
       peekQueueByConversation.delete(conversationId);
+      if (callMode === CallMode.Group) {
+        dispatch({
+          type: GROUP_CALL_PEEKS_SETTLED,
+          payload: { conversationId },
+        });
+        drop(dispatch(updateLastMessage(conversationId)));
+      }
     });
     peekQueueByConversation.set(conversationId, queue);
+  }
+
+  if (callMode === CallMode.Group && callIdAwaitingPeek != null) {
+    dispatch({
+      type: GROUP_CALL_DISCOVERED,
+      payload: { conversationId, callId: callIdAwaitingPeek },
+    });
   }
 
   queue.add(async () => {
@@ -616,6 +634,15 @@ const doGroupCallPeek = ({
 
     log.info(`doGroupCallPeek/${logId}: Found ${peekInfo.deviceCount} devices`);
 
+    dispatch({
+      type: GROUP_CALL_PEEK_FULFILLED,
+      payload: {
+        callMode,
+        conversationId,
+        peekInfo: calling.formatGroupCallPeekInfoForRedux(peekInfo),
+      },
+    });
+
     const joinState = isGroupOrAdhocCallState(existingCall)
       ? existingCall.joinState
       : null;
@@ -632,8 +659,6 @@ const doGroupCallPeek = ({
           Errors.toLogFormat(error)
         );
       }
-
-      void dispatch(updateLastMessage(conversationId));
     } else if (callMode === CallMode.Adhoc) {
       await calling.updateCallHistoryForAdhocCall(
         conversationId,
@@ -641,17 +666,6 @@ const doGroupCallPeek = ({
         peekInfo
       );
     }
-
-    const formattedPeekInfo = calling.formatGroupCallPeekInfoForRedux(peekInfo);
-
-    dispatch({
-      type: PEEK_GROUP_CALL_FULFILLED,
-      payload: {
-        callMode,
-        conversationId,
-        peekInfo: formattedPeekInfo,
-      },
-    });
   });
 };
 
@@ -677,7 +691,10 @@ const DECLINE_DIRECT_CALL = 'calling/DECLINE_DIRECT_CALL';
 const GROUP_CALL_AUDIO_LEVELS_CHANGE = 'calling/GROUP_CALL_AUDIO_LEVELS_CHANGE';
 const DIRECT_CALL_AUDIO_LEVELS_CHANGE =
   'calling/DIRECT_CALL_AUDIO_LEVELS_CHANGE';
+const GROUP_CALL_DISCOVERED = 'calling/GROUP_CALL_DISCOVERED';
 const GROUP_CALL_ENDED = 'calling/GROUP_CALL_ENDED';
+const GROUP_CALL_PEEK_FULFILLED = 'calling/GROUP_CALL_PEEK_FULFILLED';
+const GROUP_CALL_PEEKS_SETTLED = 'calling/GROUP_CALL_PEEKS_SETTLED';
 const GROUP_CALL_RAISED_HANDS_CHANGE = 'calling/GROUP_CALL_RAISED_HANDS_CHANGE';
 const GROUP_CALL_STATE_CHANGE = 'calling/GROUP_CALL_STATE_CHANGE';
 const GROUP_CALL_REACTIONS_RECEIVED = 'calling/GROUP_CALL_REACTIONS_RECEIVED';
@@ -687,7 +704,6 @@ const HANDLE_CALL_LINK_DELETE = 'calling/HANDLE_CALL_LINK_DELETE';
 const HANG_UP = 'calling/HANG_UP';
 const INCOMING_DIRECT_CALL = 'calling/INCOMING_DIRECT_CALL';
 const INCOMING_GROUP_CALL = 'calling/INCOMING_GROUP_CALL';
-const PEEK_GROUP_CALL_FULFILLED = 'calling/PEEK_GROUP_CALL_FULFILLED';
 const RAISE_HAND_GROUP_CALL = 'calling/RAISE_HAND_GROUP_CALL';
 const REFRESH_IO_DEVICES = 'calling/REFRESH_IO_DEVICES';
 const REMOTE_AUDIO_CHANGE = 'calling/REMOTE_AUDIO_CHANGE';
@@ -893,14 +909,35 @@ export type SendGroupCallReactionActionType = ReadonlyDeep<{
   payload: SendGroupCallReactionLocalCopyType;
 }>;
 
-export type PeekGroupCallFulfilledActionType = ReadonlyDeep<{
-  type: 'calling/PEEK_GROUP_CALL_FULFILLED';
+export type GroupCallPeekFulfilledActionType = ReadonlyDeep<{
+  type: 'calling/GROUP_CALL_PEEK_FULFILLED';
   payload: {
     callMode: CallMode;
     conversationId: string;
     peekInfo: GroupCallPeekInfoType;
   };
 }>;
+
+type GroupCallDiscoveredActionType = ReadonlyDeep<{
+  type: 'calling/GROUP_CALL_DISCOVERED';
+  payload: {
+    conversationId: string;
+    callId: string;
+  };
+}>;
+
+type GroupCallPeeksSettledActionType = ReadonlyDeep<{
+  type: 'calling/GROUP_CALL_PEEKS_SETTLED';
+  payload: {
+    conversationId: string;
+  };
+}>;
+
+type GroupCallPeekActionType = ReadonlyDeep<
+  | GroupCallDiscoveredActionType
+  | GroupCallPeekFulfilledActionType
+  | GroupCallPeeksSettledActionType
+>;
 
 export type PendingUserActionPayloadType = ReadonlyDeep<{
   serviceId: ServiceIdString | undefined;
@@ -1062,7 +1099,10 @@ export type CallingActionType =
   | ConversationRemovedActionType
   | DeclineCallActionType
   | GroupCallAudioLevelsChangeActionType
+  | GroupCallDiscoveredActionType
   | GroupCallEndedActionType
+  | GroupCallPeekFulfilledActionType
+  | GroupCallPeeksSettledActionType
   | GroupCallRaisedHandsChangeActionType
   | GroupCallStateChangeActionType
   | GroupCallReactionsReceivedActionType
@@ -1072,7 +1112,6 @@ export type CallingActionType =
   | HangUpActionType
   | IncomingDirectCallActionType
   | IncomingGroupCallActionType
-  | PeekGroupCallFulfilledActionType
   | RefreshIODevicesActionType
   | RemoteAudioChangeActionType
   | RemoteSharingScreenChangeActionType
@@ -1822,7 +1861,7 @@ function joinedAdhocCall(roomId: string): AsyncStateThunk {
 
 function maybePeekGroupCall(
   conversationId: string
-): SyncStateThunk<PeekGroupCallFulfilledActionType> {
+): SyncStateThunk<GroupCallPeekActionType> {
   return (dispatch, getState) => {
     const call = getOwn(getState().calling.callsByConversation, conversationId);
 
@@ -1859,12 +1898,13 @@ function maybePeekGroupCall(
 
 function peekNotConnectedGroupCall(
   payload: PeekNotConnectedGroupCallType
-): SyncStateThunk<PeekGroupCallFulfilledActionType> {
+): SyncStateThunk<GroupCallPeekActionType> {
   return (dispatch, getState) => {
-    const { callMode, conversationId } = payload;
+    const { callMode, conversationId, callIdAwaitingPeek } = payload;
     doGroupCallPeek({
       conversationId,
       callMode,
+      callIdAwaitingPeek,
       dispatch,
       getState,
     });
@@ -3039,6 +3079,20 @@ export function getEmptyState(): CallingStateType {
   };
 }
 
+function getNotConnectedGroupCall(
+  conversationId: string,
+  callMode: CallMode.Group | CallMode.Adhoc
+): GroupCallStateType {
+  return {
+    callMode,
+    conversationId,
+    connectionState: GroupCallConnectionState.NotConnected,
+    joinState: GroupCallJoinState.NotJoined,
+    localDemuxId: undefined,
+    remoteParticipants: [],
+  };
+}
+
 function getGroupCall(
   conversationId: string,
   state: Readonly<CallingStateType>,
@@ -3237,6 +3291,7 @@ export function reducer(
               deviceCount: remoteParticipants.length,
             },
           remoteParticipants,
+          callIdAwaitingPeek: existingCall?.callIdAwaitingPeek,
           ...ringState,
         };
 
@@ -3484,18 +3539,7 @@ export function reducer(
       };
     } else {
       groupCall = {
-        callMode: CallMode.Group,
-        conversationId,
-        connectionState: GroupCallConnectionState.NotConnected,
-        joinState: GroupCallJoinState.NotJoined,
-        localDemuxId: undefined,
-        peekInfo: {
-          acis: [],
-          pendingAcis: [],
-          maxDevices: Infinity,
-          deviceCount: 0,
-        },
-        remoteParticipants: [],
+        ...getNotConnectedGroupCall(conversationId, CallMode.Group),
         ringId,
         ringerAci,
       };
@@ -3836,6 +3880,7 @@ export function reducer(
       peekInfo: newPeekInfo,
       remoteParticipants,
       raisedHands: existingCall?.raisedHands ?? [],
+      callIdAwaitingPeek: existingCall?.callIdAwaitingPeek,
       ...newRingState,
     };
 
@@ -3864,30 +3909,52 @@ export function reducer(
     };
   }
 
-  if (action.type === PEEK_GROUP_CALL_FULFILLED) {
+  if (action.type === GROUP_CALL_DISCOVERED) {
+    const { conversationId, callId } = action.payload;
+    const existingCall = getGroupCall(conversationId, state, CallMode.Group);
+    if (existingCall?.callIdAwaitingPeek === callId) {
+      return state;
+    }
+
+    return {
+      ...state,
+      callsByConversation: {
+        ...callsByConversation,
+        [conversationId]: existingCall
+          ? { ...existingCall, callIdAwaitingPeek: callId }
+          : {
+              ...getNotConnectedGroupCall(conversationId, CallMode.Group),
+              callIdAwaitingPeek: callId,
+            },
+      },
+    };
+  }
+
+  if (action.type === GROUP_CALL_PEEKS_SETTLED) {
+    const { conversationId } = action.payload;
+    const existingCall = getGroupCall(conversationId, state, CallMode.Group);
+    if (existingCall?.callIdAwaitingPeek == null) {
+      return state;
+    }
+
+    return {
+      ...state,
+      callsByConversation: {
+        ...callsByConversation,
+        [conversationId]: { ...existingCall, callIdAwaitingPeek: undefined },
+      },
+    };
+  }
+
+  if (action.type === GROUP_CALL_PEEK_FULFILLED) {
     const { callMode, conversationId, peekInfo } = action.payload;
     if (!isGroupOrAdhocCallMode(callMode)) {
       return state;
     }
 
-    const existingCall: GroupCallStateType = getGroupCall(
-      conversationId,
-      state,
-      callMode
-    ) || {
-      callMode,
-      conversationId,
-      connectionState: GroupCallConnectionState.NotConnected,
-      joinState: GroupCallJoinState.NotJoined,
-      localDemuxId: undefined,
-      peekInfo: {
-        acis: [],
-        pendingAcis: [],
-        maxDevices: Infinity,
-        deviceCount: 0,
-      },
-      remoteParticipants: [],
-    };
+    const existingCall: GroupCallStateType =
+      getGroupCall(conversationId, state, callMode) ||
+      getNotConnectedGroupCall(conversationId, callMode);
 
     // This action should only update non-connected group calls. It's not necessarily a
     //   mistake if this action is dispatched "over" a connected call. Here's a valid
