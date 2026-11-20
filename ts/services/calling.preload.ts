@@ -642,8 +642,13 @@ class CallingClass {
 
     this.#_sfuUrl = sfuUrl;
 
+    const smartFlushing = RemoteConfig.getValue(
+      'desktop.calling.smartFlushing'
+    );
     RingRTC.setConfig({
-      field_trials: undefined,
+      field_trials: smartFlushing
+        ? { 'WebRTC-Audio-NetEqSmartFlushing': smartFlushing }
+        : undefined,
     });
 
     RingRTC.handleOutgoingSignaling = this.#handleOutgoingSignaling.bind(this);
