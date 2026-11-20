@@ -459,7 +459,7 @@ async function sendSyncMessage(
         : null;
 
       message.set({
-        synced: true,
+        ...(isSendingEdit ? {} : { synced: true }),
         dataMessage: null,
         ...attributesForUpdate,
       });
