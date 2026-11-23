@@ -8,7 +8,7 @@ import { createSupportUrl } from '../../util/createSupportUrl.std.ts';
 import { openLinkInWebBrowser } from '../../util/openLinkInWebBrowser.dom.ts';
 import { useGlobalModalActions } from '../ducks/globalModals.preload.ts';
 import { getIntl } from '../selectors/user.std.ts';
-import { uploadDebugLogs } from '../../util/uploadDebugLogs.preload.ts';
+import { uploadDebugLogs } from '../../util/uploadDebugLogs.sandbox.ts';
 
 export const SmartKeyTransparencyErrorDialog = memo(
   function SmartKeyTransparencyErrorDialog(): JSX.Element | null {

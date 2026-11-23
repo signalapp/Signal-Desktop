@@ -9,7 +9,7 @@ import { useLinkedDevicesActions } from '../ducks/linkedDevices.preload.ts';
 import { getIntl, getTheme } from '../selectors/user.std.ts';
 import { PreferencesLinkedDevicesPage } from '../../components/preferences/linkedDevices/PreferencesLinkedDevicesPage.dom.tsx';
 import { getDevices, getWorkflow } from '../selectors/linkedDevices.std.ts';
-import { uploadDebugLogs } from '../../util/uploadDebugLogs.preload.ts';
+import { uploadDebugLogs } from '../../util/uploadDebugLogs.sandbox.ts';
 import { createSupportUrl } from '../../util/createSupportUrl.std.ts';
 import { openLinkInWebBrowser } from '../../util/openLinkInWebBrowser.dom.ts';
 
