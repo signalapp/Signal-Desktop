@@ -65,6 +65,10 @@
         transition: background 200ms variables.$ease-out-expo;
       }
 
+      &:focus-visible {
+        @include mixins.axo-focus-ring;
+      }
+
       .FunStaticEmoji {
         transform: scale(
           math.div($button-content-size, $emoji-size-from-component)

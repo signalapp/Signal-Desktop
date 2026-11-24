@@ -48,7 +48,7 @@ export const ReactionPickerPickerEmojiButton = forwardRef<
     >
       <FunStaticEmoji
         role="img"
-        aria-label={title ?? ''}
+        aria-label={title ?? Emoji.getDisplayLabel(emoji)}
         size={48}
         emoji={emoji}
       />
