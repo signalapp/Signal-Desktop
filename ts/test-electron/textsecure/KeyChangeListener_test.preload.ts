@@ -3,14 +3,14 @@
 
 import { assert } from 'chai';
 
-import { DataWriter } from '../../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 import { getRandomBytes } from '../../Crypto.node.ts';
 import { Address } from '../../types/Address.std.ts';
 import { explodePromise } from '../../util/explodePromise.std.ts';
 import { SignalProtocolStore } from '../../SignalProtocolStore.preload.ts';
 import type { ConversationModel } from '../../models/conversations.preload.ts';
 import * as KeyChangeListener from '../../textsecure/KeyChangeListener.dom.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import * as Bytes from '../../Bytes.std.ts';
 import { cleanupMessages } from '../../util/cleanup.preload.ts';
 import { removeConversation } from '../../util/Conversation.preload.ts';
@@ -40,7 +40,7 @@ describe('KeyChangeListener', () => {
   after(async () => {
     await DataWriter.removeAll();
 
-    await itemStorage.fetch();
+    await itemStorage.fetch({ DataReader, DataWriter });
 
     if (oldNumberId) {
       await itemStorage.put('number_id', oldNumberId);

@@ -13,16 +13,16 @@ import { applyDeleteForEveryone } from './deleteForEveryone.preload.ts';
 import {
   getConversationIdForLogging,
   getMessageIdForLogging,
-} from './idForLogging.preload.ts';
-import { getMessageById } from '../messages/getMessageById.preload.ts';
+} from './idForLogging.dom.ts';
+import { getMessageById } from '../messages/getMessageById.dom.ts';
 import { getRecipientConversationIds } from './getRecipientConversationIds.dom.ts';
 import { getRecipients } from './getRecipients.dom.ts';
 import { repeat, zipObject } from './iterables.std.ts';
 import { isOutgoing } from '../state/selectors/message.preload.ts';
-import { canSendDeleteForEveryone } from './canDeleteForEveryone.preload.ts';
-import { areWeAdmin } from './areWeAdmin.preload.ts';
+import { canSendDeleteForEveryone } from './canDeleteForEveryone.dom.ts';
+import { areWeAdmin } from './areWeAdmin.dom.ts';
 import { isAciString } from './isAciString.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { strictAssert } from './assert.std.ts';
 
 const log = createLogger('sendDeleteForEveryoneMessage');

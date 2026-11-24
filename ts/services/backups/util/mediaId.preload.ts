@@ -1,7 +1,7 @@
 // Copyright 2024 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { DataReader } from '../../../sql/Client.preload.ts';
+import { DataReader } from '../../../sql/Client.dom.ts';
 import * as Bytes from '../../../Bytes.std.ts';
 import { getBackupMediaRootKey } from '../crypto.preload.ts';
 import type {

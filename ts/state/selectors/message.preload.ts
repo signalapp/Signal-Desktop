@@ -88,7 +88,7 @@ import { isNotNil } from '../../util/isNotNil.std.ts';
 import {
   canSendDeleteForEveryone,
   canRetrySendDeleteForEveryone,
-} from '../../util/canDeleteForEveryone.preload.ts';
+} from '../../util/canDeleteForEveryone.dom.ts';
 import { isAdminDeleteSendEnabled } from '../../util/isAdminDeleteEnabled.dom.ts';
 import { isPrivateReplySendEnabled } from '../../util/isPrivateReplySendEnabled.dom.ts';
 import { isGroupV2 } from '../../util/whatTypeOfConversation.dom.ts';
@@ -171,7 +171,7 @@ import {
   getTitle,
   getNumber,
   renderNumber,
-} from '../../util/getTitle.preload.ts';
+} from '../../util/getTitle.dom.ts';
 import { getMessageSentTimestamp } from '../../util/getMessageSentTimestamp.std.ts';
 import type { CallHistorySelectorType } from './callHistory.std.ts';
 import {

@@ -1,7 +1,7 @@
 // Copyright 2021 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { DataWriter } from '../sql/Client.preload.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
 import type { ConversationType } from '../state/ducks/conversations.preload.ts';
 import { putProfile, uploadAvatar } from '../textsecure/WebAPI.preload.ts';
 import * as Errors from '../types/errors.std.ts';
@@ -22,7 +22,7 @@ import type { AvatarUpdateOptionsType } from '../types/Avatar.std.ts';
 import { ProfileAvatarChange } from '../types/Avatar.std.ts';
 import type { ConversationModel } from '../models/conversations.preload.ts';
 import { MessageSender } from '../textsecure/SendMessage.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 const log = createLogger('writeProfile');
 

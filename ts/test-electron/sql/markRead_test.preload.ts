@@ -4,7 +4,7 @@
 import { assert } from 'chai';
 import { v4 as generateUuid } from 'uuid';
 
-import { DataReader, DataWriter } from '../../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 import type { ReactionType } from '../../types/Reactions.std.ts';
 import { ReactionReadStatus } from '../../types/Reactions.std.ts';
 import { DurationInSeconds } from '../../util/durations/index.std.ts';

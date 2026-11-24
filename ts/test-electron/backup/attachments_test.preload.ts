@@ -8,7 +8,7 @@ import { assert } from 'chai';
 
 import type { ConversationModel } from '../../models/conversations.preload.ts';
 import * as Bytes from '../../Bytes.std.ts';
-import { DataWriter } from '../../sql/Client.preload.ts';
+import { DataWriter } from '../../sql/Client.dom.ts';
 import type { AciString } from '../../types/ServiceId.std.ts';
 import { ReadStatus } from '../../messages/MessageReadStatus.std.ts';
 import { SeenStatus } from '../../MessageSeenStatus.std.ts';
@@ -41,7 +41,7 @@ import {
   getPlaintextHashForInMemoryAttachment,
 } from '../../AttachmentCrypto.node.ts';
 import { KIBIBYTE } from '../../types/AttachmentSize.std.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { generateAci } from '../../test-helpers/serviceIdUtils.std.ts';
 import { Emoji } from '../../axo/emoji.std.ts';
 

@@ -13,7 +13,7 @@ import type {
 import { TranscodingTargetQuality } from '../../types/transcoding.std.ts';
 import { hydrateRanges } from '../../util/BodyRange.node.ts';
 import { strictAssert } from '../../util/assert.std.ts';
-import { getAddedByForGroup } from '../../util/getAddedByForGroup.preload.ts';
+import { getAddedByForGroup } from '../../util/getAddedByForGroup.dom.ts';
 import { AutoSubstituteAsciiEmojis } from '../../quill/auto-substitute-ascii-emojis/index.dom.tsx';
 import { imageToBlurHash } from '../../util/imageToBlurHash.dom.ts';
 import { isConversationSMSOnly } from '../../util/isConversationSMSOnly.std.ts';
@@ -58,16 +58,16 @@ import { SmartCompositionRecordingDraft } from './CompositionRecordingDraft.prel
 import { useComposerActions } from '../ducks/composer.preload.ts';
 import { useConversationsActions } from '../ducks/conversations.preload.ts';
 import { useAudioRecorderActions } from '../ducks/audioRecorder.preload.ts';
-import { useEmojisActions } from '../ducks/emojis.preload.ts';
+import { useEmojisActions } from '../ducks/emojis.dom.ts';
 import { useGlobalModalActions } from '../ducks/globalModals.preload.ts';
 import { useToastActions } from '../ducks/toast.dom.ts';
 import { isShowingAnyModal } from '../selectors/globalModals.std.ts';
 import { isConversationEverUnregistered } from '../../util/isConversationEverUnregistered.std.ts';
 import { isDirectConversation } from '../../util/whatTypeOfConversation.dom.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { useNavActions } from '../ducks/nav.std.ts';
 import { isFeaturedEnabledSelector } from '../../util/isFeatureEnabled.dom.ts';
-import { getMaxVideoDuration } from '../../util/getTranscodingOptions.preload.ts';
+import { getMaxVideoDuration } from '../../util/getTranscodingOptions.dom.ts';
 import { getValue as getRemoteConfigValue } from '../../RemoteConfig.std.ts';
 import { useStickersActions } from '../ducks/stickers.preload.ts';
 

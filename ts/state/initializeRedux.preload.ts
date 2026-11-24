@@ -15,14 +15,14 @@ import type { StoryDataType } from './ducks/stories.preload.ts';
 import type { StoryDistributionListDataType } from './ducks/storyDistributionLists.preload.ts';
 import type { ThemeType } from '../types/Util.std.ts';
 import type { CallLinkType } from '../types/CallLink.std.ts';
-import type { EmojisStateType } from './ducks/emojis.preload.ts';
+import type { EmojisStateType } from './ducks/emojis.dom.ts';
 import type { StickersStateType } from './ducks/stickers.preload.ts';
-import type { GifsStateType } from './ducks/gifs.preload.ts';
+import type { GifsStateType } from './ducks/gifs.dom.ts';
 import type { NotificationProfileType } from '../types/NotificationProfile.std.ts';
 import type { CurrentChatFolder } from '../types/CurrentChatFolders.std.ts';
 import type { ChatStyle } from '../types/ChatStyle.std.ts';
 import type { Account } from '../types/Account.std.ts';
-import type { MegaphonesStateType } from './ducks/megaphones.preload.ts';
+import type { MegaphonesStateType } from './ducks/megaphones.dom.ts';
 import type { LinkedDevicesStateType } from './ducks/linkedDevices.preload.ts';
 
 export type ReduxInitData = {

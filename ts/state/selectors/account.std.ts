@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { createSelector } from 'reselect';
 import type { StateType } from '../reducer.preload.ts';
-import type { AccountStateType } from '../ducks/account.preload.ts';
+import type { AccountStateType } from '../ducks/account.dom.ts';
 import type { ChatStyle } from '../../types/ChatStyle.std.ts';
 import { DEFAULT_BUBBLE_COLOR } from '../../types/ChatStyle.std.ts';
 

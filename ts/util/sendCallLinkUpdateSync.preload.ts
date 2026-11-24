@@ -12,7 +12,7 @@ import { singleProtoJobQueue } from '../jobs/singleProtoJobQueue.preload.ts';
 import { MessageSender } from '../textsecure/SendMessage.preload.ts';
 import { toAdminKeyBytes } from './callLinks.std.ts';
 import { toRootKeyBytes } from './callLinksRingrtc.node.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 const log = createLogger('sendCallLinkUpdateSync');
 

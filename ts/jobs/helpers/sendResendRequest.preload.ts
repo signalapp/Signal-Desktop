@@ -3,7 +3,7 @@
 
 import { ContentHint, PlaintextContent } from '@signalapp/libsignal-client';
 
-import { handleMessageSend } from '../../util/handleMessageSend.preload.ts';
+import { handleMessageSend } from '../../util/handleMessageSend.dom.ts';
 import { getSendOptions } from '../../util/getSendOptions.preload.ts';
 import { isDirectConversation } from '../../util/whatTypeOfConversation.dom.ts';
 import {

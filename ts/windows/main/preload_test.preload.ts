@@ -2,18 +2,18 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { inspect, parseArgs } from 'node:util';
-import { ipcRenderer as ipc } from 'electron';
 import { sync } from 'fast-glob';
 
 import { assert, use as chaiUse, config as chaiConfig } from 'chai';
 import chaiAsPromised from 'chai-as-promised';
 import { reporters, type MochaOptions } from 'mocha';
 
-import { initializeMessageCounter } from '../../util/incrementMessageCounter.preload.ts';
+import { initializeMessageCounter } from '../../util/incrementMessageCounter.dom.ts';
 import { initializeRedux } from '../../state/initializeRedux.preload.ts';
 import * as Stickers from '../../types/Stickers.preload.ts';
 import { ThemeType } from '../../types/Util.std.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { MessageCache } from '../../services/MessageCache.preload.ts';
 import { updateRemoteConfig } from '../../test-helpers/RemoteConfigStub.std.ts';
 
@@ -53,7 +53,7 @@ let workerCount = 1;
 
 {
   const { values } = parseArgs({
-    args: ipc.sendSync('ci:test-electron:getArgv'),
+    args: window.IPC.CI?.getArgv(),
     options: {
       grep: {
         type: 'string',
@@ -86,11 +86,11 @@ window.testUtilities = {
     : undefined,
 
   onTestEvent(event: unknown) {
-    return ipc.invoke('ci:test-electron:event', event);
+    return window.IPC.CI?.testEvent(event);
   },
 
   debug(info) {
-    return ipc.invoke('ci:test-electron:debug', info);
+    return window.IPC.CI?.debug(info);
   },
 
   async initialize() {
@@ -159,7 +159,10 @@ window.testUtilities = {
       theme: ThemeType.dark,
     });
 
-    await itemStorage.fetch();
+    await itemStorage.fetch({
+      DataReader,
+      DataWriter,
+    });
   },
 
   prepareTests() {

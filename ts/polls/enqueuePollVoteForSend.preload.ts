@@ -6,14 +6,14 @@ import {
   conversationJobQueue,
   conversationQueueJobEnum,
 } from '../jobs/conversationJobQueue.preload.ts';
-import { getMessageById } from '../messages/getMessageById.preload.ts';
+import { getMessageById } from '../messages/getMessageById.dom.ts';
 import {
   handlePollVote,
   PollSource,
 } from '../messageModifiers/Polls.preload.ts';
 import type { PollVoteAttributesType } from '../messageModifiers/Polls.preload.ts';
 import { getMessageSentTimestamp } from '../util/getMessageSentTimestamp.std.ts';
-import { getSourceServiceId } from '../messages/sources.preload.ts';
+import { getSourceServiceId } from '../messages/sources.dom.ts';
 import { isAciString } from '../util/isAciString.std.ts';
 import { strictAssert } from '../util/assert.std.ts';
 import { createLogger } from '../logging/log.std.ts';

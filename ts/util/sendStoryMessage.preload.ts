@@ -13,7 +13,7 @@ import type {
 import type { StoryDistributionIdString } from '../types/StoryDistributionId.std.ts';
 import type { ServiceIdString } from '../types/ServiceId.std.ts';
 import { createLogger } from '../logging/log.std.ts';
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import { MY_STORY_ID, StorySendMode } from '../types/Stories.std.ts';
 import { getStoriesBlocked } from './stories.preload.ts';
 import { ReadStatus } from '../messages/MessageReadStatus.std.ts';
@@ -24,8 +24,8 @@ import {
   conversationQueueJobEnum,
 } from '../jobs/conversationJobQueue.preload.ts';
 import { getRecipients } from './getRecipients.dom.ts';
-import { getSignalConnections } from './getSignalConnections.preload.ts';
-import { incrementMessageCounter } from './incrementMessageCounter.preload.ts';
+import { getSignalConnections } from './getSignalConnections.dom.ts';
+import { incrementMessageCounter } from './incrementMessageCounter.dom.ts';
 import { isGroupV2 } from './whatTypeOfConversation.dom.ts';
 import { isNotNil } from './isNotNil.std.ts';
 import { collect } from './iterables.std.ts';
@@ -33,8 +33,8 @@ import { upgradeMessageSchema } from './migrations.preload.ts';
 import { DurationInSeconds } from './durations/index.std.ts';
 import { transferLinkPreviewDraftToDisk } from '../services/LinkPreview.preload.ts';
 import type { DraftBodyRanges } from '../types/BodyRange.std.ts';
-import { MessageModel } from '../models/messages.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { MessageModel } from '../models/messages.dom.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 const log = createLogger('sendStoryMessage');
 

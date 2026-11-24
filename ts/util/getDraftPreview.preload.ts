@@ -4,7 +4,7 @@
 import type { ConversationAttributesType } from '../model-types.std.ts';
 import type { DraftPreviewType } from '../state/ducks/conversations.preload.ts';
 import { BodyRange } from '../types/BodyRange.std.ts';
-import { findAndFormatContact } from './findAndFormatContact.preload.ts';
+import { findAndFormatContact } from './findAndFormatContact.dom.ts';
 import { hydrateRanges } from './BodyRange.node.ts';
 import { isVoiceMessage } from './Attachment.std.ts';
 import { stripNewlinesForLeftPane } from './stripNewlinesForLeftPane.std.ts';

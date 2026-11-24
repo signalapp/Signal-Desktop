@@ -4,9 +4,9 @@
 import { isOnline } from '../../textsecure/WebAPI.preload.ts';
 import { waitForOnline } from '../../util/waitForOnline.dom.ts';
 import { exponentialBackoffSleepTime } from '../../util/exponentialBackoff.std.ts';
-import { isDone as isDeviceLinked } from '../../util/registration.preload.ts';
+import { isDone as isDeviceLinked } from '../../util/registration.dom.ts';
 import { sleeper } from '../../util/sleeper.std.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 
 import type { LoggerType } from '../../types/Logging.std.ts';
 import type { ExponentialBackoffOptionsType } from '../../util/exponentialBackoff.std.ts';

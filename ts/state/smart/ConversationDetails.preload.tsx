@@ -46,7 +46,7 @@ import { useSearchActions } from '../ducks/search.preload.ts';
 import { useGlobalModalActions } from '../ducks/globalModals.preload.ts';
 import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
 import { drop } from '../../util/drop.std.ts';
-import { DataReader } from '../../sql/Client.preload.ts';
+import { DataReader } from '../../sql/Client.dom.ts';
 import { isFeaturedEnabledSelector } from '../../util/isFeatureEnabled.dom.ts';
 import { getCanAddLabel } from '../../types/GroupMemberLabels.std.ts';
 import { useNavActions } from '../ducks/nav.std.ts';

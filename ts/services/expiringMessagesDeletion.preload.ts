@@ -4,11 +4,11 @@ import lodash from 'lodash';
 
 import * as Errors from '../types/errors.std.ts';
 import { createLogger } from '../logging/log.std.ts';
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import { clearTimeoutIfNecessary } from '../util/clearTimeoutIfNecessary.std.ts';
 import { sleep } from '../util/sleep.std.ts';
 import { SECOND } from '../util/durations/index.std.ts';
-import { MessageModel } from '../models/messages.preload.ts';
+import { MessageModel } from '../models/messages.dom.ts';
 import { cleanupMessages } from '../util/cleanup.preload.ts';
 import { drop } from '../util/drop.std.ts';
 

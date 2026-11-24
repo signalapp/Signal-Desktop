@@ -20,7 +20,7 @@ import {
   getMediaIdFromMediaName,
   getMediaName,
 } from '../../services/backups/util/mediaId.preload.ts';
-import { DataReader, DataWriter } from '../../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 import type { BackupCdnMediaObjectType } from '../../sql/Interface.std.ts';
 import * as Bytes from '../../Bytes.std.ts';
 import { initialize as initializeExpiringMessageService } from '../../services/expiringMessagesDeletion.preload.ts';

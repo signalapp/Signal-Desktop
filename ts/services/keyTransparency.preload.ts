@@ -17,14 +17,14 @@ import pTimeout from 'p-timeout';
 
 import { keyTransparencyCheck } from '../textsecure/WebAPI.preload.ts';
 import { signalProtocolStore } from '../SignalProtocolStore.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { toLogFormat } from '../types/errors.std.ts';
 import { toAciObject } from '../util/ServiceId.node.ts';
 import { TaskDeduplicator } from '../util/TaskDeduplicator.std.ts';
 import { BackOff, FIBONACCI_TIMEOUTS } from '../util/BackOff.std.ts';
 import { sleep } from '../util/sleep.std.ts';
 import { SECOND, MINUTE, DAY, WEEK } from '../util/durations/constants.std.ts';
-import { CheckScheduler } from '../util/CheckScheduler.preload.ts';
+import { CheckScheduler } from '../util/CheckScheduler.dom.ts';
 import { strictAssert } from '../util/assert.std.ts';
 import { isFeaturedEnabledNoRedux } from '../util/isFeatureEnabled.dom.ts';
 import { explodePromise } from '../util/explodePromise.std.ts';
@@ -32,7 +32,7 @@ import { PhoneNumberDiscoverability } from '../util/phoneNumberDiscoverability.s
 import * as Bytes from '../Bytes.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 import { isEnabled } from '../RemoteConfig.std.ts';
-import { DataWriter } from '../sql/Client.preload.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
 import { signal as Proto } from '../protobuf/compiled.std.js';
 import { runStorageServiceSyncJob } from './storage.preload.ts';
 import { hasUsernameChangeSyncCapability } from './username.preload.ts';

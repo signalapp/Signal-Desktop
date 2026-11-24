@@ -8,8 +8,8 @@ import type {
 import type { AciString } from '../types/ServiceId.std.ts';
 import { isIncoming, isOutgoing } from '../state/selectors/message.preload.ts';
 import { isAciString } from './isAciString.std.ts';
-import { getTitle } from './getTitle.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { getTitle } from './getTitle.dom.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 function getIncomingContact(
   messageAttributes: ReadonlyMessageAttributesType

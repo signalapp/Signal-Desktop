@@ -15,8 +15,8 @@ import {
   deriveProfileKeyCommitment,
   deriveProfileKeyVersion,
 } from './zkgroup.node.ts';
-import { isSharingPhoneNumberWithEverybody } from './phoneNumberSharingMode.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { isSharingPhoneNumberWithEverybody } from './phoneNumberSharingMode.dom.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 export async function encryptProfileData(
   conversation: ConversationType,

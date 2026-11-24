@@ -3,18 +3,18 @@
 
 import { createLogger } from '../logging/log.std.ts';
 import type { ConversationModel } from '../models/conversations.preload.ts';
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import { getActiveProfile } from '../state/selectors/notificationProfiles.dom.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import * as Errors from '../types/errors.std.ts';
 import { shouldNotify as shouldNotifyDuringNotificationProfile } from '../types/NotificationProfile.std.ts';
 import { NotificationType } from '../types/notifications.std.ts';
 import { clearTimeoutIfNecessary } from '../util/clearTimeoutIfNecessary.std.ts';
 import { drop } from '../util/drop.std.ts';
-import { getTitle } from '../util/getTitle.preload.ts';
+import { getTitle } from '../util/getTitle.dom.ts';
 import { isConversationMuted } from '../util/isConversationMuted.std.ts';
-import { getNotifyWhileMutedForConversation } from '../util/notifyWhileMuted.preload.ts';
-import * as Registration from '../util/registration.preload.ts';
+import { getNotifyWhileMutedForConversation } from '../util/notifyWhileMuted.dom.ts';
+import * as Registration from '../util/registration.dom.ts';
 import { safeSetTimeout } from '../util/timeout.std.ts';
 import {
   filterForConversationsDueReminder,

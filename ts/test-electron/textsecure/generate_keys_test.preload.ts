@@ -12,9 +12,9 @@ import type {
 import AccountManager from '../../textsecure/AccountManager.preload.ts';
 import { ServiceIdKind } from '../../types/ServiceId.std.ts';
 import { normalizeAci } from '../../util/normalizeAci.std.ts';
-import { DataWriter } from '../../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 import { signalProtocolStore } from '../../SignalProtocolStore.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 
 const assertEqualBuffers = (
   a: Uint8Array<ArrayBuffer>,
@@ -87,7 +87,7 @@ describe('Key generation', function (this: Mocha.Suite) {
     await signalProtocolStore.clearSignedPreKeysStore();
 
     await DataWriter.removeAll();
-    await itemStorage.fetch();
+    await itemStorage.fetch({ DataReader, DataWriter });
   });
 
   describe('the first time', () => {

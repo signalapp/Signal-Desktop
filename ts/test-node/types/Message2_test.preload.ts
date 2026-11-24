@@ -4,7 +4,7 @@
 import { assert } from 'chai';
 import * as sinon from 'sinon';
 
-import * as Message from '../../types/Message2.preload.ts';
+import * as Message from '../../types/Message2.dom.ts';
 import * as MIME from '../../types/MIME.std.ts';
 
 import type { EmbeddedContactType } from '../../types/EmbeddedContact.std.ts';

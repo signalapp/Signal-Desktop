@@ -6,14 +6,14 @@ import {
   conversationJobQueue,
   conversationQueueJobEnum,
 } from '../jobs/conversationJobQueue.preload.ts';
-import { getMessageById } from '../messages/getMessageById.preload.ts';
+import { getMessageById } from '../messages/getMessageById.dom.ts';
 import {
   handlePollTerminate,
   PollSource,
   type PollTerminateAttributesType,
 } from '../messageModifiers/Polls.preload.ts';
 import { isGroupV1 } from '../util/whatTypeOfConversation.dom.ts';
-import { incrementMessageCounter } from '../util/incrementMessageCounter.preload.ts';
+import { incrementMessageCounter } from '../util/incrementMessageCounter.dom.ts';
 import { strictAssert } from '../util/assert.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 

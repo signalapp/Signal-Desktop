@@ -10,7 +10,7 @@ import {
   NotificationService,
   NotificationSetting,
 } from '../../services/notifications.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { NotificationType } from '../../types/notifications.std.ts';
 import OS from '../../util/os/osMain.node.ts';
 import { Sound } from '../../util/Sound.std.ts';

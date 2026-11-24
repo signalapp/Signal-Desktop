@@ -11,13 +11,13 @@ import { viewSyncJobQueue } from './viewSyncJobQueue.preload.ts';
 import { viewOnceOpenJobQueue } from './viewOnceOpenJobQueue.preload.ts';
 import { deleteDownloadsJobQueue } from './deleteDownloadsJobQueue.preload.ts';
 import { registrationJobQueue } from './registrationJobQueue.preload.ts';
-import { removeStorageKeyJobQueue } from './removeStorageKeyJobQueue.preload.ts';
+import { removeStorageKeyJobQueue } from './removeStorageKeyJobQueue.dom.ts';
 import { reportSpamJobQueue } from './reportSpamJobQueue.preload.ts';
 import { callLinkRefreshJobQueue } from './callLinkRefreshJobQueue.preload.ts';
 import { attachmentBackfillResponseJobQueue } from './attachmentBackfillResponseJobQueue.preload.ts';
-import { callLinkCleanupService } from '../services/expiring/callLinkCleanupService.preload.ts';
-import { defunctCallLinkCleanupService } from '../services/expiring/defunctCallLinkCleanupService.preload.ts';
-import { chatFolderCleanupService } from '../services/expiring/chatFolderCleanupService.preload.ts';
+import { callLinkCleanupService } from '../services/expiring/callLinkCleanupService.dom.ts';
+import { defunctCallLinkCleanupService } from '../services/expiring/defunctCallLinkCleanupService.dom.ts';
+import { chatFolderCleanupService } from '../services/expiring/chatFolderCleanupService.dom.ts';
 import { pinnedMessagesCleanupService } from '../services/expiring/pinnedMessagesCleanupService.preload.ts';
 
 type ServerType = {

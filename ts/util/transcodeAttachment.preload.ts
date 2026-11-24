@@ -22,7 +22,7 @@ import {
   getAttachmentSizeLimit,
   isAttachmentTooLarge,
 } from '../types/AttachmentSize.std.ts';
-import type { MessageModel } from '../models/messages.preload.ts';
+import type { MessageModel } from '../models/messages.dom.ts';
 import type {
   AttachmentType,
   LocalAttachmentV2Type,
@@ -36,7 +36,7 @@ import {
   encryptAttachmentV2ToDisk,
   type DecryptAttachmentToSinkOptionsType,
 } from '../AttachmentCrypto.node.ts';
-import { DataWriter } from '../sql/Client.preload.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
 import { getValue as getRemoteConfigValue } from '../RemoteConfig.std.ts';
 import { NodeInputStream } from './NodeInputStream.node.ts';
 import {
@@ -49,7 +49,7 @@ import { strictAssert } from './assert.std.ts';
 import { drop } from './drop.std.ts';
 import { isVideoTypeTranscodable } from './GoogleChrome.std.ts';
 import { prefixAndSliceStream } from './prefixAndSliceStream.std.ts';
-import { getTranscodingOptions } from './getTranscodingOptions.preload.ts';
+import { getTranscodingOptions } from './getTranscodingOptions.dom.ts';
 import { createUrlSource } from './urlSource.dom.ts';
 import {
   getLocalAttachmentUrl,

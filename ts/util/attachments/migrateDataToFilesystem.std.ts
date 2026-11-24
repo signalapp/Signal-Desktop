@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { AttachmentType } from '../../types/Attachment.std.ts';
-import type { ContextType } from '../../types/Message2.preload.ts';
+import type { ContextType } from '../../types/Message2.dom.ts';
 
 export async function migrateDataToFileSystem(
   attachment: AttachmentType,

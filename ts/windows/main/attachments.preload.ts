@@ -1,7 +1,6 @@
 // Copyright 2018 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { ipcRenderer } from 'electron';
 import lodash from 'lodash';
 import {
   join,
@@ -198,15 +197,6 @@ export const createDoesExist = (
   };
 };
 
-const showSaveDialog = (
-  defaultPath: string
-): Promise<{
-  canceled: boolean;
-  filePath?: string;
-}> => {
-  return ipcRenderer.invoke('show-save-dialog', { defaultPath });
-};
-
 async function writeWithAttributes(
   target: string,
   data: Readable
@@ -277,7 +267,8 @@ export const saveAttachmentToDisk = async ({
     data.type === 'bytes' ? Readable.from(data.bytes) : data.stream;
 
   if (!baseDir) {
-    const { canceled, filePath: dialogFilePath } = await showSaveDialog(name);
+    const { canceled, filePath: dialogFilePath } =
+      await window.IPC.showSaveDialog(name);
     if (canceled) {
       return null;
     }

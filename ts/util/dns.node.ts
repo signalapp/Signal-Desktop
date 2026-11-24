@@ -12,6 +12,7 @@ import * as electron from 'electron';
 import type { ResolvedHost, ResolvedEndpoint } from 'electron';
 import pTimeout from 'p-timeout';
 
+import type { IPCType } from '../window.d.ts';
 import { strictAssert } from './assert.std.ts';
 import { drop } from './drop.std.ts';
 import type { DNSFallbackType } from '../types/DNSFallback.std.ts';
@@ -69,9 +70,17 @@ function lookupAll(
           }
         );
       } else {
+        strictAssert(
+          Object.hasOwn(globalThis, 'IPC'),
+          'Must be running in browser'
+        );
+
         // Renderer
         result = await pTimeout(
-          electron.ipcRenderer.invoke('net.resolveHost', hostname, queryType),
+          (globalThis as unknown as { IPC: IPCType }).IPC.resolveHost(
+            hostname,
+            queryType
+          ),
           {
             milliseconds: LOOKUP_TIMEOUT_MS,
             message: 'lookupAll: Electron lookup timed out',

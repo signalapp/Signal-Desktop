@@ -15,7 +15,7 @@ import { isRecord } from '../util/isRecord.std.ts';
 
 import type { JOB_STATUS } from './JobQueue.std.ts';
 import { JobQueue } from './JobQueue.std.ts';
-import { jobQueueDatabaseStore } from './JobQueueDatabaseStore.preload.ts';
+import { jobQueueDatabaseStore } from './JobQueueDatabaseStore.dom.ts';
 
 const MAX_RETRY_TIME = durations.DAY;
 

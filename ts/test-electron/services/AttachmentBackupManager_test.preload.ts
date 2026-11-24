@@ -18,7 +18,7 @@ import type {
   StandardAttachmentBackupJobType,
   ThumbnailAttachmentBackupJobType,
 } from '../../types/AttachmentBackup.std.ts';
-import { DataWriter } from '../../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 import { getRandomBytes } from '../../Crypto.node.ts';
 import { APPLICATION_OCTET_STREAM, IMAGE_JPEG } from '../../types/MIME.std.ts';
 import { createName, getRelativePath } from '../../util/attachmentPath.node.ts';
@@ -28,7 +28,7 @@ import {
   generateKeys,
 } from '../../AttachmentCrypto.node.ts';
 import { HTTPError } from '../../types/HTTPError.std.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 
 const { ensureFile } = fsExtra;
 
@@ -172,7 +172,7 @@ describe('AttachmentBackupManager/JobManager', function attachmentBackupManager(
     clock.runAll();
     await backupManager?.stop();
     await DataWriter.removeAll();
-    await itemStorage.fetch();
+    await itemStorage.fetch({ DataReader, DataWriter });
   });
 
   function assertAt<T>(array: Array<T>, index: number): T {

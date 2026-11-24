@@ -11,8 +11,8 @@ import * as durations from '../../util/durations/index.std.ts';
 import { saveNewMessageBatcher } from '../../util/messageBatcher.preload.ts';
 import type { CIType } from '../../CI.preload.ts';
 import type { ConversationModel } from '../../models/conversations.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
-import { DataReader, DataWriter } from '../../sql/Client.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 import type { RemoteMegaphoneId } from '../../types/Megaphone.std.ts';
 import { generateAci } from '../../test-helpers/serviceIdUtils.std.ts';
 
@@ -356,7 +356,7 @@ describe('ReleaseNoteAndMegaphoneFetcher', () => {
     window.SignalCI = originalSignalCI!;
 
     // Reset storage state
-    await itemStorage.fetch();
+    await itemStorage.fetch({ DataReader, DataWriter });
 
     // Reset conversation controller for next test
     window.ConversationController.reset();

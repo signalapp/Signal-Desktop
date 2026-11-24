@@ -24,9 +24,9 @@ import {
 } from './helpers/attachmentBackfillResponse.preload.ts';
 import type { JOB_STATUS } from './JobQueue.std.ts';
 import { JobQueue } from './JobQueue.std.ts';
-import { jobQueueDatabaseStore } from './JobQueueDatabaseStore.preload.ts';
-import { findMessageFromTarget } from '../util/syncIdentifiers.preload.ts';
-import { MessageModel } from '../models/messages.preload.ts';
+import { jobQueueDatabaseStore } from './JobQueueDatabaseStore.dom.ts';
+import { findMessageFromTarget } from '../util/syncIdentifiers.dom.ts';
+import { MessageModel } from '../models/messages.dom.ts';
 
 const log = createLogger('attachmentBackfillResponseJobQueue');
 

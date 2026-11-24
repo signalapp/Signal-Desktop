@@ -9,9 +9,9 @@ import type {
   MessageReactionType,
   ReadonlyMessageAttributesType,
 } from '../model-types.std.ts';
-import { MessageModel } from '../models/messages.preload.ts';
+import { MessageModel } from '../models/messages.dom.ts';
 import { ReactionSource } from '../reactions/ReactionSource.std.ts';
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import * as Errors from '../types/errors.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 import {
@@ -20,7 +20,7 @@ import {
   isOutgoing,
   isOutgoingStory,
 } from '../messages/helpers.std.ts';
-import { getAuthor } from '../messages/sources.preload.ts';
+import { getAuthor } from '../messages/sources.dom.ts';
 import { getMessageSentTimestampSet } from '../util/getMessageSentTimestampSet.std.ts';
 import {
   isDirectConversation,
@@ -35,7 +35,7 @@ import { getPropForTimestamp } from '../util/editHelpers.std.ts';
 import { isSent } from '../messages/MessageSendState.std.ts';
 import { strictAssert } from '../util/assert.std.ts';
 import { repeat, zipObject } from '../util/iterables.std.ts';
-import { getMessageIdForLogging } from '../util/idForLogging.preload.ts';
+import { getMessageIdForLogging } from '../util/idForLogging.dom.ts';
 import { getStoryReplyContext } from '../util/getStoryReplyContext.std.ts';
 import { drop } from '../util/drop.std.ts';
 import * as reactionUtil from '../reactions/util.std.ts';
@@ -48,9 +48,9 @@ import {
   conversationQueueJobEnum,
 } from '../jobs/conversationJobQueue.preload.ts';
 import { maybeNotify } from '../messages/maybeNotify.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import type { Emoji } from '../axo/emoji.std.ts';
-import { isValidSenderAciForConversation } from './helpers/isValidSenderAciForConversation.preload.ts';
+import { isValidSenderAciForConversation } from './helpers/isValidSenderAciForConversation.dom.ts';
 
 const { maxBy } = lodash;
 

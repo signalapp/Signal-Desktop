@@ -11,8 +11,8 @@ import {
 } from '../../util/whatTypeOfConversation.dom.ts';
 import type { ConversationQueueJobBundle } from '../conversationJobQueue.preload.ts';
 import { getSendRecipientLists } from './getSendRecipientLists.dom.ts';
-import type { SendTypesType } from '../../util/handleMessageSend.preload.ts';
-import { handleMessageSend } from '../../util/handleMessageSend.preload.ts';
+import type { SendTypesType } from '../../util/handleMessageSend.dom.ts';
+import { handleMessageSend } from '../../util/handleMessageSend.dom.ts';
 import type { SharedMessageOptionsType } from '../../textsecure/SendMessage.preload.ts';
 import { strictAssert } from '../../util/assert.std.ts';
 import { wrapWithSyncMessageSend } from '../../util/wrapWithSyncMessageSend.preload.ts';

@@ -18,7 +18,7 @@ import type {
   SenderKeyInfoType,
   SettableConversationAttributesType,
 } from '../model-types.std.ts';
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import { getConversation } from '../util/getConversation.preload.ts';
 import {
   copyAttachmentIntoTempDirectory,
@@ -44,8 +44,8 @@ import type { ProfileNameChangeType } from '../util/getStringForProfileChange.st
 import type { AttachmentType, ThumbnailType } from '../types/Attachment.std.ts';
 import { TranscodingTargetQuality } from '../types/transcoding.std.ts';
 import { toDayMillis } from '../util/timestamp.std.ts';
-import { areWeAdmin } from '../util/areWeAdmin.preload.ts';
-import { isBlocked } from '../util/isBlocked.preload.ts';
+import { areWeAdmin } from '../util/areWeAdmin.dom.ts';
+import { isBlocked } from '../util/isBlocked.dom.ts';
 import { getAboutText } from '../util/getAboutText.dom.ts';
 import {
   getAvatar,
@@ -82,7 +82,7 @@ import type {
 import type { AvatarColorType } from '../types/Avatar.std.ts';
 import { strictAssert } from '../util/assert.std.ts';
 import { isConversationMuted } from '../util/isConversationMuted.std.ts';
-import { canConversationBeUnarchived } from '../util/canConversationBeUnarchived.preload.ts';
+import { canConversationBeUnarchived } from '../util/canConversationBeUnarchived.dom.ts';
 import { isConversationSMSOnly } from '../util/isConversationSMSOnly.std.ts';
 import { isConversationEverUnregistered } from '../util/isConversationEverUnregistered.std.ts';
 import {
@@ -125,11 +125,11 @@ import { runStorageServiceUploadJob } from '../services/storage.preload.ts';
 import { challengeHandler } from '../services/challengeHandler.preload.ts';
 import { sendUsernameChangeSyncMessage } from '../services/username.preload.ts';
 import { getSendOptions } from '../util/getSendOptions.preload.ts';
-import type { IsConversationAcceptedOptionsType } from '../util/isConversationAccepted.preload.ts';
+import type { IsConversationAcceptedOptionsType } from '../util/isConversationAccepted.dom.ts';
 import {
   isConversationAccepted,
   isTrustedContact,
-} from '../util/isConversationAccepted.preload.ts';
+} from '../util/isConversationAccepted.dom.ts';
 import {
   getNumber,
   getProfileName,
@@ -140,9 +140,9 @@ import {
   hasSharedNameTitle,
   canHaveUsername,
   canHaveSharedName,
-} from '../util/getTitle.preload.ts';
+} from '../util/getTitle.dom.ts';
 import { markConversationRead } from '../util/markConversationRead.preload.ts';
-import { handleMessageSend } from '../util/handleMessageSend.preload.ts';
+import { handleMessageSend } from '../util/handleMessageSend.dom.ts';
 import { getConversationMembers } from '../util/getConversationMembers.dom.ts';
 import { updateConversationsWithUuidLookup } from '../updateConversationsWithUuidLookup.dom.ts';
 import { ReadStatus } from '../messages/MessageReadStatus.std.ts';
@@ -161,7 +161,7 @@ import {
   repeat,
   zipObject,
 } from '../util/iterables.std.ts';
-import * as universalExpireTimer from '../util/universalExpireTimer.preload.ts';
+import * as universalExpireTimer from '../util/universalExpireTimer.dom.ts';
 import type { GroupNameCollisionsWithIdsByTitle } from '../util/groupMemberNameCollisions.std.ts';
 import {
   isDirectConversation,
@@ -198,7 +198,7 @@ import {
 import { singleProtoJobQueue } from '../jobs/singleProtoJobQueue.preload.ts';
 import { TimelineMessageLoadingState } from '../util/timelineUtil.std.ts';
 import { SeenStatus } from '../MessageSeenStatus.std.ts';
-import { getConversationIdForLogging } from '../util/idForLogging.preload.ts';
+import { getConversationIdForLogging } from '../util/idForLogging.dom.ts';
 import { getSendTarget } from '../util/getSendTarget.std.ts';
 import { getRecipients } from '../util/getRecipients.dom.ts';
 import { validateConversation } from '../util/validateConversation.dom.ts';
@@ -210,7 +210,7 @@ import {
   isMemberBanned,
   isMemberPending,
   isMemberRequestingToJoin,
-} from '../util/groupMembershipUtils.preload.ts';
+} from '../util/groupMembershipUtils.dom.ts';
 import { imageToBlurHash } from '../util/imageToBlurHash.dom.ts';
 import { ReceiptType } from '../types/Receipt.std.ts';
 import { getQuoteAttachment } from '../util/makeQuote.preload.ts';
@@ -218,7 +218,7 @@ import {
   deriveAccessKeyFromProfileKey,
   deriveProfileKeyVersion,
 } from '../util/zkgroup.node.ts';
-import { incrementMessageCounter } from '../util/incrementMessageCounter.preload.ts';
+import { incrementMessageCounter } from '../util/incrementMessageCounter.dom.ts';
 import { generateMessageId } from '../util/generateMessageId.node.ts';
 import {
   getMessageAuthorAci,
@@ -235,7 +235,7 @@ import type { AddressableMessage } from '../textsecure/messageReceiverEvents.std
 import {
   getConversationIdentifier,
   getAddressableMessage,
-} from '../util/syncIdentifiers.preload.ts';
+} from '../util/syncIdentifiers.dom.ts';
 import { explodePromise } from '../util/explodePromise.std.ts';
 import { getCallHistorySelector } from '../state/selectors/callHistory.std.ts';
 import { migrateLegacyReadStatus } from '../messages/migrateLegacyReadStatus.std.ts';
@@ -250,7 +250,7 @@ import {
   GENERIC_CLEANUP_FIELDS,
   GROUP_CLEANUP_FIELDS,
 } from '../util/cleanup.preload.ts';
-import { MessageModel } from './messages.preload.ts';
+import { MessageModel } from './messages.dom.ts';
 import {
   applyNewAvatar,
   buildAccessControlAddFromInviteLinkChange,
@@ -280,12 +280,12 @@ import {
   waitThenRespondToGroupV2Migration,
 } from '../groups.preload.ts';
 import { safeSetTimeout } from '../util/timeout.std.ts';
-import { getTypingIndicatorSetting } from '../util/Settings.preload.ts';
+import { getTypingIndicatorSetting } from '../util/Settings.dom.ts';
 import { INITIAL_EXPIRE_TIMER_VERSION } from '../util/expirationTimer.std.ts';
 import { maybeNotify } from '../messages/maybeNotify.preload.ts';
 import { missingCaseError } from '../util/missingCaseError.std.ts';
-import * as Message from '../types/Message2.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import * as Message from '../types/Message2.dom.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { isUsernameValid } from '../util/Username.std.ts';
 import type { Emoji } from '../axo/emoji.std.ts';
 import { keyTransparency } from '../services/keyTransparency.preload.ts';
@@ -293,7 +293,7 @@ import type { PollSource } from '../messageModifiers/Polls.preload.ts';
 import { isSignalServiceId } from '../types/SignalConversation.std.ts';
 import { QualifiedAddress } from '../types/QualifiedAddress.std.ts';
 import { registrationJobQueue } from '../jobs/registrationJobQueue.preload.ts';
-import { areWeInGroupWith } from '../util/areWeInGroupWith.preload.ts';
+import { areWeInGroupWith } from '../util/areWeInGroupWith.dom.ts';
 import { ourProfileKeyService } from '../services/ourProfileKey.std.ts';
 
 const { compact, isNumber, throttle, debounce } = lodash;

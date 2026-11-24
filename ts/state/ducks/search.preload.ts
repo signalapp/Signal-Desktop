@@ -5,7 +5,7 @@ import type { ReadonlyDeep } from 'type-fest';
 import type { StateType as RootStateType } from '../reducer.preload.ts';
 import { filterAndSortConversations } from '../../util/filterAndSortConversations.std.ts';
 import type { ClientSearchResultMessageType } from '../../sql/Interface.std.ts';
-import { DataReader } from '../../sql/Client.preload.ts';
+import { DataReader } from '../../sql/Client.dom.ts';
 import { makeLookup } from '../../util/makeLookup.std.ts';
 import { isNotNil } from '../../util/isNotNil.std.ts';
 import type { ServiceIdString } from '../../types/ServiceId.std.ts';

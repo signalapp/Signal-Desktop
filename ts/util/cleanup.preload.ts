@@ -9,13 +9,13 @@ import type {
   ConversationAttributesType,
   MessageAttributesType,
 } from '../model-types.std.ts';
-import type { MessageModel } from '../models/messages.preload.ts';
+import type { MessageModel } from '../models/messages.dom.ts';
 
 import * as Errors from '../types/errors.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 
 import { MessageSender } from '../textsecure/SendMessage.preload.ts';
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import { deletePackReference } from '../types/Stickers.preload.ts';
 import { isStory } from '../messages/helpers.std.ts';
 import { isDirectConversation } from './whatTypeOfConversation.dom.ts';
@@ -25,7 +25,7 @@ import {
   GroupCallStatus,
   AdhocCallStatus,
 } from '../types/CallDisposition.std.ts';
-import { getMessageIdForLogging } from './idForLogging.preload.ts';
+import { getMessageIdForLogging } from './idForLogging.dom.ts';
 import { singleProtoJobQueue } from '../jobs/singleProtoJobQueue.preload.ts';
 import { MINUTE } from './durations/index.std.ts';
 import { drop } from './drop.std.ts';
@@ -41,7 +41,7 @@ import {
 } from './migrations.preload.ts';
 import { update as updateExpiringMessagesService } from '../services/expiringMessagesDeletion.preload.ts';
 import { tapToViewMessagesDeletionService } from '../services/tapToViewMessagesDeletionService.preload.ts';
-import { throttledUpdateBackupMediaDownloadProgress } from './updateBackupMediaDownloadProgress.preload.ts';
+import { throttledUpdateBackupMediaDownloadProgress } from './updateBackupMediaDownloadProgress.dom.ts';
 import {
   getMessageAttrsToPreserveAfterErase,
   type EraseMessageReasonType,

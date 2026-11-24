@@ -3,7 +3,7 @@
 
 import lodash from 'lodash';
 import type { ReadonlyDeep } from 'type-fest';
-import { DataWriter } from '../../sql/Client.preload.ts';
+import { DataWriter } from '../../sql/Client.dom.ts';
 import type { BadgeType, BadgeImageType } from '../../badges/types.std.ts';
 import { getOwn } from '../../util/getOwn.std.ts';
 import { badgeImageFileDownloader } from '../../badges/badgeImageFileDownloader.preload.ts';

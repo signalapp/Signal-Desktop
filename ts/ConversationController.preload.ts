@@ -6,10 +6,10 @@ import PQueue from 'p-queue';
 import { v4 as generateUuid } from 'uuid';
 import { MuteExpiration } from '@signalapp/types';
 
-import { DataReader, DataWriter } from './sql/Client.preload.ts';
+import { DataReader, DataWriter } from './sql/Client.dom.ts';
 import { createLogger } from './logging/log.std.ts';
 import * as Errors from './types/errors.std.ts';
-import { getAuthorId } from './messages/sources.preload.ts';
+import { getAuthorId } from './messages/sources.dom.ts';
 import { maybeDeriveGroupV2Id } from './groups.preload.ts';
 import { assertDev, strictAssert } from './util/assert.std.ts';
 import { drop } from './util/drop.std.ts';
@@ -37,7 +37,7 @@ import {
   SIGNAL_ACI,
   SIGNAL_AVATAR_PATH,
 } from './types/SignalConversation.std.ts';
-import { getTitleNoDefault } from './util/getTitle.preload.ts';
+import { getTitleNoDefault } from './util/getTitle.dom.ts';
 import * as StorageService from './services/storage.preload.ts';
 import { cdsLookup } from './textsecure/WebAPI.preload.ts';
 import type { ConversationPropsForUnreadStats } from './util/countUnreadStats.std.ts';
@@ -47,8 +47,8 @@ import {
 } from './util/countUnreadStats.std.ts';
 import { STORAGE_KEY_DEFAULTS } from './types/StorageKeys.std.ts';
 import { isTestOrMockEnvironment } from './environment.std.ts';
-import { isConversationAccepted } from './util/isConversationAccepted.preload.ts';
-import { areWePending } from './util/groupMembershipUtils.preload.ts';
+import { isConversationAccepted } from './util/isConversationAccepted.dom.ts';
+import { areWePending } from './util/groupMembershipUtils.dom.ts';
 import { conversationJobQueue } from './jobs/conversationJobQueue.preload.ts';
 import { createBatcher } from './util/batcher.std.ts';
 import { validateConversation } from './util/validateConversation.dom.ts';
@@ -69,7 +69,7 @@ import type {
   AciString,
   PniString,
 } from './types/ServiceId.std.ts';
-import { itemStorage } from './textsecure/Storage.preload.ts';
+import { itemStorage } from './textsecure/Storage.dom.ts';
 import { getSelectedConversationId } from './state/selectors/nav.std.ts';
 import { unencodeNumber } from './util/unencodeNumber.std.ts';
 import {

@@ -3,14 +3,14 @@
 
 import type { MessageAttributesType } from '../model-types.std.ts';
 import type { AciString } from '../types/ServiceId.std.ts';
-import { getAuthorId } from '../messages/sources.preload.ts';
-import { DataReader } from '../sql/Client.preload.ts';
+import { getAuthorId } from '../messages/sources.dom.ts';
+import { DataReader } from '../sql/Client.dom.ts';
 import { createLogger } from '../logging/log.std.ts';
 import * as Errors from '../types/errors.std.ts';
 import { receiveDeleteForEveryone } from '../util/deleteForEveryone.preload.ts';
 import { drop } from '../util/drop.std.ts';
 import { getMessageSentTimestampSet } from '../util/getMessageSentTimestampSet.std.ts';
-import { MessageModel } from '../models/messages.preload.ts';
+import { MessageModel } from '../models/messages.dom.ts';
 
 const log = createLogger('Deletes');
 

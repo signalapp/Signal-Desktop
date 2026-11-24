@@ -3,12 +3,12 @@
 
 import { v4 as uuid } from 'uuid';
 
-import { incrementMessageCounter } from '../util/incrementMessageCounter.preload.ts';
+import { incrementMessageCounter } from '../util/incrementMessageCounter.dom.ts';
 import { ReadStatus } from '../messages/MessageReadStatus.std.ts';
 import { SendStatus } from '../messages/MessageSendState.std.ts';
-import { DataWriter } from '../sql/Client.preload.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
 import { BodyRange } from '../types/BodyRange.std.ts';
-import { CURRENT_SCHEMA_VERSION } from '../types/Message2.preload.ts';
+import { CURRENT_SCHEMA_VERSION } from '../types/Message2.dom.ts';
 import { strictAssert } from '../util/assert.std.ts';
 import { MINUTE } from '../util/durations/index.std.ts';
 import { isOlderThan } from '../util/timestamp.std.ts';
@@ -18,7 +18,7 @@ import type { StatsType } from '../test-helpers/benchmarkStats.std.ts';
 import type { MessageAttributesType } from '../model-types.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 import { postSaveUpdates } from '../util/cleanup.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { getSelectedConversationId } from '../state/selectors/nav.std.ts';
 
 const log = createLogger('benchmarkConversationOpen');

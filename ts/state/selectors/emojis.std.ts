@@ -3,7 +3,7 @@
 
 import { createSelector } from 'reselect';
 import type { StateType } from '../reducer.preload.ts';
-import type { EmojisStateType } from '../ducks/emojis.preload.ts';
+import type { EmojisStateType } from '../ducks/emojis.dom.ts';
 import type { StateSelector } from '../types.std.ts';
 import type { Emoji } from '../../axo/emoji.std.ts';
 

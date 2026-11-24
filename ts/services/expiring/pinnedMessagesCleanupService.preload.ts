@@ -1,14 +1,14 @@
 // Copyright 2025 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { DataReader, DataWriter } from '../../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 import { createExpiringEntityCleanupService } from './createExpiringEntityCleanupService.std.ts';
 import { strictAssert } from '../../util/assert.std.ts';
 import {
   conversationJobQueue,
   conversationQueueJobEnum,
 } from '../../jobs/conversationJobQueue.preload.ts';
-import { getPinnedMessageTarget } from '../../util/getPinMessageTarget.preload.ts';
+import { getPinnedMessageTarget } from '../../util/getPinMessageTarget.dom.ts';
 import { drop } from '../../util/drop.std.ts';
 import { TimestampMs } from '@signalapp/types';
 

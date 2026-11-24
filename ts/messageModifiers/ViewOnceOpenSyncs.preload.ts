@@ -3,12 +3,12 @@
 
 import type { AciString } from '../types/ServiceId.std.ts';
 import type { ReadonlyMessageAttributesType } from '../model-types.std.ts';
-import { DataReader } from '../sql/Client.preload.ts';
+import { DataReader } from '../sql/Client.dom.ts';
 import * as Errors from '../types/errors.std.ts';
 import { createLogger } from '../logging/log.std.ts';
-import { getMessageIdForLogging } from '../util/idForLogging.preload.ts';
+import { getMessageIdForLogging } from '../util/idForLogging.dom.ts';
 import { markViewOnceMessageViewed } from '../services/MessageUpdater.preload.ts';
-import { MessageModel } from '../models/messages.preload.ts';
+import { MessageModel } from '../models/messages.dom.ts';
 
 const log = createLogger('ViewOnceOpenSyncs');
 

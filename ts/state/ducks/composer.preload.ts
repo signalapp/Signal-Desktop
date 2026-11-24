@@ -23,7 +23,7 @@ import { writeNewAttachmentData } from '../../util/migrations.preload.ts';
 import { getExistingAttachmentDataForReuse } from '../../util/attachments/deduplicateAttachment.preload.ts';
 import { migrateDataToFileSystem } from '../../util/attachments/migrateDataToFilesystem.std.ts';
 import { isViewOnceEligible } from '../../util/viewOnceEligibility.std.ts';
-import { DataReader, DataWriter } from '../../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 import type { BoundActionCreatorsMapObject } from '../../hooks/useBoundActions.std.ts';
 import { TranscodingTargetQuality } from '../../types/transcoding.std.ts';
 import type { DraftBodyRanges } from '../../types/BodyRange.std.ts';
@@ -71,7 +71,7 @@ import {
 } from '../../types/AttachmentSize.std.ts';
 import { getValue as getRemoteConfigValue } from '../../RemoteConfig.std.ts';
 import { getRecipientsByConversation } from '../../util/getRecipientsByConversation.dom.ts';
-import { getMaxVideoDuration } from '../../util/getTranscodingOptions.preload.ts';
+import { getMaxVideoDuration } from '../../util/getTranscodingOptions.dom.ts';
 import { processAttachment } from '../../util/processAttachment.preload.ts';
 import { hasDraftAttachments } from '../../util/hasDraftAttachments.std.ts';
 import { isFileDangerous } from '../../util/isFileDangerous.std.ts';
@@ -80,20 +80,20 @@ import { isNotNil } from '../../util/isNotNil.std.ts';
 import { replaceIndex } from '../../util/replaceIndex.std.ts';
 import { promoteDraftAttachment } from '../../util/promoteDraftAttachment.preload.ts';
 import { resolveDraftAttachmentOnDisk } from '../../util/resolveDraftAttachmentOnDisk.preload.ts';
-import { shouldShowInvalidMessageToast } from '../../util/shouldShowInvalidMessageToast.preload.ts';
+import { shouldShowInvalidMessageToast } from '../../util/shouldShowInvalidMessageToast.dom.ts';
 import { writeDraftAttachment } from '../../util/writeDraftAttachment.preload.ts';
-import { getMessageById } from '../../messages/getMessageById.preload.ts';
+import { getMessageById } from '../../messages/getMessageById.dom.ts';
 import {
   canReply,
   canReplyPrivately,
   isNormalBubble,
 } from '../selectors/message.preload.ts';
-import { getAuthor, getAuthorId } from '../../messages/sources.preload.ts';
-import { isQuoteAMatch } from '../../messages/quotes.preload.ts';
+import { getAuthor, getAuthorId } from '../../messages/sources.dom.ts';
+import { isQuoteAMatch } from '../../messages/quotes.dom.ts';
 import { getMessageSentTimestamp } from '../../util/getMessageSentTimestamp.std.ts';
 import { GroupId } from '@signalapp/types';
 import { isAciString } from '../../util/isAciString.std.ts';
-import type { MessageModel } from '../../models/messages.preload.ts';
+import type { MessageModel } from '../../models/messages.dom.ts';
 import { isDirectConversation } from '../../util/whatTypeOfConversation.dom.ts';
 import { isPrivateReplySendEnabled } from '../../util/isPrivateReplySendEnabled.dom.ts';
 import { getConversationSelector } from '../selectors/conversations.dom.ts';
@@ -126,7 +126,7 @@ import type {
   StateDispatch,
   SyncStateThunk,
 } from '../types.std.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import {
   getActivePanel,
   getSelectedConversationId,

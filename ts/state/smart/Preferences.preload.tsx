@@ -10,7 +10,7 @@ import type { MutableRefObject, JSX } from 'react';
 
 import { useItemsActions } from '../ducks/items.preload.ts';
 import { useChatColorsActions } from '../ducks/chatColors.preload.ts';
-import { useAccountActions } from '../ducks/account.preload.ts';
+import { useAccountActions } from '../ducks/account.dom.ts';
 import { useConversationsActions } from '../ducks/conversations.preload.ts';
 import {
   getConversationsWithCustomColorSelector,
@@ -31,7 +31,7 @@ import {
 import {
   itemStorage,
   DEFAULT_AUTO_DOWNLOAD_ATTACHMENT,
-} from '../../textsecure/Storage.preload.ts';
+} from '../../textsecure/Storage.dom.ts';
 import {
   onHasStoriesDisabledChange,
   setPhoneNumberDiscoverability,
@@ -48,10 +48,10 @@ import {
   getUserNumber,
 } from '../selectors/user.std.ts';
 import { renderClearingDataView } from '../../shims/renderClearingDataView.preload.tsx';
-import OS from '../../util/os/osPreload.sandbox.ts';
+import OS from '../../util/os/osPreload.dom.ts';
 import { themeChanged } from '../../shims/themeChanged.dom.ts';
 import * as Settings from '../../types/Settings.std.ts';
-import * as universalExpireTimerUtil from '../../util/universalExpireTimer.preload.ts';
+import * as universalExpireTimerUtil from '../../util/universalExpireTimer.dom.ts';
 import {
   parseSystemTraySetting,
   shouldMinimizeToSystemTray,
@@ -85,7 +85,7 @@ import { useNavActions } from '../ducks/nav.std.ts';
 import { NavTab } from '../../types/Nav.std.ts';
 import { renderToastManagerWithoutMegaphone } from './ToastManager.preload.tsx';
 import { useToastActions } from '../ducks/toast.dom.ts';
-import { DataReader, DataWriter } from '../../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 import { deleteAllMyStories } from '../../util/deleteAllMyStories.preload.ts';
 import { SmartPreferencesDonations } from './PreferencesDonations.preload.tsx';
 import { useDonationsActions } from '../ducks/donations.preload.ts';
@@ -108,10 +108,9 @@ import {
 import { getBackupKeyHash } from '../../services/backups/crypto.preload.ts';
 import { Emoji } from '../../axo/emoji.std.ts';
 import { AppProvider } from '../../windows/AppProvider.dom.tsx';
-import { useMegaphonesActions } from '../ducks/megaphones.preload.ts';
+import { useMegaphonesActions } from '../ducks/megaphones.dom.ts';
 import { DialogType } from '../../types/Dialogs.std.ts';
 import { getDefaultAudioPreference } from '../../types/Calling.std.ts';
-import { promptOSAuth } from '../../util/promptOSAuth.sandbox.ts';
 import {
   pauseBackupMediaDownload,
   resumeBackupMediaDownload,
@@ -121,7 +120,7 @@ import {
   STORAGE_KEY_DEFAULTS,
   type ZoomFactorType,
 } from '../../types/StorageKeys.std.ts';
-import { pinReminderService } from '../../services/pinReminder.preload.ts';
+import { pinReminderService } from '../../services/pinReminder.dom.ts';
 import { useGlobalModalActions } from '../ducks/globalModals.preload.ts';
 import { maybeUpdateRegistrationLock } from '../../util/registrationLock.preload.ts';
 import { disableSignalPin } from '../../util/disableSignalPin.preload.ts';
@@ -1214,7 +1213,7 @@ export function SmartPreferences(): JSX.Element | null {
         }
         renderPreferencesLinkedDevicesPage={renderPreferencesLinkedDevicesPage}
         previouslyViewedBackupKeyHash={previouslyViewedBackupKeyHash}
-        promptOSAuth={promptOSAuth}
+        promptOSAuth={window.IPC.promptOSAuth}
         resetAllChatColors={resetAllChatColors}
         resetDefaultChatColor={resetDefaultChatColor}
         resolvedLocale={resolvedLocale}

@@ -25,11 +25,11 @@ import type {
   DeleteForEveryoneJobData,
 } from '../conversationJobQueue.preload.ts';
 import { getUntrustedConversationServiceIds } from './getUntrustedConversationServiceIds.dom.ts';
-import { handleMessageSend } from '../../util/handleMessageSend.preload.ts';
-import { getMessageById } from '../../messages/getMessageById.preload.ts';
+import { handleMessageSend } from '../../util/handleMessageSend.dom.ts';
+import { getMessageById } from '../../messages/getMessageById.dom.ts';
 import { isNotNil } from '../../util/isNotNil.std.ts';
 import type { CallbackResultType } from '../../textsecure/Types.d.ts';
-import type { MessageModel } from '../../models/messages.preload.ts';
+import type { MessageModel } from '../../models/messages.dom.ts';
 import { SendMessageProtoError } from '../../textsecure/Errors.std.ts';
 import { strictAssert } from '../../util/assert.std.ts';
 import type { LoggerType } from '../../types/Logging.std.ts';
@@ -37,10 +37,10 @@ import type { ServiceIdString } from '../../types/ServiceId.std.ts';
 import { isStory } from '../../messages/helpers.std.ts';
 import { sendToGroup } from '../../util/sendToGroup.preload.ts';
 import { getMessageSentTimestamp } from '../../util/getMessageSentTimestamp.std.ts';
-import { getSourceServiceId } from '../../messages/sources.preload.ts';
+import { getSourceServiceId } from '../../messages/sources.dom.ts';
 import { isAciString } from '../../util/isAciString.std.ts';
 import type { SendDeleteForEveryoneType } from '../../textsecure/SendMessage.preload.ts';
-import { shouldSendToDirectConversation } from './shouldSendToConversation.preload.ts';
+import { shouldSendToDirectConversation } from './shouldSendToConversation.dom.ts';
 
 const { isNumber } = lodash;
 

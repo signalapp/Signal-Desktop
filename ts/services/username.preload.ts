@@ -35,7 +35,7 @@ import type { ResolveUsernameByLinkOptionsType } from '../textsecure/WebAPI.prel
 import { HTTPError } from '../types/HTTPError.std.ts';
 import * as Bytes from '../Bytes.std.ts';
 import { runStorageServiceUploadJob } from './storage.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 const log = createLogger('username');
 

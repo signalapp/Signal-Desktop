@@ -14,7 +14,7 @@ import * as Bytes from '../../../Bytes.std.ts';
 import { reducer as rootReducer } from '../../../state/reducer.preload.ts';
 import { getDefaultConversation } from '../../../test-helpers/getDefaultConversation.std.ts';
 import { getEmptyState } from '../../../state/ducks/conversations.preload.ts';
-import { getByDistributionListConversationsStoppingSend } from '../../../state/selectors/conversations-extra.preload.ts';
+import { getByDistributionListConversationsStoppingSend } from '../../../state/selectors/conversations-extra.dom.ts';
 import { generateStoryDistributionId } from '../../../types/StoryDistributionId.std.ts';
 import { noopAction } from '../../../state/ducks/noop.std.ts';
 import { ID_LENGTH } from '../../../types/groups.std.ts';

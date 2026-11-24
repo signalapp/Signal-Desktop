@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { memo, useCallback, useEffect, type JSX } from 'react';
 import { useSelector } from 'react-redux';
-import { DataReader } from '../../sql/Client.preload.ts';
+import { DataReader } from '../../sql/Client.dom.ts';
 import { useItemsActions } from '../ducks/items.preload.ts';
 import {
   getGlobalNotifyWhileMuted,

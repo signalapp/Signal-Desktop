@@ -5,11 +5,11 @@ import { createLogger } from '../logging/log.std.ts';
 
 import { SendMessageProtoError } from '../textsecure/Errors.std.ts';
 import { getSendOptions } from './getSendOptions.preload.ts';
-import { handleMessageSend } from './handleMessageSend.preload.ts';
+import { handleMessageSend } from './handleMessageSend.dom.ts';
 
 import type { CallbackResultType } from '../textsecure/Types.d.ts';
 import type { ConversationModel } from '../models/conversations.preload.ts';
-import type { SendTypesType } from './handleMessageSend.preload.ts';
+import type { SendTypesType } from './handleMessageSend.dom.ts';
 import {
   type MessageSender,
   messageSender,

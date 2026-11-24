@@ -50,9 +50,9 @@ import { isTestOrMockEnvironment } from '../../environment.std.ts';
 import {
   areRemoteBackupsTurnedOn,
   canAttemptRemoteBackupDownload,
-} from '../../util/isBackupEnabled.preload.ts';
-import { CheckScheduler } from '../../util/CheckScheduler.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+} from '../../util/isBackupEnabled.dom.ts';
+import { CheckScheduler } from '../../util/CheckScheduler.dom.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 
 const { throttle } = lodashFp;
 

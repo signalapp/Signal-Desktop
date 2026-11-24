@@ -22,7 +22,7 @@ import { generateKeys } from '../../AttachmentCrypto.node.ts';
 import type { GetBackupCdnInfoType } from '../../services/backups/util/mediaId.preload.ts';
 import { strictAssert } from '../../util/assert.std.ts';
 import { isValidAttachmentKey } from '../../types/Crypto.std.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { getAbsoluteAttachmentPath } from '../../util/migrations.preload.ts';
 import { getAttachmentsPath } from '../../../app/attachments.node.ts';
 import { sha256 } from '../../Crypto.node.ts';

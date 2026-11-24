@@ -3,12 +3,12 @@
 
 import { createLogger } from '../logging/log.std.ts';
 import { toLogFormat } from '../types/errors.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { areEqual } from '../Bytes.std.ts';
 import { isOnline } from '../textsecure/WebAPI.preload.ts';
 import { isGroupV2 } from './whatTypeOfConversation.dom.ts';
-import { isMember } from './groupMembershipUtils.preload.ts';
-import { isBlocked } from './isBlocked.preload.ts';
+import { isMember } from './groupMembershipUtils.dom.ts';
+import { isBlocked } from './isBlocked.dom.ts';
 import type { ConversationAttributesType } from '../model-types.std.ts';
 import type { AciString } from '../types/ServiceId.std.ts';
 

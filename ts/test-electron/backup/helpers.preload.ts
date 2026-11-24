@@ -26,11 +26,11 @@ import type {
 
 import { backupsService } from '../../services/backups/index.preload.ts';
 import { isUnsupportedMessage } from '../../state/selectors/message.preload.ts';
-import { DataReader, DataWriter } from '../../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 import { getRandomBytes } from '../../Crypto.node.ts';
 import * as Bytes from '../../Bytes.std.ts';
 import { postSaveUpdates } from '../../util/cleanup.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import {
   generateAci,
   generatePni,
@@ -299,7 +299,7 @@ export async function asymmetricRoundtripHarness(
 
 export async function clearData(): Promise<void> {
   await DataWriter.removeAll();
-  await itemStorage.fetch();
+  await itemStorage.fetch({ DataReader, DataWriter });
   window.ConversationController.reset();
 
   await setupBasics();

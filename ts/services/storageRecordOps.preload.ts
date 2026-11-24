@@ -39,11 +39,11 @@ import {
   getSafeLongFromTimestamp,
   getTimestampFromLong,
 } from '../util/timestampLongUtils.std.ts';
-import { canHaveUsername } from '../util/getTitle.preload.ts';
+import { canHaveUsername } from '../util/getTitle.dom.ts';
 import {
   get as getUniversalExpireTimer,
   set as setUniversalExpireTimer,
-} from '../util/universalExpireTimer.preload.ts';
+} from '../util/universalExpireTimer.dom.ts';
 import {
   isDirectConversation,
   isGroupV1,
@@ -68,7 +68,7 @@ import type {
   StoryDistributionWithMembersType,
   StickerPackInfoType,
 } from '../sql/Interface.std.ts';
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import { MY_STORY_ID, StorySendMode } from '../types/Stories.std.ts';
 import { findAndDeleteOnboardingStoryIfExists } from '../util/findAndDeleteOnboardingStoryIfExists.preload.ts';
 import { downloadOnboardingStory } from '../util/downloadOnboardingStory.preload.ts';
@@ -108,7 +108,7 @@ import {
   getReadReceiptSetting,
   getSealedSenderIndicatorSetting,
   getTypingIndicatorSetting,
-} from '../util/Settings.preload.ts';
+} from '../util/Settings.dom.ts';
 import { MessageRequestResponseSource } from '../types/MessageRequestResponseEvent.std.ts';
 import type { ChatFolder, ChatFolderId } from '../types/ChatFolder.std.ts';
 import {
@@ -119,7 +119,7 @@ import {
   deriveGroupID,
   deriveGroupSecretParams,
 } from '../util/zkgroup.node.ts';
-import { chatFolderCleanupService } from './expiring/chatFolderCleanupService.preload.ts';
+import { chatFolderCleanupService } from './expiring/chatFolderCleanupService.dom.ts';
 import { signalProtocolStore } from '../SignalProtocolStore.preload.ts';
 import type {
   NotificationProfileOverride,
@@ -135,7 +135,7 @@ import {
   generateNotificationProfileId,
   normalizeNotificationProfileId,
 } from '../types/NotificationProfile-node.node.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { onHasStoriesDisabledChange } from '../textsecure/WebAPI.preload.ts';
 import { keyTransparency } from './keyTransparency.preload.ts';
 import { toNumber } from '../util/toNumber.std.ts';
@@ -143,8 +143,8 @@ import { isKnownProtoEnumMember } from '../util/isKnownProtoEnumMember.std.ts';
 import { Emoji } from '../axo/emoji.std.ts';
 import { getOurAddress } from '../util/sendToGroup.preload.ts';
 import { QualifiedAddress } from '../types/QualifiedAddress.std.ts';
-import { callLinkCleanupService } from './expiring/callLinkCleanupService.preload.ts';
-import { defunctCallLinkCleanupService } from './expiring/defunctCallLinkCleanupService.preload.ts';
+import { callLinkCleanupService } from './expiring/callLinkCleanupService.dom.ts';
+import { defunctCallLinkCleanupService } from './expiring/defunctCallLinkCleanupService.dom.ts';
 import {
   installFavoriteSticker,
   uninstallFavoriteSticker,

@@ -21,18 +21,18 @@ import type {
   DeleteStoryForEveryoneJobData,
 } from '../conversationJobQueue.preload.ts';
 import { getUntrustedConversationServiceIds } from './getUntrustedConversationServiceIds.dom.ts';
-import { handleMessageSend } from '../../util/handleMessageSend.preload.ts';
-import { getMessageById } from '../../messages/getMessageById.preload.ts';
+import { handleMessageSend } from '../../util/handleMessageSend.dom.ts';
+import { getMessageById } from '../../messages/getMessageById.dom.ts';
 import { isNotNil } from '../../util/isNotNil.std.ts';
 import type { CallbackResultType } from '../../textsecure/Types.d.ts';
-import type { MessageModel } from '../../models/messages.preload.ts';
+import type { MessageModel } from '../../models/messages.dom.ts';
 import { SendMessageProtoError } from '../../textsecure/Errors.std.ts';
 import { strictAssert } from '../../util/assert.std.ts';
 import type { LoggerType } from '../../types/Logging.std.ts';
 import { normalizeStoryDistributionId } from '../../types/StoryDistributionId.std.ts';
 import { isStory } from '../../messages/helpers.std.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
-import { shouldSendToDirectConversation } from './shouldSendToConversation.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
+import { shouldSendToDirectConversation } from './shouldSendToConversation.dom.ts';
 
 export async function sendDeleteStoryForEveryone(
   ourConversation: ConversationModel,

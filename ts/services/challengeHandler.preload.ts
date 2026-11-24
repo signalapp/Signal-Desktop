@@ -3,7 +3,7 @@
 
 import { ErrorCode, LibSignalErrorBase } from '@signalapp/libsignal-client';
 import { ChallengeHandler } from '../challenge.dom.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { sendChallengeResponse as doSendChallengeResponse } from '../textsecure/WebAPI.preload.ts';
 import { conversationJobQueue } from '../jobs/conversationJobQueue.preload.ts';
 import { ToastType } from '../types/Toast.std.ts';

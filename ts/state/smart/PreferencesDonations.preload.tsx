@@ -33,7 +33,7 @@ import {
 import { parseBoostBadgeListFromServer } from '../../badges/parseBadgesFromServer.std.ts';
 import { createLogger } from '../../logging/log.std.ts';
 import { useBadgesActions } from '../ducks/badges.preload.ts';
-import { getNetworkIsOnline } from '../selectors/network.preload.ts';
+import { getNetworkIsOnline } from '../selectors/network.dom.ts';
 import {
   getDonationConfigCache,
   getDonationsState,

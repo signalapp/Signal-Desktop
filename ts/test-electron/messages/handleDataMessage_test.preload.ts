@@ -7,10 +7,10 @@ import { v4 as uuid } from 'uuid';
 
 import { handleDataMessage } from '../../messages/handleDataMessage.preload.ts';
 import type { MessageAttributesType } from '../../model-types.std.ts';
-import { MessageModel } from '../../models/messages.preload.ts';
+import { MessageModel } from '../../models/messages.dom.ts';
 import { MessageCache } from '../../services/MessageCache.preload.ts';
-import { DataWriter } from '../../sql/Client.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import type { ProcessedDataMessage } from '../../textsecure/Types.d.ts';
 import type { AciString } from '../../types/ServiceId.std.ts';
 import { DurationInSeconds } from '../../util/durations/duration-in-seconds.std.ts';
@@ -36,7 +36,7 @@ describe('handleDataMessage', () => {
 
   afterEach(async () => {
     await DataWriter.removeAll();
-    await itemStorage.fetch();
+    await itemStorage.fetch({ DataReader, DataWriter });
     window.ConversationController.reset();
   });
 

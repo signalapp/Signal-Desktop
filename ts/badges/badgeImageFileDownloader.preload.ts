@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import PQueue from 'p-queue';
-import { DataWriter } from '../sql/Client.preload.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
 import { createLogger } from '../logging/log.std.ts';
 import { MINUTE } from '../util/durations/index.std.ts';
 import { missingCaseError } from '../util/missingCaseError.std.ts';

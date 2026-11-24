@@ -24,11 +24,11 @@ import { createLogger } from '../logging/log.std.ts';
 import type { GroupV2MemberType } from '../model-types.std.ts';
 import { DurationInSeconds } from './durations/index.std.ts';
 import { parseStrict } from './schemas.std.ts';
-import { DataReader } from '../sql/Client.preload.ts';
+import { DataReader } from '../sql/Client.dom.ts';
 import { maybeUpdateGroup } from '../groups.preload.ts';
 import * as Bytes from '../Bytes.std.ts';
 import { isGroupV2 } from './whatTypeOfConversation.dom.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 const log = createLogger('groupSendEndorsements');
 

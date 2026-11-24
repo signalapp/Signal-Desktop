@@ -15,19 +15,6 @@ if (!parentPort) {
 
 const port = parentPort;
 
-function respond(
-  uuid: string,
-  error: Error | undefined,
-  response?: Buffer<ArrayBuffer>
-) {
-  const wrappedResponse: WrappedWorkerResponse = {
-    uuid,
-    error: error?.stack,
-    response,
-  };
-  port.postMessage(wrappedResponse);
-}
-
 port.on('message', async ({ uuid, data }: WrappedWorkerRequest) => {
   try {
     const buf = await heicConvert({
@@ -36,8 +23,16 @@ port.on('message', async ({ uuid, data }: WrappedWorkerRequest) => {
       quality: 0.75,
     });
 
-    respond(uuid, undefined, buf);
+    port.postMessage({
+      uuid,
+      error: undefined,
+      response: buf,
+    } satisfies WrappedWorkerResponse);
   } catch (error) {
-    respond(uuid, error, undefined);
+    port.postMessage({
+      uuid,
+      error,
+      response: undefined,
+    } satisfies WrappedWorkerResponse);
   }
 });

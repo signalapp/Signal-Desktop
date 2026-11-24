@@ -15,7 +15,7 @@ import * as countryCodes from 'country-codes-list';
 import * as Bytes from '../Bytes.std.ts';
 import * as Errors from '../types/errors.std.ts';
 import { getRandomBytes, sha256 } from '../Crypto.node.ts';
-import { DataWriter } from '../sql/Client.preload.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
 import { createLogger } from '../logging/log.std.ts';
 import { getProfile } from '../util/getProfile.preload.ts';
 import {
@@ -58,7 +58,7 @@ import {
   createPaypalBoostPayment,
   confirmPaypalBoostPayment,
 } from '../textsecure/WebAPI.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { fetchDonationPermit } from './donationPermits.preload.ts';
 
 const { createDonationReceipt } = DataWriter;
@@ -88,6 +88,10 @@ let isInitialized = false;
 // Public API
 
 // Starting everything up
+
+window.IPC.donations.onValidationComplete(finish3dsValidation);
+window.IPC.donations.onPaypalApproved(approvePaypalPayment);
+window.IPC.donations.onPaypalCanceled(cancelPaypalPayment);
 
 export async function initialize(): Promise<void> {
   if (isInitialized) {

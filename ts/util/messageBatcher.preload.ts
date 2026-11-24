@@ -3,11 +3,11 @@
 
 import type { ReadonlyMessageAttributesType } from '../model-types.std.ts';
 import { createWaitBatcher } from './waitBatcher.std.ts';
-import { DataWriter } from '../sql/Client.preload.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
 import { createLogger } from '../logging/log.std.ts';
 import { postSaveUpdates } from './cleanup.preload.ts';
-import { MessageModel } from '../models/messages.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { MessageModel } from '../models/messages.dom.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 const log = createLogger('messageBatcher');
 

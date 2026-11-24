@@ -5,7 +5,7 @@ import * as libsignal from '@signalapp/libsignal-client/dist/MessageBackup.js';
 import type { InputStream } from '@signalapp/libsignal-client/dist/io.js';
 import type { BackupKey } from '@signalapp/libsignal-client/dist/AccountKeys.js';
 
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { Backups } from '../../protobuf/index.std.ts';
 import { getMessageBackupKey } from './crypto.preload.ts';
 

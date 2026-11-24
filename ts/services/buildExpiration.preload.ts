@@ -9,7 +9,7 @@ import {
 } from '../util/buildExpiration.std.ts';
 import { LongTimeout } from '../util/timeout.std.ts';
 import { createLogger } from '../logging/log.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 const log = createLogger('buildExpiration');
 

@@ -12,7 +12,7 @@ import { MessageBackupKey } from '@signalapp/libsignal-client/dist/MessageBackup
 import { strictAssert } from '../../util/assert.std.ts';
 import type { AciString } from '../../types/ServiceId.std.ts';
 import { toAciObject } from '../../util/ServiceId.node.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { sha256 } from '../../Crypto.node.ts';
 
 const getMemoizedBackupKey = memoizee((accountEntropyPool: string) => {

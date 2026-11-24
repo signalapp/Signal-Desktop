@@ -13,13 +13,13 @@ import {
 } from '../state/selectors/message.preload.ts';
 import type { ProcessedQuote } from '../textsecure/Types.d.ts';
 import { IMAGE_JPEG } from '../types/MIME.std.ts';
-import { VERSION_NEEDED_FOR_DISPLAY } from '../types/Message2.preload.ts';
+import { VERSION_NEEDED_FOR_DISPLAY } from '../types/Message2.dom.ts';
 import { strictAssert } from '../util/assert.std.ts';
 import { getQuoteBodyText } from '../util/getQuoteBodyText.std.ts';
-import { isQuoteAMatch } from './quotes.preload.ts';
+import { isQuoteAMatch } from './quotes.dom.ts';
 import { messageHasPaymentEvent } from './payments.std.ts';
 import * as Errors from '../types/errors.std.ts';
-import type { MessageModel } from '../models/messages.preload.ts';
+import type { MessageModel } from '../models/messages.dom.ts';
 import { backupsService } from '../services/backups/index.preload.ts';
 import { isDownloadable } from '../util/Attachment.std.ts';
 

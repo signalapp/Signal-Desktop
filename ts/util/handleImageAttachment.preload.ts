@@ -1,15 +1,13 @@
 // Copyright 2020 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { ipcRenderer } from 'electron';
-
 import { blobToArrayBuffer } from '../types/VisualAttachment.dom.ts';
 import type { MIMEType } from '../types/MIME.std.ts';
 import { IMAGE_JPEG, isHeic, stringToMIMEType } from '../types/MIME.std.ts';
 import type { AttachmentDraftType } from '../types/Attachment.std.ts';
 import { canBeTranscoded } from './Attachment.std.ts';
 import { imageToBlurHash } from './imageToBlurHash.dom.ts';
-import { scaleImageToLevel } from './scaleImageToLevel.preload.ts';
+import { scaleImageToLevel } from './scaleImageToLevel.dom.ts';
 import { writeNewDraftData } from './migrations.preload.ts';
 
 export async function handleImageAttachment(
@@ -21,21 +19,7 @@ export async function handleImageAttachment(
   if (isHeic(file.type, file.name)) {
     const bytes = new Uint8Array(await file.arrayBuffer());
 
-    const convertedData = await new Promise<Uint8Array<ArrayBuffer>>(
-      (resolve, reject) => {
-        ipcRenderer.once(
-          `convert-image:${clientUuid}`,
-          (_, { error, response }) => {
-            if (response) {
-              resolve(response);
-            } else {
-              reject(error);
-            }
-          }
-        );
-        ipcRenderer.send('convert-image', clientUuid, bytes);
-      }
-    );
+    const convertedData = await window.IPC.convertHeicImage(clientUuid, bytes);
 
     processedFile = new Blob([convertedData]);
   }

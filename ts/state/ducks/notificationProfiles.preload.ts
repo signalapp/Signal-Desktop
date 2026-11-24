@@ -7,13 +7,13 @@ import { createLogger } from '../../logging/log.std.ts';
 import {
   update as updateProfileService,
   fastUpdate as fastUpdateProfileService,
-} from '../../services/notificationProfilesService.preload.ts';
+} from '../../services/notificationProfilesService.dom.ts';
 import { strictAssert } from '../../util/assert.std.ts';
 import {
   type BoundActionCreatorsMapObject,
   useBoundActions,
 } from '../../hooks/useBoundActions.std.ts';
-import { DataWriter } from '../../sql/Client.preload.ts';
+import { DataWriter } from '../../sql/Client.dom.ts';
 import {
   redactNotificationProfileId,
   sortProfiles,
@@ -34,7 +34,7 @@ import type {
   NotificationProfileOverride,
   NotificationProfileType,
 } from '../../types/NotificationProfile.std.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import type { AsyncStateThunk } from '../types.std.ts';
 
 const log = createLogger('ducks/notificationProfiles');

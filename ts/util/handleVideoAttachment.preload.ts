@@ -17,7 +17,7 @@ import {
   writeNewDraftData,
   writeNewDraftStream,
 } from './migrations.preload.ts';
-import { getTranscodingOptions } from './getTranscodingOptions.preload.ts';
+import { getTranscodingOptions } from './getTranscodingOptions.dom.ts';
 import { assertDev } from './assert.std.ts';
 
 const log = createLogger('handleVideoAttachment');

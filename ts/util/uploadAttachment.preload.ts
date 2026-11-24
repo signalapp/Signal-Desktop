@@ -25,7 +25,7 @@ import {
   putEncryptedAttachment,
   getConfig,
 } from '../textsecure/WebAPI.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import {
   type EncryptedAttachmentV2,
   decryptAttachmentV2ToSink,
@@ -39,7 +39,7 @@ import { DAY, HOUR } from './durations/index.std.ts';
 import { isImageAttachment, isVideoAttachment } from './Attachment.std.ts';
 import { getAbsoluteAttachmentPath } from './migrations.preload.ts';
 import { isMoreRecentThan } from './timestamp.std.ts';
-import { DataReader } from '../sql/Client.preload.ts';
+import { DataReader } from '../sql/Client.dom.ts';
 import {
   isValidAttachmentKey,
   isValidDigest,

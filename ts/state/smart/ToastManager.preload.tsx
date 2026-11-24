@@ -37,14 +37,14 @@ import { ToastManager } from '../../components/ToastManager.dom.tsx';
 import type { WidthBreakpoint } from '../../components/_util.std.ts';
 import { getToast } from '../selectors/toast.std.ts';
 import { useDonationsActions } from '../ducks/donations.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { getVisibleMegaphonesForDisplay } from '../selectors/megaphones.preload.ts';
-import { useMegaphonesActions } from '../ducks/megaphones.preload.ts';
+import { useMegaphonesActions } from '../ducks/megaphones.dom.ts';
 import { shouldNeverBeCalled } from '../../util/shouldNeverBeCalled.std.ts';
 import { saveAttachmentToDisk } from '../../windows/main/attachments.preload.ts';
 import * as Bytes from '../../Bytes.std.ts';
 import { getIsInFullScreenCall } from '../selectors/isInFullScreenCall.std.ts';
-import { pinReminderService } from '../../services/pinReminder.preload.ts';
+import { pinReminderService } from '../../services/pinReminder.dom.ts';
 import { useStickersActions } from '../ducks/stickers.preload.ts';
 
 export type SmartPropsType = Readonly<{

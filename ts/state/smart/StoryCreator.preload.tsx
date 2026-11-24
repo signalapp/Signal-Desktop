@@ -20,7 +20,7 @@ import {
   getNonGroupStories,
   selectMostRecentActiveStoryTimestampByGroupOrDistributionList,
 } from '../selectors/conversations.dom.ts';
-import { getAllSignalConnections } from '../selectors/conversations-extra.preload.ts';
+import { getAllSignalConnections } from '../selectors/conversations-extra.dom.ts';
 import { getDistributionListsWithMembers } from '../selectors/storyDistributionLists.dom.ts';
 import {
   getIntl,
@@ -39,7 +39,7 @@ import { imageToBlurHash } from '../../util/imageToBlurHash.dom.ts';
 import { processAttachment } from '../../util/processAttachment.preload.ts';
 import { hydrateRanges } from '../../util/BodyRange.node.ts';
 import { useHydrateDraftLinkPreview } from '../../hooks/useHydrateDraftLinkPreview.std.ts';
-import { useEmojisActions } from '../ducks/emojis.preload.ts';
+import { useEmojisActions } from '../ducks/emojis.dom.ts';
 import { useAudioPlayerActions } from '../ducks/audioPlayer.preload.ts';
 import { useComposerActions } from '../ducks/composer.preload.ts';
 import { useConversationsActions } from '../ducks/conversations.preload.ts';

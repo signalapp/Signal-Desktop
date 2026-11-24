@@ -15,8 +15,8 @@ import { exponentialBackoffMaxAttempts } from '../util/exponentialBackoff.std.ts
 import { commonShouldJobContinue } from './helpers/commonShouldJobContinue.preload.ts';
 import { InMemoryQueues } from './helpers/InMemoryQueues.std.ts';
 import { JobQueue } from './JobQueue.std.ts';
-import { jobQueueDatabaseStore } from './JobQueueDatabaseStore.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { jobQueueDatabaseStore } from './JobQueueDatabaseStore.dom.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import {
   migrateSVR2,
   setupRegistrationLock,
@@ -27,7 +27,7 @@ import { normalizePin } from '../util/normalizePin.std.ts';
 import { resetWithNewKey as resetStorageServiceWithNewKey } from '../services/storage.preload.ts';
 import { getConversation } from '../util/getConversation.preload.ts';
 import { writeProfile } from '../services/writeProfile.preload.ts';
-import { DataWriter } from '../sql/Client.preload.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
 import { updateProfileKeyForAllGroups } from '../util/updateProfileKeyForAllGroups.preload.ts';
 import { missingCaseError } from '../util/missingCaseError.std.ts';
 import { getRandomBytes } from '../Crypto.node.ts';

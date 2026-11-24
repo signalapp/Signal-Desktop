@@ -7,13 +7,13 @@ import type { StateType } from '../../../state/reducer.preload.ts';
 import { reducer as rootReducer } from '../../../state/reducer.preload.ts';
 import { noopAction } from '../../../state/ducks/noop.std.ts';
 
-import type { PreferredReactionsStateType } from '../../../state/ducks/preferredReactions.preload.ts';
+import type { PreferredReactionsStateType } from '../../../state/ducks/preferredReactions.dom.ts';
 import {
   actions,
   getEmptyState,
   reducer,
-} from '../../../state/ducks/preferredReactions.preload.ts';
-import { itemStorage } from '../../../textsecure/Storage.preload.ts';
+} from '../../../state/ducks/preferredReactions.dom.ts';
+import { itemStorage } from '../../../textsecure/Storage.dom.ts';
 import { Emoji } from '../../../axo/emoji.std.ts';
 
 describe('preferred reactions duck', () => {

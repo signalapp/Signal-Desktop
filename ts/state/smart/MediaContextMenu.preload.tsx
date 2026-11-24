@@ -22,9 +22,9 @@ import {
 import {
   getConversationIdentifier,
   getAddressableMessage,
-} from '../../util/syncIdentifiers.preload.ts';
+} from '../../util/syncIdentifiers.dom.ts';
 import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
-import { getMessageById } from '../../messages/getMessageById.preload.ts';
+import { getMessageById } from '../../messages/getMessageById.dom.ts';
 import { createLogger } from '../../logging/log.std.ts';
 import { singleProtoJobQueue } from '../../jobs/singleProtoJobQueue.preload.ts';
 import { MessageSender } from '../../textsecure/SendMessage.preload.ts';

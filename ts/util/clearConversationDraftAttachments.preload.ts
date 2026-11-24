@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { AttachmentDraftType } from '../types/Attachment.std.ts';
-import { DataWriter } from '../sql/Client.preload.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
 import { strictAssert } from './assert.std.ts';
 import { deleteDraftAttachment } from './deleteDraftAttachment.preload.ts';
 

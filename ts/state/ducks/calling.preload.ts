@@ -3,7 +3,6 @@
 
 import type { RefObject } from 'react';
 import lodash from 'lodash';
-import { ipcRenderer } from 'electron';
 import type { ReadonlyDeep } from 'type-fest';
 import {
   CallLinkRootKey,
@@ -55,7 +54,7 @@ import {
   getDefaultAudioPreference,
 } from '../../types/Calling.std.ts';
 import { CallMode } from '../../types/CallDisposition.std.ts';
-import { callingTones } from '../../util/callingTones.preload.ts';
+import { callingTones } from '../../util/callingTones.dom.ts';
 import { requestCameraPermissions } from '../../util/callingPermissions.dom.ts';
 import {
   CALL_LINK_DEFAULT_STATE,
@@ -110,8 +109,8 @@ import {
 import { CallQualitySurvey } from '../../types/CallQualitySurvey.std.ts';
 import { isCallFailure } from '../../util/callQualitySurvey.std.ts';
 import { ButtonVariant } from '../../components/Button.dom.tsx';
-import { getConversationIdForLogging } from '../../util/idForLogging.preload.ts';
-import { DataReader, DataWriter } from '../../sql/Client.preload.ts';
+import { getConversationIdForLogging } from '../../util/idForLogging.dom.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 import { isAciString } from '../../util/isAciString.std.ts';
 import type { CallHistoryAdd } from './callHistory.preload.ts';
 import { addCallHistory, reloadCallHistory } from './callHistory.preload.ts';
@@ -129,12 +128,12 @@ import {
   submitCallQualitySurvey as submitCallQualitySurveyToServer,
   type CallQualitySurveyType,
 } from '../../textsecure/WebAPI.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import type { SizeCallbackType } from '../../calling/VideoSupport.preload.ts';
 import { noopAction, type NoopActionType } from './noop.std.ts';
 import { Emoji } from '../../axo/emoji.std.ts';
 import type { ErrorModalDataProps } from '../../components/ErrorModal.dom.tsx';
-import { callLinkCleanupService } from '../../services/expiring/callLinkCleanupService.preload.ts';
+import { callLinkCleanupService } from '../../services/expiring/callLinkCleanupService.dom.ts';
 import type {
   AsyncStateThunk,
   StateDispatch,
@@ -1961,7 +1960,7 @@ function selectPresentingSource(id: string): SelectPresentingSourceActionType {
 
 function setIsCallActive(isCallActive: boolean): SyncStateThunk {
   return () => {
-    window.SignalContext.setIsCallActive(isCallActive);
+    window.IPC.setIsCallActive(isCallActive);
   };
 }
 
@@ -2883,13 +2882,7 @@ function submitCallQualitySurvey(
       let debugLogUrl: string | undefined;
 
       if (shareDebugLog) {
-        const logData = await ipcRenderer.invoke('fetch-log');
-        const logs: string = await ipcRenderer.invoke(
-          'DebugLogs.getLogs',
-          logData,
-          window.navigator.userAgent
-        );
-        debugLogUrl = await ipcRenderer.invoke('DebugLogs.upload', logs);
+        debugLogUrl = await window.IPC.shareDebugLog();
       }
 
       const { qualityStats } = callSummary;

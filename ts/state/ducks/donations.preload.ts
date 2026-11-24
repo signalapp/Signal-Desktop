@@ -6,7 +6,7 @@ import { useBoundActions } from '../../hooks/useBoundActions.std.ts';
 import { createLogger } from '../../logging/log.std.ts';
 import * as Errors from '../../types/errors.std.ts';
 import { isStagingServer } from '../../util/isStagingServer.dom.ts';
-import { DataWriter } from '../../sql/Client.preload.ts';
+import { DataWriter } from '../../sql/Client.dom.ts';
 import * as donations from '../../services/donations.preload.ts';
 import {
   donationStateSchema,
@@ -30,7 +30,7 @@ import type {
   StripeDonationAmount,
 } from '../../types/Donations.std.ts';
 import type { BadgeType } from '../../badges/types.std.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { missingCaseError } from '../../util/missingCaseError.std.ts';
 import type { AsyncStateThunk } from '../types.std.ts';
 

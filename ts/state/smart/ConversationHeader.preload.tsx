@@ -16,7 +16,7 @@ import { CallMode } from '../../types/CallDisposition.std.ts';
 import { PanelType } from '../../types/Panels.std.ts';
 import { StoryViewModeType } from '../../types/Stories.std.ts';
 import { strictAssert } from '../../util/assert.std.ts';
-import { getAddedByForGroup } from '../../util/getAddedByForGroup.preload.ts';
+import { getAddedByForGroup } from '../../util/getAddedByForGroup.dom.ts';
 import { getGroupMemberships } from '../../util/getGroupMemberships.std.ts';
 import { isConversationSMSOnly } from '../../util/isConversationSMSOnly.std.ts';
 import { isGroupOrAdhocCallState } from '../../util/isGroupOrAdhocCall.std.ts';

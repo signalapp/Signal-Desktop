@@ -5,11 +5,11 @@ import * as z from 'zod';
 import type { LoggerType } from '../types/Logging.std.ts';
 import { applyNewAvatar } from '../groups.preload.ts';
 import { isGroupV2 } from '../util/whatTypeOfConversation.dom.ts';
-import { DataWriter } from '../sql/Client.preload.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
 
 import type { JOB_STATUS } from './JobQueue.std.ts';
 import { JobQueue } from './JobQueue.std.ts';
-import { jobQueueDatabaseStore } from './JobQueueDatabaseStore.preload.ts';
+import { jobQueueDatabaseStore } from './JobQueueDatabaseStore.dom.ts';
 import { parseUnknown } from '../util/schemas.std.ts';
 import { waitForOnline } from '../util/waitForOnline.dom.ts';
 import { isOnline } from '../textsecure/WebAPI.preload.ts';

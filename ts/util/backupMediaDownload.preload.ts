@@ -3,8 +3,8 @@
 
 import { AttachmentDownloadManager } from '../jobs/AttachmentDownloadManager.preload.ts';
 import { createLogger } from '../logging/log.std.ts';
-import { DataWriter } from '../sql/Client.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 const log = createLogger('backupMediaDownload');
 

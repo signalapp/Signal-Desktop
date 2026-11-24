@@ -7,7 +7,7 @@ import type {
   ConversationQueueJobBundle,
   ReceiptsJobData,
 } from '../conversationJobQueue.preload.ts';
-import { shouldSendToConversation } from './shouldSendToConversation.preload.ts';
+import { shouldSendToConversation } from './shouldSendToConversation.dom.ts';
 
 export async function sendReceipts(
   conversation: ConversationModel,

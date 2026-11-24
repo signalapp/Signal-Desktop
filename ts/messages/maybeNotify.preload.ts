@@ -4,16 +4,16 @@
 import { createLogger } from '../logging/log.std.ts';
 
 import { isOutgoing } from './helpers.std.ts';
-import { getAuthor } from './sources.preload.ts';
+import { getAuthor } from './sources.dom.ts';
 
 import type { ConversationModel } from '../models/conversations.preload.ts';
 import { getActiveProfile } from '../state/selectors/notificationProfiles.dom.ts';
 import { shouldNotify as shouldNotifyDuringNotificationProfile } from '../types/NotificationProfile.std.ts';
 import { NotificationType } from '../types/notifications.std.ts';
 import { isMessageUnread } from '../util/isMessageUnread.std.ts';
-import { getNotifyWhileMutedForConversation } from '../util/notifyWhileMuted.preload.ts';
+import { getNotifyWhileMutedForConversation } from '../util/notifyWhileMuted.dom.ts';
 import { isDirectConversation } from '../util/whatTypeOfConversation.dom.ts';
-import { isExpiringMessage } from '../types/Message2.preload.ts';
+import { isExpiringMessage } from '../types/Message2.dom.ts';
 import { notificationService } from '../services/notifications.preload.ts';
 import { getNotificationTextForMessage } from '../util/getNotificationTextForMessage.preload.ts';
 import type { MessageAttributesType } from '../model-types.std.ts';
@@ -22,9 +22,9 @@ import {
   type PollVoteAttributesType,
   PollSource,
 } from '../messageModifiers/Polls.preload.ts';
-import { shouldStoryReplyNotifyUser } from '../util/shouldStoryReplyNotifyUser.preload.ts';
+import { shouldStoryReplyNotifyUser } from '../util/shouldStoryReplyNotifyUser.dom.ts';
 import { ReactionSource } from '../reactions/ReactionSource.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { missingCaseError } from '../util/missingCaseError.std.ts';
 
 const log = createLogger('maybeNotify');

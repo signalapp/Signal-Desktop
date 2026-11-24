@@ -11,7 +11,7 @@ import type {
 import type { ShowStickerPackPreviewActionType } from './globalModals.preload.ts';
 import type { ShowToastActionType } from './toast.dom.ts';
 import { createLogger } from '../../logging/log.std.ts';
-import { getMessageById } from '../../messages/getMessageById.preload.ts';
+import { getMessageById } from '../../messages/getMessageById.dom.ts';
 import type { ReadonlyMessageAttributesType } from '../../model-types.std.ts';
 import {
   getValidMessageAttachments,
@@ -45,11 +45,11 @@ import {
 } from './conversations.preload.ts';
 import { showStickerPackPreview } from './globalModals.preload.ts';
 import { useBoundActions } from '../../hooks/useBoundActions.std.ts';
-import { DataReader } from '../../sql/Client.preload.ts';
+import { DataReader } from '../../sql/Client.dom.ts';
 import { deleteDownloadsJobQueue } from '../../jobs/deleteDownloadsJobQueue.preload.ts';
 import { AttachmentDownloadUrgency } from '../../types/AttachmentDownload.std.ts';
 import { queueAttachmentDownloadsAndMaybeSaveMessage } from '../../util/queueAttachmentDownloads.preload.ts';
-import { getMessageIdForLogging } from '../../util/idForLogging.preload.ts';
+import { getMessageIdForLogging } from '../../util/idForLogging.dom.ts';
 import { markViewOnceMessageViewed } from '../../services/MessageUpdater.preload.ts';
 import type { AsyncStateThunk, SyncStateThunk } from '../types.std.ts';
 

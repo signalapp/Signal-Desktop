@@ -17,7 +17,7 @@ import {
   GLOBAL_ZONE,
   signalProtocolStore,
 } from '../SignalProtocolStore.preload.ts';
-import { DataWriter } from '../sql/Client.preload.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
 import type { ConversationModel } from '../models/conversations.preload.ts';
 import { assertDev, strictAssert } from '../util/assert.std.ts';
 import { parseIntOrThrow } from '../util/parseIntOrThrow.std.ts';
@@ -55,11 +55,11 @@ import { BodyRange } from '../types/BodyRange.std.ts';
 import type { RawBodyRange } from '../types/BodyRange.std.ts';
 import type { StoryContextType } from '../types/Util.std.ts';
 import { concat, isEmpty } from '../util/iterables.std.ts';
-import type { SendTypesType } from '../util/handleMessageSend.preload.ts';
+import type { SendTypesType } from '../util/handleMessageSend.dom.ts';
 import {
   shouldSaveProto,
   sendTypesEnum,
-} from '../util/handleMessageSend.preload.ts';
+} from '../util/handleMessageSend.dom.ts';
 import type { DurationInSeconds } from '../util/durations/index.std.ts';
 import { SignalService as Proto } from '../protobuf/index.std.ts';
 import { createLogger } from '../logging/log.std.ts';
@@ -77,7 +77,7 @@ import type {
   DeleteMessageSyncTarget,
   AddressableMessage,
 } from './messageReceiverEvents.std.ts';
-import { getConversationFromTarget } from '../util/syncIdentifiers.preload.ts';
+import { getConversationFromTarget } from '../util/syncIdentifiers.dom.ts';
 import type {
   CallDetails,
   CallHistoryDetails,
@@ -97,7 +97,7 @@ import { MAX_MESSAGE_COUNT } from '../util/deleteForMe.types.std.ts';
 import { isProtoBinaryEncodingEnabled } from '../util/isProtoBinaryEncodingEnabled.dom.ts';
 import type { GroupSendToken } from '../types/GroupSendEndorsements.std.ts';
 import type { OutgoingPollVote, PollCreateType } from '../types/Polls.dom.ts';
-import { itemStorage } from './Storage.preload.ts';
+import { itemStorage } from './Storage.dom.ts';
 import { accountManager } from './AccountManager.preload.ts';
 import type {
   SendPinMessageType,

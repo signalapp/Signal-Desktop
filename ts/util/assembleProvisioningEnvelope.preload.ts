@@ -10,7 +10,7 @@ import {
 import { strictAssert } from './assert.std.ts';
 import { toAciObject, toPniObject } from './ServiceId.node.ts';
 import { SignalService as Proto } from '../protobuf/index.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { signalProtocolStore } from '../SignalProtocolStore.preload.ts';
 import { toUntaggedPni } from '../types/ServiceId.std.ts';
 

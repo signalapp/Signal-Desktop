@@ -28,8 +28,8 @@ import {
 } from '../state/selectors/conversations.dom.ts';
 import { getStringForConversationMerge } from './getStringForConversationMerge.std.ts';
 import { getStringForProfileChange } from './getStringForProfileChange.std.ts';
-import { getTitleNoDefault, getNumber } from './getTitle.preload.ts';
-import { findAndFormatContact } from './findAndFormatContact.preload.ts';
+import { getTitleNoDefault, getNumber } from './getTitle.dom.ts';
+import { findAndFormatContact } from './findAndFormatContact.dom.ts';
 import { isGroup, isMe } from './whatTypeOfConversation.dom.ts';
 import { strictAssert } from './assert.std.ts';
 import {
@@ -53,7 +53,7 @@ import {
   isMessageRequestResponse,
   isPinnedMessageNotification,
 } from '../state/selectors/message.preload.ts';
-import { getAuthor } from '../messages/sources.preload.ts';
+import { getAuthor } from '../messages/sources.dom.ts';
 import {
   messageHasPaymentEvent,
   getPaymentEventNotificationText,
@@ -61,7 +61,7 @@ import {
 import { MessageRequestResponseEvent } from '../types/MessageRequestResponseEvent.std.ts';
 import { missingCaseError } from './missingCaseError.std.ts';
 import { getUserConversationId } from '../state/selectors/user.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { Emoji } from '../axo/emoji.std.ts';
 
 const log = createLogger('getNotificationDataForMessage');

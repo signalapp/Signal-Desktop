@@ -15,7 +15,7 @@ import {
   type ConversationType,
 } from '../ducks/conversations.preload.ts';
 import { useChatColorsActions } from '../ducks/chatColors.preload.ts';
-import { useAccountActions } from '../ducks/account.preload.ts';
+import { useAccountActions } from '../ducks/account.dom.ts';
 import type { ChatStyle } from '../../types/ChatStyle.std.ts';
 
 export type SmartChatColorPickerProps = Readonly<{

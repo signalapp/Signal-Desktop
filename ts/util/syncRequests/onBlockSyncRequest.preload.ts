@@ -5,7 +5,7 @@ import { createLogger } from '../../logging/log.std.ts';
 import { toLogFormat } from '../../types/errors.std.ts';
 import { singleProtoJobQueue } from '../../jobs/singleProtoJobQueue.preload.ts';
 import { MessageSender } from '../../textsecure/SendMessage.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 
 import type { BlockSyncRequestEvent } from '../../textsecure/messageReceiverEvents.std.ts';
 

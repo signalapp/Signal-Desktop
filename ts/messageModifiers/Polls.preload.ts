@@ -8,23 +8,23 @@ import type {
 } from '../model-types.std.ts';
 import type { MessagePollVoteType } from '../types/Polls.dom.ts';
 import { PollTerminateSendStatus } from '../types/Polls.dom.ts';
-import { MessageModel } from '../models/messages.preload.ts';
-import { DataReader } from '../sql/Client.preload.ts';
+import { MessageModel } from '../models/messages.dom.ts';
+import { DataReader } from '../sql/Client.dom.ts';
 import * as Errors from '../types/errors.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 import { isIncoming, isOutgoing } from '../messages/helpers.std.ts';
-import { getAuthor } from '../messages/sources.preload.ts';
+import { getAuthor } from '../messages/sources.dom.ts';
 
 import { isSent, SendStatus } from '../messages/MessageSendState.std.ts';
 import { getPropForTimestamp } from '../util/editHelpers.std.ts';
 import { isMe } from '../util/whatTypeOfConversation.dom.ts';
 
 import { strictAssert } from '../util/assert.std.ts';
-import { getMessageIdForLogging } from '../util/idForLogging.preload.ts';
+import { getMessageIdForLogging } from '../util/idForLogging.dom.ts';
 import { drop } from '../util/drop.std.ts';
 import { maybeNotify } from '../messages/maybeNotify.preload.ts';
 import type { DurationInSeconds } from '../util/durations/duration-in-seconds.std.ts';
-import { isValidSenderAciForConversation } from './helpers/isValidSenderAciForConversation.preload.ts';
+import { isValidSenderAciForConversation } from './helpers/isValidSenderAciForConversation.dom.ts';
 
 const log = createLogger('Polls');
 

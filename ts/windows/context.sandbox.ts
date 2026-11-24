@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { MenuItemConstructorOptions } from 'electron';
-import { ipcRenderer } from 'electron';
 
 import { Emojify } from '../components/conversation/Emojify.dom.tsx';
 import type { NativeThemeType } from '../context/createNativeThemeListener.std.ts';
@@ -64,19 +63,15 @@ export type MinimalSignalContextType = {
 };
 
 export type SignalContextType = {
-  setIsCallActive: (isCallActive: boolean) => unknown;
   Emojify: typeof Emojify;
   getLocalizedEmojiList: (locale: string) => Promise<LocaleEmojiListType>;
 } & MinimalSignalContextType;
 
 const emojiListCache = new Map<string, LocaleEmojiListType>();
 
-export const SignalContext: SignalContextType = {
+const SignalContext: SignalContextType = {
   ...MinimalSignalContext,
   i18n,
-  setIsCallActive(isCallActive: boolean): void {
-    ipcRenderer.send('set-is-call-active', isCallActive);
-  },
   Emojify,
   async getLocalizedEmojiList(locale: string) {
     const cached = emojiListCache.get(locale);
@@ -84,8 +79,7 @@ export const SignalContext: SignalContextType = {
       return cached;
     }
 
-    const buf = await ipcRenderer.invoke(
-      'OptionalResourceService:getData',
+    const buf = await window.IPC.getOptionalResourceData(
       `emoji-index-${locale}.json`
     );
     const decoder = new TextDecoder();

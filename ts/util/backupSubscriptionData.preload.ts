@@ -7,7 +7,7 @@ import { backupsService } from '../services/backups/index.preload.ts';
 import { drop } from './drop.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 import { resetBackupMediaDownloadStats } from './backupMediaDownload.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 const log = createLogger('BackupSubscriptionData');
 

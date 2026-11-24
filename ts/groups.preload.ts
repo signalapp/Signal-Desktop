@@ -12,7 +12,7 @@ import {
   getCheckedGroupCredentialsForToday,
   maybeFetchNewCredentials,
 } from './services/groupCredentialFetcher.preload.ts';
-import { DataReader, DataWriter } from './sql/Client.preload.ts';
+import { DataReader, DataWriter } from './sql/Client.dom.ts';
 import {
   toWebSafeBase64,
   fromWebSafeBase64,
@@ -78,7 +78,7 @@ import {
   uploadGroupAvatar,
 } from './textsecure/WebAPI.preload.ts';
 import { HTTPError } from './types/HTTPError.std.ts';
-import { CURRENT_SCHEMA_VERSION as MAX_MESSAGE_SCHEMA } from './types/Message2.preload.ts';
+import { CURRENT_SCHEMA_VERSION as MAX_MESSAGE_SCHEMA } from './types/Message2.dom.ts';
 import type { ConversationModel } from './models/conversations.preload.ts';
 import { getGroupSizeHardLimit } from './groups/limits.std.ts';
 import {
@@ -112,7 +112,7 @@ import {
 } from './jobs/conversationJobQueue.preload.ts';
 import { ReadStatus } from './messages/MessageReadStatus.std.ts';
 import { SeenStatus } from './MessageSeenStatus.std.ts';
-import { incrementMessageCounter } from './util/incrementMessageCounter.preload.ts';
+import { incrementMessageCounter } from './util/incrementMessageCounter.dom.ts';
 import { sleep } from './util/sleep.std.ts';
 import { groupInvitesRoute } from './util/signalRoutes.std.ts';
 import {
@@ -123,23 +123,23 @@ import { getProfile } from './util/getProfile.preload.ts';
 import { profileService } from './services/profiles.preload.ts';
 import { generateMessageId } from './util/generateMessageId.node.ts';
 import { postSaveUpdates } from './util/cleanup.preload.ts';
-import { MessageModel } from './models/messages.preload.ts';
-import { areWePending } from './util/groupMembershipUtils.preload.ts';
+import { MessageModel } from './models/messages.dom.ts';
+import { areWePending } from './util/groupMembershipUtils.dom.ts';
 import {
   isConversationAccepted,
   isTrustedContact,
-} from './util/isConversationAccepted.preload.ts';
-import { itemStorage } from './textsecure/Storage.preload.ts';
+} from './util/isConversationAccepted.dom.ts';
+import { itemStorage } from './textsecure/Storage.dom.ts';
 import {
   EMOJI_OUTGOING_BYTE_LIMIT,
   SERVER_EMOJI_BYTE_LIMIT,
   SERVER_STRING_BYTE_LIMIT,
 } from './types/GroupMemberLabels.std.ts';
-import { getConversationIdForLogging } from './util/idForLogging.preload.ts';
+import { getConversationIdForLogging } from './util/idForLogging.dom.ts';
 import { toNumber } from './util/toNumber.std.ts';
 import { computeGroupNameHash } from './util/Conversation.preload.ts';
 import { Emoji } from './axo/emoji.std.ts';
-import { areWeInGroupWith } from './util/areWeInGroupWith.preload.ts';
+import { areWeInGroupWith } from './util/areWeInGroupWith.dom.ts';
 import { registrationJobQueue } from './jobs/registrationJobQueue.preload.ts';
 
 import Actions = Proto.GroupChange.Actions;

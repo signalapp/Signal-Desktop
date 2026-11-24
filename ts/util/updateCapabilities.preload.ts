@@ -3,7 +3,7 @@
 
 import { toLogFormat } from '../types/errors.std.ts';
 import { createLogger } from '../logging/log.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { registerCapabilities } from '../textsecure/WebAPI.preload.ts';
 import { getCapabilities } from './getCapabilities.std.ts';
 

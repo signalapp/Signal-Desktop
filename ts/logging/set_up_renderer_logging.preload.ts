@@ -1,7 +1,6 @@
 // Copyright 2017 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { ipcRenderer as ipc } from 'electron';
 import * as path from 'node:path';
 
 import {
@@ -27,7 +26,7 @@ export function initialize(): void {
   }
   isInitialized = true;
 
-  const basePath = ipc.sendSync('get-user-data-path');
+  const basePath = window.IPC.getUserDataPath();
   const logFile = path.join(basePath, 'logs', 'app.log');
 
   const onClose = () => {

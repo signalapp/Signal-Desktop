@@ -19,7 +19,7 @@ import {
 import { onStoryRecipientUpdate } from './onStoryRecipientUpdate.preload.ts';
 import { sendDeleteForEveryoneMessage } from './sendDeleteForEveryoneMessage.preload.ts';
 import { isGroupV2 } from './whatTypeOfConversation.dom.ts';
-import { getMessageById } from '../messages/getMessageById.preload.ts';
+import { getMessageById } from '../messages/getMessageById.dom.ts';
 import { repeat, zipObject } from './iterables.std.ts';
 import { isOlderThan } from './timestamp.std.ts';
 

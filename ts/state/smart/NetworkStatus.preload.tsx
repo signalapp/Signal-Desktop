@@ -9,7 +9,7 @@ import {
   getNetworkIsOnline,
   getNetworkIsOutage,
   getNetworkSocketStatus,
-} from '../selectors/network.preload.ts';
+} from '../selectors/network.dom.ts';
 import { useUserActions } from '../ducks/user.preload.ts';
 
 type SmartNetworkStatusProps = Readonly<{

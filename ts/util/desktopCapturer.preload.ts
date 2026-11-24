@@ -2,11 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // oxlint-disable max-classes-per-file
 
-import {
-  ipcRenderer,
-  type DesktopCapturerSource,
-  type NativeImage,
-} from 'electron';
+import type { DesktopCapturerSource, NativeImage } from 'electron';
 import type { Stream, StreamOptions } from '@indutny/mac-screen-share';
 import { Uint16 } from '@signalapp/types';
 import { createLogger } from '../logging/log.std.ts';
@@ -362,25 +358,21 @@ export class DesktopCapturer {
   private static initialize(): void {
     DesktopCapturer.isInitialized = true;
 
-    ipcRenderer.on(
-      'select-capture-sources',
-      async (_, { id, sources }: IpcResponseType) => {
-        let selected: DesktopCapturerSource | undefined;
-        try {
-          const { value: capturer, done } = liveCapturers.values().next();
-          strictAssert(!done, 'No capturer available for incoming sources');
-          liveCapturers.delete(capturer);
+    window.IPC.selectCaptureSources(async sources => {
+      try {
+        const { value: capturer, done } = liveCapturers.values().next();
+        strictAssert(!done, 'No capturer available for incoming sources');
+        liveCapturers.delete(capturer);
 
-          selected = await capturer.#onSources(sources);
-        } catch (error) {
-          log.error(
-            'desktopCapturer: failed to get the source',
-            Errors.toLogFormat(error)
-          );
-        }
-        ipcRenderer.send(`select-capture-sources:${id}:response`, selected);
+        return await capturer.#onSources(sources);
+      } catch (error) {
+        log.error(
+          'desktopCapturer: failed to get the source',
+          Errors.toLogFormat(error)
+        );
+        return undefined;
       }
-    );
+    });
   }
 }
 

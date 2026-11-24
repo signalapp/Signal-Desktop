@@ -4,7 +4,7 @@
 import lodash from 'lodash';
 import pMap from 'p-map';
 
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import * as Bytes from '../Bytes.std.ts';
 import {
   getRandomBytes,
@@ -99,14 +99,14 @@ import {
   getRoomIdFromRootKeyString,
 } from '../util/callLinksRingrtc.node.ts';
 import { fromPniUuidBytesOrUntaggedString } from '../util/ServiceId.node.ts';
-import { isDone as isRegistrationDone } from '../util/registration.preload.ts';
+import { isDone as isRegistrationDone } from '../util/registration.dom.ts';
 import { callLinkRefreshJobQueue } from '../jobs/callLinkRefreshJobQueue.preload.ts';
 import { isMockEnvironment } from '../environment.std.ts';
 import { validateConversation } from '../util/validateConversation.dom.ts';
 import type { ChatFolder } from '../types/ChatFolder.std.ts';
 import { isCurrentAllChatFolder } from '../types/CurrentChatFolders.std.ts';
 import type { NotificationProfileType } from '../types/NotificationProfile.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { toNumber } from '../util/toNumber.std.ts';
 import type {
   FavoriteStickerType,

@@ -6,7 +6,7 @@ import type { StoryDistributionWithMembersType } from '../../sql/Interface.std.t
 import type { StoryDistributionIdString } from '../../types/StoryDistributionId.std.ts';
 import type { ServiceIdString } from '../../types/ServiceId.std.ts';
 import { createLogger } from '../../logging/log.std.ts';
-import { DataReader, DataWriter } from '../../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 import { MY_STORY_ID } from '../../types/Stories.std.ts';
 import { generateStoryDistributionId } from '../../types/StoryDistributionId.std.ts';
 import { deleteStoryForEveryone } from '../../util/deleteStoryForEveryone.preload.ts';
@@ -14,7 +14,7 @@ import { replaceIndex } from '../../util/replaceIndex.std.ts';
 import { runStorageServiceUploadJob } from '../../services/storage.preload.ts';
 import type { BoundActionCreatorsMapObject } from '../../hooks/useBoundActions.std.ts';
 import { useBoundActions } from '../../hooks/useBoundActions.std.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { strictAssert } from '../../util/assert.std.ts';
 import { signalProtocolStore } from '../../SignalProtocolStore.preload.ts';
 import { getOurAddress } from '../../util/sendToGroup.preload.ts';

@@ -9,13 +9,13 @@ import type { AttachmentType } from '../../types/Attachment.std.ts';
 import type { CallbackResultType } from '../../textsecure/Types.d.ts';
 import type { ConversationModel } from '../../models/conversations.preload.ts';
 import type { MessageAttributesType } from '../../model-types.std.ts';
-import { MessageModel } from '../../models/messages.preload.ts';
+import { MessageModel } from '../../models/messages.dom.ts';
 import type { RawBodyRange } from '../../types/BodyRange.std.ts';
-import { DataWriter } from '../../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 import enMessages from '../../../_locales/en/messages.json';
 import { SendStatus } from '../../messages/MessageSendState.std.ts';
 import { SignalService as Proto } from '../../protobuf/index.std.ts';
-import { getAuthor } from '../../messages/sources.preload.ts';
+import { getAuthor } from '../../messages/sources.dom.ts';
 import { setupI18n } from '../../util/setupI18n.dom.tsx';
 import {
   APPLICATION_JSON,
@@ -30,7 +30,7 @@ import { getNotificationDataForMessage } from '../../util/getNotificationDataFor
 import { getNotificationTextForMessage } from '../../util/getNotificationTextForMessage.preload.ts';
 import { send } from '../../messages/send.preload.ts';
 import { messageSender } from '../../textsecure/SendMessage.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { generateAci } from '../../test-helpers/serviceIdUtils.std.ts';
 import { Emoji } from '../../axo/emoji.std.ts';
 
@@ -79,7 +79,7 @@ describe('Message', () => {
 
   after(async () => {
     await DataWriter.removeAll();
-    await itemStorage.fetch();
+    await itemStorage.fetch({ DataReader, DataWriter });
   });
 
   beforeEach(function (this: Mocha.Context) {

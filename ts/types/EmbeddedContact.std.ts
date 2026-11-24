@@ -18,7 +18,7 @@ import type {
 } from './Attachment.std.ts';
 import { toLogFormat } from './errors.std.ts';
 import type { AciString } from './ServiceId.std.ts';
-import type { ContextType } from './Message2.preload.ts';
+import type { ContextType } from './Message2.dom.ts';
 import type { SharedContactResolutionType } from '../util/sharedContact.std.ts';
 
 const { omit } = lodash;

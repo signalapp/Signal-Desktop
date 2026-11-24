@@ -88,7 +88,7 @@ import type { EventHandler } from './EventTarget.std.ts';
 import EventTarget from './EventTarget.std.ts';
 import type { IncomingWebSocketRequest } from './WebsocketResources.preload.ts';
 import { ServerRequestType } from './WebsocketResources.preload.ts';
-import { itemStorage, type Storage } from './Storage.preload.ts';
+import { itemStorage, type Storage } from './Storage.dom.ts';
 import { accountManager } from './AccountManager.preload.ts';
 import { WarnOnlyError } from './Errors.std.ts';
 import * as Bytes from '../Bytes.std.ts';
@@ -154,12 +154,12 @@ import { createLogger } from '../logging/log.std.ts';
 import { diffArraysAsSets } from '../util/diffArraysAsSets.std.ts';
 import { generateBlurHash } from '../util/generateBlurHash.std.ts';
 import { TEXT_ATTACHMENT } from '../types/MIME.std.ts';
-import type { SendTypesType } from '../util/handleMessageSend.preload.ts';
+import type { SendTypesType } from '../util/handleMessageSend.dom.ts';
 import { getStoriesBlocked } from '../util/stories.preload.ts';
 import { isNotNil } from '../util/isNotNil.std.ts';
 import { chunk } from '../util/iterables.std.ts';
 import { inspectUnknownFieldTags } from '../util/inspectProtobufs.std.ts';
-import { incrementMessageCounter } from '../util/incrementMessageCounter.preload.ts';
+import { incrementMessageCounter } from '../util/incrementMessageCounter.dom.ts';
 import { filterAndClean } from '../util/BodyRange.node.ts';
 import {
   getCallEventForProto,

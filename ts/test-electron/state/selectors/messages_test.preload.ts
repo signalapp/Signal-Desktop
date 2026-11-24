@@ -29,8 +29,8 @@ import {
 import type {
   DeleteForEveryoneConversation,
   DeleteForEveryoneMessage,
-} from '../../../util/canDeleteForEveryone.preload.ts';
-import { canSendDeleteForEveryone } from '../../../util/canDeleteForEveryone.preload.ts';
+} from '../../../util/canDeleteForEveryone.dom.ts';
+import { canSendDeleteForEveryone } from '../../../util/canDeleteForEveryone.dom.ts';
 import type { AciString } from '../../../types/ServiceId.std.ts';
 import { SIGNAL_ACI } from '../../../types/SignalConversation.std.ts';
 import { OUR_ACI, setupBasics } from '../../backup/helpers.preload.ts';

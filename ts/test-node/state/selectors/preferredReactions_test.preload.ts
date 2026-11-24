@@ -5,7 +5,7 @@ import { assert } from 'chai';
 import { reducer as rootReducer } from '../../../state/reducer.preload.ts';
 import { noopAction } from '../../../state/ducks/noop.std.ts';
 import type { StateType } from '../../../state/reducer.preload.ts';
-import type { PreferredReactionsStateType } from '../../../state/ducks/preferredReactions.preload.ts';
+import type { PreferredReactionsStateType } from '../../../state/ducks/preferredReactions.dom.ts';
 
 import { getIsCustomizingPreferredReactions } from '../../../state/selectors/preferredReactions.std.ts';
 import { Emoji } from '../../../axo/emoji.std.ts';

@@ -19,7 +19,7 @@ import {
 } from '@signalapp/types';
 
 import { Backups, SignalService } from '../../protobuf/index.std.ts';
-import { DataReader, DataWriter } from '../../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 import {
   AttachmentDownloadSource,
   type StoryDistributionWithMembersType,
@@ -80,7 +80,7 @@ import {
   deriveGroupPublicParams,
   deriveAccessKeyFromProfileKey,
 } from '../../util/zkgroup.node.ts';
-import { incrementMessageCounter } from '../../util/incrementMessageCounter.preload.ts';
+import { incrementMessageCounter } from '../../util/incrementMessageCounter.dom.ts';
 import { generateMessageId } from '../../util/generateMessageId.node.ts';
 import { isAciString } from '../../util/isAciString.std.ts';
 import { PhoneNumberDiscoverability } from '../../util/phoneNumberDiscoverability.std.ts';
@@ -151,19 +151,19 @@ import {
 import { hasAttachmentDownloads } from '../../util/hasAttachmentDownloads.std.ts';
 import { isAdhoc, isNightly } from '../../util/version.std.ts';
 import { ToastType } from '../../types/Toast.std.ts';
-import { isConversationAccepted } from '../../util/isConversationAccepted.preload.ts';
+import { isConversationAccepted } from '../../util/isConversationAccepted.dom.ts';
 import { saveBackupsSubscriberData } from '../../util/backupSubscriptionData.preload.ts';
 import { postSaveUpdates } from '../../util/cleanup.preload.ts';
 import type { LinkPreviewType } from '../../types/message/LinkPreviews.std.ts';
-import { MessageModel } from '../../models/messages.preload.ts';
+import { MessageModel } from '../../models/messages.dom.ts';
 import {
   DEFAULT_PROFILE_COLOR,
   fromDayOfWeekArray,
   type NotificationProfileType,
 } from '../../types/NotificationProfile.std.ts';
 import { normalizeNotificationProfileId } from '../../types/NotificationProfile-node.node.ts';
-import { updateBackupMediaDownloadProgress } from '../../util/updateBackupMediaDownloadProgress.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { updateBackupMediaDownloadProgress } from '../../util/updateBackupMediaDownloadProgress.dom.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { ChatFolderType } from '../../types/ChatFolder.std.ts';
 import type { ChatFolderId, ChatFolder } from '../../types/ChatFolder.std.ts';
 import { getPinnedMessagesLimit } from '../../util/pinnedMessages.std.ts';
@@ -438,7 +438,7 @@ export class BackupImportStream extends Writable {
       await window.ConversationController.checkForConflicts();
 
       itemStorage.reset();
-      await itemStorage.fetch();
+      await itemStorage.fetch({ DataReader, DataWriter });
 
       // Load identity keys we just saved.
       await signalProtocolStore.hydrateCaches();

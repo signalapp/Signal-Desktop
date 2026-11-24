@@ -8,9 +8,9 @@ import {
   generateAci,
   generatePni,
 } from '../test-helpers/serviceIdUtils.std.ts';
-import { DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import { generateGroupId } from '../test-helpers/getDefaultConversation.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 import type { ConversationModel } from '../models/conversations.preload.ts';
 
@@ -42,7 +42,7 @@ describe('groups', () => {
       await window.ConversationController.load();
 
       itemStorage.reset();
-      await itemStorage.fetch();
+      await itemStorage.fetch({ DataReader, DataWriter });
 
       await itemStorage.user.setCredentials({
         number: '+15550000000',
@@ -181,7 +181,7 @@ describe('groups', () => {
       await window.ConversationController.load();
 
       itemStorage.reset();
-      await itemStorage.fetch();
+      await itemStorage.fetch({ DataReader, DataWriter });
     });
 
     it('should return false if you left group and no previous member is blocked', () => {

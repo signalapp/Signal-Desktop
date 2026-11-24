@@ -21,9 +21,9 @@ import type {
   ExpirationTimerUpdateJobData,
   ConversationQueueJobBundle,
 } from '../conversationJobQueue.preload.ts';
-import { handleMessageSend } from '../../util/handleMessageSend.preload.ts';
+import { handleMessageSend } from '../../util/handleMessageSend.dom.ts';
 import { DurationInSeconds } from '../../util/durations/index.std.ts';
-import { shouldSendToDirectConversation } from './shouldSendToConversation.preload.ts';
+import { shouldSendToDirectConversation } from './shouldSendToConversation.dom.ts';
 
 export async function sendDirectExpirationTimerUpdate(
   conversation: ConversationModel,

@@ -47,7 +47,7 @@ import type { GroupSendToken } from '../types/GroupSendEndorsements.std.ts';
 import { isSignalServiceId } from '../types/SignalConversation.std.ts';
 import * as Bytes from '../Bytes.std.ts';
 import { signalProtocolStore } from '../SignalProtocolStore.preload.ts';
-import { itemStorage } from './Storage.preload.ts';
+import { itemStorage } from './Storage.dom.ts';
 import { isFeaturedEnabledNoRedux } from '../util/isFeatureEnabled.dom.ts';
 import {
   type SingleOutboundSealedSenderMessage,

@@ -2,11 +2,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { format } from 'node:util';
-import { ipcRenderer } from 'electron';
 
 import { createLogger } from './logging/log.std.ts';
 import { explodePromise } from './util/explodePromise.std.ts';
-import { AccessType, ipcInvoke } from './sql/channels.preload.ts';
 import { backupsService } from './services/backups/index.preload.ts';
 import { notificationService } from './services/notifications.preload.ts';
 import { challengeHandler } from './services/challengeHandler.preload.ts';
@@ -15,8 +13,8 @@ import { migrateAllMessages } from './messages/migrateMessageData.preload.ts';
 import { SECOND } from './util/durations/index.std.ts';
 import { isSignalRoute } from './util/signalRoutes.std.ts';
 import { strictAssert } from './util/assert.std.ts';
-import { MessageModel } from './models/messages.preload.ts';
-import { itemStorage } from './textsecure/Storage.preload.ts';
+import { MessageModel } from './models/messages.dom.ts';
+import { itemStorage } from './textsecure/Storage.dom.ts';
 import { BackupLevel } from './services/backups/types.std.ts';
 import { fromHex } from './Bytes.std.ts';
 
@@ -87,9 +85,7 @@ export function getCI({
   const eventListeners = new Map<string, Array<ResolveType>>();
   const completedEvents = new Map<string, Array<unknown>>();
 
-  ipcRenderer.on('ci:event', (_, event, data) => {
-    handleEvent(event, data);
-  });
+  window.IPC.CI?.onEvent(handleEvent);
 
   function waitForEvent(
     event: string,
@@ -184,11 +180,9 @@ export function getCI({
   }
 
   async function getMessagesInDBBySentAt(sentAt: number) {
-    return ipcInvoke<ReadonlyArray<MessageAttributesType>>(
-      AccessType.Read,
-      'getMessagesBySentAt',
-      [sentAt]
-    );
+    return window.IPC.sqlChannels.ipcInvoke<
+      ReadonlyArray<MessageAttributesType>
+    >('read', 'getMessagesBySentAt', [sentAt]);
   }
 
   function getConversationId(address: string | null): string | null {

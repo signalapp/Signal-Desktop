@@ -31,7 +31,7 @@ import {
   processNewAttachment as doProcessNewAttachment,
   processNewSticker as doProcessNewSticker,
   upgradeSchema,
-} from '../types/Message2.preload.ts';
+} from '../types/Message2.dom.ts';
 import type {
   AttachmentType,
   AddressableAttachmentType,
@@ -40,7 +40,7 @@ import type {
 import type { MessageAttachmentType } from '../types/AttachmentDownload.std.ts';
 import type { MessageAttributesType } from '../model-types.std.ts';
 import { createLogger } from '../logging/log.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import {
   ATTACHMENTS_PATH,
   STICKERS_PATH,
@@ -51,7 +51,7 @@ import {
   DOWNLOADS_PATH,
   MEGAPHONES_PATH,
 } from './basePaths.preload.ts';
-import { DataReader } from '../sql/Client.preload.ts';
+import { DataReader } from '../sql/Client.dom.ts';
 import { getExistingAttachmentDataForReuse } from './attachments/deduplicateAttachment.preload.ts';
 import { getPlaintextHashForInMemoryAttachment } from '../AttachmentCrypto.node.ts';
 

@@ -6,14 +6,14 @@ import type { LoggerType } from '../types/Logging.std.ts';
 import type { Receipt } from '../types/Receipt.std.ts';
 import { ReceiptType } from '../types/Receipt.std.ts';
 import { getSendOptions } from './getSendOptions.preload.ts';
-import { handleMessageSend } from './handleMessageSend.preload.ts';
+import { handleMessageSend } from './handleMessageSend.dom.ts';
 import { missingCaseError } from './missingCaseError.std.ts';
 import type { ConversationModel } from '../models/conversations.preload.ts';
 import { mapEmplace } from './mapEmplace.std.ts';
 import { isSignalConversation } from './isSignalConversation.dom.ts';
 import { messageSender } from '../textsecure/SendMessage.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
-import { shouldSendToDirectConversation } from '../jobs/helpers/shouldSendToConversation.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
+import { shouldSendToDirectConversation } from '../jobs/helpers/shouldSendToConversation.dom.ts';
 import { strictAssert } from './assert.std.ts';
 
 const { chunk, map } = lodash;

@@ -15,7 +15,7 @@ import type {
   RemoteMegaphoneId,
   RemoteMegaphoneType,
 } from '../../types/Megaphone.std.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import type { ConversationController } from '../../ConversationController.preload.ts';
 import type { ConversationModel } from '../../models/conversations.preload.ts';
 import { generateAci } from '../../test-helpers/serviceIdUtils.std.ts';

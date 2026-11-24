@@ -4,16 +4,16 @@
 import type { MessageAttributesType } from '../model-types.std.ts';
 import * as Errors from '../types/errors.std.ts';
 import { createLogger } from '../logging/log.std.ts';
-import { DataReader } from '../sql/Client.preload.ts';
+import { DataReader } from '../sql/Client.dom.ts';
 import { drop } from '../util/drop.std.ts';
-import { getAuthorId } from '../messages/sources.preload.ts';
+import { getAuthorId } from '../messages/sources.dom.ts';
 import { handleEditMessage } from '../util/handleEditMessage.preload.ts';
 import { getMessageSentTimestamp } from '../util/getMessageSentTimestamp.std.ts';
 import {
   isAttachmentDownloadQueueEmpty,
   registerQueueEmptyCallback,
 } from '../util/attachmentDownloadQueue.preload.ts';
-import { MessageModel } from '../models/messages.preload.ts';
+import { MessageModel } from '../models/messages.dom.ts';
 
 const log = createLogger('Edits');
 

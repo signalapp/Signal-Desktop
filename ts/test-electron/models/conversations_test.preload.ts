@@ -4,13 +4,13 @@
 import { assert } from 'chai';
 import { v7 as generateUuid } from 'uuid';
 
-import { DataReader, DataWriter } from '../../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 import { SendStatus } from '../../messages/MessageSendState.std.ts';
 import { IMAGE_PNG } from '../../types/MIME.std.ts';
-import { MessageModel } from '../../models/messages.preload.ts';
+import { MessageModel } from '../../models/messages.dom.ts';
 import { DurationInSeconds } from '../../util/durations/index.std.ts';
 import { ConversationModel } from '../../models/conversations.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { strictAssert } from '../../util/assert.std.ts';
 import {
   generateAci,
@@ -25,7 +25,7 @@ describe('Conversations', () => {
 
   after(async () => {
     await DataWriter.removeAll();
-    await itemStorage.fetch();
+    await itemStorage.fetch({ DataReader, DataWriter });
   });
 
   beforeEach(async () => {

@@ -34,7 +34,7 @@ import { uploadFile } from '../../util/uploadAttachment.preload.ts';
 import { HTTPError } from '../../types/HTTPError.std.ts';
 import { createLogger } from '../../logging/log.std.ts';
 import { toLogFormat } from '../../types/errors.std.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 
 const log = createLogger('api');
 

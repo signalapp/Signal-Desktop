@@ -4,13 +4,13 @@
 import lodash from 'lodash';
 
 import { createLogger } from '../logging/log.std.ts';
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 
 import type { MessageAttributesType } from '../model-types.std.ts';
 import type { ConversationModel } from '../models/conversations.preload.ts';
 import type { AddressableMessage } from '../textsecure/messageReceiverEvents.std.ts';
 import type { AttachmentType } from '../types/Attachment.std.ts';
-import { MessageModel } from '../models/messages.preload.ts';
+import { MessageModel } from '../models/messages.dom.ts';
 import {
   cleanupMessages,
   cleanupAttachmentFiles,
@@ -19,8 +19,8 @@ import {
 import {
   findMatchingMessage,
   getMessageQueryFromTarget,
-} from './syncIdentifiers.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+} from './syncIdentifiers.dom.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 const { last, sortBy } = lodash;
 

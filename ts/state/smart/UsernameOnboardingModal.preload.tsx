@@ -14,7 +14,7 @@ import {
   SettingsPage,
   ProfileEditorPage,
 } from '../../types/Nav.std.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 
 export const SmartUsernameOnboardingModal = memo(
   function SmartUsernameOnboardingModal(): JSX.Element {

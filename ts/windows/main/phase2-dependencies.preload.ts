@@ -16,7 +16,6 @@ import {
   DRAFT_PATH,
   TEMP_PATH,
 } from '../../util/basePaths.preload.ts';
-import { SignalContext } from '../context.sandbox.ts';
 
 initializeLogging();
 
@@ -50,9 +49,9 @@ if (config.crashDumpsPath) {
   addSensitivePath(config.crashDumpsPath);
 }
 
-if (SignalContext.config.disableIPv6) {
+if (window.SignalContext.config.disableIPv6) {
   dns.setIPv6Enabled(false);
 }
-dns.setFallback(SignalContext.config.dnsFallback);
+dns.setFallback(window.SignalContext.config.dnsFallback);
 
 window.Signal = setup();

@@ -5,7 +5,7 @@ import { blobToArrayBuffer } from 'blob-util';
 import { PassThrough } from 'node:stream';
 
 import { createLogger } from '../logging/log.std.ts';
-import { scaleImageToLevel } from './scaleImageToLevel.preload.ts';
+import { scaleImageToLevel } from './scaleImageToLevel.dom.ts';
 import { dropNull } from './dropNull.std.ts';
 import { getLocalAttachmentUrl } from './getLocalAttachmentUrl.std.ts';
 import type {

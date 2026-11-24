@@ -5,17 +5,17 @@ import lodash from 'lodash';
 import pMap from 'p-map';
 import PQueue from 'p-queue';
 
-import { CURRENT_SCHEMA_VERSION } from '../types/Message2.preload.ts';
+import { CURRENT_SCHEMA_VERSION } from '../types/Message2.dom.ts';
 import { isNotNil } from '../util/isNotNil.std.ts';
 import { MINUTE } from '../util/durations/index.std.ts';
 import type { MessageAttributesType } from '../model-types.std.ts';
 import type { AciString } from '../types/ServiceId.std.ts';
 import * as Errors from '../types/errors.std.ts';
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import { postSaveUpdates } from '../util/cleanup.preload.ts';
 import { upgradeMessageSchema as doUpgradeMessageSchema } from '../util/migrations.preload.ts';
 import { createLogger } from '../logging/log.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 const { isFunction, isNumber } = lodash;
 

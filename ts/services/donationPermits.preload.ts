@@ -13,7 +13,7 @@ import { strictAssert } from '../util/assert.std.ts';
 import { isInFuture, isInPast } from '../util/timestamp.std.ts';
 import { createDonationPermits } from '../textsecure/WebAPI.preload.ts';
 import { createLogger } from '../logging/log.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { safeParseStrict, safeParseUnknown } from '../util/schemas.std.ts';
 import { DAY } from '../util/durations/index.std.ts';
 

@@ -4,15 +4,15 @@
 import { ContentHint } from '@signalapp/libsignal-client';
 import * as Errors from '../../types/errors.std.ts';
 import { getSendOptions } from '../../util/getSendOptions.preload.ts';
-import { handleMessageSend } from '../../util/handleMessageSend.preload.ts';
+import { handleMessageSend } from '../../util/handleMessageSend.dom.ts';
 import { sendContentMessageToGroup } from '../../util/sendToGroup.preload.ts';
-import { MessageModel } from '../../models/messages.preload.ts';
+import { MessageModel } from '../../models/messages.dom.ts';
 import { generateMessageId } from '../../util/generateMessageId.node.ts';
-import { incrementMessageCounter } from '../../util/incrementMessageCounter.preload.ts';
+import { incrementMessageCounter } from '../../util/incrementMessageCounter.dom.ts';
 import { ourProfileKeyService } from '../../services/ourProfileKey.std.ts';
 import { send, sendSyncMessageOnly } from '../../messages/send.preload.ts';
 import { handleMultipleSendErrors } from './handleMultipleSendErrors.std.ts';
-import { getMessageById } from '../../messages/getMessageById.preload.ts';
+import { getMessageById } from '../../messages/getMessageById.dom.ts';
 import {
   isSent,
   SendStatus,
@@ -33,7 +33,7 @@ import { addPniSignatureMessageToProto } from '../../textsecure/SendMessage.prel
 import {
   shouldSendToConversation,
   shouldSendToDirectConversation,
-} from './shouldSendToConversation.preload.ts';
+} from './shouldSendToConversation.dom.ts';
 
 export async function sendPollVote(
   conversation: ConversationModel,

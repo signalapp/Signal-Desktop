@@ -8,12 +8,12 @@ import type { ConversationType } from '../state/ducks/conversations.preload.ts';
 import type { ConversationAttributesType } from '../model-types.std.ts';
 import type { GroupNameCollisionsWithIdsByTitle } from './groupMemberNameCollisions.std.ts';
 import { StorySendMode } from '../types/Stories.std.ts';
-import { areWeAdmin } from './areWeAdmin.preload.ts';
+import { areWeAdmin } from './areWeAdmin.dom.ts';
 import { buildGroupLink } from '../groups.preload.ts';
-import { canAddNewMembers } from './canAddNewMembers.preload.ts';
+import { canAddNewMembers } from './canAddNewMembers.dom.ts';
 import { canBeAnnouncementGroup } from './canBeAnnouncementGroup.dom.ts';
-import { canChangeTimer } from './canChangeTimer.preload.ts';
-import { canEditGroupInfo } from './canEditGroupInfo.preload.ts';
+import { canChangeTimer } from './canChangeTimer.dom.ts';
+import { canEditGroupInfo } from './canEditGroupInfo.dom.ts';
 import { dropNull } from './dropNull.std.ts';
 import { getAboutText } from './getAboutText.dom.ts';
 import {
@@ -35,11 +35,11 @@ import {
   getTitleNoDefault,
   canHaveUsername,
   renderNumber,
-} from './getTitle.preload.ts';
+} from './getTitle.dom.ts';
 import { hasDraft } from './hasDraft.std.ts';
 import { isAciString } from './isAciString.std.ts';
-import { isBlocked } from './isBlocked.preload.ts';
-import { isConversationAccepted } from './isConversationAccepted.preload.ts';
+import { isBlocked } from './isBlocked.dom.ts';
+import { isConversationAccepted } from './isConversationAccepted.dom.ts';
 import {
   isDirectConversation,
   isGroupV1,
@@ -54,11 +54,11 @@ import {
   getPendingApprovalMemberships,
   getPendingMemberships,
   isMemberAwaitingApproval,
-} from './groupMembershipUtils.preload.ts';
+} from './groupMembershipUtils.dom.ts';
 import { isNotNil } from './isNotNil.std.ts';
 import { getIdentifierHash } from '../Crypto.node.ts';
 import { getAvatarPlaceholderGradient } from '../utils/getAvatarPlaceholderGradient.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { getConversationBubbleColor } from './conversationBubbleColor.std.ts';
 
 const { sortBy } = lodash;
