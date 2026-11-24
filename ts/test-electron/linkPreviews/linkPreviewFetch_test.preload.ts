@@ -1186,7 +1186,6 @@ describe('link preview fetching', () => {
       {
         title: 'Large PNG',
         contentType: 'image/png',
-        scaledContentType: 'image/jpeg',
         fixtureFilename:
           'freepngs-2cd43b_bed7d1327e88454487397574d87b64dc_mv2.png',
       },
@@ -1205,7 +1204,7 @@ describe('link preview fetching', () => {
         contentType: 'image/x-icon',
         fixtureFilename: 'kitten-1-64-64.ico',
       },
-    ].forEach(({ title, contentType, scaledContentType, fixtureFilename }) => {
+    ].forEach(({ title, contentType, fixtureFilename }) => {
       it(`handles ${title} images`, async () => {
         const fixture = await readFixtureImage(fixtureFilename);
 
@@ -1226,7 +1225,7 @@ describe('link preview fetching', () => {
               new AbortController().signal
             )
           )?.contentType,
-          stringToMIMEType(scaledContentType ?? contentType)
+          stringToMIMEType(contentType)
         );
       });
     });

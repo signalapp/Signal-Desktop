@@ -5,7 +5,7 @@ import type { LoadImageResult } from 'blueimp-load-image';
 import loadImage from 'blueimp-load-image';
 
 import type { MIMEType } from '../types/MIME.std.ts';
-import { IMAGE_JPEG } from '../types/MIME.std.ts';
+import { IMAGE_JPEG, IMAGE_PNG } from '../types/MIME.std.ts';
 import { getCountryCode } from '../types/PhoneNumber.std.ts';
 import { canvasToBlob } from './canvasToBlob.dom.ts';
 import { getValue } from '../RemoteConfig.std.ts';
@@ -86,9 +86,10 @@ function getMediaQualityLevel(): MediaQualityLevels {
   return countryValues.get('*') || DEFAULT_LEVEL;
 }
 
-async function getCanvasBlobAsJPEG(
+async function getScaledCanvasBlob(
   image: HTMLCanvasElement,
   dimensions: number,
+  mimeType: MIMEType,
   quality: number
 ): Promise<Blob> {
   const canvas = loadImage.scale(image, {
@@ -99,7 +100,7 @@ async function getCanvasBlobAsJPEG(
   if (!(canvas instanceof HTMLCanvasElement)) {
     throw new Error('image not a canvas');
   }
-  return canvasToBlob(canvas, IMAGE_JPEG, quality);
+  return canvasToBlob(canvas, mimeType, quality);
 }
 
 export async function scaleImageToLevel({
@@ -154,11 +155,26 @@ export async function scaleImageToLevel({
       continue;
     }
 
+    if (contentType === IMAGE_PNG) {
+      // We need these operations to be in serial
+      // oxlint-disable-next-line no-await-in-loop
+      const png = await getScaledCanvasBlob(
+        data.image,
+        scalableDimensions,
+        IMAGE_PNG,
+        quality
+      );
+      if (png.size <= targetSize) {
+        return { blob: png, contentType: IMAGE_PNG };
+      }
+    }
+
     // We need these operations to be in serial
     // oxlint-disable-next-line no-await-in-loop
-    const blob = await getCanvasBlobAsJPEG(
+    const blob = await getScaledCanvasBlob(
       data.image,
       scalableDimensions,
+      IMAGE_JPEG,
       quality
     );
     if (blob.size <= targetSize) {
@@ -169,7 +185,24 @@ export async function scaleImageToLevel({
     }
   }
 
-  const blob = await getCanvasBlobAsJPEG(data.image, MIN_DIMENSIONS, quality);
+  if (contentType === IMAGE_PNG) {
+    const png = await getScaledCanvasBlob(
+      data.image,
+      MIN_DIMENSIONS,
+      IMAGE_PNG,
+      quality
+    );
+    if (png.size <= targetSize) {
+      return { blob: png, contentType: IMAGE_PNG };
+    }
+  }
+
+  const blob = await getScaledCanvasBlob(
+    data.image,
+    MIN_DIMENSIONS,
+    IMAGE_JPEG,
+    quality
+  );
   return {
     blob,
     contentType: IMAGE_JPEG,
