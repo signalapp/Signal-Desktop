@@ -6,6 +6,7 @@ import type { LocalizerType } from '../types/I18N.std.ts';
 import type { HydratedBodyRangesType } from '../types/BodyRange.std.ts';
 import type { SmartCompositionTextAreaProps } from '../state/smart/CompositionTextArea.preload.tsx';
 import type { ThemeType } from '../types/Util.std.ts';
+import type { ConversationType } from '../state/ducks/conversations.preload.ts';
 import { FunGifPreview } from './fun/FunGif.dom.tsx';
 import type { FunGifSelection } from './fun/panels/FunPanelGifs.dom.tsx';
 import type { GifDownloadState } from '../state/smart/DraftGifMessageSendModal.preload.tsx';
@@ -18,6 +19,8 @@ export type DraftGifMessageSendModalProps = Readonly<{
   i18n: LocalizerType;
   theme: ThemeType;
   RenderCompositionTextArea: ComponentType<SmartCompositionTextAreaProps>;
+  conversationId: string;
+  sortedGroupMembers: ReadonlyArray<ConversationType> | null;
   draftText: string;
   draftBodyRanges: HydratedBodyRangesType;
   gifSelection: FunGifSelection;
@@ -81,6 +84,8 @@ export function DraftGifMessageSendModal(
           </div>
           <RenderCompositionTextArea
             bodyRanges={props.draftBodyRanges}
+            conversationId={props.conversationId}
+            sortedGroupMembers={props.sortedGroupMembers}
             draftText={props.draftText}
             isActive
             onChange={props.onChange}

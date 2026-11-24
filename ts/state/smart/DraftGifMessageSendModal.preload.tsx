@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { memo, useCallback, useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
+import { getConversationSelector } from '../selectors/conversations.dom.ts';
 import { v4 as generateUuid } from 'uuid';
 import { getIntl, getTheme } from '../selectors/user.std.ts';
 import type { DraftGifMessageSendModalProps } from '../../components/DraftGifMessageSendModal.dom.tsx';
@@ -47,6 +48,8 @@ export const SmartDraftGifMessageSendModal = memo(
 
     const i18n = useSelector(getIntl);
     const theme = useSelector(getTheme);
+    const conversationSelector = useSelector(getConversationSelector);
+    const conversation = conversationSelector(conversationId);
 
     const { toggleDraftGifMessageSendModal } = useGlobalModalActions();
     const { sendMultiMediaMessage } = useComposerActions();
@@ -136,6 +139,8 @@ export const SmartDraftGifMessageSendModal = memo(
         RenderCompositionTextArea={SmartCompositionTextArea}
         draftText={draftText ?? ''}
         draftBodyRanges={draftBodyRanges}
+        conversationId={conversationId}
+        sortedGroupMembers={conversation.sortedGroupMembers ?? null}
         gifSelection={gifSelection}
         gifDownloadState={gifDownloadState}
         theme={theme}
