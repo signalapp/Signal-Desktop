@@ -53,23 +53,21 @@ export function showConfirmationDialog(
 
   confirmationDialogPreviousFocus = document.activeElement as HTMLElement;
 
+  function onCancel() {
+    options.reject?.(new Error('showConfirmationDialog: onCancel called'));
+  }
+
   confirmationDialogRoot = createRoot(confirmationDialogViewNode);
   confirmationDialogRoot.render(
     <AppProvider>
       <AxoConfirmDialog.Root
         open
         onOpenChange={removeConfirmationDialog}
+        onCancel={onCancel}
         title={options.title}
         description={options.description}
       >
-        <AxoConfirmDialog.Action
-          variant="subtle-secondary"
-          onClick={() => {
-            options.reject?.(
-              new Error('showConfirmationDialog: onCancel called')
-            );
-          }}
-        >
+        <AxoConfirmDialog.Action variant="subtle-secondary" onClick={onCancel}>
           {options.cancelText ?? i18n('icu:cancel')}
         </AxoConfirmDialog.Action>
         <AxoConfirmDialog.Action
