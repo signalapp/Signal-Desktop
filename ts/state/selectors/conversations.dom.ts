@@ -98,6 +98,7 @@ import type { PinnedMessage } from '../../types/PinnedMessage.std.ts';
 import { getPinnedMessagesLimit } from '../../util/pinnedMessages.std.ts';
 import { getSelectedConversationId, getSelectedNavTab } from './nav.std.ts';
 import { getCallHistoryUnreadCountsByConversationId } from './callHistory.std.ts';
+import { getRingingCall } from './calling.std.ts';
 import { NavTab } from '../../types/Nav.std.ts';
 import { ReadStatus } from '../../messages/MessageReadStatus.std.ts';
 import type { Emoji } from '../../axo/emoji.std.ts';
@@ -1544,12 +1545,14 @@ export const getCallHistoryUnreadCount: StateSelector<number> = createSelector(
   getBadgeCountMutedConversations,
   getGlobalNotifyWhileMuted,
   getActiveProfile,
+  getRingingCall,
   (
     unreadCountsByConversationId,
     conversationLookup,
     badgeCountMutedConversations,
     globalNotifyWhileMuted,
-    activeProfile
+    activeProfile,
+    ringingCall
   ) => {
     return getUnreadCallsCount({
       unreadCountsByConversationId,
@@ -1557,6 +1560,7 @@ export const getCallHistoryUnreadCount: StateSelector<number> = createSelector(
       badgeCountMutedConversations,
       globalNotifyWhileMuted,
       activeProfile,
+      ringingConversationId: ringingCall?.conversationId ?? null,
     });
   }
 );
