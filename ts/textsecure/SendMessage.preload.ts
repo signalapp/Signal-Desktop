@@ -387,6 +387,13 @@ class Message {
 
     let requiredProtocolVersion = 0;
 
+    if (this.isViewOnce) {
+      requiredProtocolVersion = Math.max(
+        requiredProtocolVersion,
+        Proto.DataMessage.ProtocolVersion.VIEW_ONCE_VIDEO
+      );
+    }
+
     if (this.body) {
       const mentionCount = this.bodyRanges
         ? this.bodyRanges.filter(BodyRange.isMention).length
