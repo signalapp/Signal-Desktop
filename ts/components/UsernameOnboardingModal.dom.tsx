@@ -40,8 +40,8 @@ export function UsernameOnboardingModal({
               description={i18n(
                 'icu:UsernameOnboardingModalBody__row__number__body'
               )}
-              imageLight="../images/phone_40_color.svg"
-              imageDark="../images/phone_40_color_dark.svg"
+              imageLight="images/phone_40_color.svg"
+              imageDark="images/phone_40_color_dark.svg"
             />
             <UsernameOnboardingModalItem
               label={i18n(
@@ -50,16 +50,16 @@ export function UsernameOnboardingModal({
               description={i18n(
                 'icu:UsernameOnboardingModalBody__row__username__body'
               )}
-              imageLight="../images/usernames_40_color.svg"
-              imageDark="../images/usernames_40_color_dark.svg"
+              imageLight="images/usernames_40_color.svg"
+              imageDark="images/usernames_40_color_dark.svg"
             />
             <UsernameOnboardingModalItem
               label={i18n('icu:UsernameOnboardingModalBody__row__qr__title')}
               description={i18n(
                 'icu:UsernameOnboardingModalBody__row__qr__body'
               )}
-              imageLight="../images/qr_codes_40_color.svg"
-              imageDark="../images/qr_codes_40_color_dark.svg"
+              imageLight="images/qr_codes_40_color.svg"
+              imageDark="images/qr_codes_40_color_dark.svg"
             />
           </div>
         </AxoDialog.Body>
