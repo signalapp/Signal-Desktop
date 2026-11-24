@@ -5,6 +5,7 @@ import type {
   AudioDevice,
   AudioDeviceList,
   CallId,
+  CallSettings,
   CallSummary,
   DeviceId,
   GroupCallObserver,
@@ -4435,7 +4436,7 @@ class CallingClass {
     // If the peer is not a Signal Connection, force IP hiding.
     const isContactUntrusted = !isSignalConnection(conversation.attributes);
 
-    const callSettings = {
+    const callSettings: CallSettings = {
       iceServers,
       hideIp: shouldRelayCalls || isContactUntrusted,
       dataMode: DataMode.Normal,
@@ -4443,7 +4444,7 @@ class CallingClass {
       dredDuration: config.dredDuration,
       enableVp9Encode: config.enableVp9Encode,
       enableVp9Decode: config.enableVp9Decode,
-      callStatsIntervalSecs: config.callStatsIntervalSecs,
+      statsIntervalSecs: config.callStatsIntervalSecs,
     };
 
     log.info('CallingClass.handleStartCall(): Proceeding');
