@@ -1241,7 +1241,10 @@ export const CompositionArea = memo(function CompositionArea({
             convertDraftBodyRangesIntoHydrated={
               convertDraftBodyRangesIntoHydrated
             }
-            onClose={() => setAttachmentToEdit(undefined)}
+            onClose={() => {
+              setAttachmentToEdit(undefined);
+              inputApiRef.current?.focus();
+            }}
             onDone={({
               caption,
               captionBodyRanges,
