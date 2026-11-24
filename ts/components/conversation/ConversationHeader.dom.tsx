@@ -947,7 +947,7 @@ function HeaderDropdownMenuContent({
           >
             {i18n('icu:deleteConversation')}
           </AxoDropdownMenu.Item>
-          {isGroup && !isTerminated && (
+          {isGroup && !isTerminated && !conversation.left && (
             <AxoDropdownMenu.Item
               symbol="leave"
               onSelect={onConversationLeaveGroup}
