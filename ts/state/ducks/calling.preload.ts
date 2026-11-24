@@ -114,6 +114,7 @@ import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 import { isAciString } from '../../util/isAciString.std.ts';
 import type { CallHistoryAdd } from './callHistory.preload.ts';
 import { addCallHistory, reloadCallHistory } from './callHistory.preload.ts';
+import { getIsRecording } from './audioRecorder.preload.ts';
 import { saveDraftRecordingIfNeeded } from './composer.preload.ts';
 import type { StartCallData } from '../../components/ConfirmLeaveCallModal.dom.tsx';
 import {
@@ -2610,6 +2611,12 @@ function startCallingLobby({
     );
 
     const logId = `startCallingLobby(${getConversationIdForLogging(conversation)})`;
+
+    if (getIsRecording(state.audioRecorder)) {
+      log.warn(`${logId}: ignoring, voice note recording in progress`);
+      return;
+    }
+
     const { activeCallState } = state.calling;
 
     if (activeCallState && activeCallState.conversationId === conversationId) {
