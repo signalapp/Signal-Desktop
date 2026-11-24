@@ -141,6 +141,9 @@ export function LeftPaneSearchInput({
           }
         }}
         onKeyDown={event => {
+          if (event.nativeEvent.isComposing) {
+            return;
+          }
           if (onEnterKeyDown && event.key === 'Enter') {
             onEnterKeyDown(clearSearchQuery, showConversation);
             event.preventDefault();
