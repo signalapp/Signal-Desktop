@@ -26,7 +26,6 @@
 import pTimeout from 'p-timeout';
 import { Response } from 'node-fetch';
 import type { BodyInit } from 'node-fetch';
-import { setTimeout, clearTimeout } from 'node:timers';
 
 import type { LibSignalError, Net } from '@signalapp/libsignal-client';
 import { ErrorCode } from '@signalapp/libsignal-client';
@@ -42,7 +41,6 @@ import EventTarget from './EventTarget.std.ts';
 
 import * as durations from '../util/durations/index.std.ts';
 import { drop } from '../util/drop.std.ts';
-import { isOlderThan } from '../util/timestamp.std.ts';
 import * as Errors from '../types/errors.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 
@@ -325,7 +323,7 @@ class WebSocketResource<Chat extends ChatKind>
   // - Server uses /v1/keepalive requests to do some consistency checks
   // - external events (like waking from sleep) can prompt us to do a shorter keepalive
   // So at least for now, we want to keep this mechanism around too.
-  readonly #keepalive: KeepAlive;
+  readonly #keepalive: KeepAliveSender;
 
   constructor(
     chatService: ChatConnection<Chat>,
@@ -340,9 +338,7 @@ class WebSocketResource<Chat extends ChatKind>
     this.#localPortNumber = localPortNumber;
     this.#logId = logId;
 
-    this.#keepalive = new KeepAlive(this, this.#logId, keepalive);
-    this.#keepalive.reset();
-    this.addEventListener('close', () => this.#keepalive?.stop());
+    this.#keepalive = new KeepAliveSender(this, this.#logId, keepalive);
   }
 
   public localPort(): number {
@@ -452,13 +448,6 @@ type KeepAliveOptionsType = {
   path?: string;
 };
 
-// 30 seconds + 5 seconds for closing the socket above.
-const KEEPALIVE_INTERVAL_MS = 30 * durations.SECOND;
-
-// If the machine was in suspended mode for more than 5 minutes - trigger
-// immediate disconnect.
-const STALE_THRESHOLD_MS = 5 * durations.MINUTE;
-
 // If we don't receive a response to keepalive request within 30 seconds -
 // close the socket.
 const KEEPALIVE_TIMEOUT_MS = 30 * durations.SECOND;
@@ -531,68 +520,5 @@ class KeepAliveSender {
     }
 
     return true;
-  }
-}
-
-/**
- * Manages a timer that checks if a particular {@link IWebSocketResource} is
- * still alive.
- *
- * Some kinds of resource are expected to manage their own liveness checks. If you want to
- * manually send keepalive requests to such resources, use the base class
- * {@link KeepAliveSender}.
- */
-class KeepAlive extends KeepAliveSender {
-  #keepAliveTimer: NodeJS.Timeout | undefined;
-  #lastAliveAt: number = Date.now();
-
-  constructor(
-    websocketResource: IWebSocketResource,
-    name: string,
-    opts: KeepAliveOptionsType = {}
-  ) {
-    super(websocketResource, name, opts);
-  }
-
-  public stop(): void {
-    this.#clearTimers();
-  }
-
-  public override async send(timeout = KEEPALIVE_TIMEOUT_MS): Promise<boolean> {
-    this.#clearTimers();
-
-    const isStale = isOlderThan(this.#lastAliveAt, STALE_THRESHOLD_MS);
-    if (isStale) {
-      log.info(`${this.logId}.send: disconnecting due to stale state`);
-      this.wsr.close(
-        UNEXPECTED_DISCONNECT_CODE,
-        `Last keepalive request was too far in the past: ${this.#lastAliveAt}`
-      );
-      return false;
-    }
-
-    const isAlive = await super.send(timeout);
-    if (!isAlive) {
-      return false;
-    }
-
-    // Successful response on time
-    this.reset();
-    return true;
-  }
-
-  public reset(): void {
-    this.#lastAliveAt = Date.now();
-
-    this.#clearTimers();
-
-    this.#keepAliveTimer = setTimeout(() => this.send(), KEEPALIVE_INTERVAL_MS);
-  }
-
-  #clearTimers(): void {
-    if (this.#keepAliveTimer) {
-      clearTimeout(this.#keepAliveTimer);
-      this.#keepAliveTimer = undefined;
-    }
   }
 }
