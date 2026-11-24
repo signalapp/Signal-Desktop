@@ -15,6 +15,7 @@ import {
 } from '../../../util/giphy.std.ts';
 import { createLogger } from '../../../logging/log.std.ts';
 import { unicodeSlice } from '../../../util/unicodeSlice.std.ts';
+import { strictAssert } from '../../../util/assert.std.ts';
 
 const log = createLogger('giphy');
 
@@ -63,11 +64,13 @@ const GiphyImagesSchema = z.object({
     mp4: GiphyCdnUrl,
   }),
   // fixed width of 200px
-  fixed_width: z.object({
-    width: StringInteger,
-    height: StringInteger,
-    mp4: GiphyCdnUrl,
-  }),
+  fixed_width: z
+    .object({
+      width: StringInteger,
+      height: StringInteger,
+      mp4: GiphyCdnUrl.optional(),
+    })
+    .optional(),
 });
 
 const GiphyGifSchema = z.object({
@@ -122,23 +125,31 @@ function getNextOffset(pagination: GiphyPagination): number | null {
 function normalizeGiphyResults(results: GiphyResults): PaginatedGifResults {
   return {
     next: getNextOffset(results.pagination),
-    gifs: results.data.map(item => {
-      return {
-        id: item.id,
-        title: item.title,
-        description: item.alt_text,
-        previewMedia: {
-          url: item.images.fixed_width.mp4,
-          width: item.images.fixed_width.width,
-          height: item.images.fixed_width.height,
-        },
-        attachmentMedia: {
-          url: item.images.original.mp4,
-          width: item.images.original.width,
-          height: item.images.original.height,
-        },
-      };
-    }),
+    gifs: results.data
+      .filter(item => item.images.fixed_width?.mp4)
+      .map(item => {
+        strictAssert(item.images.fixed_width, 'images.fixed_width required');
+        strictAssert(
+          item.images.fixed_width.mp4,
+          'images.fixed_width.mp4 required'
+        );
+
+        return {
+          id: item.id,
+          title: item.title,
+          description: item.alt_text,
+          previewMedia: {
+            url: item.images.fixed_width.mp4,
+            width: item.images.fixed_width.width,
+            height: item.images.fixed_width.height,
+          },
+          attachmentMedia: {
+            url: item.images.original.mp4,
+            width: item.images.original.width,
+            height: item.images.original.height,
+          },
+        };
+      }),
   };
 }
 
