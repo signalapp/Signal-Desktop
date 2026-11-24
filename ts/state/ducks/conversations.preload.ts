@@ -4883,7 +4883,13 @@ function onConversationOpened(
       isMessageTargeted = Boolean(await getMessageById(targetMessageId));
 
       if (isMessageTargeted) {
-        drop(conversation.loadAndScroll(targetMessageId));
+        drop(
+          conversation.loadAndScroll(targetMessageId, {
+            shouldHighlight:
+              messageId != null &&
+              targetedMessageSource === TargetedMessageSource.NavigateToMessage,
+          })
+        );
       } else {
         log.warn(`${logId}: Did not find message ${messageId}`);
       }
