@@ -576,3 +576,19 @@ export async function onReceipt(
   cachedReceipts.set(receipt.syncTaskId, receipt);
   await processReceiptBatcher.add(receipt);
 }
+
+export async function processEarlyReceipts(sentAt: number): Promise<void> {
+  const receipts = Array.from(cachedReceipts.values()).filter(
+    receipt => receipt.receiptSync.messageSentAt === sentAt
+  );
+  if (receipts.length === 0) {
+    return;
+  }
+
+  log.info(
+    `processEarlyReceipts: reprocessing ${receipts.length} receipt(s) for message ${sentAt}`
+  );
+  await Promise.all(
+    receipts.map(receipt => processReceiptBatcher.add(receipt))
+  );
+}

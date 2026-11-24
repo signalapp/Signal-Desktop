@@ -16,6 +16,8 @@ import {
   getChangesForPropAtTimestamp,
 } from '../util/editHelpers.std.ts';
 import { getMessageSentTimestamp } from '../util/getMessageSentTimestamp.std.ts';
+import { drop } from '../util/drop.std.ts';
+import { processEarlyReceipts } from '../messageModifiers/MessageReceipts.preload.ts';
 import {
   notifyStorySendFailed,
   saveErrorsOnMessage,
@@ -257,6 +259,9 @@ export async function send(
   }
 
   updateLeftPane();
+
+  // Receipts will only be applied once the send status is Sent
+  drop(processEarlyReceipts(targetTimestamp));
 
   if (sentToAtLeastOneRecipient && !message.doNotSendSyncMessage) {
     promises.push(sendSyncMessage(message, targetTimestamp));
