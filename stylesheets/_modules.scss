@@ -4995,14 +4995,6 @@ button.module-calling-participants-list__contact {
   padding-inline: 16px;
   max-width: 650px;
   margin-inline: auto;
-
-  @include mixins.light-theme {
-    background: variables.$color-white;
-  }
-
-  @include mixins.dark-theme {
-    background: variables.$color-gray-95;
-  }
 }
 
 .module-group-v2-pending-approval-actions__message {
