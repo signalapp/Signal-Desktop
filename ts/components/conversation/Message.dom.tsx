@@ -700,10 +700,14 @@ export class Message extends PureComponent<Props, State> {
 
   #setFocus() {
     const container = this.#focusRef.current;
+    const { activeElement } = document;
 
-    if (container && !container.contains(document.activeElement)) {
+    if (container && !container.contains(activeElement)) {
       const isFocusVisible =
-        document.activeElement?.matches(':focus-visible') ?? false;
+        activeElement instanceof HTMLElement &&
+        !activeElement.isContentEditable &&
+        !activeElement.matches('input, textarea') &&
+        activeElement.matches(':focus-visible');
       container.focus({
         focusVisible: isFocusVisible,
       });
