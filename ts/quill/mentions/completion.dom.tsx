@@ -80,9 +80,11 @@ export class MentionCompletion {
     this.quill.keyboard.addBinding({ key: 39 }, clearResults); // Right Arrow
     this.quill.keyboard.addBinding({ key: 40 }, changeIndex(1)); // Down Arrow
 
-    this.quill.on(
-      Emitter.events.TEXT_CHANGE,
-      _.debounce(this.onTextChange.bind(this), 0)
+    const debouncedOnTextChange = _.debounce(this.onTextChange.bind(this), 0);
+    this.quill.on(Emitter.events.TEXT_CHANGE, debouncedOnTextChange);
+    this.quill.root.addEventListener(
+      'compositionupdate',
+      debouncedOnTextChange
     );
     this.quill.on(
       Emitter.events.SELECTION_CHANGE,
