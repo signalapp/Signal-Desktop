@@ -3129,6 +3129,14 @@ const sendPreferencesChangedEventToWindows = () => {
 ipc.on('preferences-changed', sendPreferencesChangedEventToWindows);
 
 const onEphemeralSettingChanged = (name: string) => {
+  if (name === 'themeSetting') {
+    const theme = ephemeralConfig.get('theme-setting');
+    if (theme === 'light' || theme === 'dark' || theme === 'system') {
+      nativeTheme.themeSource = theme;
+    }
+    return;
+  }
+
   if (name !== 'contentProtection') {
     return;
   }
