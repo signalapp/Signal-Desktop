@@ -1525,6 +1525,7 @@ async function showDebugLogWindow(options: DebugLogWindowOptions = {}) {
     width: 700,
     height: 500,
     resizable: false,
+    minimizable: false,
     title: getResolvedMessagesLocale().i18n('icu:debugLog'),
     titleBarStyle: nonMainTitleBarStyle,
     autoHideMenuBar: true,
