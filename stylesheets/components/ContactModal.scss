@@ -31,6 +31,8 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    padding-block: 0.3em;
+    margin-block: -0.3em;
   }
 
   &__name__chevron {
