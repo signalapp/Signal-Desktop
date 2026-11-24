@@ -11,8 +11,7 @@ export function getCapabilities({
   hasPin: boolean;
 }): CapabilitiesUploadType {
   return {
-    // Server only uses the primary device's value for attachmentBackfill
-    attachmentBackfill: false,
+    attachmentBackfill: true,
     spqr: true,
     usernameChangeSyncMessage: true,
     optionalPhoneNumber,
