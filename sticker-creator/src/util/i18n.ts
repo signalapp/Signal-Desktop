@@ -112,6 +112,10 @@ export async function loadLocale(
   }
 
   document.documentElement.setAttribute('lang', locale);
+  document.documentElement.setAttribute(
+    'dir',
+    new Intl.Locale(locale).getTextInfo().direction ?? 'ltr'
+  );
 
   debug('using %j locale', locale);
   return { locale, messages };
