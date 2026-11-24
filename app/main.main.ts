@@ -865,6 +865,13 @@ async function createWindow() {
   mainWindow.on('maximize', captureWindowStats);
   mainWindow.on('unmaximize', captureWindowStats);
 
+  function stopCapturingWindowStats() {
+    mainWindow?.off('resize', captureWindowStats);
+    mainWindow?.off('move', captureWindowStats);
+    mainWindow?.off('maximize', captureWindowStats);
+    mainWindow?.off('unmaximize', captureWindowStats);
+  }
+
   if (
     !ciMode &&
     config.get<boolean>('openDevTools') &&
@@ -922,6 +929,19 @@ async function createWindow() {
       return;
     }
 
+    const usingTrayIcon = shouldMinimizeToSystemTray(
+      await systemTraySettingCache.get()
+    );
+    // On Mac, or on other platforms when the tray icon is in use, the window
+    // should be only hidden, not closed, when the user clicks the close button
+    const shouldOnlyHide =
+      !windowState.shouldQuit() && (usingTrayIcon || OS.isMacOS());
+
+    // Leaving fullscreen below must not overwrite the saved fullscreen state
+    if (!shouldOnlyHide) {
+      stopCapturingWindowStats();
+    }
+
     /**
      * if the user is in fullscreen mode and closes the window, not the
      * application, we need them leave fullscreen first before closing it to
@@ -940,16 +960,7 @@ async function createWindow() {
       }
     }
 
-    // On Mac, or on other platforms when the tray icon is in use, the window
-    // should be only hidden, not closed, when the user clicks the close button
-    const usingTrayIcon = shouldMinimizeToSystemTray(
-      await systemTraySettingCache.get()
-    );
-    if (
-      mainWindow &&
-      !windowState.shouldQuit() &&
-      (usingTrayIcon || OS.isMacOS())
-    ) {
+    if (mainWindow && shouldOnlyHide) {
       if (usingTrayIcon) {
         const shownTrayNotice = ephemeralConfig.get('shown-tray-notice');
         if (shownTrayNotice) {
