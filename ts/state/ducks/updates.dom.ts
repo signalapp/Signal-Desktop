@@ -208,7 +208,6 @@ export function reducer(
   if (action.type === SNOOZE_UPDATE) {
     return {
       ...state,
-      dialogType: DialogType.None,
       didSnooze: true,
     };
   }
