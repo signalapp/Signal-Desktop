@@ -348,7 +348,7 @@ export const enforceFileSuffix = ESLintUtils.RuleCreator.withoutDocs({
       std: [nodeUses, domUses, sandboxUses, mainUses],
       node: [domUses, sandboxUses, mainUses],
       dom: [nodeUses, sandboxUses, mainUses],
-      preload: [mainUses],
+      preload: [mainUses, sandboxUses],
       sandbox: [mainUses, nodeUses, preloadUses],
       main: [domUses, preloadUses, sandboxUses],
     };

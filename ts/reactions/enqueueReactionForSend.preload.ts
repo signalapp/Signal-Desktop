@@ -4,26 +4,26 @@
 import noop from 'lodash/noop.js';
 import { v7 as generateUuid } from 'uuid';
 
-import { DataWriter } from '../sql/Client.preload.ts';
-import { MessageModel } from '../models/messages.preload.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
+import { MessageModel } from '../models/messages.dom.ts';
 import {
   handleReaction,
   type ReactionAttributesType,
 } from '../messageModifiers/Reactions.preload.ts';
 import { ReactionSource } from './ReactionSource.std.ts';
-import { getMessageById } from '../messages/getMessageById.preload.ts';
-import { getSourceServiceId } from '../messages/sources.preload.ts';
+import { getMessageById } from '../messages/getMessageById.dom.ts';
+import { getSourceServiceId } from '../messages/sources.dom.ts';
 import { isStory } from '../messages/helpers.std.ts';
 import { strictAssert } from '../util/assert.std.ts';
 import { isDirectConversation } from '../util/whatTypeOfConversation.dom.ts';
-import { incrementMessageCounter } from '../util/incrementMessageCounter.preload.ts';
+import { incrementMessageCounter } from '../util/incrementMessageCounter.dom.ts';
 import { generateMessageId } from '../util/generateMessageId.node.ts';
 import { repeat, zipObject } from '../util/iterables.std.ts';
 import { getMessageSentTimestamp } from '../util/getMessageSentTimestamp.std.ts';
 import { isAciString } from '../util/isAciString.std.ts';
 import { SendStatus } from '../messages/MessageSendState.std.ts';
 import { createLogger } from '../logging/log.std.ts';
-import { getMessageIdForLogging } from '../util/idForLogging.preload.ts';
+import { getMessageIdForLogging } from '../util/idForLogging.dom.ts';
 import type { Emoji } from '../axo/emoji.std.ts';
 
 const log = createLogger('enqueueReactionForSend');

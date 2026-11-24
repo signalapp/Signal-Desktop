@@ -6,11 +6,11 @@ import type { ConversationAttributesType } from '../model-types.std.ts';
 import type { LastMessageType } from '../state/ducks/conversations.preload.ts';
 import { BodyRange } from '../types/BodyRange.std.ts';
 import { dropNull } from './dropNull.std.ts';
-import { findAndFormatContact } from './findAndFormatContact.preload.ts';
+import { findAndFormatContact } from './findAndFormatContact.dom.ts';
 import { hydrateRanges } from './BodyRange.node.ts';
 import { stripNewlinesForLeftPane } from './stripNewlinesForLeftPane.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
-import { getTitle } from './getTitle.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
+import { getTitle } from './getTitle.dom.ts';
 import { isDirectConversation } from './whatTypeOfConversation.dom.ts';
 
 function getNameForAci(

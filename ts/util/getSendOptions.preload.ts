@@ -10,7 +10,7 @@ import type {
 import { getConversationMembers } from './getConversationMembers.dom.ts';
 import { isDirectConversation, isMe } from './whatTypeOfConversation.dom.ts';
 import { senderCertificateService } from '../services/senderCertificate.preload.ts';
-import { shouldSharePhoneNumberWith } from './phoneNumberSharingMode.preload.ts';
+import { shouldSharePhoneNumberWith } from './phoneNumberSharingMode.dom.ts';
 import type { SerializedCertificateType } from '../textsecure/OutgoingMessage.preload.ts';
 import { SenderCertificateMode } from '../textsecure/OutgoingMessage.preload.ts';
 import { ZERO_ACCESS_KEY, SEALED_SENDER } from '../types/SealedSender.std.ts';

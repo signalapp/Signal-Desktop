@@ -29,7 +29,7 @@ import {
 import { isSignalConversation as getIsSignalConversation } from '../../util/isSignalConversation.dom.ts';
 import { strictAssert } from '../../util/assert.std.ts';
 import { asyncShouldNeverBeCalled } from '../../util/shouldNeverBeCalled.std.ts';
-import { useEmojisActions } from '../ducks/emojis.preload.ts';
+import { useEmojisActions } from '../ducks/emojis.dom.ts';
 import { useConversationsActions } from '../ducks/conversations.preload.ts';
 import { useAudioPlayerActions } from '../ducks/audioPlayer.preload.ts';
 import { useGlobalModalActions } from '../ducks/globalModals.preload.ts';

@@ -18,7 +18,7 @@ import {
 import { getDeleteMessagesProps } from '../selectors/globalModals.std.ts';
 import { getHasSeenAdminDeleteEducationDialog } from '../selectors/items.dom.ts';
 import { useItemsActions } from '../ducks/items.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 
 export const SmartDeleteMessagesModal = memo(
   function SmartDeleteMessagesModal() {

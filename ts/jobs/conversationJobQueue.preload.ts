@@ -14,7 +14,7 @@ import { createLogger } from '../logging/log.std.ts';
 import * as durations from '../util/durations/index.std.ts';
 import { exponentialBackoffMaxAttempts } from '../util/exponentialBackoff.std.ts';
 import { InMemoryQueues } from './helpers/InMemoryQueues.std.ts';
-import { jobQueueDatabaseStore } from './JobQueueDatabaseStore.preload.ts';
+import { jobQueueDatabaseStore } from './JobQueueDatabaseStore.dom.ts';
 import { JOB_STATUS, JobQueue } from './JobQueue.std.ts';
 
 import { sendNormalMessage } from './helpers/sendNormalMessage.preload.ts';

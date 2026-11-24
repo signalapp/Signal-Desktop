@@ -2,19 +2,19 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import lodash from 'lodash';
-import { DataReader } from '../sql/Client.preload.ts';
+import { DataReader } from '../sql/Client.dom.ts';
 import type { StoryRecipientUpdateEvent } from '../textsecure/messageReceiverEvents.std.ts';
 import { normalizeStoryDistributionId } from '../types/StoryDistributionId.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 import { SendStatus } from '../messages/MessageSendState.std.ts';
-import { getConversationIdForLogging } from './idForLogging.preload.ts';
+import { getConversationIdForLogging } from './idForLogging.dom.ts';
 import { isStory } from '../state/selectors/message.preload.ts';
 import { queueUpdateMessage } from './messageBatcher.preload.ts';
 import { isMe } from './whatTypeOfConversation.dom.ts';
 import { drop } from './drop.std.ts';
 import { applyDeleteForEveryone } from './deleteForEveryone.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
-import { MessageModel } from '../models/messages.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
+import { MessageModel } from '../models/messages.dom.ts';
 
 const { isEqual } = lodash;
 

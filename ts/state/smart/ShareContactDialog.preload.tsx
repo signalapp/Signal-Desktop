@@ -5,7 +5,7 @@ import { memo, useCallback, useMemo } from 'react';
 import { useSelector } from 'react-redux';
 import { ShareContactDialog } from '../../components/ShareContactDialog.dom.tsx';
 import { strictAssert } from '../../util/assert.std.ts';
-import { isSignalConnection } from '../../util/getSignalConnections.preload.ts';
+import { isSignalConnection } from '../../util/getSignalConnections.dom.ts';
 import type {
   ShareContactDraftType,
   ShareContactType,

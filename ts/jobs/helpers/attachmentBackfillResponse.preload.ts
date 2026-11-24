@@ -5,13 +5,13 @@ import lodash from 'lodash';
 import type { AttachmentBackfillRequestSyncEventData } from '../../textsecure/messageReceiverEvents.std.ts';
 import { MessageSender } from '../../textsecure/SendMessage.preload.ts';
 import type { SingleProtoJobData } from '../../textsecure/SendMessage.preload.ts';
-import type { MessageModel } from '../../models/messages.preload.ts';
+import type { MessageModel } from '../../models/messages.dom.ts';
 import type { MessageAttributesType } from '../../model-types.std.ts';
 import type { AttachmentType } from '../../types/Attachment.std.ts';
 import type { LoggerType } from '../../types/Logging.std.ts';
 
 import { SignalService as Proto } from '../../protobuf/index.std.ts';
-import { getMessageById } from '../../messages/getMessageById.preload.ts';
+import { getMessageById } from '../../messages/getMessageById.dom.ts';
 import { doAttachmentsOnSameMessageMatch } from '../../util/Attachment.std.ts';
 import { copyCdnFields } from '../../util/attachments.preload.ts';
 import { isBodyTooLong } from '../../util/longAttachment.std.ts';

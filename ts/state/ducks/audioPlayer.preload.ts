@@ -25,7 +25,7 @@ import { assertDev } from '../../util/assert.std.ts';
 import { drop } from '../../util/drop.std.ts';
 import type { RenderingContextType } from '../../types/RenderingContext.d.ts';
 import { Sound, SoundType } from '../../util/Sound.std.ts';
-import { DataReader } from '../../sql/Client.preload.ts';
+import { DataReader } from '../../sql/Client.dom.ts';
 import type { AsyncStateThunk, SyncStateThunk } from '../types.std.ts';
 
 const stateChangeConfirmUpSound = new Sound({

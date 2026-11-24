@@ -24,7 +24,7 @@ import {
 } from '../textsecure/WebAPI.preload.ts';
 import { MessageSender } from '../textsecure/SendMessage.preload.ts';
 import type { ServiceIdString } from '../types/ServiceId.std.ts';
-import { DataWriter } from '../sql/Client.preload.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
 import { createLogger } from '../logging/log.std.ts';
 import * as Errors from '../types/errors.std.ts';
 import * as Bytes from '../Bytes.std.ts';
@@ -59,7 +59,7 @@ import type { GroupSendToken } from '../types/GroupSendEndorsements.std.ts';
 import { maybeCreateGroupSendEndorsementState } from '../util/groupSendEndorsements.preload.ts';
 import { ProfileDecryptError } from '../types/errors.std.ts';
 import { signalProtocolStore } from '../SignalProtocolStore.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { runMegaphoneCheck } from './megaphone.preload.ts';
 import { Emoji } from '../axo/emoji.std.ts';
 import { isAciString } from '../util/isAciString.std.ts';

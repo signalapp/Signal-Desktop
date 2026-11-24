@@ -8,7 +8,7 @@ import * as SingleServePromise from '../../services/singleServePromise.std.ts';
 import type { SafetyNumberProps } from '../../components/SafetyNumberChangeDialog.dom.tsx';
 import { SafetyNumberChangeDialog } from '../../components/SafetyNumberChangeDialog.dom.tsx';
 import { SmartSafetyNumberViewer } from './SafetyNumberViewer.preload.tsx';
-import { getByDistributionListConversationsStoppingSend } from '../selectors/conversations-extra.preload.ts';
+import { getByDistributionListConversationsStoppingSend } from '../selectors/conversations-extra.dom.ts';
 import { getIntl, getTheme } from '../selectors/user.std.ts';
 import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
 import { useConversationsActions } from '../ducks/conversations.preload.ts';

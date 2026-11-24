@@ -48,7 +48,7 @@ import {
 import { strictAssert } from '../../../util/assert.std.ts';
 import { callLinkRefreshJobQueue } from '../../../jobs/callLinkRefreshJobQueue.preload.ts';
 import { CALL_LINK_DEFAULT_STATE } from '../../../util/callLinks.std.ts';
-import { DataWriter } from '../../../sql/Client.preload.ts';
+import { DataWriter } from '../../../sql/Client.dom.ts';
 import { generateAci } from '../../../test-helpers/serviceIdUtils.std.ts';
 import { Emoji } from '../../../axo/emoji.std.ts';
 

@@ -13,14 +13,14 @@ import type {
   MaybeGrabLinkPreviewOptionsType,
   AddLinkPreviewOptionsType,
 } from '../types/LinkPreview.std.ts';
-import type { LinkPreviewImage as LinkPreviewFetchImage } from '../linkPreviews/linkPreviewFetch.preload.ts';
+import type { LinkPreviewImage as LinkPreviewFetchImage } from '../linkPreviews/linkPreviewFetch.dom.ts';
 import * as Errors from '../types/errors.std.ts';
 import type { StickerPackType as StickerPackDBType } from '../sql/Interface.std.ts';
 import type { MIMEType } from '../types/MIME.std.ts';
 import * as Bytes from '../Bytes.std.ts';
 import { sha256 } from '../Crypto.node.ts';
 import * as LinkPreview from '../types/LinkPreview.std.ts';
-import { getLinkPreviewSetting } from '../util/Settings.preload.ts';
+import { getLinkPreviewSetting } from '../util/Settings.dom.ts';
 import {
   readTempData,
   readStickerData,
@@ -53,7 +53,7 @@ import {
   fetchLinkPreviewImage,
   fetchLinkPreviewMetadata,
 } from '../textsecure/WebAPI.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 type UnhydratedLinkPreviewDraftType = Pick<
   LinkPreviewDraftType,

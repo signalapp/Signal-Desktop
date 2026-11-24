@@ -5,7 +5,7 @@ import { createLogger } from '../logging/log.std.ts';
 import { constantTimeEqual } from '../Crypto.node.ts';
 import { signalProtocolStore } from '../SignalProtocolStore.preload.ts';
 import { whoami, getKeysForServiceId } from '../textsecure/WebAPI.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { toTaggedPni } from '../types/ServiceId.std.ts';
 
 const log = createLogger('checkOurPniIdentityKey');

@@ -4,12 +4,12 @@
 import type { ReadonlyMessageAttributesType } from '../model-types.std.ts';
 import { applyRangesToText } from '../types/BodyRange.std.ts';
 import { hydrateRanges } from './BodyRange.node.ts';
-import { findAndFormatContact } from './findAndFormatContact.preload.ts';
+import { findAndFormatContact } from './findAndFormatContact.dom.ts';
 import { getNotificationDataForMessage } from './getNotificationDataForMessage.preload.ts';
-import { getTitleNoDefault } from './getTitle.preload.ts';
-import { isConversationAccepted } from './isConversationAccepted.preload.ts';
+import { getTitleNoDefault } from './getTitle.dom.ts';
+import { isConversationAccepted } from './isConversationAccepted.dom.ts';
 import { strictAssert } from './assert.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 const { i18n } = window.SignalContext;
 

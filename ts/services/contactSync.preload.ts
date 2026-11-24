@@ -4,7 +4,7 @@
 import PQueue from 'p-queue';
 import lodash from 'lodash';
 
-import { DataWriter } from '../sql/Client.preload.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
 import type { ContactSyncEvent } from '../textsecure/messageReceiverEvents.std.ts';
 import {
   parseContactsV2,
@@ -36,7 +36,7 @@ import { SECOND } from '../util/durations/index.std.ts';
 import { AttachmentVariant } from '../types/Attachment.std.ts';
 import { MediaTier } from '../types/AttachmentDownload.std.ts';
 import { waitForOnline } from '../util/waitForOnline.dom.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { INITIAL_EXPIRE_TIMER_VERSION } from '../util/expirationTimer.std.ts';
 
 const { noop } = lodash;

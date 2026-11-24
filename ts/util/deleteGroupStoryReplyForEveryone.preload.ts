@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { sendDeleteForEveryoneMessage } from './sendDeleteForEveryoneMessage.preload.ts';
-import { getMessageById } from '../messages/getMessageById.preload.ts';
+import { getMessageById } from '../messages/getMessageById.dom.ts';
 import { createLogger } from '../logging/log.std.ts';
 
 const log = createLogger('deleteGroupStoryReplyForEveryone');

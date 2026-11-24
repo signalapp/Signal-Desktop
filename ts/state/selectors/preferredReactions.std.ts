@@ -4,7 +4,7 @@
 import { createSelector } from 'reselect';
 
 import type { StateType } from '../reducer.preload.ts';
-import type { PreferredReactionsStateType } from '../ducks/preferredReactions.preload.ts';
+import type { PreferredReactionsStateType } from '../ducks/preferredReactions.dom.ts';
 
 const getPreferredReactionsState = (
   state: Readonly<StateType>

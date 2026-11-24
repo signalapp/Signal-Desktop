@@ -11,7 +11,7 @@ import type {
   StoryJobData,
 } from '../conversationJobQueue.preload.ts';
 import type { LoggerType } from '../../types/Logging.std.ts';
-import type { MessageModel } from '../../models/messages.preload.ts';
+import type { MessageModel } from '../../models/messages.dom.ts';
 import type {
   SendState,
   SendStateByConversationId,
@@ -25,20 +25,20 @@ import type { ServiceIdString } from '../../types/ServiceId.std.ts';
 import type { StoryDistributionIdString } from '../../types/StoryDistributionId.std.ts';
 import * as Errors from '../../types/errors.std.ts';
 import type { StoryMessageRecipientsType } from '../../types/Stories.std.ts';
-import { DataReader } from '../../sql/Client.preload.ts';
+import { DataReader } from '../../sql/Client.dom.ts';
 import type { SignalService as Proto } from '../../protobuf/index.std.ts';
-import { getMessagesById } from '../../messages/getMessagesById.preload.ts';
+import { getMessagesById } from '../../messages/getMessagesById.dom.ts';
 import {
   getSendOptions,
   getSendOptionsForRecipients,
 } from '../../util/getSendOptions.preload.ts';
-import { handleMessageSend } from '../../util/handleMessageSend.preload.ts';
+import { handleMessageSend } from '../../util/handleMessageSend.dom.ts';
 import { handleMultipleSendErrors } from './handleMultipleSendErrors.std.ts';
 import { isGroupV2, isMe } from '../../util/whatTypeOfConversation.dom.ts';
 import { ourProfileKeyService } from '../../services/ourProfileKey.std.ts';
 import { challengeHandler } from '../../services/challengeHandler.preload.ts';
 import { sendContentMessageToGroup } from '../../util/sendToGroup.preload.ts';
-import { distributionListToSendTarget } from '../../util/distributionListToSendTarget.preload.ts';
+import { distributionListToSendTarget } from '../../util/distributionListToSendTarget.dom.ts';
 import { transcodeAttachment } from '../../util/transcodeAttachment.preload.ts';
 import { uploadAttachment } from '../../util/uploadAttachment.preload.ts';
 import { SendMessageChallengeError } from '../../textsecure/Errors.std.ts';

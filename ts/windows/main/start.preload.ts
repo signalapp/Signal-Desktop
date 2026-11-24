@@ -1,17 +1,23 @@
 // Copyright 2017 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
+// oxlint-disable signal-desktop/enforce-file-suffix
 import { contextBridge } from 'electron';
 
 import { createLogger } from '../../logging/log.std.ts';
 
+// oxlint-disable signal-desktop/enforce-file-suffix
 import '../context.sandbox.ts';
+// oxlint-disable signal-desktop/enforce-file-suffix
 import '../clipboard.sandbox.ts';
 
 // Connect websocket early
 import '../../textsecure/preconnect.preload.ts';
 
+// oxlint-disable signal-desktop/enforce-file-suffix
+import './phase0-sandbox.sandbox.ts';
 import './phase1-ipc.preload.ts';
+// oxlint-disable signal-desktop/enforce-file-suffix
 import '../preload.sandbox.ts';
 import './phase2-dependencies.preload.ts';
 import './phase3-post-signal.preload.ts';
@@ -34,7 +40,7 @@ import { calling } from '../../services/calling.preload.ts';
 import { Environment, getEnvironment } from '../../environment.std.ts';
 import { isProduction } from '../../util/version.std.ts';
 import { benchmarkConversationOpen } from '../../CI/benchmarkConversationOpen.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { getSelectedConversationId } from '../../state/selectors/nav.std.ts';
 import * as Bytes from '../../Bytes.std.ts';
 import { maybeUpdateRegistrationLock } from '../../util/registrationLock.preload.ts';

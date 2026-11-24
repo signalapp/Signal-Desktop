@@ -3,7 +3,7 @@
 
 import { createSelector } from 'reselect';
 import type { StateType } from '../reducer.preload.ts';
-import type { MegaphonesStateType } from '../ducks/megaphones.preload.ts';
+import type { MegaphonesStateType } from '../ducks/megaphones.dom.ts';
 import { getAbsoluteMegaphoneImageFilePath } from '../../util/migrations.preload.ts';
 import {
   MegaphoneType,

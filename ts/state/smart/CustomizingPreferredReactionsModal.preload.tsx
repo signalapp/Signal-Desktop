@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { memo, type JSX } from 'react';
 import { useSelector } from 'react-redux';
-import { usePreferredReactionsActions } from '../ducks/preferredReactions.preload.ts';
+import { usePreferredReactionsActions } from '../ducks/preferredReactions.dom.ts';
 import { useItemsActions } from '../ducks/items.preload.ts';
 import { getIntl } from '../selectors/user.std.ts';
 import { getEmojiSkinToneDefault } from '../selectors/items.dom.ts';

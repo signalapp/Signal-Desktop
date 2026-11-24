@@ -77,15 +77,15 @@ import type { StorageAccessType } from '../types/Storage.d.ts';
 import { getRelativePath, createName } from '../util/attachmentPath.node.ts';
 import { isLinkAndSyncEnabled } from '../util/isLinkAndSyncEnabled.preload.ts';
 import { getMessageQueueTime } from '../util/getMessageQueueTime.std.ts';
-import { canAttemptRemoteBackupDownload } from '../util/isBackupEnabled.preload.ts';
+import { canAttemptRemoteBackupDownload } from '../util/isBackupEnabled.dom.ts';
 import { signalProtocolStore } from '../SignalProtocolStore.preload.ts';
-import { itemStorage } from './Storage.preload.ts';
+import { itemStorage } from './Storage.dom.ts';
 import { deriveAccessKeyFromProfileKey } from '../util/zkgroup.node.ts';
 import { wrappingAdd24 } from '../util/wrappingAdd.std.ts';
 import {
   markDone,
   everDone as registrationEverDone,
-} from '../util/registration.preload.ts';
+} from '../util/registration.dom.ts';
 import {
   isRelinkingToSameAccount as getIsRelinkingToSameAccount,
   isCleanStart as getIsCleanStart,

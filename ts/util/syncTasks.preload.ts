@@ -21,7 +21,7 @@ import {
   deleteConversation,
   deleteLocalOnlyConversation,
 } from './deleteForMe.preload.ts';
-import { getConversationFromTarget } from './syncIdentifiers.preload.ts';
+import { getConversationFromTarget } from './syncIdentifiers.dom.ts';
 import {
   onSync as onReadSync,
   readSyncTaskSchema,
@@ -31,7 +31,7 @@ import {
   viewSyncTaskSchema,
 } from '../messageModifiers/ViewSyncs.preload.ts';
 import { safeParseUnknown } from './schemas.std.ts';
-import { DataWriter } from '../sql/Client.preload.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
 
 const log = createLogger('syncTasks');
 

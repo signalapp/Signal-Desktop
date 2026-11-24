@@ -5,7 +5,7 @@ import { useSelector } from 'react-redux';
 import { MediaGallery } from '../../components/conversation/media-gallery/MediaGallery.dom.tsx';
 import { createLogger } from '../../logging/log.std.ts';
 import type { MediaItemType } from '../../types/MediaItem.std.ts';
-import { getMessageById } from '../../messages/getMessageById.preload.ts';
+import { getMessageById } from '../../messages/getMessageById.dom.ts';
 import { getMediaGalleryState } from '../selectors/mediaGallery.std.ts';
 import { extractVoiceNoteForPlayback } from '../selectors/audioPlayer.preload.ts';
 import { getIntl, getUserConversationId } from '../selectors/user.std.ts';

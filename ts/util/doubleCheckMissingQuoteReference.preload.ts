@@ -1,12 +1,12 @@
 // Copyright 2019 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import type { MessageModel } from '../models/messages.preload.ts';
+import type { MessageModel } from '../models/messages.dom.ts';
 
-import { getMessageIdForLogging } from './idForLogging.preload.ts';
+import { getMessageIdForLogging } from './idForLogging.dom.ts';
 
 import { createLogger } from '../logging/log.std.ts';
-import { isQuoteAMatch } from '../messages/quotes.preload.ts';
+import { isQuoteAMatch } from '../messages/quotes.dom.ts';
 import { shouldTryToCopyFromQuotedMessage } from '../messages/helpers.std.ts';
 import { copyQuoteContentFromOriginal } from '../messages/copyQuote.preload.ts';
 import { maybeDeleteAttachmentFile } from './migrations.preload.ts';

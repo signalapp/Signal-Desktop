@@ -3,12 +3,12 @@
 
 import { assert } from 'chai';
 import { v4 as uuid } from 'uuid';
-import { MessageModel } from '../../models/messages.preload.ts';
+import { MessageModel } from '../../models/messages.dom.ts';
 import { strictAssert } from '../../util/assert.std.ts';
 
 import { MessageCache } from '../../services/MessageCache.preload.ts';
-import { DataWriter } from '../../sql/Client.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { generateAci } from '../../test-helpers/serviceIdUtils.std.ts';
 
 describe('MessageCache', () => {
@@ -20,7 +20,7 @@ describe('MessageCache', () => {
 
   afterEach(async () => {
     await DataWriter.removeAll();
-    await itemStorage.fetch();
+    await itemStorage.fetch({ DataReader, DataWriter });
   });
 
   describe('findBySentAt', () => {

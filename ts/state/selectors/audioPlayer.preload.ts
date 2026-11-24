@@ -18,7 +18,7 @@ import type { StateType } from '../reducer.preload.ts';
 import { createLogger } from '../../logging/log.std.ts';
 import { getLocalAttachmentUrl } from '../../util/getLocalAttachmentUrl.std.ts';
 import type { ReadonlyMessageAttributesType } from '../../model-types.std.ts';
-import { getMessageIdForLogging } from '../../util/idForLogging.preload.ts';
+import { getMessageIdForLogging } from '../../util/idForLogging.dom.ts';
 import * as Attachment from '../../util/Attachment.std.ts';
 import type { ActiveAudioPlayerStateType } from '../ducks/audioPlayer.preload.ts';
 import { isVoiceMessagePlayed } from '../../util/isVoiceMessagePlayed.std.ts';

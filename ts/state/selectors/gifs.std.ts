@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { createSelector } from 'reselect';
 import type { StateType } from '../reducer.preload.ts';
-import type { GifsStateType } from '../ducks/gifs.preload.ts';
+import type { GifsStateType } from '../ducks/gifs.dom.ts';
 
 const selectGifs = (state: StateType): GifsStateType => state.gifs;
 

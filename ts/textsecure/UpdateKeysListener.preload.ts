@@ -3,13 +3,13 @@
 
 import * as durations from '../util/durations/index.std.ts';
 import { clearTimeoutIfNecessary } from '../util/clearTimeoutIfNecessary.std.ts';
-import * as Registration from '../util/registration.preload.ts';
+import * as Registration from '../util/registration.dom.ts';
 import { ServiceIdKind } from '../types/ServiceId.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 import * as Errors from '../types/errors.std.ts';
 import { HTTPError } from '../types/HTTPError.std.ts';
 import { isOnline } from './WebAPI.preload.ts';
-import { itemStorage } from './Storage.preload.ts';
+import { itemStorage } from './Storage.dom.ts';
 import { accountManager } from './AccountManager.preload.ts';
 import { checkOurPniIdentityKey } from '../util/checkOurPniIdentityKey.preload.ts';
 

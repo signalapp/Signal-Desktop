@@ -12,7 +12,7 @@ import type {
 import { PollTerminateSendStatus } from '../../types/Polls.dom.ts';
 import { wrapWithSyncMessageSend } from '../../util/wrapWithSyncMessageSend.preload.ts';
 import { sendContentMessageToGroup } from '../../util/sendToGroup.preload.ts';
-import { getMessageById } from '../../messages/getMessageById.preload.ts';
+import { getMessageById } from '../../messages/getMessageById.dom.ts';
 import { ourProfileKeyService } from '../../services/ourProfileKey.std.ts';
 import { getSendOptions } from '../../util/getSendOptions.preload.ts';
 import {
@@ -26,17 +26,17 @@ import {
   maybeExpandErrors,
 } from './handleMultipleSendErrors.std.ts';
 import { getRecipients } from '../../util/getRecipients.dom.ts';
-import type { MessageModel } from '../../models/messages.preload.ts';
+import type { MessageModel } from '../../models/messages.dom.ts';
 import type { LoggerType } from '../../types/Logging.std.ts';
 import { strictAssert } from '../../util/assert.std.ts';
-import { DataWriter } from '../../sql/Client.preload.ts';
+import { DataWriter } from '../../sql/Client.dom.ts';
 import { cleanupMessages } from '../../util/cleanup.preload.ts';
 import { addPniSignatureMessageToProto } from '../../textsecure/SendMessage.preload.ts';
 import {
   shouldSendToConversation,
   shouldSendToDirectConversation,
-} from './shouldSendToConversation.preload.ts';
-import { handleMessageSend } from '../../util/handleMessageSend.preload.ts';
+} from './shouldSendToConversation.dom.ts';
+import { handleMessageSend } from '../../util/handleMessageSend.dom.ts';
 
 const { isNumber } = lodash;
 

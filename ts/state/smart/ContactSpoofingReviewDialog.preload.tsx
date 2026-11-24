@@ -17,7 +17,7 @@ import { getOwn } from '../../util/getOwn.std.ts';
 import { assertDev } from '../../util/assert.std.ts';
 import { ContactSpoofingType } from '../../util/contactSpoofing.std.ts';
 import { getGroupMemberships } from '../../util/getGroupMemberships.std.ts';
-import { isSignalConnection } from '../../util/getSignalConnections.preload.ts';
+import { isSignalConnection } from '../../util/getSignalConnections.dom.ts';
 import {
   getCollisionsFromMemberships,
   invertIdsByTitle,

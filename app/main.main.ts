@@ -1220,9 +1220,8 @@ ipc.on('set-is-call-active', (_event, isCallActive) => {
   preventDisplaySleepService.setEnabled(isCallActive);
 });
 
-ipc.on('convert-image', async (event, uuid, data) => {
-  const { error, response } = await heicConverter(uuid, data);
-  event.reply(`convert-image:${uuid}`, { error, response });
+ipc.handle('convert-image', async (_event, uuid, data) => {
+  return heicConverter(uuid, data);
 });
 
 ipc.on('prompt-os-auth', async (event, { reason, localeString }) => {

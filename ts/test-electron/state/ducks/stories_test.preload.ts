@@ -25,9 +25,9 @@ import {
 import { noopAction } from '../../../state/ducks/noop.std.ts';
 import { reducer as rootReducer } from '../../../state/reducer.preload.ts';
 import { dropNull } from '../../../util/dropNull.std.ts';
-import { MessageModel } from '../../../models/messages.preload.ts';
-import { DataWriter } from '../../../sql/Client.preload.ts';
-import { itemStorage } from '../../../textsecure/Storage.preload.ts';
+import { MessageModel } from '../../../models/messages.dom.ts';
+import { DataReader, DataWriter } from '../../../sql/Client.dom.ts';
+import { itemStorage } from '../../../textsecure/Storage.dom.ts';
 import {
   generateAci,
   generatePni,
@@ -43,7 +43,7 @@ describe('both/state/ducks/stories', () => {
 
   after(async () => {
     await DataWriter.removeAll();
-    await itemStorage.fetch();
+    await itemStorage.fetch({ DataReader, DataWriter });
   });
 
   const getEmptyRootState = () => ({

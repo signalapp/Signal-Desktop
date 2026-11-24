@@ -3,7 +3,9 @@
 
 import { use as chaiUse } from 'chai';
 import chaiAsPromised from 'chai-as-promised';
+import { noop } from 'lodash';
 
+import type { IPCType } from '../window.d.ts';
 import type { SignalContextType } from '../windows/context.sandbox.ts';
 import { setEnvironment, Environment } from '../environment.std.ts';
 import { HourCyclePreference } from '../types/I18N.std.ts';
@@ -34,4 +36,12 @@ globalThis.window = {
     getPreferredSystemLocales: () => ['en'],
     getLocaleOverride: () => null,
   } as unknown as SignalContextType,
+  IPC: {
+    sqlChannels: {},
+    donations: {
+      onValidationComplete: noop,
+      onPaypalApproved: noop,
+      onPaypalCanceled: noop,
+    },
+  } as unknown as IPCType,
 } as unknown as typeof window;

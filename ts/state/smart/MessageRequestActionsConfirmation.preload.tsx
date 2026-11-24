@@ -12,7 +12,7 @@ import {
   MessageRequestState,
 } from '../../components/conversation/MessageRequestActionsConfirmation.dom.tsx';
 import { useContactNameData } from '../../components/conversation/ContactName.dom.tsx';
-import { getAddedByForGroup } from '../../util/getAddedByForGroup.preload.ts';
+import { getAddedByForGroup } from '../../util/getAddedByForGroup.dom.ts';
 import { strictAssert } from '../../util/assert.std.ts';
 import { useGlobalModalActions } from '../ducks/globalModals.preload.ts';
 import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';

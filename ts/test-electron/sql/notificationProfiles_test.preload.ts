@@ -3,7 +3,7 @@
 
 import { assert } from 'chai';
 
-import { DataReader, DataWriter } from '../../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 
 import { DayOfWeek } from '../../types/NotificationProfile.std.ts';
 import { generateNotificationProfileId } from '../../types/NotificationProfile-node.node.ts';

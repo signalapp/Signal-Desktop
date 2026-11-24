@@ -5,7 +5,11 @@
 
 import type EventEmitter from 'node:events';
 import type { Store } from 'redux';
-import type { SystemPreferences } from 'electron';
+import type {
+  SystemPreferences,
+  DesktopCapturerSource,
+  ResolvedHost,
+} from 'electron';
 import type { assert } from 'chai';
 import type { MochaOptions } from 'mocha';
 
@@ -16,10 +20,13 @@ import type { SystemThemeType, ThemeType } from './types/Util.std.ts';
 import type { ConversationController } from './ConversationController.preload.ts';
 import type { ReduxActions } from './state/types.std.ts';
 import type { ScreenShareStatus } from './types/Calling.std.ts';
+import type { DialogType } from './types/Dialogs.std.ts';
+import type { UpdateDialogOptionsType } from './state/ducks/updates.dom.ts';
 import type { MessageCache } from './services/MessageCache.preload.ts';
 import type { StateType } from './state/reducer.preload.ts';
 import type { CIType } from './CI.preload.ts';
 import type { IPCEventsType } from './util/createIPCEvents.preload.ts';
+import type { promptOSAuth } from './util/promptOSAuth.sandbox.ts';
 import type { SignalContextType } from './windows/context.sandbox.ts';
 import type { PropsPreloadType as PreferencesPropsType } from './components/Preferences.dom.tsx';
 import type { WindowsNotificationData } from './services/notifications.preload.ts';
@@ -27,6 +34,7 @@ import type { QueryStatsOptions } from './sql/main.main.ts';
 import type { SocketStatuses } from './textsecure/SocketManager.preload.ts';
 import type { SignalClipboardType } from './windows/clipboard.sandbox.ts';
 import type { PDFWindowPropsType } from './windows/pdf/types.std.ts';
+import type * as sqlChannels from './sql/channels.sandbox.ts';
 
 export type IPCType = {
   addSetupMenuItems: () => void;
@@ -35,13 +43,42 @@ export type IPCType = {
   updater: {
     startUpdate: () => Promise<void>;
     forceCheck: () => Promise<void>;
+    onShowUpdateDialog: (
+      fn: (dialogType: DialogType, options: UpdateDialogOptionsType) => void
+    ) => void;
   };
   crashReports: {
     getCount: () => Promise<number>;
     writeToLog: () => Promise<void>;
     erase: () => Promise<void>;
   };
+  sqlChannels: typeof sqlChannels;
+  CI:
+    | {
+        getArgv: () => Array<string>;
+        testEvent: (event: unknown) => Promise<void>;
+        debug: (info: unknown) => Promise<void>;
+        onEvent: (handler: (event: string, data: unknown) => void) => void;
+      }
+    | undefined;
+  resolveHost: (
+    hostname: string,
+    queryType?: 'A' | 'AAAA'
+  ) => Promise<Pick<ResolvedHost, 'endpoints'>>;
+  donations: {
+    onValidationComplete: (handler: (token: string) => Promise<void>) => void;
+    onPaypalApproved: (
+      handler: (data: {
+        payerId: string | undefined;
+        paymentToken: string | undefined;
+        returnToken: string;
+      }) => Promise<void>
+    ) => void;
+    onPaypalCanceled: (handler: (returnToken: string) => Promise<void>) => void;
+  };
+  promptOSAuth: typeof promptOSAuth;
   openFileInFolder: (target: string) => void;
+  deleteAllLogs: () => Promise<void>;
   drawAttention: () => void;
   getAutoLaunch: () => Promise<boolean | undefined>;
   getMediaAccessStatus: (
@@ -64,6 +101,19 @@ export type IPCType = {
   setMenuBarVisibility: (value: boolean) => void;
   showDebugLog: (options?: { mode?: 'submit' | 'close' }) => void;
   showCallDiagnostic: () => void;
+  showSaveDialog: (defaultPath: string) => Promise<{
+    canceled: boolean;
+    filePath?: string;
+  }>;
+  showOpenFolderDialog: (options?: {
+    useMainWindow?: boolean;
+    title?: string;
+    buttonLabel?: string;
+  }) => Promise<{
+    canceled: boolean;
+    dirPath?: string;
+  }>;
+  shareDebugLog: () => Promise<string>;
   closeCallDiagnostic: () => void;
   closeDebugLog: () => void;
   updateCallDiagnosticData: (data: string) => void;
@@ -79,6 +129,24 @@ export type IPCType = {
   stopTrackingQueryStats: (options?: QueryStatsOptions) => void;
   titleBarDoubleClick: () => void;
   updateTrayIcon: (count: number) => void;
+  onStopScreenShare: (fn: () => void) => void;
+  screenShareStatusChange: (status: ScreenShareStatus) => void;
+  showScreenShare: (source: string | undefined) => void;
+  setIsCallActive: (isCallActive: boolean) => void;
+  getOptionalResourceData: (name: string) => Promise<Uint8Array<ArrayBuffer>>;
+  getUserDataPath: () => string;
+  preferencesChanged: () => void;
+  bounceAppIconStart: (isCritical?: boolean) => void;
+  bounceAppIconStop: () => void;
+  convertHeicImage: (
+    uuid: string,
+    data: Uint8Array<ArrayBuffer>
+  ) => Promise<Uint8Array<ArrayBuffer>>;
+  selectCaptureSources: (
+    selector: (
+      sources: ReadonlyArray<DesktopCapturerSource>
+    ) => Promise<DesktopCapturerSource | undefined>
+  ) => void;
 };
 
 export type FeatureFlagType = {

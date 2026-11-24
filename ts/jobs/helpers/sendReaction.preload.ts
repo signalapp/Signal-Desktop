@@ -8,27 +8,27 @@ import * as Errors from '../../types/errors.std.ts';
 import { strictAssert } from '../../util/assert.std.ts';
 import { repeat, zipObject } from '../../util/iterables.std.ts';
 import type { CallbackResultType } from '../../textsecure/Types.d.ts';
-import { MessageModel } from '../../models/messages.preload.ts';
+import { MessageModel } from '../../models/messages.dom.ts';
 import type { MessageReactionType } from '../../model-types.std.ts';
 import type { ConversationModel } from '../../models/conversations.preload.ts';
 
 import * as reactionUtil from '../../reactions/util.std.ts';
 import { isSent, SendStatus } from '../../messages/MessageSendState.std.ts';
-import { getMessageById } from '../../messages/getMessageById.preload.ts';
+import { getMessageById } from '../../messages/getMessageById.dom.ts';
 import { isIncoming } from '../../messages/helpers.std.ts';
 import {
   isDirectConversation,
   isGroupV2,
 } from '../../util/whatTypeOfConversation.dom.ts';
 import { getSendOptions } from '../../util/getSendOptions.preload.ts';
-import { handleMessageSend } from '../../util/handleMessageSend.preload.ts';
+import { handleMessageSend } from '../../util/handleMessageSend.dom.ts';
 import { ourProfileKeyService } from '../../services/ourProfileKey.std.ts';
 import { canReact, isStory } from '../../state/selectors/message.preload.ts';
-import { findAndFormatContact } from '../../util/findAndFormatContact.preload.ts';
+import { findAndFormatContact } from '../../util/findAndFormatContact.dom.ts';
 import type { AciString } from '../../types/ServiceId.std.ts';
 import { isAciString } from '../../util/isAciString.std.ts';
 import { handleMultipleSendErrors } from './handleMultipleSendErrors.std.ts';
-import { incrementMessageCounter } from '../../util/incrementMessageCounter.preload.ts';
+import { incrementMessageCounter } from '../../util/incrementMessageCounter.dom.ts';
 import { generateMessageId } from '../../util/generateMessageId.node.ts';
 
 import type {
@@ -38,9 +38,9 @@ import type {
 import { sendToGroup } from '../../util/sendToGroup.preload.ts';
 import { getStoryReplyContext } from '../../util/getStoryReplyContext.std.ts';
 import { send, sendSyncMessageOnly } from '../../messages/send.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { getSendRecipientLists } from './getSendRecipientLists.dom.ts';
-import { shouldSendToDirectConversation } from './shouldSendToConversation.preload.ts';
+import { shouldSendToDirectConversation } from './shouldSendToConversation.dom.ts';
 
 const { isNumber } = lodash;
 

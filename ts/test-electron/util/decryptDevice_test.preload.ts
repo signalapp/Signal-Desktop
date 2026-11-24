@@ -7,7 +7,7 @@ import * as sinon from 'sinon';
 import { generateRegistrationId } from '../../Crypto.node.ts';
 import { generateKeyPair } from '../../Curve.node.ts';
 import { signalProtocolStore } from '../../SignalProtocolStore.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import {
   generateAci,
   generatePni,

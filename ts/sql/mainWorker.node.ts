@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { parentPort } from 'node:worker_threads';
-import { serialize, deserialize } from 'node:v8';
 
 import type {
   WrappedWorkerRequest,
@@ -130,15 +129,12 @@ const onMessage = (
         throw new Error(`Invalid sql method: ${request.method} ${method}`);
       }
 
-      const args =
-        request.encoding === 'js' ? request.args : deserialize(request.data);
-
       const start = performance.now();
-      const result = method(db, ...args);
+      const result = method(db, ...request.args);
       const duration = performance.now() - start;
 
       respond(seq, {
-        result: request.encoding === 'js' ? result : serialize(result),
+        result,
         duration,
       });
     } else {

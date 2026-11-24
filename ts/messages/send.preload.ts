@@ -8,7 +8,7 @@ import { isNotNil } from '../util/isNotNil.std.ts';
 import { SendMessageProtoError } from '../textsecure/Errors.std.ts';
 import { getOwn } from '../util/getOwn.std.ts';
 import { isGroup } from '../util/whatTypeOfConversation.dom.ts';
-import { handleMessageSend } from '../util/handleMessageSend.preload.ts';
+import { handleMessageSend } from '../util/handleMessageSend.dom.ts';
 import { getSendOptions } from '../util/getSendOptions.preload.ts';
 import { createLogger } from '../logging/log.std.ts';
 import {
@@ -30,7 +30,7 @@ import {
 import type { CustomError, MessageAttributesType } from '../model-types.std.ts';
 import type { CallbackResultType } from '../textsecure/Types.d.ts';
 import { messageSender } from '../textsecure/SendMessage.preload.ts';
-import type { MessageModel } from '../models/messages.preload.ts';
+import type { MessageModel } from '../models/messages.dom.ts';
 import type { ServiceIdString } from '../types/ServiceId.std.ts';
 import type { SendStateByConversationId } from './MessageSendState.std.ts';
 

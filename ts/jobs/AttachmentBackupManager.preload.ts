@@ -8,7 +8,7 @@ import { ErrorCode, LibSignalErrorBase } from '@signalapp/libsignal-client';
 
 import * as durations from '../util/durations/index.std.ts';
 import { createLogger } from '../logging/log.std.ts';
-import { DataWriter } from '../sql/Client.preload.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
 
 import * as Errors from '../types/errors.std.ts';
 import { redactGenericText } from '../util/privacy.node.ts';

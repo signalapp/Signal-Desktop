@@ -6,7 +6,7 @@ import {
   SvrKey,
 } from '@signalapp/libsignal-client/dist/AccountKeys';
 
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 export function getRecoveryPassword(
   providedAep?: string

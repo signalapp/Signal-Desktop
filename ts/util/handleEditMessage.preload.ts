@@ -11,7 +11,7 @@ import * as Edits from '../messageModifiers/Edits.preload.ts';
 import { createLogger } from '../logging/log.std.ts';
 import { getValidLinkPreviews } from './getValidLinkPreviews.node.ts';
 import { ReadStatus } from '../messages/MessageReadStatus.std.ts';
-import { DataWriter } from '../sql/Client.preload.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
 import { drop } from './drop.std.ts';
 import { upgradeMessageSchema } from './migrations.preload.ts';
 import {
@@ -24,7 +24,7 @@ import {
   isVoiceMessage,
 } from './Attachment.std.ts';
 import { isAciString } from './isAciString.std.ts';
-import { getMessageIdForLogging } from './idForLogging.preload.ts';
+import { getMessageIdForLogging } from './idForLogging.dom.ts';
 import { hasErrors } from '../state/selectors/message.preload.ts';
 import { isIncoming, isOutgoing } from '../messages/helpers.std.ts';
 import { isDirectConversation } from './whatTypeOfConversation.dom.ts';
@@ -32,8 +32,8 @@ import { isTooOldToEditMessage } from './isTooOldToEditMessage.std.ts';
 import { queueAttachmentDownloads } from './queueAttachmentDownloads.preload.ts';
 import { modifyTargetMessage } from './modifyTargetMessage.preload.ts';
 import { isMessageNoteToSelf } from './isMessageNoteToSelf.dom.ts';
-import { MessageModel } from '../models/messages.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { MessageModel } from '../models/messages.dom.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 const log = createLogger('handleEditMessage');
 

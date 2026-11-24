@@ -51,6 +51,10 @@ import type { ServerAlert } from '../types/ServerAlert.std.ts';
 import { getUserLanguages } from '../util/userLanguages.std.ts';
 import { getValue } from '../RemoteConfig.std.ts';
 import { parseIntOrThrow } from '../util/parseIntOrThrow.std.ts';
+import {
+  UNAUTHENTICATED_CHANNEL_NAME,
+  AUTHENTICATED_CHANNEL_NAME,
+} from './constants.std.ts';
 
 const log = createLogger('SocketManager');
 
@@ -59,9 +63,6 @@ const FIVE_MINUTES = 5 * durations.MINUTE;
 const JITTER = 5 * durations.SECOND;
 
 const OFFLINE_KEEPALIVE_TIMEOUT_MS = 5 * durations.SECOND;
-export const UNAUTHENTICATED_CHANNEL_NAME = 'unauthenticated';
-
-const AUTHENTICATED_CHANNEL_NAME = 'authenticated';
 
 export const NORMAL_DISCONNECT_CODE = 3000;
 

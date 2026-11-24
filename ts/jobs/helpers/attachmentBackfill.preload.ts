@@ -21,7 +21,7 @@ import {
   getConversationIdentifier,
   getAddressableMessage,
   findMessageFromTarget,
-} from '../../util/syncIdentifiers.preload.ts';
+} from '../../util/syncIdentifiers.dom.ts';
 import { strictAssert } from '../../util/assert.std.ts';
 import { drop } from '../../util/drop.std.ts';
 import { missingCaseError } from '../../util/missingCaseError.std.ts';
@@ -33,8 +33,8 @@ import {
 import { SECOND } from '../../util/durations/index.std.ts';
 import { showDownloadFailedToast } from '../../util/showDownloadFailedToast.dom.ts';
 import { singleProtoJobQueue } from '../singleProtoJobQueue.preload.ts';
-import { MessageModel } from '../../models/messages.preload.ts';
-import { getMessageById } from '../../messages/getMessageById.preload.ts';
+import { MessageModel } from '../../models/messages.dom.ts';
+import { getMessageById } from '../../messages/getMessageById.dom.ts';
 import { addAttachmentToMessage } from '../../messageModifiers/AttachmentDownloads.preload.ts';
 import { SignalService as Proto } from '../../protobuf/index.std.ts';
 import * as RemoteConfig from '../../RemoteConfig.std.ts';

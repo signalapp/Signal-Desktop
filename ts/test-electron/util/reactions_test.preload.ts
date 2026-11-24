@@ -3,15 +3,15 @@
 
 import { assert } from 'chai';
 import { v4 as generateGuid } from 'uuid';
-import { DataWriter } from '../../sql/Client.preload.ts';
+import { DataWriter } from '../../sql/Client.dom.ts';
 import { isMessageAMatchForReaction } from '../../messageModifiers/Reactions.preload.ts';
 import { generateMessageId } from '../../util/generateMessageId.node.ts';
-import { incrementMessageCounter } from '../../util/incrementMessageCounter.preload.ts';
+import { incrementMessageCounter } from '../../util/incrementMessageCounter.dom.ts';
 import type { ConversationModel } from '../../models/conversations.preload.ts';
 import type { MessageAttributesType } from '../../model-types.std.ts';
 import type { AciString } from '../../types/ServiceId.std.ts';
 import { SendStatus } from '../../messages/MessageSendState.std.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import {
   generateAci,
   generatePni,

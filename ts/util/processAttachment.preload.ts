@@ -24,7 +24,7 @@ import { TranscodingTargetQuality } from '../types/transcoding.std.ts';
 import { isVideoAttachment } from './Attachment.std.ts';
 import { strictAssert } from './assert.std.ts';
 import { writeNewDraftStream, deleteDraftFile } from './migrations.preload.ts';
-import { getMaxVideoDuration } from './getTranscodingOptions.preload.ts';
+import { getMaxVideoDuration } from './getTranscodingOptions.dom.ts';
 
 const log = createLogger('processAttachment');
 

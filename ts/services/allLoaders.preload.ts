@@ -2,20 +2,17 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 // loader services
-import { getBadgesForRedux, loadBadges } from './badgeLoader.preload.ts';
+import { getBadgesForRedux, loadBadges } from './badgeLoader.dom.ts';
 import {
   getCallsHistoryForRedux,
   getCallsHistoryUnreadCountsByConversationIdForRedux,
   loadCallHistory,
-} from './callHistoryLoader.preload.ts';
-import {
-  getCallLinksForRedux,
-  loadCallLinks,
-} from './callLinksLoader.preload.ts';
+} from './callHistoryLoader.dom.ts';
+import { getCallLinksForRedux, loadCallLinks } from './callLinksLoader.dom.ts';
 import {
   getDistributionListsForRedux,
   loadDistributionLists,
-} from './distributionListLoader.preload.ts';
+} from './distributionListLoader.dom.ts';
 import {
   getDonationsForRedux,
   loadDonationReceipts,
@@ -26,11 +23,11 @@ import { getUserDataForRedux, loadUserData } from './userLoader.dom.ts';
 import {
   loadCachedProfiles as loadNotificationProfiles,
   getCachedProfiles as getNotificationProfiles,
-} from './notificationProfilesService.preload.ts';
+} from './notificationProfilesService.dom.ts';
 import {
   getRecentEmojisForRedux,
   loadRecentEmojis,
-} from './recentEmojisLoader.preload.ts';
+} from './recentEmojisLoader.dom.ts';
 
 // old-style loaders
 
@@ -41,21 +38,21 @@ import {
 
 import { type ReduxInitData } from '../state/initializeRedux.preload.ts';
 import { reinitializeRedux } from '../state/reinitializeRedux.preload.ts';
-import { getGifsStateForRedux, loadGifsState } from './gifsLoader.preload.ts';
+import { getGifsStateForRedux, loadGifsState } from './gifsLoader.dom.ts';
 import {
   getChatFoldersForRedux,
   loadChatFolders,
-} from './chatFoldersLoader.preload.ts';
+} from './chatFoldersLoader.dom.ts';
 import {
   getCustomChatColorsForRedux,
   loadChatColors,
-} from './chatColorsLoader.preload.ts';
-import { getAccountForRedux, loadAccount } from './accountLoader.preload.ts';
-import { getInitialMegaphonesState } from '../state/ducks/megaphones.preload.ts';
+} from './chatColorsLoader.dom.ts';
+import { getAccountForRedux, loadAccount } from './accountLoader.dom.ts';
+import { getInitialMegaphonesState } from '../state/ducks/megaphones.dom.ts';
 import {
   getLinkedDevicesStateForRedux,
   loadLinkedDevices,
-} from './linkedDevicesLoader.preload.ts';
+} from './linkedDevicesLoader.dom.ts';
 
 export async function loadAll(): Promise<void> {
   await Promise.all([

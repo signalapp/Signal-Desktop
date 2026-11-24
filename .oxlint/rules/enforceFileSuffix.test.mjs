@@ -24,8 +24,7 @@ const ALLOWED_REFERENCES = /* @type {const} */ [
   },
   {
     fileSuffix: 'preload',
-    requiredLine:
-      'import { ipcRenderer } from "electron";import { readFile } from "node:fs";',
+    requiredLine: 'import { readFile } from "node:fs";window.SignalContext;',
     depSuffixes: ['std', 'node', 'preload'],
   },
   {
@@ -47,7 +46,7 @@ const DISALLOWED_REFERENCES = /* @type {const} */ [
   },
   { fileSuffix: 'dom', depSuffixes: ['node', 'preload', 'sandbox', 'main'] },
   { fileSuffix: 'node', depSuffixes: ['preload', 'sandbox', 'main'] },
-  { fileSuffix: 'preload', depSuffixes: ['main'] },
+  { fileSuffix: 'preload', depSuffixes: ['main', 'sandbox'] },
   { fileSuffix: 'sandbox', depSuffixes: ['preload', 'main', 'node'] },
   { fileSuffix: 'main', depSuffixes: ['dom', 'preload', 'sandbox'] },
 ];

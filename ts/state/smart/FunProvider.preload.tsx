@@ -20,14 +20,14 @@ import {
   getShowStickerPickerHint,
 } from '../selectors/items.dom.ts';
 import { useItemsActions } from '../ducks/items.preload.ts';
-import { useGifsActions } from '../ducks/gifs.preload.ts';
+import { useGifsActions } from '../ducks/gifs.dom.ts';
 import {
   fetchGiphySearch,
   fetchGiphyTrending,
   fetchGiphyFile,
 } from './fun/giphy.preload.ts';
-import { usePreferredReactionsActions } from '../ducks/preferredReactions.preload.ts';
-import { useEmojisActions } from '../ducks/emojis.preload.ts';
+import { usePreferredReactionsActions } from '../ducks/preferredReactions.dom.ts';
+import { useEmojisActions } from '../ducks/emojis.dom.ts';
 import { useStickersActions } from '../ducks/stickers.preload.ts';
 import type { FunStickerSelection } from '../../components/fun/panels/FunPanelStickers.dom.tsx';
 import type { FunEmojiSelection } from '../../components/fun/panels/FunPanelEmojis.dom.tsx';

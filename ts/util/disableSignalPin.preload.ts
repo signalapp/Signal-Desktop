@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { drop } from './drop.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { deleteFromSVR2 } from '../textsecure/WebAPI.preload.ts';
 import { strictAssert } from './assert.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 import { toLogFormat } from '../types/errors.std.ts';
-import { pinReminderService } from '../services/pinReminder.preload.ts';
+import { pinReminderService } from '../services/pinReminder.dom.ts';
 import { updateCapabilities } from './updateCapabilities.preload.ts';
 
 const log = createLogger('disableSignalPin');

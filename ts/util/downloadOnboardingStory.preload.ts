@@ -4,7 +4,7 @@
 import { v4 as generateUuid } from 'uuid';
 
 import type { AttachmentType } from '../types/Attachment.std.ts';
-import { MessageModel } from '../models/messages.preload.ts';
+import { MessageModel } from '../models/messages.dom.ts';
 import { createLogger } from '../logging/log.std.ts';
 import { IMAGE_JPEG } from '../types/MIME.std.ts';
 import { ReadStatus } from '../messages/MessageReadStatus.std.ts';
@@ -15,12 +15,12 @@ import {
   writeNewAttachmentData,
   processNewAttachment,
 } from './migrations.preload.ts';
-import { incrementMessageCounter } from './incrementMessageCounter.preload.ts';
+import { incrementMessageCounter } from './incrementMessageCounter.dom.ts';
 import {
   getOnboardingStoryManifest,
   downloadOnboardingStories,
 } from '../textsecure/WebAPI.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 const log = createLogger('downloadOnboardingStory');
 

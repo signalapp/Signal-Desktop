@@ -10,7 +10,7 @@ import { parseIntOrThrow } from './parseIntOrThrow.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 import { toLogFormat } from '../types/errors.std.ts';
 import { drop } from './drop.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { signalProtocolStore } from '../SignalProtocolStore.preload.ts';
 import {
   decryptDeviceCreatedAt,

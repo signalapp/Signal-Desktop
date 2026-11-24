@@ -10,11 +10,11 @@ import { exponentialBackoffMaxAttempts } from '../util/exponentialBackoff.std.ts
 import type { ParsedJob } from './types.std.ts';
 import type { JOB_STATUS } from './JobQueue.std.ts';
 import { JobQueue } from './JobQueue.std.ts';
-import { jobQueueDatabaseStore } from './JobQueueDatabaseStore.preload.ts';
+import { jobQueueDatabaseStore } from './JobQueueDatabaseStore.dom.ts';
 import { DAY } from '../util/durations/index.std.ts';
 import { commonShouldJobContinue } from './helpers/commonShouldJobContinue.preload.ts';
 import { SignalService as Proto } from '../protobuf/index.std.ts';
-import { handleMessageSend } from '../util/handleMessageSend.preload.ts';
+import { handleMessageSend } from '../util/handleMessageSend.dom.ts';
 import { getSendOptions } from '../util/getSendOptions.preload.ts';
 import type { SingleProtoJobData } from '../textsecure/SendMessage.preload.ts';
 import {
@@ -26,7 +26,7 @@ import {
   maybeExpandErrors,
 } from './helpers/handleMultipleSendErrors.std.ts';
 import { parseUnknown } from '../util/schemas.std.ts';
-import { shouldSendToDirectConversation } from './helpers/shouldSendToConversation.preload.ts';
+import { shouldSendToDirectConversation } from './helpers/shouldSendToConversation.dom.ts';
 
 const { isBoolean } = lodash;
 

@@ -10,13 +10,13 @@ import { v7 } from 'uuid';
 import * as MIME from '../../types/MIME.std.ts';
 import { composeAttachment } from '../../test-node/util/queueAttachmentDownloads_test.preload.ts';
 import { addAttachmentToMessage } from '../../messageModifiers/AttachmentDownloads.preload.ts';
-import { getMessageById } from '../../messages/getMessageById.preload.ts';
+import { getMessageById } from '../../messages/getMessageById.dom.ts';
 import { MessageCache } from '../../services/MessageCache.preload.ts';
 import { getAttachmentsPath } from '../../../app/attachments.node.ts';
 import { getAbsoluteAttachmentPath } from '../../util/migrations.preload.ts';
-import { DataWriter } from '../../sql/Client.preload.ts';
+import { DataWriter } from '../../sql/Client.dom.ts';
 import type { MessageAttributesType } from '../../model-types.std.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { generateAci } from '../../test-helpers/serviceIdUtils.std.ts';
 
 describe('addAttachmentToMessage', () => {

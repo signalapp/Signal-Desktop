@@ -20,22 +20,22 @@ import {
   UNDELIVERED_SEND_STATUSES,
   sendStateReducer,
 } from '../messages/MessageSendState.std.ts';
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import type { DeleteSentProtoRecipientOptionsType } from '../sql/Interface.std.ts';
 import { createLogger } from '../logging/log.std.ts';
-import { getSourceServiceId } from '../messages/sources.preload.ts';
+import { getSourceServiceId } from '../messages/sources.dom.ts';
 import { getMessageSentTimestamp } from '../util/getMessageSentTimestamp.std.ts';
-import { getMessageIdForLogging } from '../util/idForLogging.preload.ts';
+import { getMessageIdForLogging } from '../util/idForLogging.dom.ts';
 import { getPropForTimestamp } from '../util/editHelpers.std.ts';
 import {
   DELETE_SENT_PROTO_BATCHER_WAIT_MS,
   RECEIPT_BATCHER_WAIT_MS,
 } from '../types/Receipt.std.ts';
 import { drop } from '../util/drop.std.ts';
-import { getMessageById } from '../messages/getMessageById.preload.ts';
-import { MessageModel } from '../models/messages.preload.ts';
-import { areStoryViewReceiptsEnabled } from '../util/Settings.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { getMessageById } from '../messages/getMessageById.dom.ts';
+import { MessageModel } from '../models/messages.dom.ts';
+import { areStoryViewReceiptsEnabled } from '../util/Settings.dom.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 const { groupBy } = lodash;
 

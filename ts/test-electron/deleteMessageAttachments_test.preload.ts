@@ -28,7 +28,7 @@ import {
   cleanupAttachmentFiles,
   cleanupMessages,
 } from '../util/cleanup.preload.ts';
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import {
   testAttachmentLocalKey,
   testPlaintextHash,

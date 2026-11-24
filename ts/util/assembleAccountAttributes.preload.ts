@@ -3,7 +3,7 @@
 
 import { toBase64 } from '../Bytes.std.ts';
 import { strictAssert } from './assert.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { PhoneNumberDiscoverability } from './phoneNumberDiscoverability.std.ts';
 import { deriveAccessKeyFromProfileKey } from './zkgroup.node.ts';
 import { getRegistrationLockString } from './getRegistrationLockString.preload.ts';

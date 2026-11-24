@@ -3,16 +3,16 @@
 
 import type { DeleteAttributesType } from '../messageModifiers/Deletes.preload.ts';
 import type { MessageAttributesType } from '../model-types.std.ts';
-import type { MessageModel } from '../models/messages.preload.ts';
+import type { MessageModel } from '../models/messages.dom.ts';
 import { createLogger } from '../logging/log.std.ts';
 import { isMe } from './whatTypeOfConversation.dom.ts';
-import { getSourceServiceId } from '../messages/sources.preload.ts';
+import { getSourceServiceId } from '../messages/sources.dom.ts';
 import { isStory } from '../state/selectors/message.preload.ts';
-import { canReceiveDeleteForEveryone } from './canDeleteForEveryone.preload.ts';
+import { canReceiveDeleteForEveryone } from './canDeleteForEveryone.dom.ts';
 import { isAciString } from './isAciString.std.ts';
 import { eraseMessageContents } from './cleanup.preload.ts';
 import { notificationService } from '../services/notifications.preload.ts';
-import { DataWriter } from '../sql/Client.preload.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
 
 const log = createLogger('deleteForEveryone');
 

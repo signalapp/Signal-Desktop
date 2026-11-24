@@ -4,8 +4,8 @@
 import lodash from 'lodash';
 import { LRUCache } from 'lru-cache';
 
-import { MessageModel } from '../models/messages.preload.ts';
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { MessageModel } from '../models/messages.dom.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import { getMessageConversation } from '../util/getMessageConversation.dom.ts';
 import { upgradeMessageSchema } from '../util/migrations.preload.ts';
 import { isNotNil } from '../util/isNotNil.std.ts';
@@ -16,7 +16,7 @@ import { postSaveUpdates } from '../util/cleanup.preload.ts';
 import type { MessageAttributesType } from '../model-types.std.ts';
 import type { SendStateByConversationId } from '../messages/MessageSendState.std.ts';
 import type { StoredJob } from '../jobs/types.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { getSelectedConversationId } from '../state/selectors/nav.std.ts';
 
 const { throttle } = lodash;

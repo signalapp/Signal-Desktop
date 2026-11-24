@@ -9,7 +9,7 @@ import { SendStatus } from '../../messages/MessageSendState.std.ts';
 import type { ConversationModel } from '../../models/conversations.preload.ts';
 import { GiftBadgeStates } from '../../types/GiftBadgeStates.std.ts';
 
-import { DataWriter } from '../../sql/Client.preload.ts';
+import { DataWriter } from '../../sql/Client.dom.ts';
 import { getRandomBytes } from '../../Crypto.node.ts';
 import {
   deriveGroupID,
@@ -32,7 +32,7 @@ import type { MessageAttributesType } from '../../model-types.std.ts';
 import { IMAGE_PNG, TEXT_ATTACHMENT } from '../../types/MIME.std.ts';
 import { MY_STORY_ID } from '../../types/Stories.std.ts';
 import { generateAttachmentKeys } from '../../AttachmentCrypto.node.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { BodyRange } from '../../types/BodyRange.std.ts';
 import { generateAci } from '../../test-helpers/serviceIdUtils.std.ts';
 import { Emoji } from '../../axo/emoji.std.ts';

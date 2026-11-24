@@ -37,7 +37,7 @@ import {
 } from '../../textsecure/Errors.std.ts';
 import { openInbox } from './app.preload.ts';
 import { PhoneNumberDiscoverability } from '../../util/phoneNumberDiscoverability.std.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import {
   disableStorageService,
   enableStorageService,
@@ -52,7 +52,7 @@ import {
 } from '../../util/migrations.preload.ts';
 import { registrationJobQueue } from '../../jobs/registrationJobQueue.preload.ts';
 import { filterAvatarData, getNextAvatarId } from './conversations.preload.ts';
-import { DataWriter } from '../../sql/Client.preload.ts';
+import { DataWriter } from '../../sql/Client.dom.ts';
 
 import type {
   AccountLockedStage,

@@ -4,17 +4,17 @@ import type { ReadonlyDeep } from 'type-fest';
 import type { BoundActionCreatorsMapObject } from '../../hooks/useBoundActions.std.ts';
 import { useBoundActions } from '../../hooks/useBoundActions.std.ts';
 import type { ChatStyle } from '../../types/ChatStyle.std.ts';
-import { DataWriter } from '../../sql/Client.preload.ts';
+import { DataWriter } from '../../sql/Client.dom.ts';
 import type {
   ColorSelectedActionType,
   CustomColorRemovedActionType,
 } from './conversations.preload.ts';
 import { actions as conversationActions } from './conversations.preload.ts';
-import type { DefaultBubbleColorChangedAction } from './account.preload.ts';
+import type { DefaultBubbleColorChangedAction } from './account.dom.ts';
 import {
   actions as accountActions,
   defaultBubbleColorChanged,
-} from './account.preload.ts';
+} from './account.dom.ts';
 import type { AsyncStateThunk } from '../types.std.ts';
 
 // State

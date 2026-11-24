@@ -14,9 +14,8 @@ import lodash from 'lodash';
 import { BackupLevel } from '@signalapp/libsignal-client/zkgroup.js';
 import { BackupKey } from '@signalapp/libsignal-client/dist/AccountKeys.js';
 import lodashFp from 'lodash/fp.js';
-import { ipcRenderer } from 'electron';
 
-import { DataReader, DataWriter } from '../../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 import { createLogger } from '../../logging/log.std.ts';
 import * as Bytes from '../../Bytes.std.ts';
 import { strictAssert } from '../../util/assert.std.ts';
@@ -108,12 +107,12 @@ import {
   runAttachmentBackupJob,
 } from '../../jobs/AttachmentLocalBackupManager.preload.ts';
 import { decipherWithAesKey } from '../../util/decipherWithAesKey.node.ts';
-import { areRemoteBackupsTurnedOn } from '../../util/isBackupEnabled.preload.ts';
+import { areRemoteBackupsTurnedOn } from '../../util/isBackupEnabled.dom.ts';
 import {
   isOnline,
   unlink as unlinkAccount,
 } from '../../textsecure/WebAPI.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { addSensitivePath } from '../../util/privacy.node.ts';
 import { LOCAL_BACKUP_VERSION } from './constants.std.ts';
 import { getTimestampForFolder } from '../../util/timestamp.std.ts';
@@ -964,9 +963,8 @@ export class BackupsService {
   }
 
   async pickLocalBackupFolder(): Promise<string | undefined> {
-    const { canceled, dirPath: backupsParentDir } = await ipcRenderer.invoke(
-      'show-open-folder-dialog'
-    );
+    const { canceled, dirPath: backupsParentDir } =
+      await window.IPC.showOpenFolderDialog();
     if (canceled || !backupsParentDir) {
       return;
     }
@@ -1046,9 +1044,8 @@ export class BackupsService {
 
   // Test harness
   public async _internalStageLocalBackupForImport(): Promise<ValidateLocalBackupStructureResultType> {
-    const { canceled, dirPath: snapshotDir } = await ipcRenderer.invoke(
-      'show-open-folder-dialog'
-    );
+    const { canceled, dirPath: snapshotDir } =
+      await window.IPC.showOpenFolderDialog();
     if (canceled || !snapshotDir) {
       return {
         success: false,

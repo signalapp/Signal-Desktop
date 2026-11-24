@@ -10,7 +10,7 @@ import { createLogger } from '../logging/log.std.ts';
 import type { SafetyNumberType } from '../types/safetyNumber.std.ts';
 import { signalProtocolStore } from '../SignalProtocolStore.preload.ts';
 import { isAciString } from './isAciString.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 const log = createLogger('safetyNumber');
 

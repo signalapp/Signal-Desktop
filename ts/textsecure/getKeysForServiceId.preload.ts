@@ -32,7 +32,7 @@ import type { GroupSendToken } from '../types/GroupSendEndorsements.std.ts';
 import { ZERO_ACCESS_KEY } from '../types/SealedSender.std.ts';
 import { HTTPError } from '../types/HTTPError.std.ts';
 import { signalProtocolStore } from '../SignalProtocolStore.preload.ts';
-import { itemStorage } from './Storage.preload.ts';
+import { itemStorage } from './Storage.dom.ts';
 
 const log = createLogger('getKeysForServiceId');
 

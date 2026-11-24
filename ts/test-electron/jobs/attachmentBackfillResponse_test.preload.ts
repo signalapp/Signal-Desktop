@@ -11,8 +11,8 @@ import { createLogger } from '../../logging/log.std.ts';
 import type { MessageAttributesType } from '../../model-types.std.ts';
 import { SignalService as Proto } from '../../protobuf/index.std.ts';
 import { MessageCache } from '../../services/MessageCache.preload.ts';
-import { DataWriter } from '../../sql/Client.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import type { SingleProtoJobData } from '../../textsecure/SendMessage.preload.ts';
 import { AttachmentBackfillRequestSyncEvent } from '../../textsecure/messageReceiverEvents.std.ts';
 import type {
@@ -27,7 +27,7 @@ import {
   attachmentBackfillResponseJobQueue,
   handleAttachmentBackfillRequest,
 } from '../../jobs/attachmentBackfillResponseJobQueue.preload.ts';
-import { getMessageById } from '../../messages/getMessageById.preload.ts';
+import { getMessageById } from '../../messages/getMessageById.dom.ts';
 import {
   getAttachmentBackfillResponseData,
   runAttachmentBackfillResponseJob,
@@ -128,7 +128,7 @@ describe('attachmentBackfillResponse', () => {
   afterEach(async () => {
     sandbox.restore();
     await DataWriter.removeAll();
-    await itemStorage.fetch();
+    await itemStorage.fetch({ DataReader, DataWriter });
     window.ConversationController.reset();
   });
 

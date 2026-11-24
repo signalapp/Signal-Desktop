@@ -8,12 +8,12 @@ import { fromAdminKeyBytes } from './callLinks.std.ts';
 import { getRoomIdFromRootKey } from './callLinksRingrtc.node.ts';
 import { strictAssert } from './assert.std.ts';
 import { CallLinkUpdateSyncType } from '../types/CallLink.std.ts';
-import { DataWriter, DataReader } from '../sql/Client.preload.ts';
+import { DataWriter, DataReader } from '../sql/Client.dom.ts';
 import { drop } from './drop.std.ts';
 
 import type { CallLinkUpdateSyncEvent } from '../textsecure/messageReceiverEvents.std.ts';
-import { callLinkCleanupService } from '../services/expiring/callLinkCleanupService.preload.ts';
-import { defunctCallLinkCleanupService } from '../services/expiring/defunctCallLinkCleanupService.preload.ts';
+import { callLinkCleanupService } from '../services/expiring/callLinkCleanupService.dom.ts';
+import { defunctCallLinkCleanupService } from '../services/expiring/defunctCallLinkCleanupService.dom.ts';
 
 const log = createLogger('onCallLinkUpdateSync');
 

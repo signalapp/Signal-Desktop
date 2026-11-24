@@ -7,7 +7,7 @@ import { v4 as generateUuid } from 'uuid';
 import { readdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 
-import { DataWriter } from '../sql/Client.preload.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
 import { missingCaseError } from '../util/missingCaseError.std.ts';
 import {
   getAbsoluteAttachmentPath,

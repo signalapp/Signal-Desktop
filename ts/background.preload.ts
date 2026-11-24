@@ -9,7 +9,7 @@ import { v7 as generateUuid } from 'uuid';
 import { resetLocalTimeZone as intlDateResetLocalTimeZone } from '@internationalized/date';
 import { setTimeout, clearTimeout } from 'node:timers';
 
-import * as Registration from './util/registration.preload.ts';
+import * as Registration from './util/registration.dom.ts';
 import MessageReceiver from './textsecure/MessageReceiver.preload.ts';
 import { signalProtocolStore } from './SignalProtocolStore.preload.ts';
 import type {
@@ -41,7 +41,7 @@ import { isProduction, isBeta } from './util/version.std.ts';
 import { filter } from './util/iterables.std.ts';
 import { isNotNil } from './util/isNotNil.std.ts';
 import { isAdminDeleteReceiveEnabled } from './util/isAdminDeleteEnabled.dom.ts';
-import { areRemoteBackupsTurnedOn } from './util/isBackupEnabled.preload.ts';
+import { areRemoteBackupsTurnedOn } from './util/isBackupEnabled.dom.ts';
 import { lightSessionResetQueue } from './util/lightSessionResetQueue.std.ts';
 import { trackHeapSize } from './util/oomNotifier.node.ts';
 import { setAppLoadingScreenMessage } from './setAppLoadingScreenMessage.dom.ts';
@@ -55,7 +55,7 @@ import { keyTransparency } from './services/keyTransparency.preload.ts';
 import {
   initialize as initializeNotificationProfilesService,
   fastUpdate as updateNotificationProfileService,
-} from './services/notificationProfilesService.preload.ts';
+} from './services/notificationProfilesService.dom.ts';
 import { initialize as initializeUnreadReminderService } from './services/unreadReminders.preload.ts';
 import { tapToViewMessagesDeletionService } from './services/tapToViewMessagesDeletionService.preload.ts';
 import { senderCertificateService } from './services/senderCertificate.preload.ts';
@@ -67,14 +67,14 @@ import { initializeNetworkObserver } from './services/networkObserver.preload.ts
 import * as StorageService from './services/storage.preload.ts';
 import { usernameIntegrity } from './services/usernameIntegrity.preload.ts';
 import { updateIdentityKey } from './services/profiles.preload.ts';
-import { initializeUpdateListener } from './services/updateListener.sandbox.ts';
+import { initializeUpdateListener } from './services/updateListener.dom.ts';
 import { RoutineProfileRefresher } from './routineProfileRefresh.preload.ts';
 import { isOlderThan } from './util/timestamp.std.ts';
 import { safeParsePartial } from './util/schemas.std.ts';
 import { PollVoteSchema, PollTerminateSchema } from './types/Polls.dom.ts';
 import type { ConversationModel } from './models/conversations.preload.ts';
 import { isIncoming } from './messages/helpers.std.ts';
-import { getAuthor } from './messages/sources.preload.ts';
+import { getAuthor } from './messages/sources.dom.ts';
 import {
   migrateAllMessages,
   migrateBatchOfMessages,
@@ -88,7 +88,7 @@ import {
   initializeAllJobQueues,
   shutdownAllJobQueues,
 } from './jobs/initializeAllJobQueues.preload.ts';
-import { removeStorageKeyJobQueue } from './jobs/removeStorageKeyJobQueue.preload.ts';
+import { removeStorageKeyJobQueue } from './jobs/removeStorageKeyJobQueue.dom.ts';
 import { conversationJobQueue } from './jobs/conversationJobQueue.preload.ts';
 import { handleAttachmentBackfillRequest } from './jobs/attachmentBackfillResponseJobQueue.preload.ts';
 import { ourProfileKeyService } from './services/ourProfileKey.std.ts';
@@ -228,7 +228,7 @@ import {
   flushMessageCounter,
   incrementMessageCounter,
   initializeMessageCounter,
-} from './util/incrementMessageCounter.preload.ts';
+} from './util/incrementMessageCounter.dom.ts';
 import { generateMessageId } from './util/generateMessageId.node.ts';
 import { retryPlaceholders } from './services/retryPlaceholders.std.ts';
 import { setBatchingStrategy } from './util/messageBatcher.preload.ts';
@@ -246,9 +246,9 @@ import type { ViewSyncTaskType } from './messageModifiers/ViewSyncs.preload.ts';
 import type { ReceiptSyncTaskType } from './messageModifiers/MessageReceipts.preload.ts';
 import type { ReadSyncTaskType } from './messageModifiers/ReadSyncs.preload.ts';
 import { AttachmentBackupManager } from './jobs/AttachmentBackupManager.preload.ts';
-import { getConversationIdForLogging } from './util/idForLogging.preload.ts';
+import { getConversationIdForLogging } from './util/idForLogging.dom.ts';
 import { encryptConversationAttachments } from './util/encryptConversationAttachments.preload.ts';
-import { DataReader, DataWriter } from './sql/Client.preload.ts';
+import { DataReader, DataWriter } from './sql/Client.dom.ts';
 import {
   restoreRemoteConfigFromStorage,
   isEnabled as isRemoteConfigValueEnabled,
@@ -273,10 +273,10 @@ import {
 } from './util/onDeviceNameChangeSync.preload.ts';
 import { postSaveUpdates } from './util/cleanup.preload.ts';
 import { handleDataMessage } from './messages/handleDataMessage.preload.ts';
-import { MessageModel } from './models/messages.preload.ts';
+import { MessageModel } from './models/messages.dom.ts';
 import { waitForEvent } from './shims/events.dom.ts';
 import { sendSyncRequests } from './textsecure/syncRequests.preload.ts';
-import { handleServerAlerts } from './util/handleServerAlerts.preload.ts';
+import { handleServerAlerts } from './util/handleServerAlerts.dom.ts';
 import { NavTab, SettingsPage, ProfileEditorPage } from './types/Nav.std.ts';
 import { initialize as initializeDonationService } from './services/donations.preload.ts';
 import { MessageRequestResponseSource } from './types/MessageRequestResponseEvent.std.ts';
@@ -285,15 +285,15 @@ import {
   PRIVATE,
   GROUP,
   MESSAGE_VERSION_WITH_NORMALIZED_ATTACHMENTS,
-} from './types/Message2.preload.ts';
+} from './types/Message2.dom.ts';
 import { JobCancelReason } from './jobs/types.std.ts';
-import { itemStorage } from './textsecure/Storage.preload.ts';
+import { itemStorage } from './textsecure/Storage.dom.ts';
 import { initMessageCleanup } from './services/messageStateCleanup.dom.ts';
 import { MessageCache } from './services/MessageCache.preload.ts';
 import { saveAndNotify } from './messages/saveAndNotify.preload.ts';
 import { getBackupKeyHash } from './services/backups/crypto.preload.ts';
 import { Emoji } from './axo/emoji.std.ts';
-import { isTrustedContact } from './util/isConversationAccepted.preload.ts';
+import { isTrustedContact } from './util/isConversationAccepted.dom.ts';
 import { registrationJobQueue } from './jobs/registrationJobQueue.preload.ts';
 import {
   isStandaloneEnabled,
@@ -301,7 +301,7 @@ import {
 } from './types/StandaloneRegistration.std.ts';
 import { PhoneNumberDiscoverability } from './util/phoneNumberDiscoverability.std.ts';
 import { getProfileData } from './state/ducks/standaloneInstaller.preload.ts';
-import { pinReminderService } from './services/pinReminder.preload.ts';
+import { pinReminderService } from './services/pinReminder.dom.ts';
 import { updateCapabilities } from './util/updateCapabilities.preload.ts';
 import { onContactSyncRequest } from './util/syncRequests/onContactSyncRequest.preload.ts';
 import { onConfigurationRequest } from './util/syncRequests/onConfigurationRequest.preload.ts';
@@ -1304,7 +1304,7 @@ async function startApp(): Promise<void> {
   // end of storage.onready() callback
 
   log.info('Storage fetch');
-  drop(itemStorage.fetch());
+  drop(itemStorage.fetch({ DataReader, DataWriter }));
 
   function pauseProcessing(reason: string) {
     strictAssert(
@@ -3654,7 +3654,7 @@ async function startApp(): Promise<void> {
       await signalProtocolStore.removeAllConfiguration(weArePrimary);
 
       // Re-hydrate items from memory; removeAllConfiguration above changed database
-      await itemStorage.fetch();
+      await itemStorage.fetch({ DataReader, DataWriter });
 
       log.info('unlinkAndDisconnect: Successfully cleared local configuration');
     } catch (eraseError) {

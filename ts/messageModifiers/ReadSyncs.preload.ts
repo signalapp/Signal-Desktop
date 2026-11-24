@@ -8,7 +8,7 @@ import * as Errors from '../types/errors.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 import { StartupQueue } from '../util/StartupQueue.std.ts';
 import { drop } from '../util/drop.std.ts';
-import { getMessageIdForLogging } from '../util/idForLogging.preload.ts';
+import { getMessageIdForLogging } from '../util/idForLogging.dom.ts';
 import { getMessageSentTimestamp } from '../util/getMessageSentTimestamp.std.ts';
 import {
   isIncoming,
@@ -19,12 +19,12 @@ import { notificationService } from '../services/notifications.preload.ts';
 import { queueUpdateMessage } from '../util/messageBatcher.preload.ts';
 import { strictAssert } from '../util/assert.std.ts';
 import { isAciString } from '../util/isAciString.std.ts';
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import { markRead } from '../services/MessageUpdater.preload.ts';
-import { MessageModel } from '../models/messages.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
-import { getMessageById } from '../messages/getMessageById.preload.ts';
-import { getSourceServiceId } from '../messages/sources.preload.ts';
+import { MessageModel } from '../models/messages.dom.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
+import { getMessageById } from '../messages/getMessageById.dom.ts';
+import { getSourceServiceId } from '../messages/sources.dom.ts';
 
 const log = createLogger('ReadSyncs');
 

@@ -17,10 +17,10 @@ import {
   getSelectedChatFolder,
 } from '../selectors/chatFolders.std.ts';
 import { getFilterByUnread } from '../selectors/search.preload.ts';
-import { DataReader, DataWriter } from '../../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 import { runStorageServiceUploadJob } from '../../services/storage.preload.ts';
 import { parseStrict } from '../../util/schemas.std.ts';
-import { chatFolderCleanupService } from '../../services/expiring/chatFolderCleanupService.preload.ts';
+import { chatFolderCleanupService } from '../../services/expiring/chatFolderCleanupService.dom.ts';
 import { drop } from '../../util/drop.std.ts';
 import type { ShowToastActionType } from './toast.dom.ts';
 import { showToast } from './toast.dom.ts';

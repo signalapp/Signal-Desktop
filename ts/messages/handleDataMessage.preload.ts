@@ -8,9 +8,9 @@ import { createLogger } from '../logging/log.std.ts';
 import * as Errors from '../types/errors.std.ts';
 
 import { isIncomingStory, isStory } from './helpers.std.ts';
-import { getAuthor } from './sources.preload.ts';
+import { getAuthor } from './sources.dom.ts';
 import { messageHasPaymentEvent } from './payments.std.ts';
-import { getMessageIdForLogging } from '../util/idForLogging.preload.ts';
+import { getMessageIdForLogging } from '../util/idForLogging.dom.ts';
 import {
   deliveryReceiptQueue,
   deliveryReceiptBatcher,
@@ -22,7 +22,7 @@ import {
   sendStateReducer,
   SendStatus,
 } from './MessageSendState.std.ts';
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import { eraseMessageContents } from '../util/cleanup.preload.ts';
 import {
   isDirectConversation,
@@ -53,7 +53,7 @@ import { drop } from '../util/drop.std.ts';
 import { strictAssert } from '../util/assert.std.ts';
 import { isAciString } from '../util/isAciString.std.ts';
 import { copyFromQuotedMessage } from './copyQuote.preload.ts';
-import { findStoryMessage } from '../util/findStoryMessage.preload.ts';
+import { findStoryMessage } from '../util/findStoryMessage.dom.ts';
 import { getValidLinkPreviews } from '../util/getValidLinkPreviews.node.ts';
 import { getStoryExpirationStartTimestamp } from '../util/expirationTimer.std.ts';
 import { normalizeServiceId } from '../types/ServiceId.std.ts';
@@ -75,7 +75,7 @@ import {
 } from '../util/modifyTargetMessage.preload.ts';
 import type { saveAndNotify } from './saveAndNotify.preload.ts';
 import type { ConversationModel } from '../models/conversations.preload.ts';
-import type { MessageModel } from '../models/messages.preload.ts';
+import type { MessageModel } from '../models/messages.dom.ts';
 import { safeParsePartial } from '../util/schemas.std.ts';
 import { PollCreateSchema } from '../types/Polls.dom.ts';
 
@@ -86,8 +86,8 @@ import type {
 } from '../textsecure/Types.d.ts';
 import type { ServiceIdString } from '../types/ServiceId.std.ts';
 import { getCachedSubscriptionConfiguration } from '../util/subscriptionConfiguration.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
-import { canConversationBeUnarchived } from '../util/canConversationBeUnarchived.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
+import { canConversationBeUnarchived } from '../util/canConversationBeUnarchived.dom.ts';
 
 const { isNumber } = lodash;
 

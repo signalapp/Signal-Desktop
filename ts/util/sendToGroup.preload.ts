@@ -28,7 +28,7 @@ import { accountManager } from '../textsecure/AccountManager.preload.ts';
 import { Address } from '../types/Address.std.ts';
 import { QualifiedAddress } from '../types/QualifiedAddress.std.ts';
 import * as Errors from '../types/errors.std.ts';
-import { DataWriter } from '../sql/Client.preload.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
 import { getValue } from '../RemoteConfig.std.ts';
 import type { ServiceIdString } from '../types/ServiceId.std.ts';
 import { fromServiceIdObject, ServiceIdKind } from '../types/ServiceId.std.ts';
@@ -58,11 +58,8 @@ import type {
   ConversationAttributesType,
   SenderKeyInfoType,
 } from '../model-types.std.ts';
-import type { SendTypesType } from './handleMessageSend.preload.ts';
-import {
-  handleMessageSend,
-  shouldSaveProto,
-} from './handleMessageSend.preload.ts';
+import type { SendTypesType } from './handleMessageSend.dom.ts';
+import { handleMessageSend, shouldSaveProto } from './handleMessageSend.dom.ts';
 import { SEALED_SENDER, ZERO_ACCESS_KEY } from '../types/SealedSender.std.ts';
 import { HTTPError } from '../types/HTTPError.std.ts';
 import { parseIntOrThrow } from './parseIntOrThrow.std.ts';
@@ -85,7 +82,7 @@ import { maybeCreateGroupSendEndorsementState } from './groupSendEndorsements.pr
 import type { GroupSendToken } from '../types/GroupSendEndorsements.std.ts';
 import { isAciString } from './isAciString.std.ts';
 import { safeParseStrict, safeParseUnknown } from './schemas.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { isFeaturedEnabledNoRedux } from './isFeatureEnabled.dom.ts';
 import { handleMismatchedDevicesError } from './handleMismatchedDevicesError.preload.ts';
 

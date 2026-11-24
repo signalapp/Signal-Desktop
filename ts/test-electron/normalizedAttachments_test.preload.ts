@@ -22,7 +22,7 @@ import { TranscodingTargetQuality } from '../types/transcoding.std.ts';
 import type { MessageAttributesType } from '../model-types.std.ts';
 import { ReadStatus } from '../messages/MessageReadStatus.std.ts';
 import { SeenStatus } from '../MessageSeenStatus.std.ts';
-import { DataWriter, DataReader } from '../sql/Client.preload.ts';
+import { DataWriter, DataReader } from '../sql/Client.dom.ts';
 import { strictAssert } from '../util/assert.std.ts';
 import {
   HOUR,

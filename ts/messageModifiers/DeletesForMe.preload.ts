@@ -19,8 +19,8 @@ import {
   doesMessageMatch,
   getConversationFromTarget,
   getMessageQueryFromTarget,
-} from '../util/syncIdentifiers.preload.ts';
-import { DataWriter } from '../sql/Client.preload.ts';
+} from '../util/syncIdentifiers.dom.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
 
 const log = createLogger('DeletesForMe');
 

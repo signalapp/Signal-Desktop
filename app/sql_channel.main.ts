@@ -10,8 +10,8 @@ import { remove as removeEphemeralConfig } from './ephemeral_config.main.ts';
 let sql:
   | Pick<
       MainSQL,
-      | 'sqlReadSerialized'
-      | 'sqlWriteSerialized'
+      | 'sqlRead'
+      | 'sqlWrite'
       | 'pauseWriteAccess'
       | 'resumeWriteAccess'
       | 'removeDB'
@@ -61,7 +61,7 @@ export function initialize(mainSQL: typeof sql): void {
       if (!sql) {
         throw new Error(`${SQL_READ_KEY}: Not yet initialized!`);
       }
-      return sql.sqlReadSerialized(callName, serialized);
+      return sql.sqlRead(callName, ...serialized);
     })
   );
 
@@ -71,7 +71,7 @@ export function initialize(mainSQL: typeof sql): void {
       if (!sql) {
         throw new Error(`${SQL_WRITE_KEY}: Not yet initialized!`);
       }
-      return sql.sqlWriteSerialized(callName, serialized);
+      return sql.sqlWrite(callName, ...serialized);
     })
   );
 

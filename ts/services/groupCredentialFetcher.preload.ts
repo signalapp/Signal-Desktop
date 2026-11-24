@@ -22,7 +22,7 @@ import { toTaggedPni, type PniString } from '../types/ServiceId.std.ts';
 import { toPniObject, toAciObject } from '../util/ServiceId.node.ts';
 import { createLogger } from '../logging/log.std.ts';
 import * as Bytes from '../Bytes.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 const { first, last, sortBy } = lodash;
 

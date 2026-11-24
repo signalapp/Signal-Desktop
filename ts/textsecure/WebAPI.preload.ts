@@ -95,7 +95,7 @@ import {
 } from '../types/AttachmentSize.std.ts';
 import * as Bytes from '../Bytes.std.ts';
 import { randomInt } from '../Crypto.node.ts';
-import * as linkPreviewFetch from '../linkPreviews/linkPreviewFetch.preload.ts';
+import * as linkPreviewFetch from '../linkPreviews/linkPreviewFetch.dom.ts';
 import { isBadgeImageFileUrlValid } from '../badges/isBadgeImageFileUrlValid.std.ts';
 
 import {

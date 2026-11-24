@@ -10,7 +10,7 @@ import type { LinkPreviewType } from '../types/message/LinkPreviews.std.ts';
 import type { StickerType } from '../types/Stickers.preload.ts';
 import { IMAGE_JPEG, IMAGE_GIF } from '../types/MIME.std.ts';
 import { GroupId } from '@signalapp/types';
-import { getAuthor } from '../messages/sources.preload.ts';
+import { getAuthor } from '../messages/sources.dom.ts';
 import { isGroupV2 } from './whatTypeOfConversation.dom.ts';
 import { getQuoteBodyText } from './getQuoteBodyText.std.ts';
 import { isGIF } from './Attachment.std.ts';
@@ -19,7 +19,7 @@ import {
   isTapToView,
 } from '../state/selectors/message.preload.ts';
 import { createLogger } from '../logging/log.std.ts';
-import { DataWriter } from '../sql/Client.preload.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
 import { map, take, collect } from './iterables.std.ts';
 import { strictAssert } from './assert.std.ts';
 import { getMessageSentTimestamp } from './getMessageSentTimestamp.std.ts';

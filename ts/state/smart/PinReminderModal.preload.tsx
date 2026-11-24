@@ -6,7 +6,7 @@ import { useSelector } from 'react-redux';
 import { getIntl } from '../selectors/user.std.ts';
 import { getPinReminderModalProps } from '../selectors/globalModals.std.ts';
 import { useGlobalModalActions } from '../ducks/globalModals.preload.ts';
-import { pinReminderService } from '../../services/pinReminder.preload.ts';
+import { pinReminderService } from '../../services/pinReminder.dom.ts';
 import { PinReminderState } from '../../types/globalModals.std.ts';
 import { PinReminderModal } from '../../components/PinReminderModal.dom.tsx';
 

@@ -10,7 +10,7 @@ import type {
   QuotedMessageType,
 } from '../model-types.std.ts';
 import { createLogger } from '../logging/log.std.ts';
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import { ErrorWithToast } from '../types/ErrorWithToast.std.ts';
 import { SendStatus } from '../messages/MessageSendState.std.ts';
 import { ToastType } from '../types/Toast.std.ts';
@@ -30,11 +30,11 @@ import {
   zipObject,
   find,
 } from './iterables.std.ts';
-import { getConversationIdForLogging } from './idForLogging.preload.ts';
-import { isQuoteAMatch } from '../messages/quotes.preload.ts';
-import { getMessageById } from '../messages/getMessageById.preload.ts';
+import { getConversationIdForLogging } from './idForLogging.dom.ts';
+import { isQuoteAMatch } from '../messages/quotes.dom.ts';
+import { getMessageById } from '../messages/getMessageById.dom.ts';
 import { handleEditMessage } from './handleEditMessage.preload.ts';
-import { incrementMessageCounter } from './incrementMessageCounter.preload.ts';
+import { incrementMessageCounter } from './incrementMessageCounter.dom.ts';
 import { isGroupV1 } from './whatTypeOfConversation.dom.ts';
 import { isNotNil } from './isNotNil.std.ts';
 import { isSignalConversation } from './isSignalConversation.dom.ts';
@@ -42,7 +42,7 @@ import { strictAssert } from './assert.std.ts';
 import { timeAndLogIfTooLong } from './timeAndLogIfTooLong.std.ts';
 import { makeQuote } from './makeQuote.preload.ts';
 import { getMessageSentTimestamp } from './getMessageSentTimestamp.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 const log = createLogger('sendEditedMessage');
 

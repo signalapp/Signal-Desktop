@@ -3,7 +3,7 @@
 
 // These all need access to window.Signal:
 
-import '../../models/messages.preload.ts';
+import '../../models/messages.dom.ts';
 import '../../models/conversations.preload.ts';
 
 import '../../SignalProtocolStore.preload.ts';

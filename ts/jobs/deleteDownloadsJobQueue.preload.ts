@@ -5,17 +5,17 @@ import { z } from 'zod';
 import lodash from 'lodash';
 
 import { JobQueue } from './JobQueue.std.ts';
-import { jobQueueDatabaseStore } from './JobQueueDatabaseStore.preload.ts';
+import { jobQueueDatabaseStore } from './JobQueueDatabaseStore.dom.ts';
 import { parseUnknown } from '../util/schemas.std.ts';
 import { deleteDownloadFile } from '../util/migrations.preload.ts';
-import { DataReader } from '../sql/Client.preload.ts';
+import { DataReader } from '../sql/Client.dom.ts';
 
 import type { JOB_STATUS } from './JobQueue.std.ts';
 import type { LoggerType } from '../types/Logging.std.ts';
 import { commonShouldJobContinue } from './helpers/commonShouldJobContinue.preload.ts';
 import { DAY } from '../util/durations/index.std.ts';
 import { exponentialBackoffMaxAttempts } from '../util/exponentialBackoff.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 const { omit } = lodash;
 

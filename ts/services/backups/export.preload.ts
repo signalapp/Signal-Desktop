@@ -13,7 +13,7 @@ import {
   DataReader,
   pauseWriteAccess,
   resumeWriteAccess,
-} from '../../sql/Client.preload.ts';
+} from '../../sql/Client.dom.ts';
 import type {
   PageBackupMessagesCursorType,
   IdentityKeyType,
@@ -101,7 +101,7 @@ import { BACKUP_VERSION } from './constants.std.ts';
 import {
   getMessageIdForLogging,
   getConversationIdForLogging,
-} from '../../util/idForLogging.preload.ts';
+} from '../../util/idForLogging.dom.ts';
 import { makeLookup } from '../../util/makeLookup.std.ts';
 import type {
   CallHistoryDetails,
@@ -169,9 +169,9 @@ import { toDayOfWeekArray } from '../../types/NotificationProfile.std.ts';
 import {
   getLinkPreviewSetting,
   getTypingIndicatorSetting,
-} from '../../util/Settings.preload.ts';
+} from '../../util/Settings.dom.ts';
 import { KIBIBYTE } from '../../types/AttachmentSize.std.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { ChatFolderType } from '../../types/ChatFolder.std.ts';
 import { canIncludeExpiringMessageInBackup } from './util/expiration.std.ts';
 import type { PinnedMessage } from '../../types/PinnedMessage.std.ts';
@@ -179,7 +179,7 @@ import type { ThemeType } from '../../util/preload.sandbox.ts';
 import { safeParseStrict } from '../../util/schemas.std.ts';
 import type { WithRequiredProperties } from '../../types/Util.std.ts';
 import type { Emoji } from '../../axo/emoji.std.ts';
-import { canHaveSharedName } from '../../util/getTitle.preload.ts';
+import { canHaveSharedName } from '../../util/getTitle.dom.ts';
 
 const { isNumber } = lodash;
 

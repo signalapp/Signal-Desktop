@@ -20,7 +20,7 @@ import {
   SignedPreKeyRecord,
 } from '@signalapp/libsignal-client';
 
-import { DataReader, DataWriter } from './sql/Client.preload.ts';
+import { DataReader, DataWriter } from './sql/Client.dom.ts';
 import type { ItemType, KyberPreKeyTripleType } from './sql/Interface.std.ts';
 import * as Bytes from './Bytes.std.ts';
 import { constantTimeEqual, sha256 } from './Crypto.node.ts';
@@ -73,7 +73,7 @@ import {
 import { formatGroups, groupWhile } from './util/groupWhile.std.ts';
 import { parseUnknown } from './util/schemas.std.ts';
 import { wrappingAdd24 } from './util/wrappingAdd.std.ts';
-import { itemStorage } from './textsecure/Storage.preload.ts';
+import { itemStorage } from './textsecure/Storage.dom.ts';
 
 const { omit } = lodash;
 
@@ -2684,7 +2684,7 @@ export class SignalProtocolStore extends EventEmitter {
     await this.hydrateCaches();
 
     itemStorage.reset();
-    await itemStorage.fetch();
+    await itemStorage.fetch({ DataReader, DataWriter });
 
     window.ConversationController.reset();
     await window.ConversationController.load();
@@ -2708,7 +2708,7 @@ export class SignalProtocolStore extends EventEmitter {
     await this.hydrateCaches();
 
     itemStorage.reset();
-    await itemStorage.fetch();
+    await itemStorage.fetch({ DataReader, DataWriter });
   }
 
   signAlternateIdentity(): PniSignatureMessageType | undefined {

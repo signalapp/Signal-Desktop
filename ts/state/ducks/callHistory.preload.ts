@@ -12,7 +12,7 @@ import type { BoundActionCreatorsMapObject } from '../../hooks/useBoundActions.s
 import { useBoundActions } from '../../hooks/useBoundActions.std.ts';
 import type { ToastActionType } from './toast.dom.ts';
 import { showToast } from './toast.dom.ts';
-import { DataReader } from '../../sql/Client.preload.ts';
+import { DataReader } from '../../sql/Client.dom.ts';
 import { ToastType } from '../../types/Toast.std.ts';
 import {
   ClearCallHistoryResult,
@@ -28,7 +28,7 @@ import {
   getCallsHistoryForRedux,
   getCallsHistoryUnreadCountsByConversationIdForRedux,
   loadCallHistory,
-} from '../../services/callHistoryLoader.preload.ts';
+} from '../../services/callHistoryLoader.dom.ts';
 import { makeLookup } from '../../util/makeLookup.std.ts';
 import { missingCaseError } from '../../util/missingCaseError.std.ts';
 import { getIntl } from '../selectors/user.std.ts';

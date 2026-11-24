@@ -14,7 +14,7 @@ import {
   readAttachmentData,
   maybeDeleteAttachmentFile,
 } from '../util/migrations.preload.ts';
-import { getMessageById } from '../messages/getMessageById.preload.ts';
+import { getMessageById } from '../messages/getMessageById.dom.ts';
 import { trimMessageWhitespace } from '../types/BodyRange.std.ts';
 
 const { omit } = lodash;

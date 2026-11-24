@@ -1,19 +1,19 @@
 // Copyright 2023 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import type { MessageModel } from '../models/messages.preload.ts';
+import type { MessageModel } from '../models/messages.dom.ts';
 import type { MessageAttributesType } from '../model-types.std.ts';
 import type { AttachmentType } from '../types/Attachment.std.ts';
 
 import { createLogger } from '../logging/log.std.ts';
 import * as MIME from '../types/MIME.std.ts';
 
-import { DataWriter } from '../sql/Client.preload.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
 import { isMoreRecentThan } from './timestamp.std.ts';
 import { isNotNil } from './isNotNil.std.ts';
 import { queueAttachmentDownloads } from './queueAttachmentDownloads.preload.ts';
 import { postSaveUpdates } from './cleanup.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 const log = createLogger('attachmentDownloadQueue');
 

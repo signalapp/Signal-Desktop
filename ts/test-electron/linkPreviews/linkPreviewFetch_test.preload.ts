@@ -16,7 +16,7 @@ import type { LoggerType } from '../../types/Logging.std.ts';
 import {
   fetchLinkPreviewImage,
   fetchLinkPreviewMetadata,
-} from '../../linkPreviews/linkPreviewFetch.preload.ts';
+} from '../../linkPreviews/linkPreviewFetch.dom.ts';
 
 async function readFixtureImage(
   filename: string

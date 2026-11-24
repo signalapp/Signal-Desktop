@@ -9,10 +9,10 @@ import {
   eraseMessageContents,
   cleanupFilesAndReferencesToMessage,
 } from '../../util/cleanup.preload.ts';
-import { MessageModel } from '../../models/messages.preload.ts';
+import { MessageModel } from '../../models/messages.dom.ts';
 import type { PollMessageAttribute } from '../../types/Polls.dom.ts';
-import { DataReader, DataWriter } from '../../sql/Client.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import type { MessageAttributesType } from '../../model-types.std.ts';
 import { IMAGE_JPEG } from '../../types/MIME.std.ts';
 import { SendStatus } from '../../messages/MessageSendState.std.ts';

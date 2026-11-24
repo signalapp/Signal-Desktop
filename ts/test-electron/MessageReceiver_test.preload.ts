@@ -16,9 +16,9 @@ import { SignalService as Proto } from '../protobuf/index.std.ts';
 import * as Crypto from '../Crypto.node.ts';
 import { toBase64 } from '../Bytes.std.ts';
 import { signalProtocolStore } from '../SignalProtocolStore.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { generateAci } from '../test-helpers/serviceIdUtils.std.ts';
-import { DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 
 import type { DecryptionErrorEvent } from '../textsecure/messageReceiverEvents.std.ts';
 import {
@@ -157,7 +157,7 @@ describe('MessageReceiver', () => {
 
       await DataWriter.removeAllItems();
       itemStorage.reset();
-      await itemStorage.fetch();
+      await itemStorage.fetch({ DataReader, DataWriter });
 
       const e1 = addConversation(E164_1);
       e1.block({ viaStorageServiceSync: false, timestamp: now + 1 });
@@ -185,7 +185,7 @@ describe('MessageReceiver', () => {
 
       await DataWriter.removeAllItems();
       itemStorage.reset();
-      await itemStorage.fetch();
+      await itemStorage.fetch({ DataReader, DataWriter });
     });
 
     it('handles modern fields', async () => {

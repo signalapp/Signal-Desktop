@@ -50,27 +50,13 @@ export type WorkerRequest = Readonly<
     }
   | {
       type: 'sqlCall:read';
-      encoding: 'js';
       method: keyof ServerReadableDirectInterface;
       args: ReadonlyArray<unknown>;
     }
   | {
-      type: 'sqlCall:read';
-      encoding: 'serialized';
-      method: keyof ServerReadableDirectInterface;
-      data: Uint8Array<ArrayBuffer>;
-    }
-  | {
       type: 'sqlCall:write';
-      encoding: 'js';
       method: keyof ServerWritableDirectInterface;
       args: ReadonlyArray<unknown>;
-    }
-  | {
-      type: 'sqlCall:write';
-      encoding: 'serialized';
-      method: keyof ServerWritableDirectInterface;
-      data: Uint8Array<ArrayBuffer>;
     }
 >;
 
@@ -300,23 +286,8 @@ export class MainSQL {
     return this.#sqlRead({
       type: 'sqlCall:read',
       method,
-      encoding: 'js',
       args,
     }) as Promise<ReturnType<ServerReadableDirectInterface[Method]>>;
-  }
-
-  public async sqlReadSerialized<
-    Method extends keyof ServerReadableDirectInterface,
-  >(
-    method: Method,
-    data: Uint8Array<ArrayBuffer>
-  ): Promise<Uint8Array<ArrayBuffer>> {
-    return this.#sqlRead({
-      type: 'sqlCall:read',
-      method,
-      encoding: 'serialized',
-      data,
-    }) as Promise<Uint8Array<ArrayBuffer>>;
   }
 
   async #sqlRead(
@@ -358,23 +329,8 @@ export class MainSQL {
     return this.#sqlWrite({
       type: 'sqlCall:write',
       method,
-      encoding: 'js',
       args,
     }) as Promise<ReturnType<ServerWritableDirectInterface[Method]>>;
-  }
-
-  public async sqlWriteSerialized<
-    Method extends keyof ServerWritableDirectInterface,
-  >(
-    method: Method,
-    data: Uint8Array<ArrayBuffer>
-  ): Promise<Uint8Array<ArrayBuffer>> {
-    return this.#sqlWrite({
-      type: 'sqlCall:write',
-      method,
-      encoding: 'serialized',
-      data,
-    }) as Promise<Uint8Array<ArrayBuffer>>;
   }
 
   async #sqlWrite(

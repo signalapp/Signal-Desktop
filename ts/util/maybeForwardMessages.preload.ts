@@ -10,7 +10,7 @@ import { blockSendUntilConversationsAreVerified } from './blockSendUntilConversa
 import {
   getMessageIdForLogging,
   getConversationIdForLogging,
-} from './idForLogging.preload.ts';
+} from './idForLogging.dom.ts';
 import { missingCaseError } from './missingCaseError.std.ts';
 import { isNotNil } from './isNotNil.std.ts';
 import {
@@ -21,7 +21,7 @@ import { getRecipientsByConversation } from './getRecipientsByConversation.dom.t
 import type { EmbeddedContactType } from '../types/EmbeddedContact.std.ts';
 import type { DraftBodyRanges } from '../types/BodyRange.std.ts';
 import type { StickerType } from '../types/Stickers.preload.ts';
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import { toLogFormat } from '../types/errors.std.ts';
 import {
   sortByMessageOrder,

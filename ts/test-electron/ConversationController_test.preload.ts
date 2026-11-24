@@ -4,7 +4,7 @@
 import { assert } from 'chai';
 
 import { strictAssert } from '../util/assert.std.ts';
-import { DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 
 import type { ConversationModel } from '../models/conversations.preload.ts';
 import type {
@@ -18,7 +18,7 @@ import {
   generateAci,
   generatePni,
 } from '../test-helpers/serviceIdUtils.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 const ACI_1 = generateAci();
 const ACI_2 = generateAci();
@@ -176,7 +176,7 @@ describe('ConversationController', () => {
       });
       afterEach(async () => {
         await DataWriter.removeAll();
-        await itemStorage.fetch();
+        await itemStorage.fetch({ DataReader, DataWriter });
       });
 
       it('when given all three of our fields, returns new conversation with all fields', () => {

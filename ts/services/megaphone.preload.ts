@@ -12,13 +12,13 @@ import {
   type VisibleRemoteMegaphoneType,
 } from '../types/Megaphone.std.ts';
 import { DAY, HOUR } from '../util/durations/index.std.ts';
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import { drop } from '../util/drop.std.ts';
 import { isMockEnvironment } from '../environment.std.ts';
 import { isEnabled } from '../RemoteConfig.std.ts';
 import { safeSetTimeout } from '../util/timeout.std.ts';
 import { clearTimeoutIfNecessary } from '../util/clearTimeoutIfNecessary.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { isMoreRecentThan } from '../util/timestamp.std.ts';
 import { maybeHydrateDonationConfigCache } from '../util/subscriptionConfiguration.preload.ts';
 

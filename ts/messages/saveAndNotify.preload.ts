@@ -15,7 +15,7 @@ import { isStory } from './helpers.std.ts';
 import { drop } from '../util/drop.std.ts';
 
 import type { ConversationModel } from '../models/conversations.preload.ts';
-import type { MessageModel } from '../models/messages.preload.ts';
+import type { MessageModel } from '../models/messages.dom.ts';
 import { maybeNotify } from './maybeNotify.preload.ts';
 
 const log = createLogger('saveAndNotify');

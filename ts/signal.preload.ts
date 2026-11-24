@@ -5,7 +5,7 @@
 
 import OS from './util/os/osMain.node.ts';
 import { isProduction } from './util/version.std.ts';
-import { DataReader, DataWriter } from './sql/Client.preload.ts';
+import { DataReader, DataWriter } from './sql/Client.dom.ts';
 
 // Processes / Services
 import { calling } from './services/calling.preload.ts';

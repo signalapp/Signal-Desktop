@@ -14,7 +14,7 @@ import {
   decryptDeviceCreatedAt as baseDecryptDeviceCreatedAt,
   encryptDeviceCreatedAt as baseEncryptDeviceCreatedAt,
 } from '../Crypto.node.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { signalProtocolStore } from '../SignalProtocolStore.preload.ts';
 import { strictAssert } from './assert.std.ts';
 

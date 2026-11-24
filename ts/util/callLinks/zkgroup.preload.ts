@@ -4,7 +4,7 @@
 import type { CallLinkRootKey } from '@signalapp/ringrtc';
 import { Aci } from '@signalapp/libsignal-client';
 import { getCheckedCallLinkAuthCredentialsForToday } from '../../services/groupCredentialFetcher.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import type { CallLinkAuthCredentialPresentation } from '../zkgroup.node.ts';
 import * as durations from '../durations/index.std.ts';
 import {

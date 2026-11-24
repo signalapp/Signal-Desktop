@@ -19,7 +19,7 @@ import {
   AttachmentDownloadUrgency,
   MediaTier,
 } from '../../types/AttachmentDownload.std.ts';
-import { DataReader, DataWriter } from '../../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 import { DAY, MINUTE, MONTH } from '../../util/durations/index.std.ts';
 import {
   type AttachmentType,
@@ -42,7 +42,7 @@ import {
   explodePromise,
   type ExplodePromiseResultType,
 } from '../../util/explodePromise.std.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { composeAttachment } from '../../test-node/util/queueAttachmentDownloads_test.preload.ts';
 import { MessageCache } from '../../services/MessageCache.preload.ts';
 import { AttachmentNotNeededForMessageError } from '../../messageModifiers/AttachmentDownloads.preload.ts';
@@ -191,7 +191,7 @@ describe('AttachmentDownloadManager', () => {
     sandbox.restore();
     clock.runAll();
     await DataWriter.removeAll();
-    await itemStorage.fetch();
+    await itemStorage.fetch({ DataReader, DataWriter });
   });
 
   function assertAt<T>(array: ReadonlyArray<T>, index: number): T {
@@ -1400,7 +1400,7 @@ describe('AttachmentDownloadManager.runDownloadAttachmentJobInner', () => {
   afterEach(async () => {
     sandbox.restore();
     await DataWriter.removeAll();
-    await itemStorage.fetch();
+    await itemStorage.fetch({ DataReader, DataWriter });
   });
 
   describe('attachment size errors', () => {

@@ -3,13 +3,13 @@
 
 import { createLogger } from '../logging/log.std.ts';
 import { isAudio, isImage, isLongMessage, isVideo } from '../types/MIME.std.ts';
-import { getMessageIdForLogging } from './idForLogging.preload.ts';
+import { getMessageIdForLogging } from './idForLogging.dom.ts';
 import {
   copyStickerToAttachments,
   savePackMetadata,
   getStickerPackStatus,
 } from '../types/Stickers.preload.ts';
-import { DataWriter } from '../sql/Client.preload.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
 
 import type { AttachmentType, ThumbnailType } from '../types/Attachment.std.ts';
 import type { AutoDownloadAttachmentType } from '../types/StorageKeys.std.ts';
@@ -38,10 +38,10 @@ import { strictAssert } from './assert.std.ts';
 import { isNotNil } from './isNotNil.std.ts';
 import { AttachmentDownloadManager } from '../jobs/AttachmentDownloadManager.preload.ts';
 import { AttachmentDownloadSource } from '../sql/Interface.std.ts';
-import type { MessageModel } from '../models/messages.preload.ts';
+import type { MessageModel } from '../models/messages.dom.ts';
 import type { ConversationModel } from '../models/conversations.preload.ts';
 import { isOutgoing, isStory } from '../messages/helpers.std.ts';
-import { shouldDownloadStory } from './shouldDownloadStory.preload.ts';
+import { shouldDownloadStory } from './shouldDownloadStory.dom.ts';
 import { hasAttachmentDownloads } from './hasAttachmentDownloads.std.ts';
 import {
   addToAttachmentDownloadQueue,
@@ -52,7 +52,7 @@ import type { LoggerType } from '../types/Logging.std.ts';
 import {
   itemStorage,
   DEFAULT_AUTO_DOWNLOAD_ATTACHMENT,
-} from '../textsecure/Storage.preload.ts';
+} from '../textsecure/Storage.dom.ts';
 import * as RemoteConfig from '../RemoteConfig.std.ts';
 
 const defaultLogger = createLogger('queueAttachmentDownloads');

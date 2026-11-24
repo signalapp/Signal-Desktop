@@ -4,7 +4,7 @@
 import lodash from 'lodash';
 import PQueue from 'p-queue';
 import type { ConversationModel } from '../models/conversations.preload.ts';
-import type { MessageModel } from '../models/messages.preload.ts';
+import type { MessageModel } from '../models/messages.dom.ts';
 import type { SendStateByConversationId } from '../messages/MessageSendState.std.ts';
 
 import * as Edits from '../messageModifiers/Edits.preload.ts';
@@ -22,14 +22,14 @@ import {
   SendActionType,
   sendStateReducer,
 } from '../messages/MessageSendState.std.ts';
-import { canConversationBeUnarchived } from './canConversationBeUnarchived.preload.ts';
+import { canConversationBeUnarchived } from './canConversationBeUnarchived.dom.ts';
 import { receiveDeleteForEveryone } from './deleteForEveryone.preload.ts';
 import { drop } from './drop.std.ts';
 import { handleEditMessage } from './handleEditMessage.preload.ts';
 import { isGroup } from './whatTypeOfConversation.dom.ts';
 import { isStory, isTapToView } from '../state/selectors/message.preload.ts';
 import { getOwn } from './getOwn.std.ts';
-import { getSourceServiceId } from '../messages/sources.preload.ts';
+import { getSourceServiceId } from '../messages/sources.dom.ts';
 import { missingCaseError } from './missingCaseError.std.ts';
 import { reduce } from './iterables.std.ts';
 import { strictAssert } from './assert.std.ts';
@@ -37,7 +37,7 @@ import {
   applyDeleteAttachmentFromMessage,
   applyDeleteMessage,
 } from './deleteForMe.preload.ts';
-import { getMessageIdForLogging } from './idForLogging.preload.ts';
+import { getMessageIdForLogging } from './idForLogging.dom.ts';
 import { getStoryExpirationStartTimestamp } from './expirationTimer.std.ts';
 import { markViewOnceMessageViewed } from '../services/MessageUpdater.preload.ts';
 import { handleReaction } from '../messageModifiers/Reactions.preload.ts';
@@ -47,7 +47,7 @@ import {
   handlePollTerminate,
   handlePollVote,
 } from '../messageModifiers/Polls.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 const { isEqual } = lodash;
 

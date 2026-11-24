@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { assert } from 'chai';
 
-import { DataReader, DataWriter } from '../../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 
 import { createAttachmentDownloadJob } from '../../test-helpers/attachmentDownloads.std.ts';
 import type { MessageAttributesType } from '../../model-types.std.ts';

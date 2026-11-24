@@ -5,10 +5,10 @@ import assert from 'node:assert';
 import { v7 as uuid } from 'uuid';
 import { _migrateMessageData as migrateMessageData } from '../../messages/migrateMessageData.preload.ts';
 import type { MessageAttributesType } from '../../model-types.std.ts';
-import { DataReader, DataWriter } from '../../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 import { postSaveUpdates } from '../../util/cleanup.preload.ts';
 import { upgradeMessageSchema } from '../../util/migrations.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { generateAci } from '../../test-helpers/serviceIdUtils.std.ts';
 
 function composeMessage(timestamp: number): MessageAttributesType {
@@ -31,7 +31,7 @@ describe('utils/migrateMessageData', async () => {
   });
   after(async () => {
     await DataWriter.removeAll();
-    await itemStorage.fetch();
+    await itemStorage.fetch({ DataReader, DataWriter });
   });
   it('increments attempts for messages which fail to save', async () => {
     const messages = [

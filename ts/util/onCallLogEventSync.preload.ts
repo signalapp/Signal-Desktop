@@ -3,7 +3,7 @@
 
 import type { CallLogEventSyncEvent } from '../textsecure/messageReceiverEvents.std.ts';
 import { createLogger } from '../logging/log.std.ts';
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import type { CallLogEventTarget } from '../types/CallDisposition.std.ts';
 import { CallLogEvent } from '../types/CallDisposition.std.ts';
 import { missingCaseError } from './missingCaseError.std.ts';

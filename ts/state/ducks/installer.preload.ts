@@ -12,7 +12,7 @@ import * as Errors from '../../types/errors.std.ts';
 import { type Loadable, LoadingState } from '../../util/loadable.std.ts';
 import { isRecord } from '../../util/isRecord.std.ts';
 import { strictAssert } from '../../util/assert.std.ts';
-import * as Registration from '../../util/registration.preload.ts';
+import * as Registration from '../../util/registration.dom.ts';
 import { missingCaseError } from '../../util/missingCaseError.std.ts';
 import { HTTPError } from '../../types/HTTPError.std.ts';
 import {
@@ -28,7 +28,7 @@ import { createLogger } from '../../logging/log.std.ts';
 import { backupsService } from '../../services/backups/index.preload.ts';
 import OS from '../../util/os/osMain.node.ts';
 import { signalProtocolStore } from '../../SignalProtocolStore.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import {
   isRelinkingToSameAccount,
   isCleanStart,

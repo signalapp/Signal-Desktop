@@ -13,10 +13,6 @@ import { isConversationTooBigToRing as getIsConversationTooBigToRing } from '../
 import { createLogger } from '../../logging/log.std.ts';
 import { calling as callingService } from '../../services/calling.preload.ts';
 import type { SetLocalPreviewContainerType } from '../../services/calling.preload.ts';
-import {
-  bounceAppIconStart,
-  bounceAppIconStop,
-} from '../../shims/bounceAppIcon.sandbox.ts';
 import type { CallLinkType } from '../../types/CallLink.std.ts';
 import type {
   ActiveCallBaseType,
@@ -31,7 +27,7 @@ import { CallState } from '../../types/Calling.std.ts';
 import { CallMode } from '../../types/CallDisposition.std.ts';
 import type { AciString } from '../../types/ServiceId.std.ts';
 import { callLinkToConversation } from '../../util/callLinks.std.ts';
-import { callingTones } from '../../util/callingTones.preload.ts';
+import { callingTones } from '../../util/callingTones.dom.ts';
 import { missingCaseError } from '../../util/missingCaseError.std.ts';
 import { useAudioPlayerActions } from '../ducks/audioPlayer.preload.ts';
 import { getActiveCall, useCallingActions } from '../ducks/calling.preload.ts';
@@ -51,7 +47,7 @@ import {
 import { getIntl, getUserACI } from '../selectors/user.std.ts';
 import { SmartCallingDeviceSelection } from './CallingDeviceSelection.preload.tsx';
 import { renderReactionPicker } from './renderReactionPicker.dom.tsx';
-import { isSharingPhoneNumberWithEverybody as getIsSharingPhoneNumberWithEverybody } from '../../util/phoneNumberSharingMode.preload.ts';
+import { isSharingPhoneNumberWithEverybody as getIsSharingPhoneNumberWithEverybody } from '../../util/phoneNumberSharingMode.dom.ts';
 import { useGlobalModalActions } from '../ducks/globalModals.preload.ts';
 import { isLonelyGroup } from '../ducks/callingHelpers.std.ts';
 import { getActiveProfile } from '../selectors/notificationProfiles.dom.ts';
@@ -488,8 +484,8 @@ export const SmartCallManager = memo(function SmartCallManager() {
       approveUser={approveUser}
       availableCameras={availableCameras}
       batchUserAction={batchUserAction}
-      bounceAppIconStart={bounceAppIconStart}
-      bounceAppIconStop={bounceAppIconStop}
+      bounceAppIconStart={window.IPC.bounceAppIconStart}
+      bounceAppIconStop={window.IPC.bounceAppIconStop}
       callLink={callLink}
       cancelCall={cancelCall}
       cancelPresenting={cancelPresenting}

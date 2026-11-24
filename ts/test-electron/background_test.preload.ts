@@ -8,8 +8,8 @@ import {
   isOverHourIntoPast,
   cleanupSessionResets,
 } from '../background.preload.ts';
-import { DataWriter } from '../sql/Client.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 const { pick } = lodash;
 
@@ -30,7 +30,7 @@ describe('#isOverHourIntoPast', () => {
 describe('#cleanupSessionResets', () => {
   after(async () => {
     await DataWriter.removeAll();
-    await itemStorage.fetch();
+    await itemStorage.fetch({ DataReader, DataWriter });
   });
 
   it('leaves empty object alone', async () => {

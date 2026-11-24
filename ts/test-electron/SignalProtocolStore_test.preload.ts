@@ -11,7 +11,7 @@ import {
 } from '@signalapp/libsignal-client';
 import { v4 as generateUuid } from 'uuid';
 
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import { signal } from '../protobuf/compiled.std.js';
 import { sessionStructureToBytes } from '../util/sessionTranslation.node.ts';
 import * as durations from '../util/durations/index.std.ts';
@@ -38,7 +38,7 @@ import type {
   KeyPairType,
   UnprocessedType,
 } from '../textsecure/Types.d.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import {
   generateAci,
   generatePni,
@@ -176,7 +176,7 @@ describe('SignalProtocolStore', () => {
         pubKey: identityKey.publicKey.serialize(),
       },
     });
-    await itemStorage.fetch();
+    await itemStorage.fetch({ DataReader, DataWriter });
 
     window.ConversationController.reset();
     await window.ConversationController.load();
@@ -185,7 +185,7 @@ describe('SignalProtocolStore', () => {
 
   after(async () => {
     await DataWriter.removeAll();
-    await itemStorage.fetch();
+    await itemStorage.fetch({ DataReader, DataWriter });
   });
 
   describe('getLocalRegistrationId', () => {

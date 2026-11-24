@@ -7,8 +7,8 @@ import { ContentHint } from '@signalapp/libsignal-client';
 
 import * as Errors from '../../types/errors.std.ts';
 import { strictAssert } from '../../util/assert.std.ts';
-import type { MessageModel } from '../../models/messages.preload.ts';
-import { getMessageById } from '../../messages/getMessageById.preload.ts';
+import type { MessageModel } from '../../models/messages.dom.ts';
+import { getMessageById } from '../../messages/getMessageById.dom.ts';
 import type { ConversationModel } from '../../models/conversations.preload.ts';
 import {
   isGroup,
@@ -16,8 +16,8 @@ import {
   isMe,
 } from '../../util/whatTypeOfConversation.dom.ts';
 import { getSendOptions } from '../../util/getSendOptions.preload.ts';
-import { handleMessageSend } from '../../util/handleMessageSend.preload.ts';
-import { findAndFormatContact } from '../../util/findAndFormatContact.preload.ts';
+import { handleMessageSend } from '../../util/handleMessageSend.dom.ts';
+import { findAndFormatContact } from '../../util/findAndFormatContact.dom.ts';
 import { uploadAttachment } from '../../util/uploadAttachment.preload.ts';
 import { transcodeAttachment } from '../../util/transcodeAttachment.preload.ts';
 import type { CallbackResultType } from '../../textsecure/Types.d.ts';
@@ -40,7 +40,7 @@ import type { EmbeddedContactWithUploadedAvatar } from '../../types/EmbeddedCont
 import type { StoryContextType } from '../../types/Util.std.ts';
 import type { PollCreateType } from '../../types/Polls.dom.ts';
 import type { LoggerType } from '../../types/Logging.std.ts';
-import { GROUP } from '../../types/Message2.preload.ts';
+import { GROUP } from '../../types/Message2.dom.ts';
 import type {
   ConversationQueueJobBundle,
   NormalMessageSendJobData,
@@ -69,11 +69,11 @@ import {
   markFailed,
   saveErrorsOnMessage,
 } from '../../test-node/util/messageFailures.preload.ts';
-import { getMessageIdForLogging } from '../../util/idForLogging.preload.ts';
+import { getMessageIdForLogging } from '../../util/idForLogging.dom.ts';
 import { send, sendSyncMessageOnly } from '../../messages/send.preload.ts';
 import type { SignalService } from '../../protobuf/index.std.ts';
 import { eraseMessageContents } from '../../util/cleanup.preload.ts';
-import { shouldSendToDirectConversation } from './shouldSendToConversation.preload.ts';
+import { shouldSendToDirectConversation } from './shouldSendToConversation.dom.ts';
 
 const { isNumber } = lodash;
 

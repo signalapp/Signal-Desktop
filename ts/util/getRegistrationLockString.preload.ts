@@ -6,7 +6,7 @@ import {
   SvrKey,
 } from '@signalapp/libsignal-client/dist/AccountKeys';
 
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { toHex } from '../Bytes.std.ts';
 
 export function getSvrKey(): SvrKey {

@@ -16,7 +16,7 @@ import type {
 import { ServiceIdKind } from '../../types/ServiceId.std.ts';
 import { DAY } from '../../util/durations/index.std.ts';
 import { signalProtocolStore } from '../../SignalProtocolStore.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import {
   generateAci,
   generatePni,

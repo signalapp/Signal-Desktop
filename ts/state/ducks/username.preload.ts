@@ -26,7 +26,7 @@ import { ToastType } from '../../types/Toast.std.ts';
 import type { ToastActionType } from './toast.dom.ts';
 import type { BoundActionCreatorsMapObject } from '../../hooks/useBoundActions.std.ts';
 import { useBoundActions } from '../../hooks/useBoundActions.std.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import type { AsyncStateThunk, SyncStateThunk } from '../types.std.ts';
 
 export type UsernameReservationStateType = ReadonlyDeep<{

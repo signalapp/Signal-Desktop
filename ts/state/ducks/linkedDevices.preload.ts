@@ -35,15 +35,14 @@ import { findRetryAfterTimeFromError } from '../../jobs/helpers/findRetryAfterTi
 import { sleep } from '../../util/sleep.std.ts';
 import { assembleProvisioningEnvelope } from '../../util/assembleProvisioningEnvelope.preload.ts';
 import { assertDev, strictAssert } from '../../util/assert.std.ts';
-import { promptOSAuth } from '../../util/promptOSAuth.sandbox.ts';
 import { toLogFormat } from '../../types/errors.std.ts';
 import { ProvisioningPublicKey } from '@signalapp/libsignal-client/dist/Provisioning.js';
 import { ToastType } from '../../types/Toast.std.ts';
 import { showToast, type ShowToastActionType } from './toast.dom.ts';
 import { getIntl } from '../selectors/user.std.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { signalProtocolStore } from '../../SignalProtocolStore.preload.ts';
-import { DataWriter } from '../../sql/Client.preload.ts';
+import { DataWriter } from '../../sql/Client.dom.ts';
 import { drop } from '../../util/drop.std.ts';
 import { singleProtoJobQueue } from '../../jobs/singleProtoJobQueue.preload.ts';
 import { MessageSender } from '../../textsecure/SendMessage.preload.ts';
@@ -269,7 +268,7 @@ export function startLinking(): AsyncStateThunk<
     };
 
     try {
-      const result = await promptOSAuth('link-device');
+      const result = await window.IPC.promptOSAuth('link-device');
 
       switch (result) {
         case 'success':

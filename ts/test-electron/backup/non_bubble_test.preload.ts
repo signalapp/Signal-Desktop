@@ -8,7 +8,7 @@ import type { ConversationModel } from '../../models/conversations.preload.ts';
 import { getRandomBytes } from '../../Crypto.node.ts';
 import * as Bytes from '../../Bytes.std.ts';
 import { SignalService as Proto, Backups } from '../../protobuf/index.std.ts';
-import { DataWriter } from '../../sql/Client.preload.ts';
+import { DataWriter } from '../../sql/Client.dom.ts';
 import { APPLICATION_OCTET_STREAM } from '../../types/MIME.std.ts';
 import { PaymentEventKind } from '../../types/Payment.std.ts';
 import { ContactFormType } from '../../types/EmbeddedContact.std.ts';
@@ -23,7 +23,7 @@ import {
   OUR_ACI,
 } from './helpers.preload.ts';
 import { loadAllAndReinitializeRedux } from '../../services/allLoaders.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import {
   generateAci,
   generatePni,

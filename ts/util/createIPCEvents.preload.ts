@@ -1,6 +1,8 @@
 // Copyright 2020 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
+// TODO: All IPC calls should live in phase0-sandbox.sandbox.ts
+// oxlint-disable signal-desktop/enforce-file-suffix
 import { ipcRenderer } from 'electron';
 import type { SystemPreferences } from 'electron';
 import lodash from 'lodash';
@@ -13,7 +15,7 @@ import * as Settings from '../types/Settings.std.ts';
 import { resolveUsernameByLinkBase64 } from '../services/username.preload.ts';
 import { isInCall } from '../state/selectors/calling.std.ts';
 
-import * as Registration from './registration.preload.ts';
+import * as Registration from './registration.dom.ts';
 import { lookupConversationWithoutServiceId } from './lookupConversationWithoutServiceId.preload.ts';
 import { createLogger } from '../logging/log.std.ts';
 import {
@@ -36,7 +38,7 @@ import type {
 import { SystemTraySetting } from '../types/SystemTraySetting.std.ts';
 import { putStickers } from '../textsecure/WebAPI.preload.ts';
 import type { PDFWindowPropsType } from '../windows/pdf/types.std.ts';
-import OS from './os/osPreload.sandbox.ts';
+import OS from './os/osPreload.dom.ts';
 
 const { noop } = lodash;
 
