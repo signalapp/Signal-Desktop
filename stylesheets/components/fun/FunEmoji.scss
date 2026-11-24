@@ -8,6 +8,7 @@
 }
 
 .FunStaticEmoji {
+  font-family: 'Signal Emoji Large', 'Signal Emoji Small', sans-serif;
   contain: strict;
   display: inline-flex;
   align-items: center;
@@ -134,6 +135,7 @@
 $inline-emoji-container-name: inline-emoji;
 
 .FunInlineEmoji {
+  font-family: 'Signal Emoji Large', 'Signal Emoji Small', sans-serif;
   z-index: 0;
   contain: strict;
   container: $inline-emoji-container-name / inline-size;
