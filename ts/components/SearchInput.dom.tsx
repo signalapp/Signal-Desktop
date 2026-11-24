@@ -63,7 +63,11 @@ export const SearchInput = forwardRef<HTMLInputElement, PropTypes>(
         if (window.platform === 'linux' && ctrlKey && key === '/') {
           event.preventDefault();
           event.stopPropagation();
-        } else if (key === 'Escape' && onClear) {
+        } else if (
+          key === 'Escape' &&
+          onClear &&
+          !event.nativeEvent.isComposing
+        ) {
           onClear();
           event.preventDefault();
           event.stopPropagation();
