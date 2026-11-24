@@ -30,8 +30,6 @@ const SemverKeys = [
   'desktop.adminDelete.receive.prod',
   'desktop.adminDelete.send.beta',
   'desktop.adminDelete.send.prod',
-  'desktop.binaryServiceId.beta',
-  'desktop.binaryServiceId.prod',
   'desktop.disappearingCalls.beta',
   'desktop.disappearingCalls.prod',
   'desktop.groupMemberLabels.edit.beta',

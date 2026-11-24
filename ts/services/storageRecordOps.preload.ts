@@ -56,11 +56,7 @@ import { createLogger } from '../logging/log.std.ts';
 import { normalizeStoryDistributionId } from '../types/StoryDistributionId.std.ts';
 import type { StoryDistributionIdString } from '../types/StoryDistributionId.std.ts';
 import type { ServiceIdString } from '../types/ServiceId.std.ts';
-import {
-  ServiceIdKind,
-  normalizeServiceId,
-  toUntaggedPni,
-} from '../types/ServiceId.std.ts';
+import { ServiceIdKind, normalizeServiceId } from '../types/ServiceId.std.ts';
 import { isAciString } from '../util/isAciString.std.ts';
 import { isSignalServiceId } from '../types/SignalConversation.std.ts';
 import * as Stickers from '../types/Stickers.preload.ts';
@@ -102,7 +98,6 @@ import {
   fromAciUuidBytesOrString,
   fromPniUuidBytesOrUntaggedString,
 } from '../util/ServiceId.node.ts';
-import { isProtoBinaryEncodingEnabled } from '../util/isProtoBinaryEncodingEnabled.dom.ts';
 import {
   getLinkPreviewSetting,
   getReadReceiptSetting,
@@ -368,16 +363,10 @@ export async function toContactRecord(
 
   return {
     e164: e164 ?? null,
-    aciBinary:
-      isProtoBinaryEncodingEnabled() && aci
-        ? toAciObject(aci).getRawUuidBytes()
-        : null,
-    aci: !isProtoBinaryEncodingEnabled() && aci ? aci : null,
-    pniBinary:
-      isProtoBinaryEncodingEnabled() && pni
-        ? toPniObject(pni).getRawUuidBytes()
-        : null,
-    pni: !isProtoBinaryEncodingEnabled() && pni ? toUntaggedPni(pni) : null,
+    aciBinary: aci ? toAciObject(aci).getRawUuidBytes() : null,
+    aci: null,
+    pniBinary: pni ? toPniObject(pni).getRawUuidBytes() : null,
+    pni: null,
     username:
       username && canHaveUsername(conversation.attributes, ourID)
         ? username
@@ -512,18 +501,11 @@ export function toAccountRecord({
         return {
           identifier: {
             contact: {
-              ...(isProtoBinaryEncodingEnabled()
-                ? {
-                    serviceIdBinary:
-                      serviceId == null
-                        ? null
-                        : toServiceIdObject(serviceId).getServiceIdBinary(),
-                    serviceId: null,
-                  }
-                : {
-                    serviceId: serviceId ?? null,
-                    serviceIdBinary: null,
-                  }),
+              serviceIdBinary:
+                serviceId == null
+                  ? null
+                  : toServiceIdObject(serviceId).getServiceIdBinary(),
+              serviceId: null,
               e164: pinnedConversation.get('e164') ?? null,
             },
           },
@@ -820,14 +802,10 @@ export function toStoryDistributionListRecord(
     ),
     allowsReplies: storyDistributionList.allowsReplies,
     isBlockList: storyDistributionList.isBlockList,
-    recipientServiceIdsBinary: isProtoBinaryEncodingEnabled()
-      ? storyDistributionList.members.map(serviceId => {
-          return toServiceIdObject(serviceId).getServiceIdBinary();
-        })
-      : null,
-    recipientServiceIds: isProtoBinaryEncodingEnabled()
-      ? null
-      : storyDistributionList.members,
+    recipientServiceIdsBinary: storyDistributionList.members.map(serviceId => {
+      return toServiceIdObject(serviceId).getServiceIdBinary();
+    }),
+    recipientServiceIds: null,
 
     $unknown: fromStorageUnknownFields(
       storyDistributionList.storageUnknownFields
