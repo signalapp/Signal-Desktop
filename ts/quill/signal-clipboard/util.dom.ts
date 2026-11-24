@@ -43,6 +43,10 @@ export function createEventHandler({
     // We fail over to selection.toString() because we can't pull values from the DOM if
     //   the selection is within an <input/> or <textarea/>. But the browser can!
     const plaintext = getStringFromNode(container) || selection.toString();
+    if (plaintext === '') {
+      return;
+    }
+
     // Note: we can't leave text/plain alone and just add text/signal; if we update
     //   clipboardData at all, all other data is reset.
     event.clipboardData?.setData('text/plain', plaintext);
