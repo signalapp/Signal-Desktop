@@ -80,6 +80,8 @@ export function Default(): JSX.Element {
       i18n={i18n}
       theme={ThemeType.light}
       RenderCompositionTextArea={RenderCompositionTextArea}
+      conversationId="conversation-id"
+      sortedGroupMembers={null}
       draftText=""
       draftBodyRanges={[]}
       gifSelection={{

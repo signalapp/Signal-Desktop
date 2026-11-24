@@ -24,6 +24,8 @@ import { getConversationSelector } from '../selectors/conversations.dom.ts';
 export type SmartCompositionTextAreaProps = Pick<
   CompositionTextAreaProps,
   | 'bodyRanges'
+  | 'conversationId'
+  | 'sortedGroupMembers'
   | 'draftText'
   | 'isActive'
   | 'placeholder'
