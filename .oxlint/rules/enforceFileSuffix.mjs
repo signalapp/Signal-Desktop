@@ -174,7 +174,6 @@ const PRELOAD_PACKAGES = new Set([
   'node:stream',
   'node:stream/promises',
   'node:util',
-  'node:v8',
   'node:zlib',
 ]);
 

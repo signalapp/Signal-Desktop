@@ -3352,9 +3352,12 @@ ipc.on('show-item-in-folder', (_event, folder) => {
   shell.showItemInFolder(folder);
 });
 
-ipc.handle('show-save-dialog', async (_event, { defaultPath }) => {
+async function showSaveDialog(defaultPath: string): Promise<{
+  canceled: boolean;
+  filePath?: string;
+}> {
   if (!mainWindow) {
-    log.warn('show-save-dialog: no main window');
+    log.warn('showSaveDialog: no main window');
 
     return { canceled: true };
   }
@@ -3384,6 +3387,20 @@ ipc.handle('show-save-dialog', async (_event, { defaultPath }) => {
   const finalFilePath = join(finalDirname, `${finalBasename}${defaultExt}`);
 
   return { canceled: false, filePath: finalFilePath };
+}
+
+ipc.handle('show-save-dialog', (_event, { defaultPath }) => {
+  return showSaveDialog(defaultPath);
+});
+
+ipc.handle('save-heap-snapshot', async event => {
+  const { canceled, filePath } = await showSaveDialog(
+    `signal-desktop-${Date.now()}.heapsnapshot`
+  );
+  if (canceled || filePath == null) {
+    return;
+  }
+  await event.sender.takeHeapSnapshot(filePath);
 });
 
 ipc.handle(
