@@ -56,6 +56,25 @@ const contactWithNothing = getDefaultConversation({
   title: 'Unknown contact',
 });
 
+const contactWithLongName = getDefaultConversation({
+  id: 'long-name',
+  avatarUrl: undefined,
+  profileName: 'Bartholomew Maximilian Fitzgerald-Montgomery',
+  name: undefined,
+  title: 'Bartholomew Maximilian Fitzgerald-Montgomery the Third of Westshire',
+  phoneNumber: '(305) 123-4567',
+});
+
+const contactWithLongUnbrokenName = getDefaultConversation({
+  id: 'long-unbroken-name',
+  avatarUrl: undefined,
+  profileName: 'Abcdefghijklmnopqrstuvwxyz',
+  name: undefined,
+  title:
+    'AbcdefghijklmnopqrstuvwxyzAbcdefghijklmnopqrstuvwxyzAbcdefghijklmnopqrstuvwxyz',
+  phoneNumber: undefined,
+});
+
 const useTheme = () => useContext(StorybookThemeContext);
 
 export default {
@@ -121,6 +140,27 @@ export function MultiContactDialog(): JSX.Element {
         {
           story: undefined,
           contacts: [contactWithJustNumberVerified, contactWithNothing],
+        },
+      ]}
+      getPreferredBadge={() => undefined}
+      i18n={i18n}
+      onCancel={action('cancel')}
+      onConfirm={action('confirm')}
+      removeFromStory={action('removeFromStory')}
+      renderSafetyNumber={renderSafetyNumber}
+      theme={theme}
+    />
+  );
+}
+
+export function LongNames(): JSX.Element {
+  const theme = useTheme();
+  return (
+    <SafetyNumberChangeDialog
+      contacts={[
+        {
+          story: undefined,
+          contacts: [contactWithLongName, contactWithLongUnbrokenName],
         },
       ]}
       getPreferredBadge={() => undefined}

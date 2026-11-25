@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { useState, useEffect, type JSX, useCallback } from 'react';
+import classNames from 'classnames';
 import { Avatar, AvatarSize } from './Avatar.dom.tsx';
 import { AxoContactName } from '../axo/AxoContactName.dom.tsx';
 import type { ConversationType } from '../state/ducks/conversations.preload.ts';
@@ -473,7 +474,12 @@ function ContactRow({
         size={AvatarSize.THIRTY_TWO}
       />
       <div className="module-SafetyNumberChangeDialog__row--wrapper">
-        <div className="module-SafetyNumberChangeDialog__row--name">
+        <div
+          className={classNames(
+            'module-SafetyNumberChangeDialog__row--name',
+            tw('line-clamp-2')
+          )}
+        >
           <UserText text={contact.title} />
           {isInSystemContacts(contact) && (
             <>
