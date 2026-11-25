@@ -1547,7 +1547,12 @@ export class MessageSender {
       editMessage = Proto.EditMessage.decode(encodedEditMessage);
       message = null;
     } else if (encodedDataMessage) {
-      message = Proto.DataMessage.decode(encodedDataMessage);
+      const dataMessage = Proto.DataMessage.decode(encodedDataMessage);
+      // Our other devices can't view our own view-once media, so don't send them
+      //   the attachments. This matches iOS and Android.
+      message = dataMessage.isViewOnce
+        ? { ...dataMessage, attachments: [] }
+        : dataMessage;
       editMessage = null;
     } else {
       message = null;
