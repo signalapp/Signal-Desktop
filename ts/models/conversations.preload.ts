@@ -5433,7 +5433,7 @@ export class ConversationModel {
     }
 
     if (!avatarUrl) {
-      this.set({ profileAvatar: undefined });
+      this.set({ profileAvatar: undefined, remoteAvatarUrl: undefined });
       return;
     }
 
