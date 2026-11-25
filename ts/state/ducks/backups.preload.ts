@@ -335,6 +335,10 @@ function verifyWithOSForExport(
         log.warn(`verifyWithOSForExport: Unsupported, continuing on`);
         void dispatch(chooseExportLocation());
         break;
+      case 'canceled':
+        log.warn('verifyWithOSForExport: Canceled; clearing workflow');
+        dispatch(clearWorkflow());
+        break;
       case 'unauthorized':
         log.warn('verifyWithOSForExport: Not authorized; clearing workflow');
         dispatch(clearWorkflow());

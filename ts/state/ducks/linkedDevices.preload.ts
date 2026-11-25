@@ -292,6 +292,10 @@ export function startLinking(): AsyncStateThunk<
           log.warn(`${logId}/promptOS: Unsupported, continuing on`);
           dispatch(updateWorkflow(nextWorkflow));
           break;
+        case 'canceled':
+          log.warn(`${logId}/promptOS: Canceled; clearing workflow`);
+          dispatch(cancelLinking());
+          break;
         case 'unauthorized':
           log.warn(`${logId}/promptOS: Not authorized; clearing workflow`);
           dispatch(updateWorkflow(errorWorkflow));

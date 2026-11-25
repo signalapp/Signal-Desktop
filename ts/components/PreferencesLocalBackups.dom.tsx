@@ -85,7 +85,9 @@ export function PreferencesLocalBackups({
   startLocalBackupExport: () => void;
 }): JSX.Element | null {
   const [authError, setAuthError] =
-    useState<Exclude<PromptOSAuthResultType, 'success' | 'unsupported'>>();
+    useState<
+      Exclude<PromptOSAuthResultType, 'success' | 'unsupported' | 'canceled'>
+    >();
   const [isAuthPending, setIsAuthPending] = useState<boolean>(false);
   const [isDisablePending, setIsDisablePending] = useState<boolean>(false);
   const [isShowingBackupKeyChangedModal, setIsShowingBackupKeyChangedModal] =
@@ -151,7 +153,7 @@ export function PreferencesLocalBackups({
         setSettingsLocation({
           page: SettingsPage.LocalBackupsKeyReference,
         });
-      } else {
+      } else if (result === 'error' || result === 'unauthorized') {
         setAuthError(result);
       }
     } catch (e) {
