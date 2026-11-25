@@ -11,7 +11,12 @@ on:
 jobs:
   backport:
     name: Apply labels and open backport pull requests
-    if: ${{ github.repository == 'signalapp/Signal-Desktop-Private' }}
+    # Package release PRs never get backported; head_ref covers `opened`, before the label exists
+    if: >-
+      github.repository == 'signalapp/Signal-Desktop-Private' &&
+      github.head_ref != 'changeset-release/main' &&
+      !contains(github.event.pull_request.labels.*.name, 'publish-packages') &&
+      !contains(github.event.issue.labels.*.name, 'publish-packages')
     runs-on: ubuntu-slim
     steps:
       - name: Apply labels and open backport pull requests
