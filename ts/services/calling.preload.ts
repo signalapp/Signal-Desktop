@@ -1192,7 +1192,7 @@ class CallingClass {
     const authCredentialPresentation =
       await getCallLinkAuthCredentialPresentation(callLinkRootKey);
     const serverPublicParams = new ServerPublicParams(
-      Buffer.from(window.getServerPublicParams(), 'base64')
+      Bytes.fromBase64(window.getServerPublicParams())
     );
     const endorsementsPublicKey = serverPublicParams.getEndorsementPublicKey();
 
@@ -2085,7 +2085,7 @@ class CallingClass {
       await getCallLinkAuthCredentialPresentation(callLinkRootKey);
     const adminPasskey = adminKey ? toAdminKeyBytes(adminKey) : undefined;
     const serverPublicParams = new ServerPublicParams(
-      Buffer.from(window.getServerPublicParams(), 'base64')
+      Bytes.fromBase64(window.getServerPublicParams())
     );
     const endorsementsPublicKey = serverPublicParams.getEndorsementPublicKey();
 

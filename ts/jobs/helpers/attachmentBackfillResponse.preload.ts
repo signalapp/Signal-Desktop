@@ -33,6 +33,7 @@ import { migrateDataToFileSystem } from '../../util/attachments/migrateDataToFil
 import { getExistingAttachmentDataForReuse } from '../../util/attachments/deduplicateAttachment.preload.ts';
 import { getPlaintextHashForInMemoryAttachment } from '../../AttachmentCrypto.node.ts';
 import { drop } from '../../util/drop.std.ts';
+import * as Bytes from '../../Bytes.std.ts';
 import type { AttachmentBackfillResponseJobData } from '../attachmentBackfillResponseJobQueue.preload.ts';
 import { ensureBodyAttachmentsAreSeparated } from '../../util/queueAttachmentDownloads.preload.ts';
 
@@ -326,14 +327,14 @@ export async function writeNewBodyAttachmentIfNeeded(
 
   const newBodyAttachment = {
     contentType: LONG_MESSAGE,
-    size: Buffer.byteLength(body),
+    size: Bytes.byteLength(body),
   };
   message.set({
     bodyAttachment: {
       ...newBodyAttachment,
       ...(await migrateDataToFileSystem(
         newBodyAttachment,
-        Buffer.from(body, 'utf8'),
+        Bytes.fromString(body),
         {
           writeNewAttachmentData,
           getExistingAttachmentDataForReuse,

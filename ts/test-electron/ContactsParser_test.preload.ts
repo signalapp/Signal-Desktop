@@ -77,7 +77,7 @@ describe('ContactsParser', () => {
 
         const contacts = await parseContactsV2({
           version: 2,
-          localKey: Buffer.from(keys).toString('base64'),
+          localKey: Bytes.toBase64(keys),
           path,
           size: data.byteLength,
           contentType: APPLICATION_OCTET_STREAM,
@@ -208,7 +208,7 @@ class SmallChunksTransform extends Transform {
   }
 
   override _transform(
-    incomingChunk: Buffer<ArrayBuffer> | undefined,
+    incomingChunk: Uint8Array<ArrayBuffer> | undefined,
     _encoding: string,
     done: (error?: Error) => void
   ) {

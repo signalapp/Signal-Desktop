@@ -46,7 +46,7 @@ import {
   getMediaIdFromMediaName,
   getMediaNameForAttachmentThumbnail,
 } from '../services/backups/util/mediaId.preload.ts';
-import { fromBase64, toBase64 } from '../Bytes.std.ts';
+import { concatenate, fromBase64, toBase64 } from '../Bytes.std.ts';
 import { copyBackupMedia as doCopyBackupMedia } from '../textsecure/WebAPI.preload.ts';
 import type { AttachmentType } from '../types/Attachment.std.ts';
 import { canAttachmentHaveThumbnail } from '../util/Attachment.std.ts';
@@ -440,7 +440,7 @@ async function backupThumbnailAttachment(
   const uploadResult = await uploadThumbnailToTransitTier({
     data: thumbnail.data,
     dependencies,
-    keys: toBase64(Buffer.concat([aesKey, macKey])),
+    keys: toBase64(concatenate([aesKey, macKey])),
     logPrefix: logId,
   });
 

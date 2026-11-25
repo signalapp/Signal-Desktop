@@ -20,6 +20,8 @@ import {
 
 async function readFixtureImage(
   filename: string
+  // node-fetch's Response body type needs a Buffer
+  // oxlint-disable-next-line typescript/no-restricted-types
 ): Promise<Buffer<ArrayBuffer>> {
   const result = await fs.promises.readFile(
     path.join(__dirname, '..', '..', '..', 'fixtures', filename)
@@ -1287,7 +1289,7 @@ describe('link preview fetching', () => {
 
       const fakeFetch = stub();
       fakeFetch.onFirstCall().resolves(
-        new Response(Buffer.from(''), {
+        new Response('', {
           status: 301,
           headers: {
             Location: '/result.jpg',
@@ -1382,7 +1384,7 @@ describe('link preview fetching', () => {
     });
 
     it('sends WhatsApp as the User-Agent for compatibility', async () => {
-      const fakeFetch = stub().resolves(new Response(Buffer.from('')));
+      const fakeFetch = stub().resolves(new Response(''));
 
       await fetchLinkPreviewImage(
         fakeFetch,

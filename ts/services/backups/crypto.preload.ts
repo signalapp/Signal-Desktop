@@ -14,6 +14,7 @@ import type { AciString } from '../../types/ServiceId.std.ts';
 import { toAciObject } from '../../util/ServiceId.node.ts';
 import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { sha256 } from '../../Crypto.node.ts';
+import * as Bytes from '../../Bytes.std.ts';
 
 const getMemoizedBackupKey = memoizee((accountEntropyPool: string) => {
   return AccountEntropyPool.deriveBackupKey(accountEntropyPool);
@@ -27,7 +28,7 @@ export function getBackupKey(): BackupKey {
 }
 
 export function getBackupKeyHash(backupKey: string): string {
-  return Buffer.from(sha256(Buffer.from(backupKey))).toString('base64');
+  return Bytes.toBase64(sha256(Bytes.fromString(backupKey)));
 }
 
 export function getBackupMediaRootKey(): BackupKey {

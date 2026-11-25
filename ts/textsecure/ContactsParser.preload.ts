@@ -258,14 +258,14 @@ export async function encodeContactsV2(
 
 // Note: exported only for testing
 export class ParseContactsTransform extends DelimitedStream {
-  protected override getTrailerSize(frame: Buffer<ArrayBuffer>): number {
+  protected override getTrailerSize(frame: Uint8Array<ArrayBuffer>): number {
     const contact = Proto.ContactDetails.decode(frame);
     return contact.avatar?.length ?? 0;
   }
 
   protected override async pushFrame(
-    frame: Buffer<ArrayBuffer>,
-    avatarData: Buffer<ArrayBuffer>
+    frame: Uint8Array<ArrayBuffer>,
+    avatarData: Uint8Array<ArrayBuffer>
   ): Promise<void> {
     const contact = Proto.ContactDetails.decode(frame);
 
