@@ -5,6 +5,7 @@ import type { CallLinkRootKey } from '@signalapp/ringrtc';
 import { Aci } from '@signalapp/libsignal-client';
 import { getCheckedCallLinkAuthCredentialsForToday } from '../../services/groupCredentialFetcher.preload.ts';
 import { itemStorage } from '../../textsecure/Storage.dom.ts';
+import * as Bytes from '../../Bytes.std.ts';
 import type { CallLinkAuthCredentialPresentation } from '../zkgroup.node.ts';
 import * as durations from '../durations/index.std.ts';
 import {
@@ -21,12 +22,12 @@ export async function getCallLinkAuthCredentialPresentation(
   );
   const todaysCredentials = credentials.today.credential;
   const credential = new CallLinkAuthCredential(
-    Buffer.from(todaysCredentials, 'base64')
+    Bytes.fromBase64(todaysCredentials)
   );
 
   const genericServerPublicParamsBase64 = window.getGenericServerPublicParams();
   const genericServerPublicParams = new GenericServerPublicParams(
-    Buffer.from(genericServerPublicParamsBase64, 'base64')
+    Bytes.fromBase64(genericServerPublicParamsBase64)
   );
 
   const ourAci = itemStorage.user.getAci();

@@ -47,6 +47,7 @@ import {
 import { updateAttachment } from './editHelpers.std.ts';
 import { strictAssert } from './assert.std.ts';
 import { drop } from './drop.std.ts';
+import * as Bytes from '../Bytes.std.ts';
 import { isVideoTypeTranscodable } from './GoogleChrome.std.ts';
 import { prefixAndSliceStream } from './prefixAndSliceStream.std.ts';
 import { getTranscodingOptions } from './getTranscodingOptions.dom.ts';
@@ -121,7 +122,7 @@ async function streamMP4Sanitize(
     plaintextHash: encrypted.plaintextHash,
     size: resultSize,
     path: encrypted.path,
-    localKey: Buffer.from(keys).toString('base64'),
+    localKey: Bytes.toBase64(keys),
     contentType: attachment.contentType,
   };
 }
@@ -173,7 +174,7 @@ async function transcodeVideo(
       if (!file) {
         file = await open(tmpPath);
       }
-      const chunk = Buffer.alloc(end - start);
+      const chunk = new Uint8Array(end - start);
       const { bytesRead } = await file.read(chunk, {
         position: start,
       });
@@ -274,7 +275,7 @@ async function transcodeVideo(
     plaintextHash: encrypted.plaintextHash,
     size: reconciler.plaintextSize,
     path: encrypted.path,
-    localKey: Buffer.from(keys).toString('base64'),
+    localKey: Bytes.toBase64(keys),
   };
 }
 

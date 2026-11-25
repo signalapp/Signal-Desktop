@@ -534,7 +534,7 @@ async function sendToGroupViaSenderKey(
   });
 
   let groupSendToken: GroupSendToken | null = null;
-  let accessKeys: Buffer<ArrayBuffer> | null = null;
+  let accessKeys: Uint8Array<ArrayBuffer> | null = null;
   if (groupSendEndorsementState != null) {
     groupSendToken = groupSendEndorsementState.buildToken(
       new Set(senderKeyRecipients)
@@ -1167,10 +1167,10 @@ async function handle410Response(
 function getXorOfAccessKeys(
   devices: Array<DeviceType>,
   { story }: { story?: boolean } = {}
-): Buffer<ArrayBuffer> {
+): Uint8Array<ArrayBuffer> {
   const uuids = getServiceIdsFromDevices(devices);
 
-  const result = Buffer.alloc(ACCESS_KEY_LENGTH);
+  const result = new Uint8Array(ACCESS_KEY_LENGTH);
   strictAssert(
     result.length === ACCESS_KEY_LENGTH,
     'getXorOfAccessKeys starting value'

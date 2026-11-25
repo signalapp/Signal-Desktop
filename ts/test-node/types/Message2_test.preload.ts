@@ -6,6 +6,7 @@ import * as sinon from 'sinon';
 
 import * as Message from '../../types/Message2.dom.ts';
 import * as MIME from '../../types/MIME.std.ts';
+import * as Bytes from '../../Bytes.std.ts';
 
 import type { EmbeddedContactType } from '../../types/EmbeddedContact.std.ts';
 import type { MessageAttributesType } from '../../model-types.std.ts';
@@ -87,7 +88,7 @@ describe('Message', () => {
         attachment: Partial<AddressableAttachmentType>
       ): Promise<Uint8Array<ArrayBuffer>> => {
         assert.strictEqual(attachment.version, 2);
-        return Buffer.from('old data');
+        return Bytes.fromString('old data');
       },
       writeNewAttachmentData: async (_data: Uint8Array<ArrayBuffer>) => {
         return FAKE_LOCAL_ATTACHMENT;

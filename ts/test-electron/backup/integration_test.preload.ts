@@ -128,7 +128,7 @@ describe('backup/integration', () => {
       const { data: exported } =
         await backupsService.exportForCrossClientIntegrationTest();
 
-      const actualStream = new MemoryStream(Buffer.from(exported));
+      const actualStream = new MemoryStream(exported);
       const expectedStream = new MemoryStream(expectedBuffer);
 
       const actual = await ComparableBackup.fromUnencrypted(

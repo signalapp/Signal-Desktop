@@ -243,8 +243,10 @@ function getNextKeyId(
     return 1;
   }
 
+  const bytes = getRandomBytes(4);
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   // oxlint-disable-next-line no-bitwise
-  return Buffer.from(getRandomBytes(4)).readUint32LE(0) & 0xffffff;
+  return view.getUint32(0, true) & 0xffffff;
 }
 
 function kyberPreKeyToUploadSignedPreKey(

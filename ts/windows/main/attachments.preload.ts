@@ -147,7 +147,6 @@ const createWriterForExisting = (
       throw new TypeError("'data' must be a Uint8Array");
     }
 
-    const buffer = Buffer.from(bytes);
     const absolutePath = join(root, relativePath);
     const normalized = normalize(absolutePath);
     if (!isPathInside(normalized, root)) {
@@ -155,7 +154,7 @@ const createWriterForExisting = (
     }
 
     await fse.ensureFile(normalized);
-    await fse.writeFile(normalized, buffer);
+    await fse.writeFile(normalized, bytes);
     return relativePath;
   };
 };

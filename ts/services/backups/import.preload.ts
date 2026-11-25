@@ -321,7 +321,7 @@ export class BackupImportStream extends Writable {
   }
 
   override async _write(
-    data: Buffer<ArrayBuffer>,
+    data: Uint8Array<ArrayBuffer>,
     _enc: BufferEncoding,
     done: (error?: Error) => void
   ): Promise<void> {
@@ -1590,7 +1590,7 @@ export class BackupImportStream extends Writable {
     strictAssert(rootKeyBytes?.length, 'fromCallLink: rootKey is required');
     strictAssert(name, 'fromCallLink: name is required');
 
-    const rootKey = CallLinkRootKey.fromBytes(Buffer.from(rootKeyBytes));
+    const rootKey = CallLinkRootKey.fromBytes(rootKeyBytes);
 
     const callLink: CallLinkType = {
       roomId: getRoomIdFromRootKey(rootKey),

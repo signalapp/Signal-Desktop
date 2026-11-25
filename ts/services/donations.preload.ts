@@ -72,7 +72,7 @@ function redactId(id: string) {
 function hashIdToIdempotencyKey(id: string, apiCallName: string) {
   const idBytes = Bytes.fromString(id + apiCallName);
   const hashed = sha256(idBytes);
-  return Buffer.from(hashed).toString('hex');
+  return Bytes.toHex(hashed);
 }
 
 const RECEIPT_SERIAL_LENGTH = 16;
@@ -1351,7 +1351,7 @@ function redirectToPage(
 
 function getServerPublicParams(): ServerPublicParams {
   return new ServerPublicParams(
-    Buffer.from(window.getServerPublicParams(), 'base64')
+    Bytes.fromBase64(window.getServerPublicParams())
   );
 }
 
@@ -1363,7 +1363,7 @@ function getZkReceiptOperations(): ClientZkReceiptOperations {
 function getReceiptContext(): ReceiptContext {
   const zkReceipt = getZkReceiptOperations();
   const receiptSerialData = getRandomBytes(RECEIPT_SERIAL_LENGTH);
-  const receiptSerial = new ReceiptSerial(Buffer.from(receiptSerialData));
+  const receiptSerial = new ReceiptSerial(receiptSerialData);
   const receiptCredentialRequestContext =
     zkReceipt.createReceiptCredentialRequestContext(receiptSerial);
   const receiptCredentialRequest = receiptCredentialRequestContext.getRequest();
@@ -1384,10 +1384,10 @@ function generateCredential(
 ) {
   const zkReceipt = getZkReceiptOperations();
   const receiptCredentialResponse = new ReceiptCredentialResponse(
-    Buffer.from(receiptCredentialResponseBase64, 'base64')
+    Bytes.fromBase64(receiptCredentialResponseBase64)
   );
   const receiptCredentialRequestContext = new ReceiptCredentialRequestContext(
-    Buffer.from(receiptCredentialRequestContextBase64, 'base64')
+    Bytes.fromBase64(receiptCredentialRequestContextBase64)
   );
 
   return zkReceipt.receiveReceiptCredential(
@@ -1401,7 +1401,7 @@ function generateReceiptCredentialPresentation(
 ) {
   const zkReceipt = getZkReceiptOperations();
   const receiptCredential = new ReceiptCredential(
-    Buffer.from(receiptCredentialBase64, 'base64')
+    Bytes.fromBase64(receiptCredentialBase64)
   );
   const receiptCredentialPresentation =
     zkReceipt.createReceiptCredentialPresentation(receiptCredential);

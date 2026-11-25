@@ -16,6 +16,7 @@ import {
 import { createLogger } from '../../../logging/log.std.ts';
 import { unicodeSlice } from '../../../util/unicodeSlice.std.ts';
 import { strictAssert } from '../../../util/assert.std.ts';
+import * as Bytes from '../../../Bytes.std.ts';
 
 const log = createLogger('giphy');
 
@@ -168,7 +169,7 @@ export async function fetchGiphySearch(
 
   let q: string;
 
-  if (Buffer.byteLength(query) > 50) {
+  if (Bytes.byteLength(query) > 50) {
     log.warn('giphy search query should be less than 50 chars');
     q = unicodeSlice(query, 0, GIPHY_SEARCH_QUERY_MAX_CODE_POINTS);
   } else {

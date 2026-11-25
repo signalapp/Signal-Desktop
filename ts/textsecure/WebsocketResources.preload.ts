@@ -16,7 +16,7 @@
  *    verb: 'PUT',
  *    path: '/v1/messages',
  *    headers: ['content-type:application/json'],
- *    body: Buffer.from('{ some: "json" }'),
+ *    body: Bytes.fromString('{ some: "json" }'),
  * });
  *
  * 1. https://github.com/signalapp/WebSocket-Resources
@@ -433,6 +433,8 @@ class WebSocketResource<Chat extends ChatKind>
     });
     let init: BodyInit | undefined;
     if (response.body != null) {
+      // node-fetch's BodyInit type only allows Buffer
+      // oxlint-disable-next-line no-restricted-globals
       init = Buffer.from(response.body);
     }
 

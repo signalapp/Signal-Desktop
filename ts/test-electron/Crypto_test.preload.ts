@@ -1193,8 +1193,8 @@ describe('Crypto', () => {
         getRandomBytes(32),
         getRandomBytes(16)
       );
-      const encrypted = cipher.update(Buffer.alloc(length));
-      return Buffer.concat([encrypted, cipher.final()]);
+      const encrypted = cipher.update(new Uint8Array(length));
+      return Bytes.concatenate([encrypted, cipher.final()]);
     }
     it('calculates cipherTextLength correctly', () => {
       for (let i = 0; i < 128; i += 1) {

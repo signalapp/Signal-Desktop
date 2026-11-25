@@ -429,6 +429,8 @@ async function getFetchOptions<Type extends ResponseType, OutputShape>(
   } else if (typeof options.data === 'function') {
     body = options.data();
   } else if (options.data instanceof Uint8Array) {
+    // node-fetch's BodyInit type only allows Buffer
+    // oxlint-disable-next-line no-restricted-globals
     body = Buffer.from(options.data);
   } else if (options.data != null) {
     throw missingCaseError(options.data);
@@ -489,9 +491,7 @@ async function _promiseAjax<Type extends ResponseType, OutputShape>(
   log.info(logId);
 
   if (fetchOptions.body instanceof Uint8Array) {
-    // node-fetch doesn't support Uint8Array, only node Buffer
     const contentLength = fetchOptions.body.byteLength;
-    fetchOptions.body = Buffer.from(fetchOptions.body);
 
     // node-fetch doesn't set content-length like S3 requires
     fetchOptions.headers['Content-Length'] = contentLength.toString();
@@ -900,7 +900,7 @@ type AjaxOptionsType<Type extends AjaxResponseType, OutputShape = unknown> = (
   | AjaxChatOptionsType
 ) & {
   contentType?: string;
-  data?: Buffer<ArrayBuffer> | Uint8Array<ArrayBuffer> | string;
+  data?: Uint8Array<ArrayBuffer> | string;
   headers?: HeaderListType;
   httpType: HTTPCodeType;
   jsonData?: unknown;

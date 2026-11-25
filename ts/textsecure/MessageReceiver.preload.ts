@@ -2144,7 +2144,7 @@ export default class MessageReceiver
     const message = this.#processDecrypted(envelope, msg);
 
     if (message.body && isBodyTooLong(message.body)) {
-      const length = Buffer.byteLength(message.body);
+      const length = Bytes.byteLength(message.body);
       this.#removeFromCache(envelope);
       log.warn(`${logId}: Dropping too-long message. Length: ${length}`);
       return;
@@ -2445,7 +2445,7 @@ export default class MessageReceiver
     );
 
     if (message.body && isBodyTooLong(message.body)) {
-      const length = Buffer.byteLength(message.body);
+      const length = Bytes.byteLength(message.body);
       this.#removeFromCache(envelope);
       log.warn(`${logId}: Dropping too-long message. Length: ${length}`);
       return;
@@ -2563,7 +2563,7 @@ export default class MessageReceiver
     }
 
     if (message.body && isBodyTooLong(message.body)) {
-      const length = Buffer.byteLength(message.body);
+      const length = Bytes.byteLength(message.body);
       this.#removeFromCache(envelope);
       log.warn(`${logId}: Dropping too-long message. Length: ${length}`);
       return;
@@ -3240,7 +3240,7 @@ export default class MessageReceiver
     const message = this.#processDecrypted(envelope, editMessage.dataMessage);
 
     if (message.body && isBodyTooLong(message.body)) {
-      const length = Buffer.byteLength(message.body);
+      const length = Bytes.byteLength(message.body);
       this.#removeFromCache(envelope);
       log.warn(`${logId}: Dropping too-long message. Length: ${length}`);
       return;

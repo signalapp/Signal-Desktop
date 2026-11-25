@@ -126,8 +126,7 @@ describe('Attachments', () => {
 
       assert.lengthOf(outputPath, PATH_LENGTH);
 
-      const inputBuffer = Buffer.from(input);
-      assert.deepEqual(inputBuffer, output);
+      assert.deepEqual(input, output);
     });
   });
 
@@ -193,9 +192,8 @@ describe('Attachments', () => {
       const fullPath = path.join(tempDirectory, relativePath);
       const input = Bytes.fromString('test string');
 
-      const inputBuffer = Buffer.from(input);
       await fse.ensureFile(fullPath);
-      await fse.writeFile(fullPath, inputBuffer);
+      await fse.writeFile(fullPath, input);
       await createDeleter(tempDirectory)(relativePath);
 
       const existsFile = await fse.pathExists(fullPath);

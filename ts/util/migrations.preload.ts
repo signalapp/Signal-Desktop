@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { Readable } from 'node:stream';
-import { Buffer } from 'node:buffer';
 import {
   CURRENT_ATTACHMENT_VERSION,
   readAndDecryptDataFromDisk,
@@ -39,6 +38,7 @@ import type {
 } from '../types/Attachment.std.ts';
 import type { MessageAttachmentType } from '../types/AttachmentDownload.std.ts';
 import type { MessageAttributesType } from '../model-types.std.ts';
+import * as Bytes from '../Bytes.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 import { itemStorage } from '../textsecure/Storage.dom.ts';
 import {
@@ -187,7 +187,7 @@ export async function writeNewDraftStream(
     plaintextHash: encrypted.plaintextHash,
     path: encrypted.path,
     size,
-    localKey: Buffer.from(keys).toString('base64'),
+    localKey: Bytes.toBase64(keys),
   };
 }
 
