@@ -27,6 +27,14 @@ import packageJson from '../../../package.json' with { type: 'json' };
 const ROOT_DIR = join(import.meta.dirname, '..', '..', '..');
 const execFile = promisify(execFileCallback);
 
+const DOWNLOAD_TIMEOUT_MS = 2 * 60 * 1000;
+
+/** `build.files` patterns that only match prebuilds for platforms we don't ship */
+const UNSHIPPED_PATTERNS = new Set([
+  // Platforms without a @signalapp/libsignal-client-<platform> package
+  '@signalapp/libsignal-client/prebuilds/${platform}-${arch}/*.node', // oxlint-disable-line eslint/no-template-curly-in-string
+]);
+
 /** @type {ReadonlyArray<Target>} */
 const ALL_TARGETS = [
   { platform: 'darwin', arch: 'arm64' },
@@ -178,7 +186,9 @@ function readCString(data, offset) {
  */
 async function download(url, isValid) {
   console.log(`Downloading ${url}`);
-  const response = await fetch(url);
+  const response = await fetch(url, {
+    signal: AbortSignal.timeout(DOWNLOAD_TIMEOUT_MS),
+  });
   if (!response.ok) {
     throw new Error(`Failed to download ${url}: ${response.status}`);
   }
@@ -278,23 +288,50 @@ function parseLockfile(text) {
 }
 
 /**
- * Returns a root dependency's locked package, or null for workspace packages.
+ * Returns the root dependency's version, or else the only locked version of
+ * the package, e.g. a platform package pulled in by a root dependency.
  * @param {any} lock
  * @param {string} name
- * @returns {LockedPackage | null}
+ * @returns {string}
  */
-function getLockedPackage(lock, name) {
+function getLockedVersion(lock, name) {
   const importer = lock.importers['.'];
   const dependency =
     importer.dependencies?.[name] ??
     importer.devDependencies?.[name] ??
     importer.optionalDependencies?.[name];
-  if (dependency == null) {
+  if (dependency != null) {
+    // Drops the peer suffix, e.g. `45.2.1(supports-color@8.1.1)`
+    return dependency.version.replace(/\(.*$/, '');
+  }
+
+  /** @type {Array<string>} */
+  const versions = [];
+  for (const key of Object.keys(lock.packages)) {
+    if (key.startsWith(`${name}@`)) {
+      versions.push(key.slice(name.length + 1));
+    }
+  }
+  if (versions.length === 0) {
     throw new Error(`Missing ${name} in pnpm-lock.yaml`);
   }
-  // Drops the peer suffix, e.g. `45.2.1(supports-color@8.1.1)`
-  /** @type {string} */
-  const version = dependency.version.replace(/\(.*$/, '');
+  if (versions.length > 1) {
+    throw new Error(
+      `Expected one version of ${name} in pnpm-lock.yaml, ` +
+        `found ${versions.join(', ')}`
+    );
+  }
+  return versions[0];
+}
+
+/**
+ * Returns a dependency's locked package, or null for workspace packages.
+ * @param {any} lock
+ * @param {string} name
+ * @returns {LockedPackage | null}
+ */
+function getLockedPackage(lock, name) {
+  const version = getLockedVersion(lock, name);
   if (version.startsWith('link:')) {
     return null;
   }
@@ -515,11 +552,15 @@ async function checkNativeModulePatterns() {
         }
       }
     }
-    if (!matched) {
-      errors.push(
-        `${pattern.name}/${pattern.pathPattern} matches no file on any target`
-      );
+    if (matched) {
+      continue;
     }
+    const patternPath = `${pattern.name}/${pattern.pathPattern}`;
+    if (UNSHIPPED_PATTERNS.has(patternPath)) {
+      console.log(`Skipping ${patternPath}, only for unshipped platforms`);
+      continue;
+    }
+    errors.push(`${patternPath} matches no file on any target`);
   }
   return errors;
 }

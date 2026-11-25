@@ -132,7 +132,7 @@
     "@indutny/mac-screen-share": "1.2.5",
     "@indutny/simple-windows-notifications": "2.0.21",
     "@signalapp/clonefile": "workspace:*",
-    "@signalapp/libsignal-client": "0.108.0",
+    "@signalapp/libsignal-client": "0.108.2",
     "@signalapp/mute-state-change": "workspace:*",
     "@signalapp/ringrtc": "2.75.0",
     "@signalapp/sqlcipher": "4.1.0",
@@ -402,7 +402,7 @@
           "minOSVersion": "22.1.0"
         }
       },
-      "singleArchFiles": "node_modules/{@signalapp,@indutny}/{libsignal-client/prebuilds/**,ringrtc/build/**,sqlcipher/prebuilds/**,mac-screen-share/prebuilds/**}",
+      "singleArchFiles": "node_modules/{@signalapp,@indutny}/{libsignal-client-*/prebuilds/**,ringrtc/build/**,sqlcipher/prebuilds/**,mac-screen-share/prebuilds/**}",
       "target": [
         {
           "target": "zip",
@@ -649,6 +649,9 @@
       "!**/node_modules/**/prebuilds/**",
       "node_modules/@signalapp/sqlcipher/prebuilds/${platform}-${arch}/*.node",
       "node_modules/@signalapp/libsignal-client/prebuilds/${platform}-${arch}/*.node",
+      "node_modules/@signalapp/libsignal-client-darwin/prebuilds/${platform}-${arch}/*.node",
+      "node_modules/@signalapp/libsignal-client-linux/prebuilds/${platform}-${arch}/*.node",
+      "node_modules/@signalapp/libsignal-client-win32/prebuilds/${platform}-${arch}/*.node",
       "!node_modules/@signalapp/ringrtc/scripts/*",
       "node_modules/@signalapp/ringrtc/build/${platform}/*${arch}*.node",
       "node_modules/@signalapp/windows-ucv/build/Release/*.node",
