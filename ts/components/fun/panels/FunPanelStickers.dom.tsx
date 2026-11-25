@@ -286,10 +286,11 @@ export function FunPanelStickers({
         if (sticker.emoji == null) {
           return false;
         }
-        if (!Emoji.isParent(sticker.emoji)) {
+        const emoji = Emoji.matchIgnoringSelectors(sticker.emoji);
+        if (emoji == null || !Emoji.isParent(emoji)) {
           return false;
         }
-        return emojis.has(sticker.emoji);
+        return emojis.has(emoji);
       });
 
       return [

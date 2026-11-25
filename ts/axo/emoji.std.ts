@@ -560,6 +560,41 @@ export namespace Emoji {
   }
 
   /**
+   * Emoji.matchIgnoringSelectors()
+   * ------------------------------
+   */
+
+  const PRESENTATION_SELECTORS_REGEX = /[\uFE0E\uFE0F]/g;
+
+  function stripPresentationSelectors(input: string): string {
+    return input.replaceAll(PRESENTATION_SELECTORS_REGEX, '');
+  }
+
+  const EMOJI_BY_STRIPPED_KEY = lazy(() => {
+    const emojiByStrippedKey = new Map<string, Emoji>();
+    for (const key of Object.keys(EMOJI_DATA.emojis)) {
+      emojiByStrippedKey.set(stripPresentationSelectors(key), key as Emoji);
+    }
+    for (const key of Object.keys(EMOJI_DATA.parents)) {
+      emojiByStrippedKey.set(stripPresentationSelectors(key), key as Emoji);
+    }
+    return emojiByStrippedKey;
+  });
+
+  /**
+   * Returns the known emoji that `input` matches when U+FE0E/U+FE0F are
+   * ignored (e.g. "\u2764" -> "\u2764\uFE0F"), or null if there is none.
+   */
+  export function matchIgnoringSelectors(input: string): Emoji | null {
+    if (isEmoji(input)) {
+      return input;
+    }
+    const strippedInput = stripPresentationSelectors(input);
+    const match = EMOJI_BY_STRIPPED_KEY().get(strippedInput);
+    return match ?? null;
+  }
+
+  /**
    * Emoji.getMatches()
    * ------------------
    */
