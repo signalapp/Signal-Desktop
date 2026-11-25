@@ -10,7 +10,7 @@ import {
   ComparableBackup,
   Purpose,
 } from '@signalapp/libsignal-client/dist/MessageBackup.js';
-import assert from 'node:assert/strict';
+import { assert } from 'chai';
 import * as sinon from 'sinon';
 
 import { clearData } from './helpers.preload.ts';

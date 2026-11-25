@@ -1,7 +1,7 @@
 // Copyright 2024 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import assert from 'node:assert';
+import { assert } from 'chai';
 import { v4 as generateGuid } from 'uuid';
 import { CallLinkRootKey } from '@signalapp/ringrtc';
 
