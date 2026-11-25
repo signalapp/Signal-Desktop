@@ -553,6 +553,10 @@ export function CallsList({
         status: statusInput,
       };
 
+      const isUpdatingSameSearch =
+        prevOptionsRef.current != null &&
+        isSameOptions(options, prevOptionsRef.current);
+
       let timer = setTimeout(() => {
         if (controller.signal.aborted) {
           return;
@@ -564,12 +568,17 @@ export function CallsList({
           return prevSearchState;
         });
         timer = setTimeout(() => {
-          if (controller.signal.aborted) {
+          if (controller.signal.aborted || isUpdatingSameSearch) {
             return;
           }
 
           // Show loading indicator after a delay
-          setSearchState(defaultPendingState);
+          setSearchState(prevSearchState => {
+            if (prevSearchState.state === 'init') {
+              return defaultPendingState;
+            }
+            return { ...prevSearchState, state: 'pending' };
+          });
         }, 300);
       }, 50);
 
@@ -607,10 +616,6 @@ export function CallsList({
         options,
         results,
       });
-
-      const isUpdatingSameSearch =
-        prevOptionsRef.current != null &&
-        isSameOptions(options, prevOptionsRef.current);
 
       // Commit only at the end in case the search was aborted.
       prevOptionsRef.current = options;
