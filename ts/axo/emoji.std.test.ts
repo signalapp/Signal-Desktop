@@ -575,6 +575,27 @@ describe('Emoji', () => {
     });
   });
 
+  describe('Emoji.matchIgnoringSelectors()', () => {
+    function check(input: string, expected: string | null) {
+      expect(Emoji.matchIgnoringSelectors(input)).toBe(expected);
+    }
+
+    test('returns known emoji unchanged', () => {
+      check('\u2764\uFE0F', '\u2764\uFE0F');
+      check('\u{1F44D}', '\u{1F44D}');
+    });
+
+    test('adds or replaces presentation selectors', () => {
+      check('\u2764', '\u2764\uFE0F');
+      check('\u2764\uFE0E', '\u2764\uFE0F');
+      check('\u{1F3F3}\u200D\u{1F308}', '\u{1F3F3}\uFE0F\u200D\u{1F308}');
+    });
+
+    test('returns null for non-emoji', () => {
+      check('abc', null);
+    });
+  });
+
   describe('Emoji.getMatches()', () => {
     function check(input: string, expected: Array<Emoji.Match>) {
       expect(Array.from(Emoji.getMatches(input))).toStrictEqual(expected);
