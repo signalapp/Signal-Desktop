@@ -3,7 +3,6 @@
 
 import { memo, useCallback, type JSX } from 'react';
 import { useSelector } from 'react-redux';
-import { getHeapSnapshot } from 'node:v8';
 import type { LanguageTag } from '@signalapp/types';
 
 import type { AnyActionableMegaphone } from '../../types/Megaphone.std.ts';
@@ -41,8 +40,6 @@ import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { getVisibleMegaphonesForDisplay } from '../selectors/megaphones.preload.ts';
 import { useMegaphonesActions } from '../ducks/megaphones.dom.ts';
 import { shouldNeverBeCalled } from '../../util/shouldNeverBeCalled.std.ts';
-import { saveAttachmentToDisk } from '../../windows/main/attachments.preload.ts';
-import * as Bytes from '../../Bytes.std.ts';
 import { getIsInFullScreenCall } from '../selectors/isInFullScreenCall.std.ts';
 import { pinReminderService } from '../../services/pinReminder.dom.ts';
 import { useStickersActions } from '../ducks/stickers.preload.ts';
@@ -57,19 +54,8 @@ function handleShowDebugLog() {
   window.IPC.showDebugLog();
 }
 
-async function saveHeapSnapshot() {
-  const stream = getHeapSnapshot();
-
-  const chunks = new Array<Uint8Array<ArrayBuffer>>();
-  for await (const chunk of stream) {
-    chunks.push(chunk);
-  }
-  const data = Bytes.concatenate(chunks);
-
-  await saveAttachmentToDisk({
-    data: { type: 'bytes', bytes: [data] },
-    name: `signal-desktop-${Date.now()}.heapsnapshot`,
-  });
+function saveHeapSnapshot() {
+  drop(window.IPC.saveHeapSnapshot());
 }
 
 export function renderToastManagerWithoutMegaphone(props: {

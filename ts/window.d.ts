@@ -105,6 +105,7 @@ export type IPCType = {
     canceled: boolean;
     filePath?: string;
   }>;
+  saveHeapSnapshot: () => Promise<void>;
   showOpenFolderDialog: (options?: {
     useMainWindow?: boolean;
     title?: string;

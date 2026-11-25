@@ -64,6 +64,7 @@ const IPC: IPCType = {
   }> => {
     return ipc.invoke('show-save-dialog', { defaultPath });
   },
+  saveHeapSnapshot: () => ipc.invoke('save-heap-snapshot'),
   showOpenFolderDialog: ({
     useMainWindow = false,
     title: dialogTitle,
