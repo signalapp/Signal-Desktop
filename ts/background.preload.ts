@@ -7,7 +7,6 @@ import PQueue from 'p-queue';
 import pMap from 'p-map';
 import { v7 as generateUuid } from 'uuid';
 import { resetLocalTimeZone as intlDateResetLocalTimeZone } from '@internationalized/date';
-import { setTimeout, clearTimeout } from 'node:timers';
 
 import * as Registration from './util/registration.dom.ts';
 import MessageReceiver from './textsecure/MessageReceiver.preload.ts';
