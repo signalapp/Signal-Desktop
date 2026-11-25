@@ -48,6 +48,7 @@ function mockChat(props: ChatProps): ConversationPropsForUnreadStats {
     unreadMentionsCount: 0,
     muteExpiresAt: undefined,
     left: false,
+    isBlocked: false,
     ...props,
   };
 }
@@ -131,6 +132,12 @@ describe('countUnreadStats', () => {
       check({ left: undefined }, true);
       check({ left: false }, true);
       check({ left: true }, false);
+    });
+
+    it('should exclude blocked conversations', () => {
+      check({ isBlocked: undefined }, true);
+      check({ isBlocked: false }, true);
+      check({ isBlocked: true }, false);
     });
   });
 

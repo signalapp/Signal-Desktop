@@ -411,6 +411,8 @@ export class ConversationController {
             type: conversation.get('type') === 'private' ? 'direct' : 'group',
             activeAt: conversation.get('active_at') ?? undefined,
             isArchived: conversation.get('isArchived'),
+            isBlocked: conversation.isBlocked(),
+            left: conversation.get('left'),
             markedUnread: conversation.get('markedUnread'),
             muteExpiresAt: conversation.get('muteExpiresAt'),
             unreadCount: conversation.get('unreadCount'),
