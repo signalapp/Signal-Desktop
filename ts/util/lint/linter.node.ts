@@ -3,9 +3,8 @@
 
 import * as fs from 'node:fs';
 import { join, relative } from 'node:path';
-import normalizePath from 'normalize-path';
 import pMap from 'p-map';
-import FastGlob from 'fast-glob';
+import { glob } from 'tinyglobby';
 
 import type { ExceptionType, RuleType } from './types.std.ts';
 import { REASONS } from './types.std.ts';
@@ -22,7 +21,7 @@ const rulesPath = join(__dirname, 'rules.json');
 const exceptionsPath = join(__dirname, 'exceptions.json');
 const basePath = join(__dirname, '../../..');
 
-const searchPattern = normalizePath(join(basePath, '**/*.{js,mjs,ts,tsx}'));
+const searchPattern = '**/*.{js,mjs,ts,tsx}';
 
 const THIRD_PARTY_PATHS = ['node_modules/', 'js/', 'components/'];
 
@@ -185,7 +184,6 @@ const excludedFilesRegexp = RegExp(
     '^node_modules/@typescript-eslint.+',
     '^node_modules/esprima/.+',
     '^node_modules/express/.+',
-    '^node_modules/fast-glob/.+',
     '^node_modules/file-entry-cache/.+',
     '^node_modules/file-system-cache/.+', // Currently only used in storybook
     '^node_modules/finalhandler/.+',
@@ -385,7 +383,7 @@ async function main(argv: ReadonlyArray<string>): Promise<void> {
   let scannedCount = 0;
 
   await pMap(
-    await FastGlob(searchPattern, { onlyFiles: true }),
+    await glob(searchPattern, { cwd: basePath, absolute: true }),
     async (file: string) => {
       const relativePath = relative(basePath, file).replace(/\\/g, '/');
 

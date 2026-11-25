@@ -3,14 +3,14 @@
 // @ts-check
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import fastGlob from 'fast-glob';
+import { glob } from 'tinyglobby';
 import lodash from 'lodash';
 import { assert } from './utils/assert.mjs';
 
 const { escape } = lodash;
 const ROOT_DIR = path.join(import.meta.dirname, '..');
 
-const dirEntries = await fastGlob('_locales/*', {
+const dirEntries = await glob('_locales/*', {
   cwd: ROOT_DIR,
   onlyDirectories: true,
 });

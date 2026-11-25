@@ -8,7 +8,7 @@ import fsExtra from 'fs-extra';
 import { randomBytes } from 'node:crypto';
 import { createParser } from 'dashdash';
 
-import fastGlob from 'fast-glob';
+import { glob } from 'tinyglobby';
 import PQueue from 'p-queue';
 import lodash from 'lodash';
 import {
@@ -3254,13 +3254,13 @@ async function ensureFilePermissions(onlyFiles?: Array<string>) {
 
   const start = Date.now();
   const userDataPath = await realpath(app.getPath('userData'));
-  const userDataGlob = attachments.prepareGlobPattern(userDataPath);
 
   // Determine files to touch
   const files = onlyFiles
     ? onlyFiles.map(f => join(userDataPath, f))
-    : await fastGlob(userDataGlob, {
-        markDirectories: true,
+    : await glob('**/*', {
+        cwd: userDataPath,
+        absolute: true,
         onlyFiles: false,
         ignore: ['**/Singleton*'],
       });

@@ -3,7 +3,7 @@
 // @ts-check
 import { rm, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import fastGlob from 'fast-glob';
+import { glob } from 'tinyglobby';
 import prettier from 'prettier';
 import pMap from 'p-map';
 import z from 'zod';
@@ -67,7 +67,7 @@ const FILES = [
 ];
 
 console.log('Cleaning _locales directory...');
-const dirEntries = await fastGlob(['_locales/*', '!_locales/en'], {
+const dirEntries = await glob(['_locales/*', '!_locales/en'], {
   onlyDirectories: true,
   absolute: true,
 });
