@@ -1697,27 +1697,27 @@ const PARSE_GROUP_LOG_RANGE_HEADER =
 
 const socketManager = new SocketManager(libsignalNet);
 
-socketManager.on('statusChange', () => {
+socketManager.onStatusChange(() => {
   window.Whisper.events.emit('socketStatusChange');
 });
 
-socketManager.on('online', () => {
+socketManager.onOnline(() => {
   window.Whisper.events.emit('online');
 });
 
-socketManager.on('offline', () => {
+socketManager.onOffline(() => {
   window.Whisper.events.emit('offline');
 });
 
-socketManager.on('authError', () => {
+socketManager.onAuthError(() => {
   window.Whisper.events.emit('unlinkAndDisconnect');
 });
 
-socketManager.on('firstEnvelope', incoming => {
+socketManager.onFirstEnvelope(incoming => {
   window.Whisper.events.emit('firstEnvelope', incoming);
 });
 
-socketManager.on('serverAlerts', alerts => {
+socketManager.onServerAlerts(alerts => {
   log.info(`onServerAlerts: number of alerts received: ${alerts.length}`);
   serverAlerts = alerts;
 });

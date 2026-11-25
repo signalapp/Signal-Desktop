@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import lodash from 'lodash';
-import EventEmitter from 'node:events';
 import { v4 as getGuid } from 'uuid';
 
 import { Sound, SoundType } from '../util/Sound.std.ts';
@@ -134,7 +133,8 @@ const parseNotificationSetting = makeEnumParser(
 
 export const FALLBACK_NOTIFICATION_TITLE = 'Signal';
 
-const SHOWN_EVENT = 'shown';
+export type ShownListener = (data: ProcessedNotificationData) => void;
+export type Unsubscribe = () => void;
 
 function getSoundTypeFor(type: NotificationType): SoundType {
   switch (type) {
@@ -157,7 +157,9 @@ function getSoundTypeFor(type: NotificationType): SoundType {
 //   Signal's notifications are dismissed.
 // [0]: https://github.com/electron/electron/issues/15364
 // [1]: https://github.com/electron/electron/issues/21646
-export class NotificationService extends EventEmitter {
+export class NotificationService {
+  readonly #shownListeners = new Set<ShownListener>();
+
   #i18n?: LocalizerType;
   #storage?: StorageInterface;
 
@@ -183,8 +185,6 @@ export class NotificationService extends EventEmitter {
   readonly #update: () => unknown;
 
   constructor() {
-    super();
-
     this.#update = debounce(this.#fastUpdate.bind(this), 1000);
   }
 
@@ -318,15 +318,20 @@ export class NotificationService extends EventEmitter {
       drop(new Sound({ soundType: getSoundTypeFor(type) }).play());
     }
 
-    this.emit(SHOWN_EVENT, data);
+    for (const listener of this.#shownListeners) {
+      listener(data);
+    }
   }
 
-  public onShown(handler: (data: ProcessedNotificationData) => void): void {
-    this.on(SHOWN_EVENT, handler);
+  public onShown(handler: ShownListener): Unsubscribe {
+    this.#shownListeners.add(handler);
+    return () => {
+      this.#shownListeners.delete(handler);
+    };
   }
 
-  public offShown(handler: (data: ProcessedNotificationData) => void): void {
-    this.off(SHOWN_EVENT, handler);
+  public offShown(handler: ShownListener): void {
+    this.#shownListeners.delete(handler);
   }
 
   #closeLastShown(): void {

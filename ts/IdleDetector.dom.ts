@@ -1,7 +1,6 @@
 // Copyright 2018 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import EventEmitter from 'node:events';
 import { createLogger } from './logging/log.std.ts';
 import { clearTimeoutIfNecessary } from './util/clearTimeoutIfNecessary.std.ts';
 
@@ -10,7 +9,16 @@ const log = createLogger('IdleDetector');
 const POLL_INTERVAL_MS = 5 * 1000;
 const IDLE_THRESHOLD_MS = 20;
 
-export class IdleDetector extends EventEmitter {
+export type IdleEvent = Readonly<{
+  timestamp: number;
+  didTimeout: boolean;
+  timeRemaining: number;
+}>;
+export type IdleListener = (event: IdleEvent) => void;
+export type Unsubscribe = () => void;
+
+export class IdleDetector {
+  readonly #idleListeners = new Set<IdleListener>();
   private handle: undefined | ReturnType<typeof requestIdleCallback>;
   private timeoutId: undefined | ReturnType<typeof setTimeout>;
 
@@ -26,6 +34,13 @@ export class IdleDetector extends EventEmitter {
 
     log.info('Stop idle detector');
     this.#clearScheduledCallbacks();
+  }
+
+  onIdle(listener: IdleListener): Unsubscribe {
+    this.#idleListeners.add(listener);
+    return () => {
+      this.#idleListeners.delete(listener);
+    };
   }
 
   #clearScheduledCallbacks() {
@@ -49,8 +64,14 @@ export class IdleDetector extends EventEmitter {
         POLL_INTERVAL_MS
       );
       if (isIdle || didTimeout) {
-        this.emit('idle', { timestamp: Date.now(), didTimeout, timeRemaining });
+        this.#emitIdle({ timestamp: Date.now(), didTimeout, timeRemaining });
       }
     });
+  }
+
+  #emitIdle(event: IdleEvent) {
+    for (const listener of this.#idleListeners) {
+      listener(event);
+    }
   }
 }
