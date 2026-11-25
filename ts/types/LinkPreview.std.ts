@@ -20,7 +20,7 @@ import type { Backups } from '../protobuf/index.std.ts';
 import type { LinkPreviewType } from './message/LinkPreviews.std.ts';
 import { Emoji } from '../axo/emoji.std.ts';
 
-const { isNumber, compact, isEmpty, range } = lodash;
+const { isNumber, compact, isEmpty } = lodash;
 
 export type LinkPreviewDraftImageType = InMemoryAttachmentDraftType;
 
@@ -76,7 +76,7 @@ export function shouldPreviewHref(href: string): boolean {
     url &&
     url.protocol === 'https:' &&
     !isDomainExcluded(url) &&
-    isLinkSneaky(href) === false
+    !isLinkSneaky(href)
   );
 }
 
@@ -210,73 +210,35 @@ export function getDomain(href: string): string {
   return url.hostname;
 }
 
-// See <https://tools.ietf.org/html/rfc3986>.
-const VALID_URI_CHARACTERS = new RegExp(
-  '^(' +
-    [
-      '%',
-      // "gen-delims"
-      ':',
-      '/',
-      '?',
-      '#',
-      '[',
-      ']',
-      '@',
-      // "sub-delims"
-      '!',
-      '$',
-      '&',
-      "'",
-      '(',
-      ')',
-      '*',
-      '+',
-      ',',
-      ';',
-      '=',
-      // unreserved
-      // oxlint-disable-next-line typescript/no-misused-spread
-      ...String.fromCharCode(...range(65, 91), ...range(97, 123)),
-      ...range(10).map(String),
-      '-',
-      '.',
-      '_',
-      '~',
-    ]
-      .map(ch => RegExp.escape(ch))
-      .join('|') +
-    ')*$'
-);
 const ASCII_PATTERN = /[\u0020-\u007F]/g;
 const MAX_HREF_LENGTH = 2 ** 12;
 
-export function isLinkSneaky(href: string): 'yes' | 'maybe' | false {
+export function isLinkSneaky(href: string): boolean {
   // This helps users avoid extremely long links (which could be hiding something
   //   sketchy) and also sidesteps the performance implications of extremely long hrefs.
   if (href.length > MAX_HREF_LENGTH) {
-    return 'yes';
+    return true;
   }
 
   if (UNICODE_DRAWING.test(href)) {
-    return 'yes';
+    return true;
   }
 
   const url = maybeParseUrl(href);
 
   // If we can't parse it, it's sneaky.
   if (!url) {
-    return 'yes';
+    return true;
   }
 
   // Any links which contain auth are considered sneaky
   if (url.username || url.password) {
-    return 'yes';
+    return true;
   }
 
   // If the domain is falsy, something fishy is going on
   if (!url.hostname) {
-    return 'yes';
+    return true;
   }
 
   // To quote [RFC 1034][0]: "the total number of octets that represent a
@@ -285,18 +247,18 @@ export function isLinkSneaky(href: string): 'yes' | 'maybe' | false {
   //   which isn't exactly the same thing as the number of octets.)
   // [0]: https://tools.ietf.org/html/rfc1034
   if (url.hostname.length > 2048) {
-    return 'yes';
+    return true;
   }
 
   // Domains cannot contain encoded characters
   if (url.hostname.includes('%')) {
-    return 'yes';
+    return true;
   }
 
   // There must be at least 2 domain labels, and none of them can be empty.
   const labels = url.hostname.split('.');
   if (labels.length < 2 || labels.some(isEmpty)) {
-    return 'yes';
+    return true;
   }
 
   // This is necessary because getDomain returns domains in punycode form.
@@ -311,16 +273,7 @@ export function isLinkSneaky(href: string): 'yes' | 'maybe' | false {
 
   const isMixed = hasASCII && withoutASCII.length > 0;
   if (isMixed) {
-    return 'yes';
-  }
-
-  // We can't use `url.pathname` (and so on) because it automatically encodes strings.
-  //   For example, it turns `/aquí` into `/aqu%C3%AD`.
-  const startOfPathAndHash = href.indexOf('/', url.protocol.length + 4);
-  const pathAndHash =
-    startOfPathAndHash === -1 ? '' : href.substr(startOfPathAndHash);
-  if (!VALID_URI_CHARACTERS.test(pathAndHash)) {
-    return 'maybe';
+    return true;
   }
 
   return false;

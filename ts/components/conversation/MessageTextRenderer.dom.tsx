@@ -276,7 +276,7 @@ function renderNode({
   if (
     node.url &&
     SUPPORTED_PROTOCOLS.test(node.url) &&
-    isLinkSneaky(node.url) !== 'yes'
+    !isLinkSneaky(node.url)
   ) {
     return (
       <a
