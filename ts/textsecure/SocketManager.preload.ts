@@ -6,11 +6,10 @@ import {
   LibSignalErrorBase,
   type Net,
 } from '@signalapp/libsignal-client';
-import URL from 'node:url';
 import type { RequestInit, Response } from 'node-fetch';
 import { Headers } from 'node-fetch';
 import EventListener from 'node:events';
-import { setTimeout as sleep } from 'node:timers/promises';
+import { sleep } from '../util/sleep.std.ts';
 
 import type {
   AuthenticatedChatConnection,
@@ -268,7 +267,7 @@ export class SocketManager extends EventListener {
       this.#reconnectController = reconnectController;
 
       try {
-        await sleep(timeout, undefined, { signal: reconnectController.signal });
+        await sleep(timeout, reconnectController.signal);
       } catch {
         log.info('reconnect canceled');
         return;
@@ -464,8 +463,8 @@ export class SocketManager extends EventListener {
       await this.#startUnauthenticatedExpirationTimer(resource);
     }
 
-    const { path } = URL.parse(url);
-    strictAssert(path, "Fetch can't have empty path");
+    const parsedUrl = new URL(url);
+    const path = `${parsedUrl.pathname}${parsedUrl.search}`;
 
     const { method = 'GET', body, timeout, signal } = init;
 
