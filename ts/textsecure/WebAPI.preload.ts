@@ -10,7 +10,6 @@ import { v4 as getGuid } from 'uuid';
 import { z } from 'zod';
 import type { ZodType } from 'zod';
 import type { Readable } from 'node:stream';
-import qs from 'node:querystring';
 import {
   Aci,
   LibSignalErrorBase,
@@ -4950,7 +4949,7 @@ export function confirmIntentWithStripe(
     username: stripePublishableKey,
     password: '',
   });
-  const formBytes = Bytes.fromString(qs.encode(formData));
+  const formBytes = Bytes.fromString(new URLSearchParams(formData).toString());
 
   // This is going to Stripe, so we use _outerAjax
   return _outerAjax(url, {
@@ -4988,7 +4987,7 @@ export function createPaymentMethodWithStripe(
     username: stripePublishableKey,
     password: '',
   });
-  const formBytes = Bytes.fromString(qs.encode(formData));
+  const formBytes = Bytes.fromString(new URLSearchParams(formData).toString());
 
   // This is going to Stripe, so we use _outerAjax
   return _outerAjax('https://api.stripe.com/v1/payment_methods', {

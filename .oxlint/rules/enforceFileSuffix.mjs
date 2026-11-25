@@ -174,7 +174,6 @@ const PRELOAD_PACKAGES = new Set([
   'node:fs/promises',
   'node:os',
   'node:path',
-  'node:querystring',
   'node:stream',
   'node:stream/promises',
   'node:timers',
