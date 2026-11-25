@@ -289,7 +289,9 @@ type TitleProps = {
 };
 
 const Title: FC<TitleProps> = props => {
-  const className = tw('mt-3 text-center text-[20px] leading-6 font-medium');
+  const className = tw(
+    'mt-3 max-w-full text-center text-[20px] leading-6 font-medium wrap-anywhere'
+  );
   const { onClick, title, isMe, isSignalConversation } = props;
   const contactName = (
     <ContactName
