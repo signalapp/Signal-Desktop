@@ -22,6 +22,8 @@ import type { Emoji } from '../../axo/emoji.std.ts';
 import { tinykeys } from 'tinykeys';
 
 export type OwnProps = {
+  /** Focus the first emoji button on mount; defaults to true */
+  autoFocus?: boolean;
   i18n: LocalizerType;
   selected?: Emoji.Variant;
   onClose?: () => unknown;
@@ -36,6 +38,7 @@ export type Props = OwnProps & Pick<HTMLProps<HTMLDivElement>, 'style'>;
 export const ReactionPicker = forwardRef<HTMLDivElement, Props>(
   function ReactionPickerInner(
     {
+      autoFocus = true,
       i18n,
       onClose,
       onPick,
@@ -94,7 +97,7 @@ export const ReactionPicker = forwardRef<HTMLDivElement, Props>(
         style={style}
       >
         {preferredReactionEmoji.map((emoji, index) => {
-          const maybeFocusRef = index === 0 ? focusRef : undefined;
+          const maybeFocusRef = autoFocus && index === 0 ? focusRef : undefined;
           const isSelected = emoji === selected;
 
           return (
