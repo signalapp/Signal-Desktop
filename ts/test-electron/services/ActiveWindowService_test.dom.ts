@@ -3,9 +3,11 @@
 
 import { assert } from 'chai';
 import * as sinon from 'sinon';
-import { EventEmitter } from 'node:events';
 
-import { getActiveWindowService } from '../../services/ActiveWindowService.std.ts';
+import {
+  getActiveWindowService,
+  type WindowFocusListener,
+} from '../../services/ActiveWindowService.std.ts';
 
 describe('ActiveWindowService', () => {
   const fakeIpcEvent = {};
@@ -25,17 +27,31 @@ describe('ActiveWindowService', () => {
     return document.createElement('div');
   }
 
+  function createFakeIpc() {
+    const listeners = new Set<WindowFocusListener>();
+    return {
+      on(_channel: 'set-window-focus', listener: WindowFocusListener): void {
+        listeners.add(listener);
+      },
+      emit(_channel: 'set-window-focus', event: unknown, isFocused: unknown) {
+        for (const listener of listeners) {
+          listener(event, isFocused);
+        }
+      },
+    };
+  }
+
   it('is inactive at the start', () => {
     const service = getActiveWindowService(
       createFakeDocument(),
-      new EventEmitter()
+      createFakeIpc()
     );
 
     assert.isFalse(service.isActive());
   });
 
   it('becomes active after focusing', () => {
-    const fakeIpc = new EventEmitter();
+    const fakeIpc = createFakeIpc();
     const service = getActiveWindowService(createFakeDocument(), fakeIpc);
 
     fakeIpc.emit('set-window-focus', fakeIpcEvent, true);
@@ -44,7 +60,7 @@ describe('ActiveWindowService', () => {
   });
 
   it('becomes inactive after 15 seconds without interaction', function (this: Mocha.Context) {
-    const fakeIpc = new EventEmitter();
+    const fakeIpc = createFakeIpc();
     const service = getActiveWindowService(createFakeDocument(), fakeIpc);
 
     fakeIpc.emit('set-window-focus', fakeIpcEvent, true);
@@ -64,7 +80,7 @@ describe('ActiveWindowService', () => {
       if (eventName === 'wheel') {
         it('stays active for a second after a wheel event, even if unfocused', function (this: Mocha.Context) {
           const fakeDocument = createFakeDocument();
-          const fakeIpc = new EventEmitter();
+          const fakeIpc = createFakeIpc();
           const service = getActiveWindowService(fakeDocument, fakeIpc);
 
           fakeIpc.emit('set-window-focus', fakeIpcEvent, false);
@@ -77,7 +93,7 @@ describe('ActiveWindowService', () => {
       } else {
         it(`is inactive even in the face of ${eventName} events if unfocused`, () => {
           const fakeDocument = createFakeDocument();
-          const fakeIpc = new EventEmitter();
+          const fakeIpc = createFakeIpc();
           const service = getActiveWindowService(fakeDocument, fakeIpc);
 
           fakeIpc.emit('set-window-focus', fakeIpcEvent, false);
@@ -89,7 +105,7 @@ describe('ActiveWindowService', () => {
 
       it(`stays active if focused and receiving ${eventName} events`, function (this: Mocha.Context) {
         const fakeDocument = createFakeDocument();
-        const fakeIpc = new EventEmitter();
+        const fakeIpc = createFakeIpc();
         const service = getActiveWindowService(fakeDocument, fakeIpc);
 
         fakeIpc.emit('set-window-focus', fakeIpcEvent, true);
@@ -110,7 +126,7 @@ describe('ActiveWindowService', () => {
 
   it('is inactive immediately after a blur event, despite any previous events', () => {
     const fakeDocument = createFakeDocument();
-    const fakeIpc = new EventEmitter();
+    const fakeIpc = createFakeIpc();
     const service = getActiveWindowService(fakeDocument, fakeIpc);
 
     fakeIpc.emit('set-window-focus', fakeIpcEvent, true);
@@ -124,7 +140,7 @@ describe('ActiveWindowService', () => {
   });
 
   it('calls callbacks when going from unfocused to focused', () => {
-    const fakeIpc = new EventEmitter();
+    const fakeIpc = createFakeIpc();
     const service = getActiveWindowService(createFakeDocument(), fakeIpc);
 
     const callback = sinon.stub();
@@ -137,7 +153,7 @@ describe('ActiveWindowService', () => {
 
   it('calls callbacks when receiving a click event after being focused', function (this: Mocha.Context) {
     const fakeDocument = createFakeDocument();
-    const fakeIpc = new EventEmitter();
+    const fakeIpc = createFakeIpc();
     const service = getActiveWindowService(fakeDocument, fakeIpc);
 
     fakeIpc.emit('set-window-focus', fakeIpcEvent, true);
@@ -153,7 +169,7 @@ describe('ActiveWindowService', () => {
   });
 
   it('only calls callbacks every 5 seconds; it is throttled', function (this: Mocha.Context) {
-    const fakeIpc = new EventEmitter();
+    const fakeIpc = createFakeIpc();
     const service = getActiveWindowService(createFakeDocument(), fakeIpc);
 
     const callback = sinon.stub();
@@ -177,7 +193,7 @@ describe('ActiveWindowService', () => {
 
   it('can remove callbacks', () => {
     const fakeDocument = createFakeDocument();
-    const fakeIpc = new EventEmitter();
+    const fakeIpc = createFakeIpc();
     const service = getActiveWindowService(fakeDocument, fakeIpc);
 
     const callback = sinon.stub();

@@ -1,8 +1,6 @@
 // Copyright 2025 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import EventEmitter from 'node:events';
-
 import {
   hasBuildExpired,
   getBuildExpirationTimestamp,
@@ -13,10 +11,13 @@ import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 const log = createLogger('buildExpiration');
 
-export class BuildExpirationService extends EventEmitter {
-  constructor() {
-    super();
+export type ExpiredListener = () => void;
+export type Unsubscribe = () => void;
 
+export class BuildExpirationService {
+  readonly #expiredListeners = new Set<ExpiredListener>();
+
+  constructor() {
     // Let API users subscribe to `expired` event before firing it.
     queueMicrotask(() => this.#startTimer());
   }
@@ -32,7 +33,20 @@ export class BuildExpirationService extends EventEmitter {
     });
   }
 
+  onExpired(listener: ExpiredListener): Unsubscribe {
+    this.#expiredListeners.add(listener);
+    return () => {
+      this.#expiredListeners.delete(listener);
+    };
+  }
+
   // Private
+
+  #emitExpired(): void {
+    for (const listener of this.#expiredListeners) {
+      listener();
+    }
+  }
 
   #getBuildExpirationTimestamp(): number {
     const autoDownloadUpdate = itemStorage.get('auto-download-update', true);
@@ -52,7 +66,7 @@ export class BuildExpirationService extends EventEmitter {
     if (timestamp <= now) {
       if (this.hasBuildExpired()) {
         log.warn('expired');
-        this.emit('expired');
+        this.#emitExpired();
       }
       return;
     }
@@ -63,29 +77,10 @@ export class BuildExpirationService extends EventEmitter {
     new LongTimeout(() => {
       if (this.hasBuildExpired()) {
         log.warn('expired');
-        this.emit('expired');
+        this.#emitExpired();
       } else {
         this.#startTimer();
       }
     }, delayMs);
-  }
-
-  // EventEmitter types
-
-  public override on(type: 'expired', callback: () => void): this;
-
-  public override on(
-    type: string | symbol,
-    // oxlint-disable-next-line typescript/no-explicit-any
-    listener: (...args: Array<any>) => void
-  ): this {
-    return super.on(type, listener);
-  }
-
-  public override emit(type: 'expired'): boolean;
-
-  // oxlint-disable-next-line typescript/no-explicit-any
-  public override emit(type: string | symbol, ...args: Array<any>): boolean {
-    return super.emit(type, ...args);
   }
 }

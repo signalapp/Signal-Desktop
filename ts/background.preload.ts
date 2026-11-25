@@ -44,7 +44,7 @@ import { areRemoteBackupsTurnedOn } from './util/isBackupEnabled.dom.ts';
 import { lightSessionResetQueue } from './util/lightSessionResetQueue.std.ts';
 import { trackHeapSize } from './util/oomNotifier.node.ts';
 import { setAppLoadingScreenMessage } from './setAppLoadingScreenMessage.dom.ts';
-import { IdleDetector } from './IdleDetector.preload.ts';
+import { IdleDetector } from './IdleDetector.dom.ts';
 import { challengeHandler } from './services/challengeHandler.preload.ts';
 import {
   initialize as initializeExpiringMessageService,
@@ -265,7 +265,7 @@ import { BLOCKED_UUIDS_ID } from './textsecure/storage/Blocked.std.ts';
 import { isSignalServiceId } from './types/SignalConversation.std.ts';
 import { ReleaseNoteAndMegaphoneFetcher } from './services/releaseNoteAndMegaphoneFetcher.preload.ts';
 import { initMegaphoneCheckService } from './services/megaphone.preload.ts';
-import { BuildExpirationService } from './services/buildExpiration.preload.ts';
+import { BuildExpirationService } from './services/buildExpiration.dom.ts';
 import {
   maybeQueueDeviceInfoFetch,
   onDeviceNameChangeSync,
@@ -445,8 +445,7 @@ async function startApp(): Promise<void> {
   );
 
   KeyChangeListener.init(signalProtocolStore);
-  signalProtocolStore.on(
-    'lowKeys',
+  signalProtocolStore.onLowKeys(
     throttle(
       async () => {
         await accountManager.maybeUpdateKeys(ServiceIdKind.ACI);
@@ -457,13 +456,13 @@ async function startApp(): Promise<void> {
     )
   );
 
-  signalProtocolStore.on('removeAllData', () => {
+  signalProtocolStore.onRemoveAllData(() => {
     window.reduxActions.stories.removeAllStories();
     window.reduxActions.chatColors.resetCustomChatColors();
     window.reduxActions.account.resetAccount();
   });
 
-  signalProtocolStore.on('nullMessage', ({ conversationId, idForTracking }) => {
+  signalProtocolStore.onNullMessage(({ conversationId, idForTracking }) => {
     drop(
       conversationJobQueue.add({
         type: 'NullMessage',
@@ -583,7 +582,7 @@ async function startApp(): Promise<void> {
       })
     );
 
-    buildExpirationService.on('expired', () => {
+    buildExpirationService.onExpired(() => {
       drop(onExpiration('build'));
     });
 
@@ -1137,7 +1136,7 @@ async function startApp(): Promise<void> {
     log.info(
       `Starting background data migration. Target version: ${CURRENT_SCHEMA_VERSION}`
     );
-    idleDetector.on('idle', async () => {
+    idleDetector.onIdle(async () => {
       const NUM_MESSAGES_PER_BATCH = 250;
       const BATCH_DELAY = durations.SECOND / 4;
 

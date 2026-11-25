@@ -699,10 +699,11 @@ describe('SignalProtocolStore', () => {
   describe('updateIdentityAfterSync', () => {
     const newIdentity = getPublicKey();
     let keychangeTriggered: number;
+    let unsubscribeKeyChange: () => void;
 
     beforeEach(async () => {
       keychangeTriggered = 0;
-      store.on('keychange', () => {
+      unsubscribeKeyChange = store.onKeyChange(() => {
         keychangeTriggered += 1;
       });
 
@@ -718,7 +719,7 @@ describe('SignalProtocolStore', () => {
     });
 
     afterEach(() => {
-      store.removeAllListeners('keychange');
+      unsubscribeKeyChange();
     });
 
     it('should create an identity and set verified to DEFAULT', async () => {

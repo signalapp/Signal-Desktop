@@ -4,7 +4,6 @@
 import PQueue from 'p-queue';
 import lodash from 'lodash';
 import { z } from 'zod';
-import { EventEmitter } from 'node:events';
 
 import type { Aci } from '@signalapp/libsignal-client';
 import {
@@ -237,7 +236,24 @@ type ZoneQueueEntryType = Readonly<{
   callback: () => void;
 }>;
 
-export class SignalProtocolStore extends EventEmitter {
+export type NullMessageListener = (options: {
+  conversationId: string;
+  idForTracking: string;
+}) => void;
+export type KeyChangeListener = (
+  theirServiceId: ServiceIdString,
+  reason: string
+) => void;
+export type RemoveAllDataListener = () => void;
+export type LowKeysListener = () => void;
+export type Unsubscribe = () => void;
+
+export class SignalProtocolStore {
+  readonly #nullMessageListeners = new Set<NullMessageListener>();
+  readonly #keyChangeListeners = new Set<KeyChangeListener>();
+  readonly #removeAllDataListeners = new Set<RemoveAllDataListener>();
+  readonly #lowKeysListeners = new Set<LowKeysListener>();
+
   // Enums used across the app
 
   VerifiedStatus = VerifiedStatus;
@@ -1839,7 +1855,7 @@ export class SignalProtocolStore extends EventEmitter {
       await this.archiveSession(qualifiedAddress);
 
       // Enqueue a null message with newly-created session
-      this.emit('nullMessage', {
+      this.#emitNullMessage({
         conversationId: conversation.id,
         idForTracking: id,
       });
@@ -2170,8 +2186,7 @@ export class SignalProtocolStore extends EventEmitter {
           // See `addKeyChange` in `ts/models/conversations.ts` for sender key info
           // update caused by this.
           try {
-            this.emit(
-              'keychange',
+            this.#emitKeyChange(
               encodedAddress.serviceId,
               'saveIdentity - change'
             );
@@ -2355,8 +2370,7 @@ export class SignalProtocolStore extends EventEmitter {
 
       try {
         if (!constantTimeEqual(previousIdentityKey, publicKey)) {
-          this.emit(
-            'keychange',
+          this.#emitKeyChange(
             serviceId,
             `${context} - previousIdentityKey check`
           );
@@ -2416,11 +2430,7 @@ export class SignalProtocolStore extends EventEmitter {
           );
         } else if (hadEntry && !keyMatches) {
           try {
-            this.emit(
-              'keychange',
-              serviceId,
-              'updateIdentityAfterSync - change'
-            );
+            this.#emitKeyChange(serviceId, 'updateIdentityAfterSync - change');
           } catch (error) {
             log.error(
               'updateIdentityAfterSync: error triggering keychange:',
@@ -2689,7 +2699,7 @@ export class SignalProtocolStore extends EventEmitter {
     window.ConversationController.reset();
     await window.ConversationController.load();
 
-    this.emit('removeAllData');
+    this.#emitRemoveAllData();
   }
 
   async removeAllConfiguration(isPrimary: boolean): Promise<void> {
@@ -2785,7 +2795,9 @@ export class SignalProtocolStore extends EventEmitter {
     const logId = `SignalProtocolStore.emitLowKeys/${source}:`;
     try {
       log.info(`${logId}: Emitting event`);
-      this.emit('lowKeys');
+      for (const listener of this.#lowKeysListeners) {
+        listener();
+      }
     } catch (error) {
       log.error(`${logId}: Error thrown from emit`, Errors.toLogFormat(error));
     }
@@ -2824,58 +2836,56 @@ export class SignalProtocolStore extends EventEmitter {
   }
 
   //
-  // EventEmitter types
+  // Listeners
   //
 
-  public override on(name: 'lowKeys', handler: () => unknown): this;
-
-  public override on(
-    name: 'keychange',
-    handler: (theirServiceId: ServiceIdString, reason: string) => unknown
-  ): this;
-
-  public override on(name: 'removeAllData', handler: () => unknown): this;
-
-  public override on(
-    name: 'nullMessage',
-    handler: (options: {
-      conversationId: string;
-      idForTracking: string;
-    }) => unknown
-  ): this;
-
-  public override on(
-    eventName: string | symbol,
-    // oxlint-disable-next-line typescript/no-explicit-any
-    listener: (...args: Array<any>) => void
-  ): this {
-    return super.on(eventName, listener);
+  onNullMessage(listener: NullMessageListener): Unsubscribe {
+    this.#nullMessageListeners.add(listener);
+    return () => {
+      this.#nullMessageListeners.delete(listener);
+    };
   }
 
-  public override emit(name: 'lowKeys'): boolean;
+  onKeyChange(listener: KeyChangeListener): Unsubscribe {
+    this.#keyChangeListeners.add(listener);
+    return () => {
+      this.#keyChangeListeners.delete(listener);
+    };
+  }
 
-  public override emit(
-    name: 'keychange',
-    theirServiceId: ServiceIdString,
-    reason: string
-  ): boolean;
+  onRemoveAllData(listener: RemoveAllDataListener): Unsubscribe {
+    this.#removeAllDataListeners.add(listener);
+    return () => {
+      this.#removeAllDataListeners.delete(listener);
+    };
+  }
 
-  public override emit(name: 'removeAllData'): boolean;
+  onLowKeys(listener: LowKeysListener): Unsubscribe {
+    this.#lowKeysListeners.add(listener);
+    return () => {
+      this.#lowKeysListeners.delete(listener);
+    };
+  }
 
-  public override emit(
-    name: 'nullMessage',
-    options: {
-      conversationId: string;
-      idForTracking: string;
+  #emitNullMessage(options: {
+    conversationId: string;
+    idForTracking: string;
+  }): void {
+    for (const listener of this.#nullMessageListeners) {
+      listener(options);
     }
-  ): boolean;
+  }
 
-  public override emit(
-    eventName: string | symbol,
-    // oxlint-disable-next-line typescript/no-explicit-any
-    ...args: Array<any>
-  ): boolean {
-    return super.emit(eventName, ...args);
+  #emitKeyChange(theirServiceId: ServiceIdString, reason: string): void {
+    for (const listener of this.#keyChangeListeners) {
+      listener(theirServiceId, reason);
+    }
+  }
+
+  #emitRemoveAllData(): void {
+    for (const listener of this.#removeAllDataListeners) {
+      listener();
+    }
   }
 }
 
