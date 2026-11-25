@@ -170,7 +170,6 @@ const PRELOAD_PACKAGES = new Set([
   'node:events',
   'node:fs',
   'node:fs/promises',
-  'node:os',
   'node:path',
   'node:stream',
   'node:stream/promises',

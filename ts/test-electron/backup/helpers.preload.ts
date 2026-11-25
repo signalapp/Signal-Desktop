@@ -3,7 +3,6 @@
 
 import { assert } from 'chai';
 import path from 'node:path';
-import { tmpdir } from 'node:os';
 import lodash from 'lodash';
 import { createReadStream } from 'node:fs';
 import { mkdtemp, rm } from 'node:fs/promises';
@@ -234,7 +233,9 @@ export async function asymmetricRoundtripHarness(
   after: Array<MessageAttributesType>,
   options: HarnessOptionsType = { backupLevel: BackupLevel.Free }
 ): Promise<void> {
-  const outDir = await mkdtemp(path.join(tmpdir(), 'signal-temp-'));
+  const outDir = await mkdtemp(
+    path.join(window.SignalContext.config.tempPath, 'signal-temp-')
+  );
   const fetchAndSaveBackupCdnObjectMetadata = sinon.stub(
     backupsService,
     'fetchAndSaveBackupCdnObjectMetadata'

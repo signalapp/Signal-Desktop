@@ -1,7 +1,6 @@
 // Copyright 2015 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import os from 'node:os';
 import lodash from 'lodash';
 import EventEmitter from 'node:events';
 import { v4 as getGuid } from 'uuid';
@@ -668,7 +667,7 @@ function redactMessageNotificationContent({
 
       if (
         notificationData.isExpiringMessage &&
-        shouldHideExpiringMessageBody(OS, os.release())
+        shouldHideExpiringMessageBody(OS, window.SignalContext.config.osRelease)
       ) {
         body = i18n('icu:newMessage');
       } else if (contentSetting === NotificationSetting.NameOnly) {

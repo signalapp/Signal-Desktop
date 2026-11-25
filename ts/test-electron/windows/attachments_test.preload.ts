@@ -4,7 +4,6 @@
 import { assert } from 'chai';
 import path from 'node:path';
 import fs from 'node:fs';
-import os from 'node:os';
 import fse from 'fs-extra';
 import * as Attachments from '../../windows/main/attachments.preload.ts';
 import { createDeleter } from '../../../app/attachments.node.ts';
@@ -22,7 +21,9 @@ describe('Attachments', () => {
   let tempRootDirectory: string;
 
   before(() => {
-    tempRootDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'Signal'));
+    tempRootDirectory = fs.mkdtempSync(
+      path.join(window.SignalContext.config.tempPath, 'Signal')
+    );
   });
 
   after(async () => {
