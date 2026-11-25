@@ -187,4 +187,17 @@ jobs:
         -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
         -H "X-GitHub-Api-Version: 2022-11-28" \
         https://api.github.com/repos/${{ github.repository }}/issues \
-        -d '{"title":"Reproducible build failed: ${{ inputs.version_tag }}","body":"https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}","labels":["${{ steps.app_info.outputs.git_branch }}"]}'
+        -d '{"title":"Reproducible build failed: ${{ inputs.version_tag }}","body":"https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}","labels":["reproducible-build-failure","${{ steps.app_info.outputs.git_branch }}"]}'
+
+    - name: Close failure issues for this tag
+      if: ${{ success() && github.repository == 'signalapp/Signal-Desktop-Private' }}
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        ISSUE_TITLE: 'Reproducible build failed: ${{ inputs.version_tag }}'
+      run: |
+        gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+          --label reproducible-build-failure \
+          --json number,title \
+          --jq '.[] | select(.title == env.ISSUE_TITLE) | .number' |
+        xargs -r -I{} gh issue close {} --repo "$GITHUB_REPOSITORY" \
+          --comment "Passed in https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
