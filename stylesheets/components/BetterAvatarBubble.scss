@@ -35,7 +35,7 @@
     }
   }
 
-  &:focus-visible {
+  @include mixins.focus-visible-within {
     border-color: variables.$color-ultramarine;
   }
 
