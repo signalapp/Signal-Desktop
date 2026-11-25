@@ -1,5 +1,11 @@
 # @signalapp/mock-server
 
+## 30.0.0
+
+### Major Changes
+
+- 57c777c: removes ProvisionEnvelope and related exports
+
 ## 29.0.0
 
 ### Major Changes
