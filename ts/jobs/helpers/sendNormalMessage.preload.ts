@@ -304,6 +304,7 @@ export async function sendNormalMessage(
         groupV2: conversation.getGroupV2Info({
           members: recipientServiceIdsWithoutMe,
         }),
+        isViewOnce,
         preview,
         profileKey,
         quote,
