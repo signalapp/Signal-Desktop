@@ -36,6 +36,17 @@ type Result<T extends object = object> =
   | Readonly<{ ok: true } & T>
   | Readonly<{ ok: false; reason: string }>;
 
+function isDeletableMessageType(message: DeleteForEveryoneMessage): boolean {
+  if (message.type === 'incoming' || message.type === 'outgoing') {
+    return true;
+  }
+  // Story deletes use the same DeleteForEveryone message
+  if (message.type === 'story') {
+    return true;
+  }
+  return false;
+}
+
 function checkCommon(
   targetConversation: DeleteForEveryoneConversation,
   targetMessage: DeleteForEveryoneMessage,
@@ -49,6 +60,9 @@ function checkCommon(
   }
   if (targetConversation.terminated) {
     return { ok: false, reason: 'terminated conversation' };
+  }
+  if (!isDeletableMessageType(targetMessage)) {
+    return { ok: false, reason: 'not a deletable message type' };
   }
   if (!options?.allowAlreadyDeleted && targetMessage.deletedForEveryone) {
     return { ok: false, reason: 'already deleted' };

@@ -130,6 +130,32 @@ describe('state/selectors/messages', () => {
       });
     });
 
+    it('rejects notification messages', () => {
+      const result = canSendDeleteForEveryone({
+        targetMessage: {
+          ...getDefaultMessage(),
+          type: 'pinned-message-notification',
+        },
+        targetConversation: getDefaultConvo(),
+        ourAci: OUR_ACI,
+        isDeleterGroupAdmin: false,
+      });
+      assert.deepStrictEqual(result, {
+        ok: false,
+        reason: 'not a deletable message type',
+      });
+    });
+
+    it('allows stories', () => {
+      const result = canSendDeleteForEveryone({
+        targetMessage: { ...getDefaultMessage(), type: 'story' },
+        targetConversation: getDefaultConvo(),
+        ourAci: OUR_ACI,
+        isDeleterGroupAdmin: false,
+      });
+      assert.deepStrictEqual(result, { ok: true, needsAdminDelete: false });
+    });
+
     it('rejects already deleted messages', () => {
       const result = canSendDeleteForEveryone({
         targetMessage: { ...getDefaultMessage(), deletedForEveryone: true },
