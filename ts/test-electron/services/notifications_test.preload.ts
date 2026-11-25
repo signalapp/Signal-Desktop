@@ -3,7 +3,6 @@
 
 import { assert } from 'chai';
 import * as sinon from 'sinon';
-import os from 'node:os';
 
 import type { Emoji } from '../../axo/emoji.std.ts';
 import {
@@ -37,7 +36,9 @@ describe('NotificationService', () => {
         sandbox.stub(OS, 'isMacOS').returns(platform === 'macos');
         sandbox.stub(OS, 'isLinux').returns(platform === 'linux');
         if (platform === 'macos') {
-          sandbox.stub(os, 'release').returns('27.0.0');
+          sandbox
+            .stub(window.SignalContext.config, 'osRelease')
+            .value('27.0.0');
         }
         sandbox.stub(Sound.prototype, 'play').resolves();
         sandbox.stub(window.IPC, 'drawAttention');

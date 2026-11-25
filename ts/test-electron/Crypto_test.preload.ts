@@ -3,7 +3,6 @@
 
 import { readFileSync, unlinkSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { join } from 'node:path';
-import { tmpdir } from 'node:os';
 import { createCipheriv } from 'node:crypto';
 import { PassThrough } from 'node:stream';
 import fsExtra from 'fs-extra';
@@ -580,7 +579,9 @@ describe('Crypto', () => {
     let tempDir: string;
 
     beforeEach(async () => {
-      tempDir = mkdtempSync(join(tmpdir(), 'Signal'));
+      tempDir = mkdtempSync(
+        join(window.SignalContext.config.tempPath, 'Signal')
+      );
     });
     afterEach(async () => {
       await fsExtra.remove(tempDir);

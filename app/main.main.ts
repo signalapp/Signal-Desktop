@@ -3060,6 +3060,7 @@ ipc.on('get-config', async event => {
     crashDumpsPath: app.getPath('crashDumps'),
     homePath: app.getPath('home'),
     installPath: rootDir,
+    tempPath: app.getPath('temp'),
     userDataPath: app.getPath('userData'),
 
     // Only used by the main window
