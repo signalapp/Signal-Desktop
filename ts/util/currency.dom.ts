@@ -142,6 +142,8 @@ export function getCurrencyFormat(
       style: 'currency',
       currency,
       currencyDisplay: 'narrowSymbol',
+      // Zero-decimal currencies otherwise have no decimal separator part
+      minimumFractionDigits: 1,
     });
 
     let isDigitPresent = false;
