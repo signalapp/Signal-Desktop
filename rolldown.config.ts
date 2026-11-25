@@ -35,7 +35,7 @@ const external = [
   // Electron's internal module
   'original-fs',
 
-  // Uses fast-glob and dynamic requires
+  // Uses tinyglobby and dynamic requires
   './preload_test.preload.ts',
 ];
 

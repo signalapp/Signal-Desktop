@@ -3,7 +3,7 @@
 // @ts-check
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import fastGlob from 'fast-glob';
+import { glob } from 'tinyglobby';
 import * as LocaleMatcher from '@formatjs/intl-localematcher';
 
 const ROOT_DIR = path.join(import.meta.dirname, '..');
@@ -19,7 +19,7 @@ function matches(input, expected) {
   return match === expected;
 }
 
-const dirEntries = await fastGlob('_locales/*', {
+const dirEntries = await glob('_locales/*', {
   cwd: ROOT_DIR,
   onlyDirectories: true,
 });

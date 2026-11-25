@@ -1,7 +1,7 @@
 // Copyright 2024 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 // @ts-check
-import fastGlob from 'fast-glob';
+import { glob } from 'tinyglobby';
 import { rm } from 'node:fs/promises';
 import { join } from 'node:path';
 
@@ -21,16 +21,14 @@ const PATTERNS = [
 
 const EXCEPTIONS = new Set(['ts/windows/main/tsx.preload.js']);
 
-const readable = fastGlob.stream(PATTERNS, {
+const entries = await glob(PATTERNS, {
   cwd: repoRoot,
+  expandDirectories: false,
 });
 
 const promises = [];
 let count = 0;
-for await (const entry of readable) {
-  if (typeof entry !== 'string') {
-    throw new Error('Expected readable entry to be string');
-  }
+for (const entry of entries) {
   if (EXCEPTIONS.has(entry)) {
     continue;
   }

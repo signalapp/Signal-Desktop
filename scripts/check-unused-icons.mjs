@@ -6,7 +6,7 @@ import { readFile, rm } from 'node:fs/promises';
 import { basename, dirname, join, relative, resolve } from 'node:path';
 import { assert } from './utils/assert.mjs';
 import { styleText } from 'node:util';
-import fastGlob from 'fast-glob';
+import { glob } from 'tinyglobby';
 
 const ROOT_DIR = join(import.meta.dirname, '..');
 const STYLESHEETS_DIR = join(ROOT_DIR, 'stylesheets');
@@ -16,7 +16,7 @@ const ICON_PATTERNS = ['images/icons/**/*.svg'];
 const VERBOSE = process.argv.includes('--verbose');
 const FIX = process.argv.includes('--fix');
 
-const icons = await fastGlob(ICON_PATTERNS);
+const icons = await glob(ICON_PATTERNS);
 if (icons.length === 0) {
   throw new Error(`No icons found in: ${ICON_PATTERNS.join(', ')}`);
 }

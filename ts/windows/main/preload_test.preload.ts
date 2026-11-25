@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { inspect, parseArgs } from 'node:util';
-import { sync } from 'fast-glob';
+import { globSync } from 'tinyglobby';
 
 import { assert, use as chaiUse, config as chaiConfig } from 'chai';
 import chaiAsPromised from 'chai-as-promised';
@@ -168,7 +168,7 @@ window.testUtilities = {
   prepareTests() {
     // oxlint-disable-next-line no-console
     console.log('Preparing tests...');
-    const files = sync('../../test-electron/**/*_test.*.{ts,tsx}', {
+    const files = globSync('../../test-electron/**/*_test.*.{ts,tsx}', {
       absolute: true,
       cwd: __dirname,
     });

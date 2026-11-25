@@ -3,12 +3,11 @@
 
 import { PassThrough } from 'node:stream';
 import { stat } from 'node:fs/promises';
-import { join, relative, normalize } from 'node:path';
+import { join, normalize } from 'node:path';
 import pMap from 'p-map';
-import fastGlob from 'fast-glob';
+import { glob } from 'tinyglobby';
 import fse from 'fs-extra';
 import lodash from 'lodash';
-import normalizePath from 'normalize-path';
 import { isPathInside } from '../ts/util/isPathInside.node.ts';
 import { DAY } from '../ts/util/durations/index.std.ts';
 import { isOlderThan } from '../ts/util/timestamp.std.ts';
@@ -95,17 +94,9 @@ export const createDeleter = (
   };
 };
 
-export function prepareGlobPattern(dir: string): string {
-  const prefix = normalizePath(dir).replace(/([$^*+?()[\]])/g, '\\$1');
-  // fast-glob uses `/` for all platforms
-  return `${prefix}/**/*`;
-}
-
 async function getAllFiles(dir: string): Promise<ReadonlyArray<string>> {
-  const pattern = prepareGlobPattern(dir);
-
-  const files = await fastGlob(pattern, { onlyFiles: true });
-  return map(files, file => relative(dir, file));
+  const files = await glob('**/*', { cwd: dir, onlyFiles: true });
+  return map(files, file => normalize(file));
 }
 
 export const getAllAttachments = (

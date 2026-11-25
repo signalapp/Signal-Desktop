@@ -675,9 +675,6 @@ importers:
       fabric:
         specifier: 4.6.0
         version: 4.6.0(patch_hash=305fa4c6a9cf976a07032e039c4852997ef86c13563afafefe1e9b56f2f3bdd2)
-      fast-glob:
-        specifier: 3.3.3
-        version: 3.3.3
       filesize:
         specifier: 11.0.13
         version: 11.0.13
@@ -924,6 +921,9 @@ importers:
       tailwindcss:
         specifier: 4.3.0
         version: 4.3.0
+      tinyglobby:
+        specifier: 0.2.17
+        version: 0.2.17
       tinykeys:
         specifier: 4.0.1
         version: 4.0.1
