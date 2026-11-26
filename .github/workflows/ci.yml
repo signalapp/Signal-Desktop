@@ -109,7 +109,7 @@ jobs:
     name: Dependencies
     needs: changes
     # These checks only read the lockfile, so nothing is installed
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
       - name: Checkout code
@@ -159,7 +159,7 @@ jobs:
 
   lint:
     name: Lint
-    runs-on: ubuntu-22.04-8-cores
+    runs-on: ubuntu-26.04-8-cores
     timeout-minutes: 8
     steps:
       - name: Checkout code
@@ -253,8 +253,8 @@ jobs:
         background: true
         run: pnpm run check:unused-styles:check
 
-  macos:
-    name: MacOS
+  test-node-macos:
+    name: Test Node (macOS)
     runs-on: macos-26
     if: github.ref == 'refs/heads/main'
     timeout-minutes: 25
@@ -278,7 +278,6 @@ jobs:
       - name: Setup environment
         uses: ./.github/actions/setup
         with:
-          cache-electron-builder: true
           save-pnpm-cache: true
 
       - name: Prepare beta build
@@ -289,6 +288,39 @@ jobs:
 
       - name: Run node tests
         run: pnpm run test-node
+
+  test-electron-macos:
+    name: Test Electron (macOS)
+    runs-on: macos-26
+    if: github.ref == 'refs/heads/main'
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout code
+        id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 2
+        continue-on-error: true
+        with: *macos-checkout-with
+
+      - name: Retry checkout code
+        if: ${{ steps.checkout.outcome == 'failure' }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 5
+        env: *retry-checkout-env
+        with: *macos-checkout-with
+
+      - name: Setup environment
+        uses: ./.github/actions/setup
+        with:
+          cache-electron-builder: true
+          install-electron: true
+
+      - name: Prepare beta build
+        run: pnpm run prepare-beta-build
+
+      - name: Run generate
+        run: pnpm run generate
 
       - name: Run electron tests
         run: pnpm run test-electron
@@ -325,8 +357,8 @@ jobs:
         with:
           path: artifacts
 
-  linux:
-    name: Linux
+  test-node-linux:
+    name: Test Node (Linux/${{ matrix.arch }})
     needs: changes
     if: ${{ needs.changes.outputs.changesets-release != 'true' }}
     runs-on: ${{ matrix.os }}
@@ -334,9 +366,9 @@ jobs:
     strategy:
       matrix:
         include:
-          - os: ubuntu-22.04-8-cores
+          - os: ubuntu-26.04
             arch: x64
-          - os: ubuntu-22.04-arm64-4-cores
+          - os: ubuntu-26.04-arm
             arch: arm64
     steps:
       - name: Checkout code
@@ -355,10 +387,10 @@ jobs:
         uses: ./.github/actions/setup
         with:
           apt-packages: xvfb libpulse0
-          cache-electron-builder: true
+          install-electron: true
           save-pnpm-cache: true
 
-      - name: Prepare beta builde
+      - name: Prepare beta build
         run: pnpm run prepare-beta-build
 
       - name: Run generate
@@ -366,6 +398,45 @@ jobs:
 
       - name: Run node tests
         run: xvfb-run --auto-servernum pnpm run test-node
+
+  test-electron-linux:
+    name: Test Electron (Linux/${{ matrix.arch }})
+    needs: changes
+    if: ${{ needs.changes.outputs.changesets-release != 'true' }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-26.04-8-cores
+            arch: x64
+          - os: ubuntu-26.04-arm64-8-cores
+            arch: arm64
+    steps:
+      - name: Checkout code
+        id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 2
+        continue-on-error: true
+
+      - name: Retry checkout code
+        if: ${{ steps.checkout.outcome == 'failure' }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 5
+        env: *retry-checkout-env
+
+      - name: Setup environment
+        uses: ./.github/actions/setup
+        with:
+          apt-packages: xvfb libpulse0
+          install-electron: true
+          cache-electron-builder: true
+
+      - name: Prepare beta build
+        run: pnpm run prepare-beta-build
+
+      - name: Run generate
+        run: pnpm run generate
 
       - name: Create preload cache
         run: xvfb-run --auto-servernum pnpm run build:preload-cache
@@ -426,11 +497,44 @@ jobs:
         with:
           path: artifacts
 
-  windows:
-    name: Windows
+  test-node-windows:
+    name: Test Node (Windows)
     needs: changes
     if: ${{ needs.changes.outputs.changesets-release != 'true' }}
-    runs-on: windows-latest-8-cores
+    runs-on: windows-2025-8-cores
+    timeout-minutes: 15
+    steps:
+      - name: Checkout code
+        id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 2
+        continue-on-error: true
+
+      - name: Retry checkout code
+        if: ${{ steps.checkout.outcome == 'failure' }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 5
+        env: *retry-checkout-env
+
+      - name: Setup environment
+        uses: ./.github/actions/setup
+        with:
+          save-pnpm-cache: true
+
+      - name: Prepare beta build
+        run: pnpm run prepare-beta-build
+
+      - name: Run generate
+        run: pnpm run generate
+
+      - name: Run node tests
+        run: pnpm run test-node
+
+  test-electron-windows:
+    name: Test Electron (Windows)
+    needs: changes
+    if: ${{ needs.changes.outputs.changesets-release != 'true' }}
+    runs-on: windows-2025-8-cores
     timeout-minutes: 15
     steps:
       - name: Checkout code
@@ -449,7 +553,7 @@ jobs:
         uses: ./.github/actions/setup
         with:
           cache-electron-builder: true
-          save-pnpm-cache: true
+          install-electron: true
 
       - name: Remove certificate fields from package.json
         run: |
@@ -462,9 +566,6 @@ jobs:
 
       - name: Run generate
         run: pnpm run generate
-
-      - name: Run node tests
-        run: pnpm run test-node
 
       - name: Create preload cache
         run: pnpm run build:preload-cache
@@ -511,7 +612,7 @@ jobs:
     name: Sticker Creator
     needs: changes
     if: ${{ needs.changes.outputs.sticker-creator == 'true' && needs.changes.outputs.changesets-release != 'true' }}
-    runs-on: ubuntu-22.04-8-cores
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
 
     defaults:
@@ -610,7 +711,7 @@ jobs:
           - name: '[8/8]'
             value: 7
 
-    runs-on: ubuntu-latest-8-cores
+    runs-on: ubuntu-26.04-8-cores
     needs:
       - changes
       - mock-timings
@@ -694,7 +795,7 @@ jobs:
 
   mock-tests-docker:
     name: Mock Tests (docker)
-    runs-on: ubuntu-latest-8-cores
+    runs-on: ubuntu-26.04-8-cores
     needs: changes
     if: ${{ github.repository == 'signalapp/Signal-Desktop-Private' && needs.changes.outputs.changesets-release != 'true' }}
     timeout-minutes: 15
@@ -858,7 +959,7 @@ jobs:
     name: Storybook
     needs: changes
     if: ${{ needs.changes.outputs.changesets-release != 'true' }}
-    runs-on: ubuntu-latest-16-cores
+    runs-on: ubuntu-26.04-16-cores
     timeout-minutes: 10
     steps:
       - name: Checkout code
@@ -896,7 +997,7 @@ jobs:
     name: Axo
     needs: changes
     if: ${{ needs.changes.outputs.axo == 'true' && needs.changes.outputs.changesets-release != 'true' }}
-    runs-on: ubuntu-latest-8-cores
+    runs-on: ubuntu-26.04-8-cores
     timeout-minutes: 15
     steps:
       - name: Checkout code
@@ -937,7 +1038,7 @@ jobs:
     if: ${{ needs.changes.outputs.axo == 'true' && needs.changes.outputs.changesets-release != 'true' }}
     # Reference screenshots are updated by update-axo-screenshots.yml, which
     # must use the same runner as this job
-    runs-on: ubuntu-latest-8-cores
+    runs-on: ubuntu-26.04-8-cores
     timeout-minutes: 15
     steps:
       - name: Checkout code
@@ -955,6 +1056,8 @@ jobs:
       - name: Setup environment
         uses: ./.github/actions/setup
         with:
+          # Ubuntu 26.04 images have no Bengali font
+          apt-packages: fonts-noto-core
           install-playwright: true
 
       # Imported by ts/axo/emoji.std.ts
@@ -1020,7 +1123,7 @@ jobs:
           - metric: backup
             script: ts/test-mock/benchmarks/backup_bench.node.js
 
-    runs-on: ubuntu-22.04-8-cores
+    runs-on: ubuntu-26.04-8-cores
     # Disabled until there's a Grafana DB to publish results to
     if: ${{ false && github.repository == 'signalapp/Signal-Desktop-Private' }}
     timeout-minutes: 15
@@ -1042,6 +1145,7 @@ jobs:
         uses: ./.github/actions/setup
         with:
           apt-packages: xvfb libpulse0
+          install-electron: true
 
       - name: Run generate
         run: pnpm run generate
@@ -1110,8 +1214,10 @@ jobs:
     needs:
       - changes
       - lint
-      - linux
-      - windows
+      - test-node-linux
+      - test-electron-linux
+      - test-node-windows
+      - test-electron-windows
       - sticker-creator
       - mock-tests
       - mock-tests-docker

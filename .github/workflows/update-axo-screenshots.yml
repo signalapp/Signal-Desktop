@@ -27,7 +27,7 @@ jobs:
   update-screenshots:
     # Must match the runner of the `axo-visual` job in ci.yml, which compares
     # against these screenshots
-    runs-on: ubuntu-latest-8-cores
+    runs-on: ubuntu-26.04-8-cores
     timeout-minutes: 15
 
     # safety first: don't run on main, or for pull requests from forks, which
@@ -64,6 +64,8 @@ jobs:
       - name: Setup environment
         uses: ./.github/actions/setup
         with:
+          # Ubuntu 26.04 images have no Bengali font
+          apt-packages: fonts-noto-core
           install-playwright: true
 
       # Imported by ts/axo/emoji.std.ts
