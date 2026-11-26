@@ -165,7 +165,6 @@ const PRELOAD_PACKAGES = new Set([
   'socks-proxy-agent',
   'tinyglobby',
 
-  'node:buffer',
   'node:crypto',
   'node:events',
   'node:fs',
