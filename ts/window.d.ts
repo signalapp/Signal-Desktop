@@ -14,7 +14,10 @@ import type { assert } from 'chai';
 import type { MochaOptions } from 'mocha';
 
 import type { WhisperEventMap } from './shims/events.dom.ts';
-import type { IPCRequest as IPCChallengeRequest } from './challenge.dom.ts';
+import type {
+  IPCRequest as IPCChallengeRequest,
+  IPCResponse as IPCChallengeResponse,
+} from './challenge.dom.ts';
 import type { OSType } from './util/os/shared.std.ts';
 import type { SystemThemeType, ThemeType } from './types/Util.std.ts';
 import type { ConversationController } from './ConversationController.preload.ts';
@@ -35,6 +38,8 @@ import type { SocketStatuses } from './textsecure/SocketManager.preload.ts';
 import type { SignalClipboardType } from './windows/clipboard.sandbox.ts';
 import type { PDFWindowPropsType } from './windows/pdf/types.std.ts';
 import type * as sqlChannels from './sql/channels.sandbox.ts';
+import type { Unsubscribe } from './services/expiring/createExpiringEntityCleanupService.std.ts';
+import type { MenuOptionsType } from './types/menu.std.ts';
 
 export type IPCType = {
   addSetupMenuItems: () => void;
@@ -131,6 +136,19 @@ export type IPCType = {
   titleBarDoubleClick: () => void;
   updateTrayIcon: (count: number) => void;
   onStopScreenShare: (fn: () => void) => void;
+  onSetupAsNewDevice: (listener: () => void) => Unsubscribe;
+  onSetupAsStandalone: (listener: () => void) => Unsubscribe;
+  onStageLocalBackupForImport: (listener: () => void) => Unsubscribe;
+  onSetMenuOptions: (
+    listener: (options: MenuOptionsType) => void
+  ) => Unsubscribe;
+  onPowerMonitorSuspend: (listener: () => void) => Unsubscribe;
+  onPowerMonitorResume: (listener: () => void) => Unsubscribe;
+  onPowerMonitorLockScreen: (listener: () => void) => Unsubscribe;
+  onOpenSettingsTab: (listener: () => void) => Unsubscribe;
+  onChallengeResponse: (
+    listener: (response: IPCChallengeResponse) => void
+  ) => Unsubscribe;
   screenShareStatusChange: (status: ScreenShareStatus) => void;
   showScreenShare: (source: string | undefined) => void;
   setIsCallActive: (isCallActive: boolean) => void;

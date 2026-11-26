@@ -102,29 +102,16 @@ export const SmartChatsTab = memo(function SmartChatsTab() {
   ]);
 
   useEffect(() => {
-    // Close current opened conversation to reload the group information once linked.
-    function unload() {
-      if (!lastOpenedConversationId.current) {
-        return;
-      }
-      void onConversationClosed(
-        lastOpenedConversationId.current,
-        'force unload requested'
-      );
-    }
-
     function packInstallFailed() {
       showToast({ toastType: ToastType.StickerPackInstallFailed });
     }
 
     window.Whisper.events.on('pack-install-failed', packInstallFailed);
-    window.Whisper.events.on('setupAsNewDevice', unload);
 
     return () => {
       window.Whisper.events.off('pack-install-failed', packInstallFailed);
-      window.Whisper.events.off('setupAsNewDevice', unload);
     };
-  }, [onConversationClosed, showToast]);
+  }, [showToast]);
 
   useEffect(() => {
     if (!selectedConversationId) {

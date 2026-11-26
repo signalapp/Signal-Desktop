@@ -36,6 +36,9 @@ import {
 import { cancelRegistration } from './standaloneInstaller.preload.ts';
 import type { CancelWorkflowActionType } from './standaloneInstaller.preload.ts';
 import { enableStorageService } from '../../services/storage.preload.ts';
+import { onConversationClosed } from './conversations.preload.ts';
+import { getSelectedConversationId } from '../selectors/nav.std.ts';
+import { drop } from '../../util/drop.std.ts';
 import type { AsyncStateThunk, SyncStateThunk } from '../types.std.ts';
 
 const log = createLogger('installer');
@@ -185,6 +188,16 @@ function startInstaller(): AsyncStateThunk<
   return async (dispatch, getState) => {
     // WeakMap key
     const baton = {} as BatonType;
+
+    // Close the open conversation so group information reloads once linked
+    const selectedConversationId = getSelectedConversationId(getState());
+    if (selectedConversationId != null) {
+      drop(
+        dispatch(
+          onConversationClosed(selectedConversationId, 'force unload requested')
+        )
+      );
+    }
 
     window.IPC.addSetupMenuItems();
     dispatch(cancelRegistration());

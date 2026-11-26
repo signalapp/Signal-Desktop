@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { ipcRenderer as ipc } from 'electron';
+import type { IpcRendererEvent } from 'electron';
 import { mapValues, throttle } from 'lodash';
 
 import { ToastType } from '../../types/Toast.std.ts';
@@ -25,6 +26,7 @@ import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { UNAUTHENTICATED_CHANNEL_NAME } from '../../textsecure/constants.std.ts';
 import { AggregatedStats } from '../../textsecure/AggregatedStats.std.ts';
 import { Environment } from '../../environment.std.ts';
+import type { Unsubscribe } from '../../services/expiring/createExpiringEntityCleanupService.std.ts';
 
 const log = createLogger('phase0-sandbox');
 
@@ -34,6 +36,17 @@ window.logAuthenticatedConnect = () => {
     preloadConnectTime = Date.now();
   }
 };
+
+function addIpcListener(
+  channel: string,
+  // oxlint-disable-next-line typescript/no-explicit-any
+  listener: (event: IpcRendererEvent, ...args: Array<any>) => void
+): Unsubscribe {
+  ipc.on(channel, listener);
+  return () => {
+    ipc.removeListener(channel, listener);
+  };
+}
 
 const IPC: IPCType = {
   addSetupMenuItems: () => ipc.send('add-setup-menu-items'),
@@ -174,6 +187,28 @@ const IPC: IPCType = {
   updateTrayIcon: unreadCount => ipc.send('update-tray-icon', unreadCount),
   whenWindowVisible,
   onStopScreenShare: fn => ipc.on('stop-screen-share', fn),
+  onSetupAsNewDevice: listener =>
+    addIpcListener('set-up-as-new-device', () => listener()),
+  onSetupAsStandalone: listener =>
+    addIpcListener('set-up-as-standalone', () => listener()),
+  onStageLocalBackupForImport: listener =>
+    addIpcListener('stage-local-backup-for-import', () => listener()),
+  onSetMenuOptions: listener =>
+    addIpcListener('window:set-menu-options', (_event, options) =>
+      listener(options)
+    ),
+  onPowerMonitorSuspend: listener =>
+    addIpcListener('power-channel:suspend', () => listener()),
+  onPowerMonitorResume: listener =>
+    addIpcListener('power-channel:resume', () => listener()),
+  onPowerMonitorLockScreen: listener =>
+    addIpcListener('power-channel:lock-screen', () => listener()),
+  onOpenSettingsTab: listener =>
+    addIpcListener('open-settings-tab', () => listener()),
+  onChallengeResponse: listener =>
+    addIpcListener('challenge:response', (_event, response) =>
+      listener(response)
+    ),
   screenShareStatusChange: status =>
     ipc.send('screen-share:status-change', status),
   showScreenShare: source => ipc.send('show-screen-share', source),
@@ -245,38 +280,6 @@ ipc.on('activate', () => {
 async function whenWindowVisible(): Promise<void> {
   await windowVisible;
 }
-
-ipc.on('open-settings-tab', () => {
-  window.Whisper.events.emit('openSettingsTab');
-});
-
-ipc.on('set-up-as-new-device', () => {
-  window.Whisper.events.emit('setupAsNewDevice');
-});
-
-ipc.on('set-up-as-standalone', () => {
-  window.Whisper.events.emit('setupAsStandalone');
-});
-
-ipc.on('stage-local-backup-for-import', () => {
-  window.Whisper.events.emit('stageLocalBackupForImport');
-});
-
-ipc.on('challenge:response', (_event, response) => {
-  window.Whisper.events.emit('challengeResponse', response);
-});
-
-ipc.on('power-channel:suspend', () => {
-  window.Whisper.events.emit('powerMonitorSuspend');
-});
-
-ipc.on('power-channel:resume', () => {
-  window.Whisper.events.emit('powerMonitorResume');
-});
-
-ipc.on('power-channel:lock-screen', () => {
-  window.Whisper.events.emit('powerMonitorLockScreen');
-});
 
 window.sendChallengeRequest = request => ipc.send('challenge:request', request);
 
@@ -455,13 +458,6 @@ ipc.on('window:set-window-stats', (_event, stats) => {
     isMainWindowMaximized: stats.isMaximized,
     isMainWindowFullScreen: stats.isFullScreen,
   });
-});
-
-ipc.on('window:set-menu-options', (_event, options) => {
-  if (!window.Whisper.events) {
-    return;
-  }
-  window.Whisper.events.emit('setMenuOptions', options);
 });
 
 ipc.on('show-conversation-via-token', (_event, token: string) => {

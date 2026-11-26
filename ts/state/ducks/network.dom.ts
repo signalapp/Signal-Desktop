@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { SocketStatus } from '../../types/SocketStatus.std.ts';
-import { trigger } from '../../shims/events.dom.ts';
 import { assignWithNoUnnecessaryAllocation } from '../../util/assignWithNoUnnecessaryAllocation.std.ts';
 import { useBoundActions } from '../../hooks/useBoundActions.std.ts';
 import { noopAction } from './noop.std.ts';
@@ -83,13 +82,14 @@ function setNetworkStatus(
 }
 
 function relinkDevice(): NoopActionType {
-  trigger('setupAsNewDevice');
+  window.IPC.readyForUpdates();
+  window.reduxActions.installer.startInstaller();
 
   return noopAction('relinkDevice');
 }
 
 function reregister(): NoopActionType {
-  trigger('setupAsStandalone');
+  window.reduxActions.app.openStandalone();
 
   return noopAction('reregister');
 }
