@@ -99,8 +99,14 @@ import { isBadgeImageFileUrlValid } from '../badges/isBadgeImageFileUrlValid.std
 
 import {
   SocketManager,
+  type FirstEnvelopeListener,
+  type OfflineListener,
+  type OnlineListener,
+  type RemoteBuildExpirationListener,
   type SocketStatuses,
   type SocketExpirationReason,
+  type StatusChangeListener,
+  type Unsubscribe,
 } from './SocketManager.preload.ts';
 import type { CDSAuthType, CDSResponseType } from './cds/Types.d.ts';
 import { CDSI } from './cds/CDSI.node.ts';
@@ -112,7 +118,7 @@ import type {
   StorageServiceCallOptionsType,
   StorageServiceCredentials,
 } from './Types.d.ts';
-import { handleStatusCode, translateError } from './Utils.dom.ts';
+import { translateError } from './Utils.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 import { maybeParseUrl, urlPathFromComponents } from '../util/url.std.ts';
 import { HOUR, MINUTE, SECOND } from '../util/durations/index.std.ts';
@@ -559,11 +565,15 @@ async function _promiseAjax<Type extends ResponseType, OutputShape>(
     options.chatServiceUrl &&
     getHostname(options.chatServiceUrl) === urlHostname
   ) {
-    await handleStatusCode(response.status);
+    if (response.status === 499) {
+      emitRemoteBuildExpiration();
+    }
 
     if (!unauthenticated && response.status === 401) {
       log.warn('Got 401 from Signal Server. We might be unlinked.');
-      window.Whisper.events.emit('mightBeUnlinked');
+      for (const listener of mightBeUnlinkedListeners) {
+        listener();
+      }
     }
   }
 
@@ -1695,27 +1705,68 @@ const PARSE_RANGE_HEADER = /\/(\d+)$/;
 const PARSE_GROUP_LOG_RANGE_HEADER =
   /^versions\s+(\d{1,10})-(\d{1,10})\/(\d{1,10})/;
 
+const mightBeUnlinkedListeners = new Set<() => void>();
+const remoteBuildExpirationListeners = new Set<RemoteBuildExpirationListener>();
+const unlinkRequestedListeners = new Set<() => void>();
+
+export function onMightBeUnlinked(listener: () => void): Unsubscribe {
+  mightBeUnlinkedListeners.add(listener);
+  return () => {
+    mightBeUnlinkedListeners.delete(listener);
+  };
+}
+
+export function onRemoteBuildExpiration(
+  listener: RemoteBuildExpirationListener
+): Unsubscribe {
+  remoteBuildExpirationListeners.add(listener);
+  return () => {
+    remoteBuildExpirationListeners.delete(listener);
+  };
+}
+
+function emitRemoteBuildExpiration(): void {
+  for (const listener of remoteBuildExpirationListeners) {
+    listener();
+  }
+}
+
+export function onUnlinkRequested(listener: () => void): Unsubscribe {
+  unlinkRequestedListeners.add(listener);
+  return () => {
+    unlinkRequestedListeners.delete(listener);
+  };
+}
+
+export function requestUnlink(): void {
+  for (const listener of unlinkRequestedListeners) {
+    listener();
+  }
+}
+
 const socketManager = new SocketManager(libsignalNet);
 
-socketManager.onStatusChange(() => {
-  window.Whisper.events.emit('socketStatusChange');
-});
+export function onOnline(listener: OnlineListener): Unsubscribe {
+  return socketManager.onOnline(listener);
+}
 
-socketManager.onOnline(() => {
-  window.Whisper.events.emit('online');
-});
+export function onOffline(listener: OfflineListener): Unsubscribe {
+  return socketManager.onOffline(listener);
+}
 
-socketManager.onOffline(() => {
-  window.Whisper.events.emit('offline');
-});
+export function onSocketStatusChange(
+  listener: StatusChangeListener
+): Unsubscribe {
+  return socketManager.onStatusChange(listener);
+}
 
-socketManager.onAuthError(() => {
-  window.Whisper.events.emit('unlinkAndDisconnect');
-});
+export function onFirstEnvelope(listener: FirstEnvelopeListener): Unsubscribe {
+  return socketManager.onFirstEnvelope(listener);
+}
 
-socketManager.onFirstEnvelope(incoming => {
-  window.Whisper.events.emit('firstEnvelope', incoming);
-});
+socketManager.onRemoteBuildExpiration(emitRemoteBuildExpiration);
+
+socketManager.onAuthError(requestUnlink);
 
 socketManager.onServerAlerts(alerts => {
   log.info(`onServerAlerts: number of alerts received: ${alerts.length}`);

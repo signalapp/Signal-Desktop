@@ -21,7 +21,10 @@ import { fromHex } from './Bytes.std.ts';
 import type { IPCResponse as ChallengeResponseType } from './challenge.dom.ts';
 import type { MessageAttributesType } from './model-types.std.ts';
 import type { SocketStatuses } from './textsecure/SocketManager.preload.ts';
-import type { RestoreResponseType } from './textsecure/WebAPI.preload.ts';
+import {
+  requestUnlink,
+  type RestoreResponseType,
+} from './textsecure/WebAPI.preload.ts';
 import { runStorageServiceSyncJob } from './services/storage.preload.ts';
 import { storageJobQueue } from './util/JobQueue.std.ts';
 import { drop } from './util/drop.std.ts';
@@ -243,7 +246,7 @@ export function getCI({
   }
 
   function unlink() {
-    window.Whisper.events.emit('unlinkAndDisconnect');
+    requestUnlink();
   }
 
   function print(...args: ReadonlyArray<unknown>) {

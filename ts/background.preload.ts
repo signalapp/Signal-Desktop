@@ -62,7 +62,7 @@ import {
   GROUP_CREDENTIALS_KEY,
   initializeGroupCredentialFetcher,
 } from './services/groupCredentialFetcher.preload.ts';
-import { initializeNetworkObserver } from './services/networkObserver.preload.ts';
+import { initializeNetworkObserver } from './services/networkObserver.node.ts';
 import * as StorageService from './services/storage.preload.ts';
 import { usernameIntegrity } from './services/usernameIntegrity.preload.ts';
 import { updateIdentityKey } from './services/profiles.preload.ts';
@@ -92,7 +92,7 @@ import { conversationJobQueue } from './jobs/conversationJobQueue.preload.ts';
 import { handleAttachmentBackfillRequest } from './jobs/attachmentBackfillResponseJobQueue.preload.ts';
 import { ourProfileKeyService } from './services/ourProfileKey.std.ts';
 import { notificationService } from './services/notifications.preload.ts';
-import { areWeASubscriberService } from './services/areWeASubscriber.dom.ts';
+import { areWeASubscriberService } from './services/areWeASubscriber.std.ts';
 import {
   onContactSync,
   setIsInitialContactSync,
@@ -149,8 +149,15 @@ import {
   isOnline,
   logout,
   onExpiration,
+  onFirstEnvelope,
+  onMightBeUnlinked,
   onNavigatorOffline,
   onNavigatorOnline,
+  onOffline as onWebAPIOffline,
+  onOnline as onWebAPIOnline,
+  onRemoteBuildExpiration,
+  onSocketStatusChange,
+  onUnlinkRequested,
   reconnect as reconnectWebAPI,
   registerRequestHandler,
   reportMessage,
@@ -570,7 +577,7 @@ async function startApp(): Promise<void> {
     MessageCache.install();
     initMessageCleanup();
 
-    window.Whisper.events.on('firstEnvelope', checkFirstEnvelope);
+    onFirstEnvelope(checkFirstEnvelope);
 
     const buildExpirationService = new BuildExpirationService();
 
@@ -778,14 +785,15 @@ async function startApp(): Promise<void> {
     senderCertificateService.initialize({
       server: {
         isOnline,
+        onOnline: onWebAPIOnline,
         getSenderCertificate,
       },
-      events: window.Whisper.events,
       storage: itemStorage,
     });
 
     areWeASubscriberService.update(itemStorage, {
       isOnline,
+      onOnline: onWebAPIOnline,
       getHasSubscription,
     });
 
@@ -1276,7 +1284,12 @@ async function startApp(): Promise<void> {
       );
       initializeNetworkObserver(
         window.reduxActions.network,
-        () => window.getSocketStatus().authenticated.status
+        () => window.getSocketStatus().authenticated.status,
+        {
+          onOnline: onWebAPIOnline,
+          onOffline: onWebAPIOffline,
+          onSocketStatusChange,
+        }
       );
       initializeUpdateListener(window.reduxActions.updates);
       calling.initialize(
@@ -1412,17 +1425,17 @@ async function startApp(): Promise<void> {
     1000
   );
 
-  window.Whisper.events.on('mightBeUnlinked', () => {
+  onMightBeUnlinked(() => {
     if (Registration.everDone()) {
       throttledEnqueueReconnectToWebSocket();
     }
   });
 
-  window.Whisper.events.on('unlinkAndDisconnect', () => {
+  onUnlinkRequested(() => {
     drop(unlinkAndDisconnect());
   });
 
-  window.Whisper.events.on('httpResponse499', () => {
+  onRemoteBuildExpiration(() => {
     if (remotelyExpired) {
       return;
     }
@@ -1451,6 +1464,7 @@ async function startApp(): Promise<void> {
     initializeAllJobQueues({
       server: {
         isOnline,
+        onOnline: onWebAPIOnline,
         reportMessage,
       },
     });
@@ -1809,7 +1823,7 @@ async function startApp(): Promise<void> {
       drop(afterAuthSocketConnect());
     };
 
-    window.Whisper.events.on('online', onOnline);
+    onWebAPIOnline(onOnline);
 
     const onOffline = () => {
       const { hasInitialLoadCompleted, appView } =
@@ -1853,7 +1867,7 @@ async function startApp(): Promise<void> {
         }
       }
     };
-    window.Whisper.events.on('offline', onOffline);
+    onWebAPIOffline(onOffline);
 
     // Because these events may have already fired, we manually call their handlers.
     // isOnline() will return undefined if neither of these events have been emitted.
@@ -2163,7 +2177,7 @@ async function startApp(): Promise<void> {
   window.addEventListener('online', onNavigatorOnline);
   window.addEventListener('offline', onNavigatorOffline);
 
-  window.Whisper.events.on('socketStatusChange', () => {
+  onSocketStatusChange(() => {
     if (window.getSocketStatus().authenticated.status === SocketStatus.OPEN) {
       pauseQueuesAndNotificationsOnSocketConnect();
     }
@@ -3728,6 +3742,7 @@ async function startApp(): Promise<void> {
         log.info('onFetchLatestSync: fetching latest subscription status');
         areWeASubscriberService.update(itemStorage, {
           isOnline,
+          onOnline: onWebAPIOnline,
           getHasSubscription,
         });
         break;

@@ -11,12 +11,13 @@ import {
 import * as Bytes from '../Bytes.std.ts';
 import { assertDev } from '../util/assert.std.ts';
 import { missingCaseError } from '../util/missingCaseError.std.ts';
-import { waitForOnline } from '../util/waitForOnline.dom.ts';
+import { waitForOnline } from '../util/waitForOnline.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 import type { StorageInterface } from '../types/Storage.d.ts';
 import * as Errors from '../types/errors.std.ts';
 import type {
   isOnline,
+  onOnline,
   getSenderCertificate,
 } from '../textsecure/WebAPI.preload.ts';
 import { safeParseUnknown } from '../util/schemas.std.ts';
@@ -34,6 +35,7 @@ export const SENDER_CERTIFICATE_EXPIRATION_BUFFER = HOUR;
 
 type ServerType = Readonly<{
   isOnline: typeof isOnline;
+  onOnline: typeof onOnline;
   getSenderCertificate: typeof getSenderCertificate;
 }>;
 
@@ -46,22 +48,18 @@ export class SenderCertificateService {
     Promise<undefined | SerializedCertificateType>
   >();
 
-  #events?: Pick<typeof window.Whisper.events, 'on' | 'off'>;
   #storage?: StorageInterface;
 
   initialize({
     server,
-    events,
     storage,
   }: {
     server: ServerType;
-    events?: Pick<typeof window.Whisper.events, 'on' | 'off'>;
     storage: StorageInterface;
   }): void {
     log.info('Sender certificate service initialized');
 
     this.#server = server;
-    this.#events = events;
     this.#storage = storage;
   }
 
@@ -158,10 +156,9 @@ export class SenderCertificateService {
     mode: SenderCertificateMode
   ): Promise<undefined | SerializedCertificateType> {
     const storage = this.#storage;
-    const events = this.#events;
     const server = this.#server;
     assertDev(
-      storage && server && events,
+      storage && server,
       'Sender certificate service method was called before it was initialized'
     );
 
@@ -171,7 +168,7 @@ export class SenderCertificateService {
       )} certificate`
     );
 
-    await waitForOnline({ server, events });
+    await waitForOnline({ server });
 
     let certificateString: string;
     try {

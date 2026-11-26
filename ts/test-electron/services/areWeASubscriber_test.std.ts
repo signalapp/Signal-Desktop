@@ -3,7 +3,7 @@
 
 import { assert } from 'chai';
 import * as sinon from 'sinon';
-import { AreWeASubscriberService } from '../../services/areWeASubscriber.dom.ts';
+import { AreWeASubscriberService } from '../../services/areWeASubscriber.std.ts';
 import { explodePromise } from '../../util/explodePromise.std.ts';
 
 describe('"are we a subscriber?" service', () => {
@@ -30,6 +30,7 @@ describe('"are we a subscriber?" service', () => {
     const fakeServer = {
       getHasSubscription: sandbox.stub(),
       isOnline: () => true,
+      onOnline: sandbox.stub(),
     };
     const fakeStorage = {
       ...fakeStorageDefaults,
@@ -48,6 +49,7 @@ describe('"are we a subscriber?" service', () => {
     const fakeServer = {
       getHasSubscription: sandbox.stub(),
       isOnline: () => true,
+      onOnline: sandbox.stub(),
     };
     const fakeStorage = {
       ...fakeStorageDefaults,
@@ -65,6 +67,7 @@ describe('"are we a subscriber?" service', () => {
     const fakeServer = {
       getHasSubscription: sandbox.stub().resolves(false),
       isOnline: () => true,
+      onOnline: sandbox.stub(),
     };
     const fakeStorage = {
       ...fakeStorageDefaults,
@@ -87,6 +90,7 @@ describe('"are we a subscriber?" service', () => {
     const fakeServer = {
       getHasSubscription: sandbox.stub().resolves(false),
       isOnline: () => true,
+      onOnline: sandbox.stub(),
     };
     const fakeStorage = {
       ...fakeStorageDefaults,
@@ -104,6 +108,7 @@ describe('"are we a subscriber?" service', () => {
     const fakeServer = {
       getHasSubscription: sandbox.stub().resolves(true),
       isOnline: () => true,
+      onOnline: sandbox.stub(),
     };
     const fakeStorage = {
       ...fakeStorageDefaults,
@@ -124,6 +129,7 @@ describe('"are we a subscriber?" service', () => {
     const fakeServer = {
       getHasSubscription: sandbox.stub().resolves(false),
       isOnline: () => true,
+      onOnline: sandbox.stub(),
     };
     const fakeStorage = {
       ...fakeStorageDefaults,

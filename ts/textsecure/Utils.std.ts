@@ -3,12 +3,6 @@
 
 import type { HTTPError } from '../types/HTTPError.std.ts';
 
-export async function handleStatusCode(status: number): Promise<void> {
-  if (status === 499) {
-    window.Whisper.events.emit('httpResponse499');
-  }
-}
-
 export function translateError(error: HTTPError): HTTPError | undefined {
   const { code } = error;
   if (code === 200) {

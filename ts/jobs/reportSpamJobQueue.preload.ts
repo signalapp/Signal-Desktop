@@ -5,7 +5,7 @@ import * as z from 'zod';
 import { ErrorCode, LibSignalErrorBase } from '@signalapp/libsignal-client';
 import * as durations from '../util/durations/index.std.ts';
 import { strictAssert } from '../util/assert.std.ts';
-import { waitForOnline } from '../util/waitForOnline.dom.ts';
+import { waitForOnline } from '../util/waitForOnline.std.ts';
 import { isDone as isDeviceLinked } from '../util/registration.dom.ts';
 import type { LoggerType } from '../types/Logging.std.ts';
 import { aciSchema } from '../types/ServiceId.std.ts';
@@ -14,7 +14,11 @@ import { map } from '../util/iterables.std.ts';
 import type { JOB_STATUS } from './JobQueue.std.ts';
 import { JobQueue } from './JobQueue.std.ts';
 import { jobQueueDatabaseStore } from './JobQueueDatabaseStore.dom.ts';
-import type { reportMessage, isOnline } from '../textsecure/WebAPI.preload.ts';
+import type {
+  reportMessage,
+  isOnline,
+  onOnline,
+} from '../textsecure/WebAPI.preload.ts';
 import { sleeper } from '../util/sleeper.std.ts';
 import { parseUnknown } from '../util/schemas.std.ts';
 import { itemStorage } from '../textsecure/Storage.dom.ts';
@@ -32,6 +36,7 @@ export type ReportSpamJobData = z.infer<typeof reportSpamJobDataSchema>;
 type ServerType = Readonly<{
   reportMessage: typeof reportMessage;
   isOnline: typeof isOnline;
+  onOnline: typeof onOnline;
 }>;
 
 class ReportSpamJobQueue extends JobQueue<ReportSpamJobData> {

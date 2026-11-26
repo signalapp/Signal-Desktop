@@ -10,6 +10,11 @@ import { SECOND } from '../util/durations/index.std.ts';
 import { electronLookup } from '../util/dns.node.ts';
 import { drop } from '../util/drop.std.ts';
 import { SocketStatus } from '../types/SocketStatus.std.ts';
+import type {
+  onOffline,
+  onOnline,
+  onSocketStatusChange,
+} from '../textsecure/WebAPI.preload.ts';
 
 const log = createLogger('networkObserver');
 
@@ -31,9 +36,16 @@ type NetworkActions = {
   setOutage: (isOutage: boolean) => NetworkActionType;
 };
 
+type ConnectionEvents = Readonly<{
+  onOnline: typeof onOnline;
+  onOffline: typeof onOffline;
+  onSocketStatusChange: typeof onSocketStatusChange;
+}>;
+
 export function initializeNetworkObserver(
   networkActions: NetworkActions,
-  getAuthSocketStatus: () => SocketStatus
+  getAuthSocketStatus: () => SocketStatus,
+  connectionEvents: ConnectionEvents
 ): void {
   log.info('Initializing network observer');
 
@@ -98,8 +110,8 @@ export function initializeNetworkObserver(
 
   let offlineTimer: NodeJS.Timeout | undefined;
 
-  window.Whisper.events.on('socketStatusChange', refresh);
-  window.Whisper.events.on('online', () => {
+  connectionEvents.onSocketStatusChange(refresh);
+  connectionEvents.onOnline(() => {
     onlineStatus = OnlineStatus.Online;
     if (offlineTimer) {
       clearTimeout(offlineTimer);
@@ -107,7 +119,7 @@ export function initializeNetworkObserver(
     }
     refresh();
   });
-  window.Whisper.events.on('offline', () => {
+  connectionEvents.onOffline(() => {
     if (onlineStatus !== OnlineStatus.Online) {
       return;
     }

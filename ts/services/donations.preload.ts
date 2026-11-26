@@ -29,7 +29,7 @@ import { exponentialBackoffSleepTime } from '../util/exponentialBackoff.std.ts';
 import { sleeper } from '../util/sleeper.std.ts';
 import { isInPast, isOlderThan } from '../util/timestamp.std.ts';
 import { DAY, DurationInSeconds } from '../util/durations/index.std.ts';
-import { waitForOnline } from '../util/waitForOnline.dom.ts';
+import { waitForOnline } from '../util/waitForOnline.std.ts';
 import {
   donationErrorTypeSchema,
   donationStateSchema,
@@ -55,6 +55,7 @@ import {
   createBoostReceiptCredentials,
   redeemReceipt,
   isOnline,
+  onOnline,
   createPaypalBoostPayment,
   confirmPaypalBoostPayment,
 } from '../textsecure/WebAPI.preload.ts';
@@ -499,7 +500,7 @@ export async function _runDonationWorkflow(): Promise<void> {
       if (!isOnline()) {
         log.info(`${logId}: We are not online; waiting until we are online`);
         // oxlint-disable-next-line no-await-in-loop
-        await waitForOnline({ server: { isOnline } });
+        await waitForOnline({ server: { isOnline, onOnline } });
         log.info(`${logId}: We are back online; starting up again`);
       }
 

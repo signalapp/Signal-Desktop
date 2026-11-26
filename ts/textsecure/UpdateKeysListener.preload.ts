@@ -8,7 +8,7 @@ import { ServiceIdKind } from '../types/ServiceId.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 import * as Errors from '../types/errors.std.ts';
 import { HTTPError } from '../types/HTTPError.std.ts';
-import { isOnline } from './WebAPI.preload.ts';
+import { isOnline, onOnline } from './WebAPI.preload.ts';
 import { itemStorage } from './Storage.dom.ts';
 import { accountManager } from './AccountManager.preload.ts';
 import { checkOurPniIdentityKey } from '../util/checkOurPniIdentityKey.preload.ts';
@@ -97,11 +97,10 @@ export class UpdateKeysListener {
       void this.#run();
     } else {
       log.info('We are offline; will update keys when we are next online');
-      const listener = () => {
-        window.Whisper.events.off('online', listener);
+      const unsubscribe = onOnline(() => {
+        unsubscribe();
         this.setTimeoutForNextRun();
-      };
-      window.Whisper.events.on('online', listener);
+      });
     }
   }
 
