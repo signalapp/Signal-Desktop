@@ -287,6 +287,7 @@ const STD_PACKAGES = new Set([
   'p-queue',
   'p-timeout',
   'parsecurrency',
+  'pathe',
   'pino',
   'pngjs',
   'qrcode-generator',

@@ -1,8 +1,6 @@
 // Copyright 2017 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import * as path from 'node:path';
-
 import {
   initLogger,
   LogLevel as SignalClientLogLevel,
@@ -26,8 +24,7 @@ export function initialize(): void {
   }
   isInitialized = true;
 
-  const basePath = window.IPC.getUserDataPath();
-  const logFile = path.join(basePath, 'logs', 'app.log');
+  const logFile = window.SignalContext.config.rendererLogFilePath;
 
   const onClose = () => {
     if (shouldRestart) {

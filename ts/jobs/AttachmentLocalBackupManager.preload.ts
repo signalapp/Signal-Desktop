@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { createWriteStream, existsSync } from 'node:fs';
-import { extname } from 'node:path';
+import { extname } from 'pathe';
 import { mkdir, rename } from 'node:fs/promises';
 import { exists } from 'fs-extra';
 import { clonefile } from '@signalapp/clonefile';

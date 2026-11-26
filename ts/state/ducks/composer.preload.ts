@@ -1,7 +1,7 @@
 // Copyright 2021 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import path from 'node:path';
+import { filename } from 'pathe/utils';
 import lodash from 'lodash';
 import { v7 as generateUuid } from 'uuid';
 
@@ -1524,7 +1524,7 @@ function getPendingAttachment(file: File): AttachmentDraftType | undefined {
   }
 
   const fileType = stringToMIMEType(file.type);
-  const { name: fileName } = path.parse(file.name);
+  const fileName = filename(file.name);
 
   return {
     contentType: fileType,

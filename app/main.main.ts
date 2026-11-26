@@ -3060,6 +3060,7 @@ ipc.on('get-config', async event => {
     crashDumpsPath: app.getPath('crashDumps'),
     homePath: app.getPath('home'),
     installPath: rootDir,
+    rendererLogFilePath: join(app.getPath('userData'), 'logs', 'app.log'),
     tempPath: app.getPath('temp'),
     userDataPath: app.getPath('userData'),
 
@@ -3123,11 +3124,6 @@ ipc.handle('DebugLogs.upload', async (_event, content: string) => {
     appVersion: app.getVersion(),
     logger: log,
   });
-});
-
-ipc.on('get-user-data-path', event => {
-  // oxlint-disable-next-line no-param-reassign
-  event.returnValue = app.getPath('userData');
 });
 
 // Refresh the settings window whenever preferences change
