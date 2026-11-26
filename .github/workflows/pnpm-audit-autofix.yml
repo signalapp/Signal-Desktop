@@ -44,7 +44,7 @@ jobs:
           contains(github.event.comment.body, '!override')
         )
       )
-    runs-on: ubuntu-22.04-8-cores
+    runs-on: ubuntu-26.04-8-cores
     timeout-minutes: 20
     # Here instead of on the workflow so skipped runs don't cancel queued ones
     concurrency:

@@ -9,6 +9,7 @@ import { mkdir, mkdtemp, rename, rm } from 'node:fs/promises';
 import crypto from 'node:crypto';
 import z from 'zod';
 import split2 from 'split2';
+import { CircularBuffer } from 'cirbuf';
 import logSymbols from 'log-symbols';
 import { unreachable } from './utils/assert.mjs';
 import { SECOND } from './utils/durations.mjs';
@@ -38,6 +39,7 @@ const ELECTRON = join(
 );
 
 const MAX_RETRIES = 3;
+const STDERR_TAIL_LINES = 200;
 const RETRIABLE_SIGNALS = ['SIGBUS'];
 
 const failureSchema = z.object({
@@ -122,6 +124,12 @@ async function launchElectron(worker, attempt) {
     }
   });
 
+  /** @type {CircularBuffer<string>} */
+  const stderrTail = new CircularBuffer(STDERR_TAIL_LINES);
+  proc.stderr.pipe(split2()).on('data', line => {
+    stderrTail.push(line);
+  });
+
   let pass = 0;
   /** @type {Array<Failure>} */
   const failures = [];
@@ -180,6 +188,10 @@ async function launchElectron(worker, attempt) {
       ),
     ]);
   } catch (error) {
+    console.error(
+      `\nElectron ${worker} stderr (last ${STDERR_TAIL_LINES} lines):`
+    );
+    console.error(stderrTail.toArray().join('\n'));
     if (exitSignal && RETRIABLE_SIGNALS.includes(exitSignal)) {
       return await launchElectron(worker, attempt + 1);
     }

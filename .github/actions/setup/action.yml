@@ -62,6 +62,26 @@ runs:
     - name: Setup sccache
       uses: mozilla-actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba # v0.0.11
 
+    # Separates e.g. Ubuntu 22.04 and 24.04, whose glibc builds aren't interchangeable
+    - id: runner-image
+      name: Get runner image
+      if: ${{ hashFiles('packages/*/binding.gyp') != '' }}
+      run: |
+        image="$ImageOS"
+        if [ -z "$image" ] && [ -f /etc/os-release ]; then
+          image=$(. /etc/os-release && echo "$ID$VERSION_ID")
+        fi
+        echo "image=${image:-$RUNNER_OS}" >> "$GITHUB_OUTPUT"
+      shell: bash
+
+    # electron-builder install-app-deps skips modules whose build/Release/.forge-meta matches
+    - name: Setup workspace native modules cache
+      if: ${{ hashFiles('packages/*/binding.gyp') != '' }}
+      uses: actions/cache@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+      with:
+        path: packages/*/build
+        key: native-modules-${{ steps.runner-image.outputs.image }}-${{ runner.arch }}-${{ steps.electron-versions.outputs.electron }}-${{ hashFiles('packages/*/binding.gyp', 'packages/*/*.cc', 'packages/*/*.cpp', 'packages/*/*.mm', 'packages/*/*.h') }}
+
     - name: Install dependencies (Linux)
       if: ${{ runner.os == 'Linux' }}
       run: pnpm install --frozen-lockfile
@@ -110,7 +130,7 @@ runs:
           ~/.cache/electron
           ~/Library/Caches/electron
           ~/AppData/Local/electron/Cache
-        key: electron-bin-${{ runner.os }}-${{ steps.electron-versions.outputs.electron || hashFiles('pnpm-lock.yaml') }}
+        key: electron-bin-${{ runner.os }}-${{ runner.arch }}-${{ steps.electron-versions.outputs.electron || hashFiles('pnpm-lock.yaml') }}
 
     - name: Install electron
       if: ${{ inputs.install-electron == 'true' }}
