@@ -20,7 +20,7 @@ import {
   someRecipientSendStatus,
 } from '../../messages/MessageSendState.std.ts';
 import { isStory } from '../../messages/helpers.std.ts';
-import { notificationService } from '../../services/notifications.preload.ts';
+import { notificationService } from '../../services/notifications.dom.ts';
 import type { MessageModel } from '../../models/messages.dom.ts';
 
 const { mapValues, pick } = lodash;

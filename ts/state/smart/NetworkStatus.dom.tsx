@@ -10,7 +10,7 @@ import {
   getNetworkIsOutage,
   getNetworkSocketStatus,
 } from '../selectors/network.dom.ts';
-import { useUserActions } from '../ducks/user.preload.ts';
+import { useUserActions } from '../ducks/user.dom.ts';
 
 type SmartNetworkStatusProps = Readonly<{
   containerWidthBreakpoint: WidthBreakpoint;

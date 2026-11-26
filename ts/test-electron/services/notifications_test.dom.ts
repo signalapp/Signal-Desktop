@@ -8,10 +8,10 @@ import type { Emoji } from '../../axo/emoji.std.ts';
 import {
   NotificationService,
   NotificationSetting,
-} from '../../services/notifications.preload.ts';
+} from '../../services/notifications.dom.ts';
 import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { NotificationType } from '../../types/notifications.std.ts';
-import OS from '../../util/os/osMain.node.ts';
+import OS from '../../util/os/osPreload.dom.ts';
 import { Sound } from '../../util/Sound.std.ts';
 import type { UnreadReminderSummary } from '../../util/unreadReminders.std.ts';
 

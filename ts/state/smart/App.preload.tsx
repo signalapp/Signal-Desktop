@@ -3,7 +3,7 @@
 import { memo, type JSX } from 'react';
 import { useSelector } from 'react-redux';
 import { App } from '../../components/App.dom.tsx';
-import OS from '../../util/os/osMain.node.ts';
+import OS from '../../util/os/osPreload.dom.ts';
 import { SmartCallManager } from './CallManager.preload.tsx';
 import { SmartGlobalModalContainer } from './GlobalModalContainer.preload.tsx';
 import { SmartLightbox } from './Lightbox.preload.tsx';

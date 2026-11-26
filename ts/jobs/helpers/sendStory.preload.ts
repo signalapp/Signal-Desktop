@@ -47,7 +47,7 @@ import {
   markFailed,
   notifyStorySendFailed,
   saveErrorsOnMessage,
-} from '../../test-node/util/messageFailures.preload.ts';
+} from '../../test-node/util/messageFailures.dom.ts';
 import { send } from '../../messages/send.preload.ts';
 
 const { isEqual } = lodash;

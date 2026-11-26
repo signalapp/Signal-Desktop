@@ -15,7 +15,7 @@ import {
   isPollTerminate,
 } from '../state/selectors/message.preload.ts';
 import { isMessageUnread } from '../util/isMessageUnread.std.ts';
-import { notificationService } from '../services/notifications.preload.ts';
+import { notificationService } from '../services/notifications.dom.ts';
 import { queueUpdateMessage } from '../util/messageBatcher.preload.ts';
 import { strictAssert } from '../util/assert.std.ts';
 import { isAciString } from '../util/isAciString.std.ts';

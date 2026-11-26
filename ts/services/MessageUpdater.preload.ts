@@ -7,7 +7,7 @@ import {
   ReadStatus,
   maxReadStatus,
 } from '../messages/MessageReadStatus.std.ts';
-import { notificationService } from './notifications.preload.ts';
+import { notificationService } from './notifications.dom.ts';
 import { SeenStatus } from '../MessageSeenStatus.std.ts';
 import { queueUpdateMessage } from '../util/messageBatcher.preload.ts';
 import * as Errors from '../types/errors.std.ts';

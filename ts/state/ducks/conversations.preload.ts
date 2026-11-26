@@ -230,7 +230,7 @@ import {
   SendActionType,
   sendStateReducer,
 } from '../../messages/MessageSendState.std.ts';
-import { markFailed } from '../../test-node/util/messageFailures.preload.ts';
+import { markFailed } from '../../test-node/util/messageFailures.dom.ts';
 import { cleanupMessages } from '../../util/cleanup.preload.ts';
 import type { ConversationModel } from '../../models/conversations.preload.ts';
 import { MessageRequestResponseSource } from '../../types/MessageRequestResponseEvent.std.ts';

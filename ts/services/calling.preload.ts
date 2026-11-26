@@ -143,7 +143,7 @@ import {
   NotificationSetting,
   FALLBACK_NOTIFICATION_TITLE,
   shouldSaveNotificationAvatarToDisk,
-} from './notifications.preload.ts';
+} from './notifications.dom.ts';
 import { createLogger } from '../logging/log.std.ts';
 import { assertDev, strictAssert } from '../util/assert.std.ts';
 import {
@@ -189,7 +189,7 @@ import { sendCallLinkUpdateSync } from '../util/sendCallLinkUpdateSync.preload.t
 import { createIdenticon } from '../util/createIdenticon.preload.tsx';
 import { getColorForCallLink } from '../util/getColorForCallLink.std.ts';
 import { sleep } from '../util/sleep.std.ts';
-import OS from '../util/os/osMain.node.ts';
+import OS from '../util/os/osPreload.dom.ts';
 import { signalProtocolStore } from '../SignalProtocolStore.preload.ts';
 import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { CallQualitySurvey } from '../types/CallQualitySurvey.std.ts';

@@ -26,7 +26,7 @@ import type { BoundActionCreatorsMapObject } from '../../hooks/useBoundActions.s
 import { useBoundActions } from '../../hooks/useBoundActions.std.ts';
 import { createLogger } from '../../logging/log.std.ts';
 import { backupsService } from '../../services/backups/index.preload.ts';
-import OS from '../../util/os/osMain.node.ts';
+import OS from '../../util/os/osPreload.dom.ts';
 import { signalProtocolStore } from '../../SignalProtocolStore.preload.ts';
 import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import {

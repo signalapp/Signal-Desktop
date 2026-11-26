@@ -55,7 +55,7 @@ import {
   initialize as initializeNotificationProfilesService,
   fastUpdate as updateNotificationProfileService,
 } from './services/notificationProfilesService.dom.ts';
-import { initialize as initializeUnreadReminderService } from './services/unreadReminders.preload.ts';
+import { initialize as initializeUnreadReminderService } from './services/unreadReminders.dom.ts';
 import { tapToViewMessagesDeletionService } from './services/tapToViewMessagesDeletionService.preload.ts';
 import { senderCertificateService } from './services/senderCertificate.preload.ts';
 import {
@@ -91,7 +91,7 @@ import { removeStorageKeyJobQueue } from './jobs/removeStorageKeyJobQueue.dom.ts
 import { conversationJobQueue } from './jobs/conversationJobQueue.preload.ts';
 import { handleAttachmentBackfillRequest } from './jobs/attachmentBackfillResponseJobQueue.preload.ts';
 import { ourProfileKeyService } from './services/ourProfileKey.std.ts';
-import { notificationService } from './services/notifications.preload.ts';
+import { notificationService } from './services/notifications.dom.ts';
 import { areWeASubscriberService } from './services/areWeASubscriber.std.ts';
 import {
   onContactSync,

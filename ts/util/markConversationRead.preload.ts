@@ -7,7 +7,7 @@ import type { ConversationAttributesType } from '../model-types.std.ts';
 import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import { hasErrors } from '../state/selectors/message.preload.ts';
 import { readSyncJobQueue } from '../jobs/readSyncJobQueue.preload.ts';
-import { notificationService } from '../services/notifications.preload.ts';
+import { notificationService } from '../services/notifications.dom.ts';
 import { update as updateExpiringMessagesService } from '../services/expiringMessagesDeletion.preload.ts';
 import { tapToViewMessagesDeletionService } from '../services/tapToViewMessagesDeletionService.preload.ts';
 import { isGroup, isDirectConversation } from './whatTypeOfConversation.dom.ts';

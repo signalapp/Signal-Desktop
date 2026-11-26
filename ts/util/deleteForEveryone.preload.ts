@@ -11,7 +11,7 @@ import { isStory } from '../state/selectors/message.preload.ts';
 import { canReceiveDeleteForEveryone } from './canDeleteForEveryone.dom.ts';
 import { isAciString } from './isAciString.std.ts';
 import { eraseMessageContents } from './cleanup.preload.ts';
-import { notificationService } from '../services/notifications.preload.ts';
+import { notificationService } from '../services/notifications.dom.ts';
 import { DataWriter } from '../sql/Client.dom.ts';
 
 const log = createLogger('deleteForEveryone');

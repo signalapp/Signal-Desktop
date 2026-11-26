@@ -12,7 +12,7 @@ import { getMessageIdForLogging } from '../util/idForLogging.dom.ts';
 import { getMessageSentTimestamp } from '../util/getMessageSentTimestamp.std.ts';
 import { isIncoming } from '../state/selectors/message.preload.ts';
 import { markViewed } from '../services/MessageUpdater.preload.ts';
-import { notificationService } from '../services/notifications.preload.ts';
+import { notificationService } from '../services/notifications.dom.ts';
 import { queueUpdateMessage } from '../util/messageBatcher.preload.ts';
 import { isAciString } from '../util/isAciString.std.ts';
 import { DataReader, DataWriter } from '../sql/Client.dom.ts';

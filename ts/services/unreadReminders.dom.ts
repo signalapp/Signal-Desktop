@@ -25,7 +25,7 @@ import {
   type UnreadReminderSummary,
 } from '../util/unreadReminders.std.ts';
 import { isGroup, isMe } from '../util/whatTypeOfConversation.dom.ts';
-import { notificationService } from './notifications.preload.ts';
+import { notificationService } from './notifications.dom.ts';
 import { MAX_SAFE_DATE } from '../util/timestamp.std.ts';
 
 const log = createLogger('unreadReminders');

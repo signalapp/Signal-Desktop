@@ -21,7 +21,7 @@ import { createLogger } from '../logging/log.std.ts';
 import {
   type NotificationClickData,
   notificationService,
-} from '../services/notifications.preload.ts';
+} from '../services/notifications.dom.ts';
 import { startJoinViaLink } from '../groups.preload.ts';
 import {
   StoryViewModeType,

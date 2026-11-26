@@ -40,7 +40,7 @@ import { getStoryReplyContext } from '../util/getStoryReplyContext.std.ts';
 import { drop } from '../util/drop.std.ts';
 import * as reactionUtil from '../reactions/util.std.ts';
 import { isNewReactionReplacingPrevious } from '../reactions/util.std.ts';
-import { notificationService } from '../services/notifications.preload.ts';
+import { notificationService } from '../services/notifications.dom.ts';
 import { ReactionReadStatus } from '../types/Reactions.std.ts';
 import type { ConversationQueueJobData } from '../jobs/conversationJobQueue.preload.ts';
 import {

@@ -3,7 +3,7 @@
 
 // The idea with this file is to make it webpackable for the style guide
 
-import OS from './util/os/osMain.node.ts';
+import OS from './util/os/osPreload.dom.ts';
 import { isProduction } from './util/version.std.ts';
 import { DataReader, DataWriter } from './sql/Client.dom.ts';
 

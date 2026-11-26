@@ -68,7 +68,7 @@ import {
 import {
   markFailed,
   saveErrorsOnMessage,
-} from '../../test-node/util/messageFailures.preload.ts';
+} from '../../test-node/util/messageFailures.dom.ts';
 import { getMessageIdForLogging } from '../../util/idForLogging.dom.ts';
 import { send, sendSyncMessageOnly } from '../../messages/send.preload.ts';
 import type { SignalService } from '../../protobuf/index.std.ts';

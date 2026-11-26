@@ -21,7 +21,7 @@ import { processEarlyReceipts } from '../messageModifiers/MessageReceipts.preloa
 import {
   notifyStorySendFailed,
   saveErrorsOnMessage,
-} from '../test-node/util/messageFailures.preload.ts';
+} from '../test-node/util/messageFailures.dom.ts';
 import { isCustomError } from './helpers.std.ts';
 import {
   SendActionType,

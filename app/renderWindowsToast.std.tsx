@@ -4,7 +4,7 @@
 import { createElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
-import type { WindowsNotificationData } from '../ts/services/notifications.preload.ts';
+import type { WindowsNotificationData } from '../ts/services/notifications.dom.ts';
 
 import { NotificationType } from '../ts/types/notifications.std.ts';
 import { missingCaseError } from '../ts/util/missingCaseError.std.ts';

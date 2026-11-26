@@ -7,7 +7,7 @@ import { UnsupportedOSDialog } from '../../components/UnsupportedOSDialog.dom.ts
 import { getIntl } from '../selectors/user.std.ts';
 import { getExpirationTimestamp } from '../selectors/expiration.dom.ts';
 import type { WidthBreakpoint } from '../../components/_util.std.ts';
-import OS from '../../util/os/osMain.node.ts';
+import OS from '../../util/os/osPreload.dom.ts';
 
 export type PropsType = Readonly<{
   type: 'warning' | 'error';
