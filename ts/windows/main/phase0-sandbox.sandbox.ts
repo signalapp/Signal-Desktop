@@ -215,7 +215,6 @@ const IPC: IPCType = {
   setIsCallActive: isCallActive => ipc.send('set-is-call-active', isCallActive),
   getOptionalResourceData: name =>
     ipc.invoke('OptionalResourceService:getData', name),
-  getUserDataPath: () => ipc.sendSync('get-user-data-path'),
   preferencesChanged: () => ipc.send('preferences-changed'),
   bounceAppIconStart: (isCritical = false) =>
     ipc.send('bounce-app-icon-start', isCritical),
