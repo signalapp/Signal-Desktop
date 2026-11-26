@@ -1,9 +1,8 @@
 // Copyright 2021 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { format } from 'node:util';
-
 import { createLogger } from './logging/log.std.ts';
+import { formatPrintArgs } from './util/formatPrintArgs.std.ts';
 import { explodePromise } from './util/explodePromise.std.ts';
 import { backupsService } from './services/backups/index.preload.ts';
 import { notificationService } from './services/notifications.preload.ts';
@@ -250,7 +249,7 @@ export function getCI({
   }
 
   function print(...args: ReadonlyArray<unknown>) {
-    handleEvent('print', format(...args));
+    handleEvent('print', formatPrintArgs(args));
   }
 
   function getSocketStatus() {

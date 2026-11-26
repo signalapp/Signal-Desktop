@@ -12,6 +12,7 @@ import type {
 } from 'electron';
 import type { assert } from 'chai';
 import type { MochaOptions } from 'mocha';
+import type { TestElectronArgs } from './types/TestElectronArgs.std.ts';
 
 import type { WhisperEventMap } from './shims/events.dom.ts';
 import type {
@@ -60,7 +61,7 @@ export type IPCType = {
   sqlChannels: typeof sqlChannels;
   CI:
     | {
-        getArgv: () => Array<string>;
+        getArgs: () => TestElectronArgs;
         testEvent: (event: unknown) => Promise<void>;
         debug: (info: unknown) => Promise<void>;
         onEvent: (handler: (event: string, data: unknown) => void) => void;

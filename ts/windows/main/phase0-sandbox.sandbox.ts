@@ -256,7 +256,7 @@ const IPC: IPCType = {
     window.SignalContext.config.ciMode !== false ||
     window.SignalContext.config.environment === Environment.Test
       ? {
-          getArgv: () => ipc.sendSync('ci:test-electron:getArgv'),
+          getArgs: () => ipc.sendSync('ci:test-electron:getArgs'),
           testEvent: event => ipc.invoke('ci:test-electron:event', event),
           debug: info => ipc.invoke('ci:test-electron:debug', info),
           onEvent: handler =>

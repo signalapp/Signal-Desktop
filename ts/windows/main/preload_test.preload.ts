@@ -1,7 +1,7 @@
 // Copyright 2021 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { inspect, parseArgs } from 'node:util';
+import { format } from '@vitest/pretty-format';
 import { globSync } from 'tinyglobby';
 
 import { assert, use as chaiUse, config as chaiConfig } from 'chai';
@@ -31,8 +31,8 @@ function patchDeepEqual(method: 'deepEqual' | 'deepStrictEqual'): void {
       reporters.base.useColors = false;
       (reporters.base as unknown as { maxDiffSize: number }).maxDiffSize = 0;
       error.message = reporters.base.generateDiff(
-        inspect(error.actual, { depth: Infinity, sorted: true }),
-        inspect(error.expected, { depth: Infinity, sorted: true })
+        format(error.actual),
+        format(error.expected)
       );
       throw error;
     }
@@ -48,35 +48,11 @@ window.assert = assert;
 //   code in `test/test.js`.
 
 const setup: MochaOptions = {};
-let worker = 0;
-let workerCount = 1;
-
-{
-  const { values } = parseArgs({
-    args: window.IPC.CI?.getArgv(),
-    options: {
-      grep: {
-        type: 'string',
-      },
-      worker: {
-        type: 'string',
-      },
-      'worker-count': {
-        type: 'string',
-      },
-    },
-    strict: false,
-  });
-
-  if (typeof values.grep === 'string') {
-    setup.grep = values.grep;
-  }
-  if (typeof values.worker === 'string') {
-    worker = parseInt(values.worker, 10);
-  }
-  if (typeof values['worker-count'] === 'string') {
-    workerCount = parseInt(values['worker-count'], 10);
-  }
+const testArgs = window.IPC.CI?.getArgs();
+const worker = testArgs?.worker ?? 0;
+const workerCount = testArgs?.workerCount ?? 1;
+if (testArgs?.grep != null) {
+  setup.grep = testArgs.grep;
 }
 
 window.testUtilities = {

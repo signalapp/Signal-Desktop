@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url';
 import * as os from 'node:os';
 import fsExtra from 'fs-extra';
 import { randomBytes } from 'node:crypto';
+import { parseArgs } from 'node:util';
 import { createParser } from 'dashdash';
 
 import { glob } from 'tinyglobby';
@@ -59,6 +60,7 @@ import { explodePromise } from '../ts/util/explodePromise.std.ts';
 import './startup_config.main.ts';
 
 import type { RendererConfigType } from '../ts/types/RendererConfig.std.ts';
+import type { TestElectronArgs } from '../ts/types/TestElectronArgs.std.ts';
 import { rendererConfigSchema } from '../ts/types/RendererConfig.std.ts';
 import config from './config.main.ts';
 import {
@@ -3599,9 +3601,27 @@ async function showStickerCreatorWindow() {
 }
 
 if (isTestEnvironment(getEnvironment())) {
-  ipc.on('ci:test-electron:getArgv', event => {
+  ipc.on('ci:test-electron:getArgs', event => {
+    const { values } = parseArgs({
+      args: process.argv,
+      options: {
+        grep: { type: 'string' },
+        worker: { type: 'string' },
+        'worker-count': { type: 'string' },
+      },
+      strict: false,
+    });
+    const args: TestElectronArgs = {
+      grep: typeof values.grep === 'string' ? values.grep : null,
+      worker:
+        typeof values.worker === 'string' ? parseInt(values.worker, 10) : 0,
+      workerCount:
+        typeof values['worker-count'] === 'string'
+          ? parseInt(values['worker-count'], 10)
+          : 1,
+    };
     // oxlint-disable-next-line no-param-reassign
-    event.returnValue = process.argv;
+    event.returnValue = args;
   });
 
   ipc.handle('ci:test-electron:debug', async (_event, info) => {
