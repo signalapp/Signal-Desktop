@@ -4976,7 +4976,7 @@ function onConversationOpened(
   };
 }
 
-function onConversationClosed(
+export function onConversationClosed(
   conversationId: string,
   reason: string
 ): AsyncStateThunk<ConversationUnloadedActionType | ResetComposerActionType> {

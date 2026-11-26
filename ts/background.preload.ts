@@ -586,7 +586,7 @@ async function startApp(): Promise<void> {
       drop(onExpiration('build'));
     });
 
-    window.Whisper.events.on('challengeResponse', response => {
+    window.IPC.onChallengeResponse(response => {
       challengeHandler.onResponse(response);
     });
 
@@ -1347,23 +1347,23 @@ async function startApp(): Promise<void> {
       drop(keyTransparency.onKnownIdentifierChange('e164'));
     });
 
-    window.Whisper.events.on('setMenuOptions', (options: MenuOptionsType) => {
+    window.IPC.onSetMenuOptions((options: MenuOptionsType) => {
       window.reduxActions.user.userChanged({ menuOptions: options });
     });
 
     addGlobalKeyboardShortcuts();
   }
 
-  window.Whisper.events.on('setupAsNewDevice', () => {
+  window.IPC.onSetupAsNewDevice(() => {
     window.IPC.readyForUpdates();
     window.reduxActions.installer.startInstaller();
   });
 
-  window.Whisper.events.on('setupAsStandalone', () => {
+  window.IPC.onSetupAsStandalone(() => {
     window.reduxActions.app.openStandalone();
   });
 
-  window.Whisper.events.on('openSettingsTab', async () => {
+  window.IPC.onOpenSettingsTab(async () => {
     window.reduxActions.nav.changeLocation({
       tab: NavTab.Settings,
       details: {
@@ -1373,24 +1373,24 @@ async function startApp(): Promise<void> {
     });
   });
 
-  window.Whisper.events.on('stageLocalBackupForImport', () => {
+  window.IPC.onStageLocalBackupForImport(() => {
     drop(backupsService._internalStageLocalBackupForImport());
   });
 
-  window.Whisper.events.on('powerMonitorSuspend', () => {
+  window.IPC.onPowerMonitorSuspend(() => {
     log.info('powerMonitor: suspend');
     cancelInflightRequests(JobCancelReason.PowerMonitorSuspend);
     suspendTasksWithTimeout();
   });
 
-  window.Whisper.events.on('powerMonitorResume', () => {
+  window.IPC.onPowerMonitorResume(() => {
     log.info('powerMonitor: resume');
     checkSockets();
     cancelInflightRequests(JobCancelReason.PowerMonitorResume);
     resumeTasksWithTimeout();
   });
 
-  window.Whisper.events.on('powerMonitorLockScreen', () => {
+  window.IPC.onPowerMonitorLockScreen(() => {
     window.reduxActions.calling.hangUpActiveCall('powerMonitorLockScreen');
   });
 
