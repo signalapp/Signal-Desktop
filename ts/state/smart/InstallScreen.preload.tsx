@@ -16,7 +16,7 @@ import { backupsService } from '../../services/backups/index.preload.ts';
 import { InstallScreen } from '../../components/InstallScreen.dom.tsx';
 import { WidthBreakpoint } from '../../components/_util.std.ts';
 import { InstallScreenStep } from '../../types/InstallScreen.std.ts';
-import OS from '../../util/os/osMain.node.ts';
+import OS from '../../util/os/osPreload.dom.ts';
 import { isStagingServer } from '../../util/isStagingServer.dom.ts';
 import { createLogger } from '../../logging/log.std.ts';
 import { SmartToastManager } from './ToastManager.preload.tsx';

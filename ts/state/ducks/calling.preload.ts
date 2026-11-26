@@ -141,7 +141,7 @@ import type {
   StateDispatch,
   SyncStateThunk,
 } from '../types.std.ts';
-import OS from '../../util/os/osMain.node.ts';
+import OS from '../../util/os/osPreload.dom.ts';
 
 const { omit } = lodash;
 

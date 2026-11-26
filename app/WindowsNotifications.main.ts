@@ -11,7 +11,7 @@ import {
 
 import { createLogger } from '../ts/logging/log.std.ts';
 import { AUMID } from './startup_config.main.ts';
-import type { WindowsNotificationData } from '../ts/services/notifications.preload.ts';
+import type { WindowsNotificationData } from '../ts/services/notifications.dom.ts';
 import OS from '../ts/util/os/osMain.node.ts';
 import { renderWindowsToast } from './renderWindowsToast.std.tsx';
 

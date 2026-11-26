@@ -5,7 +5,7 @@ import { createLogger } from './logging/log.std.ts';
 import { formatPrintArgs } from './util/formatPrintArgs.std.ts';
 import { explodePromise } from './util/explodePromise.std.ts';
 import { backupsService } from './services/backups/index.preload.ts';
-import { notificationService } from './services/notifications.preload.ts';
+import { notificationService } from './services/notifications.dom.ts';
 import { challengeHandler } from './services/challengeHandler.preload.ts';
 import { AttachmentBackupManager } from './jobs/AttachmentBackupManager.preload.ts';
 import { migrateAllMessages } from './messages/migrateMessageData.preload.ts';

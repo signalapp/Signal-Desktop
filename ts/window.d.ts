@@ -33,7 +33,7 @@ import type { IPCEventsType } from './util/createIPCEvents.preload.ts';
 import type { promptOSAuth } from './util/promptOSAuth.sandbox.ts';
 import type { SignalContextType } from './windows/context.sandbox.ts';
 import type { PropsPreloadType as PreferencesPropsType } from './components/Preferences.dom.tsx';
-import type { WindowsNotificationData } from './services/notifications.preload.ts';
+import type { WindowsNotificationData } from './services/notifications.dom.ts';
 import type { QueryStatsOptions } from './sql/main.main.ts';
 import type { SocketStatuses } from './textsecure/SocketManager.preload.ts';
 import type { SignalClipboardType } from './windows/clipboard.sandbox.ts';

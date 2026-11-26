@@ -10,7 +10,7 @@ import { ThemeType } from '../../types/Util.std.ts';
 import type { LocalizerType } from '../../types/Util.std.ts';
 import type { AciString, PniString } from '../../types/ServiceId.std.ts';
 import type { StateType } from '../reducer.preload.ts';
-import type { UserStateType } from '../ducks/user.preload.ts';
+import type { UserStateType } from '../ducks/user.dom.ts';
 
 export const getUser = (state: StateType): UserStateType => state.user;
 

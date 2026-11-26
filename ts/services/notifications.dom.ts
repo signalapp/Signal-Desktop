@@ -7,7 +7,7 @@ import { v4 as getGuid } from 'uuid';
 import { Sound, SoundType } from '../util/Sound.std.ts';
 import { shouldHideExpiringMessageBody } from '../types/Settings.std.ts';
 import { itemStorage as fallbackStorage } from '../textsecure/Storage.dom.ts';
-import OS from '../util/os/osMain.node.ts';
+import OS from '../util/os/osPreload.dom.ts';
 import { createLogger } from '../logging/log.std.ts';
 import { makeEnumParser } from '../util/enum.std.ts';
 import { missingCaseError } from '../util/missingCaseError.std.ts';

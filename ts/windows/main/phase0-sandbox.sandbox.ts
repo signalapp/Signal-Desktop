@@ -19,7 +19,7 @@ import { drop } from '../../util/drop.std.ts';
 import { explodePromise } from '../../util/explodePromise.std.ts';
 import { getSignalConnections } from '../../util/getSignalConnections.dom.ts';
 import * as sqlChannels from '../../sql/channels.sandbox.ts';
-import type { WindowsNotificationData } from '../../services/notifications.preload.ts';
+import type { WindowsNotificationData } from '../../services/notifications.dom.ts';
 import { BackupLevel } from '../../services/backups/types.std.ts';
 import { isEnabled } from '../../RemoteConfig.std.ts';
 import { itemStorage } from '../../textsecure/Storage.dom.ts';

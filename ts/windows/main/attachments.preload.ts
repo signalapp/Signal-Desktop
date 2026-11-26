@@ -19,7 +19,7 @@ import { v4 as getGuid } from 'uuid';
 
 import { isPathInside } from '../../util/isPathInside.node.ts';
 import { writeWindowsZoneIdentifier } from '../../util/windowsZoneIdentifier.node.ts';
-import OS from '../../util/os/osMain.node.ts';
+import OS from '../../util/os/osPreload.dom.ts';
 import { getRelativePath, createName } from '../../util/attachmentPath.node.ts';
 import { toHex } from '../../Bytes.std.ts';
 import { getRandomBytes } from '../../Crypto.node.ts';

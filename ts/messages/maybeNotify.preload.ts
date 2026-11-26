@@ -14,7 +14,7 @@ import { isMessageUnread } from '../util/isMessageUnread.std.ts';
 import { getNotifyWhileMutedForConversation } from '../util/notifyWhileMuted.dom.ts';
 import { isDirectConversation } from '../util/whatTypeOfConversation.dom.ts';
 import { isExpiringMessage } from '../types/Message2.dom.ts';
-import { notificationService } from '../services/notifications.preload.ts';
+import { notificationService } from '../services/notifications.dom.ts';
 import { getNotificationTextForMessage } from '../util/getNotificationTextForMessage.preload.ts';
 import type { MessageAttributesType } from '../model-types.std.ts';
 import type { ReactionAttributesType } from '../messageModifiers/Reactions.preload.ts';

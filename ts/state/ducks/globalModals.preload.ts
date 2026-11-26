@@ -4,7 +4,7 @@
 import type { CallSummary } from '@signalapp/ringrtc';
 import type { ReadonlyDeep } from 'type-fest';
 import { v7 as generateUuid } from 'uuid';
-import OS from '../../util/os/osMain.node.ts';
+import OS from '../../util/os/osPreload.dom.ts';
 import type { ExplodePromiseResultType } from '../../util/explodePromise.std.ts';
 import type {
   GroupV2PendingMemberType,

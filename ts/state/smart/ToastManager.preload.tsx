@@ -11,7 +11,7 @@ import {
   PinReminderState,
   UsernameOnboardingState,
 } from '../../types/globalModals.std.ts';
-import OS from '../../util/os/osMain.node.ts';
+import OS from '../../util/os/osPreload.dom.ts';
 import { drop } from '../../util/drop.std.ts';
 import { getIntl } from '../selectors/user.std.ts';
 import {
