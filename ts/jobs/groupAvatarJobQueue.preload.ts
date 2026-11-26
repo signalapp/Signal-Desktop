@@ -11,8 +11,8 @@ import type { JOB_STATUS } from './JobQueue.std.ts';
 import { JobQueue } from './JobQueue.std.ts';
 import { jobQueueDatabaseStore } from './JobQueueDatabaseStore.dom.ts';
 import { parseUnknown } from '../util/schemas.std.ts';
-import { waitForOnline } from '../util/waitForOnline.dom.ts';
-import { isOnline } from '../textsecure/WebAPI.preload.ts';
+import { waitForOnline } from '../util/waitForOnline.std.ts';
+import { isOnline, onOnline } from '../textsecure/WebAPI.preload.ts';
 
 const groupAvatarJobDataSchema = z.object({
   conversationId: z.string(),
@@ -31,7 +31,7 @@ class GroupAvatarJobQueue extends JobQueue<GroupAvatarJobData> {
     { attempt, log }: Readonly<{ attempt: number; log: LoggerType }>
   ): Promise<typeof JOB_STATUS.NEEDS_RETRY | undefined> {
     const { conversationId, newAvatarUrl } = data;
-    await waitForOnline({ server: { isOnline } });
+    await waitForOnline({ server: { isOnline, onOnline } });
 
     const logId = `groupAvatarJobQueue(${conversationId}, attempt=${attempt})`;
 

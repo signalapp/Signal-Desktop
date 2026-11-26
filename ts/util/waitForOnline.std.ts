@@ -4,17 +4,15 @@
 import { clearTimeoutIfNecessary } from './clearTimeoutIfNecessary.std.ts';
 
 export type WaitForOnlineOptionsType = Readonly<{
-  server: Readonly<{ isOnline: () => boolean | undefined }>;
-  events?: {
-    on: (event: 'online', fn: () => void) => void;
-    off: (event: 'online', fn: () => void) => void;
-  };
+  server: Readonly<{
+    isOnline: () => boolean | undefined;
+    onOnline: (listener: () => void) => () => void;
+  }>;
   timeout?: number;
 }>;
 
 export function waitForOnline({
   server,
-  events = window.Whisper.events,
   timeout,
 }: WaitForOnlineOptionsType): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -31,11 +29,11 @@ export function waitForOnline({
     };
 
     const cleanup = () => {
-      events.off('online', listener);
+      unsubscribe();
       clearTimeoutIfNecessary(timeoutId);
     };
 
-    events.on('online', listener);
+    const unsubscribe = server.onOnline(listener);
 
     if (timeout !== undefined) {
       timeoutId = setTimeout(() => {

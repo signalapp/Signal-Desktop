@@ -1,7 +1,11 @@
 // Copyright 2021 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import type { reportMessage, isOnline } from '../textsecure/WebAPI.preload.ts';
+import type {
+  reportMessage,
+  isOnline,
+  onOnline,
+} from '../textsecure/WebAPI.preload.ts';
 import { drop } from '../util/drop.std.ts';
 import { conversationJobQueue } from './conversationJobQueue.preload.ts';
 import { groupAvatarJobQueue } from './groupAvatarJobQueue.preload.ts';
@@ -23,6 +27,7 @@ import { pinnedMessagesCleanupService } from '../services/expiring/pinnedMessage
 type ServerType = {
   reportMessage: typeof reportMessage;
   isOnline: typeof isOnline;
+  onOnline: typeof onOnline;
 };
 
 /**

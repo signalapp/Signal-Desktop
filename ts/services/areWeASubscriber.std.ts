@@ -5,9 +5,10 @@ import type { StorageInterface } from '../types/Storage.d.ts';
 import type {
   getHasSubscription,
   isOnline,
+  onOnline,
 } from '../textsecure/WebAPI.preload.ts';
 import { LatestQueue } from '../util/LatestQueue.std.ts';
-import { waitForOnline } from '../util/waitForOnline.dom.ts';
+import { waitForOnline } from '../util/waitForOnline.std.ts';
 
 // This is only exported for testing.
 export class AreWeASubscriberService {
@@ -18,6 +19,7 @@ export class AreWeASubscriberService {
     server: {
       getHasSubscription: typeof getHasSubscription;
       isOnline: typeof isOnline;
+      onOnline: typeof onOnline;
     }
   ): void {
     this.#queue.add(async () => {

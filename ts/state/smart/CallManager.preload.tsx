@@ -51,7 +51,11 @@ import { isSharingPhoneNumberWithEverybody as getIsSharingPhoneNumberWithEverybo
 import { useGlobalModalActions } from '../ducks/globalModals.preload.ts';
 import { isLonelyGroup } from '../ducks/callingHelpers.std.ts';
 import { getActiveProfile } from '../selectors/notificationProfiles.dom.ts';
-import { isOnline as isWebAPIOnline } from '../../textsecure/WebAPI.preload.ts';
+import {
+  isOnline as isWebAPIOnline,
+  onOffline,
+  onOnline,
+} from '../../textsecure/WebAPI.preload.ts';
 import { isInternalFeaturesEnabled } from '../../util/isInternalFeaturesEnabled.std.ts';
 import {
   SmartCallingParticipantMenu,
@@ -429,12 +433,12 @@ export const SmartCallManager = memo(function SmartCallManager() {
 
     update();
 
-    window.Whisper.events.on('online', update);
-    window.Whisper.events.on('offline', update);
+    const unsubscribeOnline = onOnline(update);
+    const unsubscribeOffline = onOffline(update);
 
     return () => {
-      window.Whisper.events.off('online', update);
-      window.Whisper.events.off('offline', update);
+      unsubscribeOnline();
+      unsubscribeOffline();
     };
   }, []);
 

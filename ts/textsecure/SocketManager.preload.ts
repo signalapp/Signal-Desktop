@@ -86,6 +86,7 @@ export type FirstEnvelopeListener = (
   incoming: IncomingWebSocketRequest
 ) => void;
 export type ServerAlertsListener = (alerts: Array<ServerAlert>) => void;
+export type RemoteBuildExpirationListener = () => void;
 export type Unsubscribe = () => void;
 
 // This class manages two websocket resources:
@@ -109,6 +110,8 @@ export class SocketManager {
   readonly #offlineListeners = new Set<OfflineListener>();
   readonly #firstEnvelopeListeners = new Set<FirstEnvelopeListener>();
   readonly #serverAlertsListeners = new Set<ServerAlertsListener>();
+  readonly #remoteBuildExpirationListeners =
+    new Set<RemoteBuildExpirationListener>();
 
   readonly #libsignalNet: Net.Net;
   readonly #backOff = new BackOff(FIBONACCI_TIMEOUTS, {
@@ -361,7 +364,7 @@ export class SocketManager {
         error instanceof LibSignalErrorBase &&
         error.code === ErrorCode.AppExpired
       ) {
-        window.Whisper.events.emit('httpResponse499');
+        this.#emitRemoteBuildExpiration();
         return;
       } else if (
         error instanceof LibSignalErrorBase &&
@@ -1034,6 +1037,15 @@ export class SocketManager {
     };
   }
 
+  public onRemoteBuildExpiration(
+    listener: RemoteBuildExpirationListener
+  ): Unsubscribe {
+    this.#remoteBuildExpirationListeners.add(listener);
+    return () => {
+      this.#remoteBuildExpirationListeners.delete(listener);
+    };
+  }
+
   #emitAuthError(): void {
     for (const listener of this.#authErrorListeners) {
       listener();
@@ -1067,6 +1079,12 @@ export class SocketManager {
   #emitServerAlerts(alerts: Array<ServerAlert>): void {
     for (const listener of this.#serverAlertsListeners) {
       listener(alerts);
+    }
+  }
+
+  #emitRemoteBuildExpiration(): void {
+    for (const listener of this.#remoteBuildExpirationListeners) {
+      listener();
     }
   }
 }

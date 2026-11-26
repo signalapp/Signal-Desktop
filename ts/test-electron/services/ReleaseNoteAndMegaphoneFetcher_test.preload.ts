@@ -246,10 +246,6 @@ describe('ReleaseNoteAndMegaphoneFetcher', () => {
     sandbox.stub(window.SignalContext, 'getI18nLocale').returns('en-US');
     sandbox.stub(window, 'getVersion').returns(currentVersion);
 
-    // Mock Whisper events
-    const fakeWhisperEvents = new EventEmitter();
-    sandbox.stub(window.Whisper, 'events').value(fakeWhisperEvents);
-
     // Mock saveNewMessageBatcher
     sandbox.stub(saveNewMessageBatcher, 'add').resolves();
 

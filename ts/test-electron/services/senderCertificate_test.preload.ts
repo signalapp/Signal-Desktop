@@ -28,7 +28,6 @@ describe('SenderCertificateService', () => {
   let fakeValidCertificateExpiry: number;
   // oxlint-disable-next-line typescript/no-explicit-any
   let fakeServer: any;
-  let fakeEvents: Pick<typeof window.Whisper.events, 'on' | 'off'>;
   // oxlint-disable-next-line typescript/no-explicit-any
   let fakeStorage: any;
 
@@ -36,7 +35,6 @@ describe('SenderCertificateService', () => {
     const result = new SenderCertificateService();
     result.initialize({
       server: fakeServer,
-      events: fakeEvents,
       storage: fakeStorage,
     });
     return result;
@@ -69,11 +67,6 @@ describe('SenderCertificateService', () => {
       getSenderCertificate: sinon.stub().resolves({
         certificate: Bytes.toBase64(fakeValidEncodedCertificate),
       }),
-    };
-
-    fakeEvents = {
-      on: sinon.stub(),
-      off: sinon.stub(),
     };
 
     fakeStorage = {

@@ -37,6 +37,7 @@ import type {
   getReleaseNotesManifestHash as doGetReleaseNotesManifestHash,
   MegaphoneResponseType,
 } from '../textsecure/WebAPI.preload.ts';
+import { onOnline } from '../textsecure/WebAPI.preload.ts';
 import type { WithRequiredProperties } from '../types/Util.std.ts';
 import { MessageModel } from '../models/messages.dom.ts';
 import { stringToMIMEType } from '../types/MIME.std.ts';
@@ -665,11 +666,10 @@ export class ReleaseNoteAndMegaphoneFetcher {
       drop(this.#run(options));
     } else {
       log.info('We are offline; will fetch when we are next online');
-      const listener = () => {
-        window.Whisper.events.off('online', listener);
+      const unsubscribe = onOnline(() => {
+        unsubscribe();
         this.setTimeoutForNextRun(options);
-      };
-      window.Whisper.events.on('online', listener);
+      });
     }
   }
 

@@ -74,7 +74,7 @@ import { updateLastMessage } from './conversations.preload.ts';
 import { createLogger } from '../../logging/log.std.ts';
 import { strictAssert } from '../../util/assert.std.ts';
 import { getConversationCallMode } from '../../util/getConversationCallMode.std.ts';
-import { waitForOnline } from '../../util/waitForOnline.dom.ts';
+import { waitForOnline } from '../../util/waitForOnline.std.ts';
 import * as mapUtil from '../../util/mapUtil.std.ts';
 import { isCallSafe } from '../../util/isCallSafe.dom.ts';
 import { isDirectConversation } from '../../util/whatTypeOfConversation.dom.ts';
@@ -126,6 +126,7 @@ import { runStorageServiceUploadJob } from '../../services/storage.preload.ts';
 import { callLinkRefreshJobQueue } from '../../jobs/callLinkRefreshJobQueue.preload.ts';
 import {
   isOnline,
+  onOnline,
   submitCallQualitySurvey as submitCallQualitySurveyToServer,
   type CallQualitySurveyType,
 } from '../../textsecure/WebAPI.preload.ts';
@@ -611,7 +612,10 @@ const doGroupCallPeek = ({
     // If we peek right after receiving the message, we may get outdated information.
     //   This is most noticeable when someone leaves. We add a delay and then make sure
     //   to only be peeking once.
-    await Promise.all([sleep(1000), waitForOnline({ server: { isOnline } })]);
+    await Promise.all([
+      sleep(1000),
+      waitForOnline({ server: { isOnline, onOnline } }),
+    ]);
 
     let peekInfo = null;
     try {
