@@ -229,6 +229,7 @@
     "@typescript/native": "npm:typescript@7.0.2",
     "@vitest/browser-playwright": "5.0.5",
     "@vitest/coverage-v8": "5.0.5",
+    "@vitest/pretty-format": "5.0.5",
     "@vitest/ui": "5.0.5",
     "axe-core": "4.14.0",
     "babel-plugin-lodash": "3.3.4",

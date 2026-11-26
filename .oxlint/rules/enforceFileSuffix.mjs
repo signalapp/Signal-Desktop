@@ -172,7 +172,6 @@ const PRELOAD_PACKAGES = new Set([
   'node:path',
   'node:stream',
   'node:stream/promises',
-  'node:util',
   'node:zlib',
 ]);
 
@@ -239,6 +238,7 @@ const STD_PACKAGES = new Set([
   '@signalapp/lame',
   '@typescript-eslint/eslint-plugin',
   '@typescript-eslint/parser',
+  '@vitest/pretty-format',
   'axe-core',
   'babel-core',
   'babel-loader',
