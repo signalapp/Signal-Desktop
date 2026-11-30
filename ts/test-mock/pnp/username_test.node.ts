@@ -6,6 +6,7 @@ import { Proto, StorageState } from '@signalapp/mock-server';
 import type { PrimaryDevice } from '@signalapp/mock-server';
 import { usernames } from '@signalapp/libsignal-client';
 import createDebug from 'debug';
+import { expect } from 'playwright/test';
 
 import * as durations from '../../util/durations/index.std.ts';
 import { uuidToBytes } from '../../util/uuidToBytes.std.ts';
@@ -14,6 +15,7 @@ import { Bootstrap } from '../bootstrap.node.ts';
 import type { App } from '../bootstrap.node.ts';
 import {
   bufferToUuid,
+  sendComposerMessage,
   typeIntoInput,
   waitForEnabledComposer,
 } from '../helpers.node.ts';
@@ -101,10 +103,7 @@ describe('pnp/username', function (this: Mocha.Suite) {
 
       debug('Send message to username');
       {
-        const compositionInput = await waitForEnabledComposer(window);
-
-        await typeIntoInput(compositionInput, 'Hello username', '');
-        await compositionInput.press('Enter');
+        await sendComposerMessage(window, 'Hello username');
       }
 
       let state = await phone.expectStorageState('consistency check');
@@ -145,20 +144,12 @@ describe('pnp/username', function (this: Mocha.Suite) {
       if (type === 'system') {
         // No notifications
         const notifications = window.locator('.SystemMessage');
-        assert.strictEqual(
-          await notifications.count(),
-          0,
-          'notification count'
-        );
+        await expect(notifications).toHaveCount(0);
       } else {
         // One notification - the username transition
         const notifications = window.locator('.SystemMessage');
         await notifications.waitFor();
-        assert.strictEqual(
-          await notifications.count(),
-          1,
-          'notification count'
-        );
+        await expect(notifications).toHaveCount(1);
 
         const first = notifications.first();
         assert.strictEqual(

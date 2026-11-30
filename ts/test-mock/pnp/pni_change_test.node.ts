@@ -6,6 +6,7 @@ import { assert } from 'chai';
 import { ServiceIdKind, StorageState, Proto } from '@signalapp/mock-server';
 import type { PrimaryDevice } from '@signalapp/mock-server';
 import createDebug from 'debug';
+import { expect } from 'playwright/test';
 
 import * as durations from '../../util/durations/index.std.ts';
 import { toPniObject } from '../../util/ServiceId.node.ts';
@@ -13,6 +14,7 @@ import { Bootstrap } from '../bootstrap.node.ts';
 import type { App } from '../bootstrap.node.ts';
 import {
   expectSystemMessages,
+  sendComposerMessage,
   typeIntoInput,
   waitForEnabledComposer,
 } from '../helpers.node.ts';
@@ -96,7 +98,7 @@ describe('pnp/PNI Change', function (this: Mocha.Suite) {
     {
       // No messages
       const messages = window.locator('.module-message__text');
-      assert.strictEqual(await messages.count(), 0, 'message count');
+      await expect(messages).toHaveCount(0);
       await expectSystemMessages(window, [
         // none
       ]);
@@ -104,10 +106,7 @@ describe('pnp/PNI Change', function (this: Mocha.Suite) {
 
     debug('Send message to contactA');
     {
-      const compositionInput = await waitForEnabledComposer(window);
-
-      await typeIntoInput(compositionInput, 'message to contactA', '');
-      await compositionInput.press('Enter');
+      await sendComposerMessage(window, 'message to contactA');
     }
 
     debug('Wait for the message to contactA');
@@ -170,7 +169,7 @@ describe('pnp/PNI Change', function (this: Mocha.Suite) {
     {
       // One sent message
       const messages = window.locator('.module-message__text');
-      assert.strictEqual(await messages.count(), 1, 'message count');
+      await expect(messages).toHaveCount(1);
 
       // Only a PhoneNumberDiscovery notification
       await expectSystemMessages(window, [/.* belongs to ContactA/]);
@@ -197,7 +196,7 @@ describe('pnp/PNI Change', function (this: Mocha.Suite) {
     {
       // No messages
       const messages = window.locator('.module-message__text');
-      assert.strictEqual(await messages.count(), 0, 'message count');
+      await expect(messages).toHaveCount(0);
 
       await expectSystemMessages(window, [
         // 'You accepted the message request'
@@ -206,10 +205,7 @@ describe('pnp/PNI Change', function (this: Mocha.Suite) {
 
     debug('Send message to contactA');
     {
-      const compositionInput = await waitForEnabledComposer(window);
-
-      await typeIntoInput(compositionInput, 'message to contactA', '');
-      await compositionInput.press('Enter');
+      await sendComposerMessage(window, 'message to contactA');
     }
 
     debug('Wait for the message to contactA');
@@ -272,7 +268,7 @@ describe('pnp/PNI Change', function (this: Mocha.Suite) {
     {
       // One sent message
       const messages = window.locator('.module-message__text');
-      assert.strictEqual(await messages.count(), 1, 'message count');
+      await expect(messages).toHaveCount(1);
 
       // Two notifications - the safety number change and PhoneNumberDiscovery
       await expectSystemMessages(window, [
@@ -302,7 +298,7 @@ describe('pnp/PNI Change', function (this: Mocha.Suite) {
     {
       // No messages
       const messages = window.locator('.module-message__text');
-      assert.strictEqual(await messages.count(), 0, 'message count');
+      await expect(messages).toHaveCount(0);
 
       await expectSystemMessages(window, [
         // none
@@ -311,10 +307,7 @@ describe('pnp/PNI Change', function (this: Mocha.Suite) {
 
     debug('Send message to contactA');
     {
-      const compositionInput = await waitForEnabledComposer(window);
-
-      await typeIntoInput(compositionInput, 'message to contactA', '');
-      await compositionInput.press('Enter');
+      await sendComposerMessage(window, 'message to contactA');
     }
 
     debug('Wait for the message to contactA');
@@ -406,7 +399,7 @@ describe('pnp/PNI Change', function (this: Mocha.Suite) {
     {
       // First message and second message
       const messages = window.locator('.module-message__text');
-      assert.strictEqual(await messages.count(), 2, 'message count');
+      await expect(messages).toHaveCount(2);
 
       // Three notifications - accepted, the safety number change and PhoneNumberDiscovery
       await expectSystemMessages(window, [
@@ -436,7 +429,7 @@ describe('pnp/PNI Change', function (this: Mocha.Suite) {
     {
       // No messages
       const messages = window.locator('.module-message__text');
-      assert.strictEqual(await messages.count(), 0, 'message count');
+      await expect(messages).toHaveCount(0);
       await expectSystemMessages(window, [
         // none
       ]);
@@ -444,10 +437,7 @@ describe('pnp/PNI Change', function (this: Mocha.Suite) {
 
     debug('Send message to contactA');
     {
-      const compositionInput = await waitForEnabledComposer(window);
-
-      await typeIntoInput(compositionInput, 'message to contactA', '');
-      await compositionInput.press('Enter');
+      await sendComposerMessage(window, 'message to contactA');
     }
 
     debug('Wait for the message to contactA');
@@ -544,10 +534,7 @@ describe('pnp/PNI Change', function (this: Mocha.Suite) {
 
     debug('Send message to contactA');
     {
-      const compositionInput = await waitForEnabledComposer(window);
-
-      await typeIntoInput(compositionInput, 'second message to contactA', '');
-      await compositionInput.press('Enter');
+      await sendComposerMessage(window, 'second message to contactA');
     }
 
     debug('Wait for the message to contactA');
@@ -570,7 +557,7 @@ describe('pnp/PNI Change', function (this: Mocha.Suite) {
     {
       // First message and second message
       const messages = window.locator('.module-message__text');
-      assert.strictEqual(await messages.count(), 2, 'message count');
+      await expect(messages).toHaveCount(2);
 
       // Only a PhoneNumberDiscovery notification
       await expectSystemMessages(window, [/.* belongs to ContactA/]);

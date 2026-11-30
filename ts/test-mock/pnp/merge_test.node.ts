@@ -11,6 +11,7 @@ import {
 } from '@signalapp/mock-server';
 import type { PrimaryDevice } from '@signalapp/mock-server';
 import createDebug from 'debug';
+import { expect } from 'playwright/test';
 
 import * as durations from '../../util/durations/index.std.ts';
 import { uuidToBytes } from '../../util/uuidToBytes.std.ts';
@@ -155,7 +156,7 @@ describe('pnp/merge', function (this: Mocha.Suite) {
       {
         // No messages
         const messages = window.locator('.module-message__text');
-        assert.strictEqual(await messages.count(), 0, 'message count');
+        await expect(messages).toHaveCount(0);
 
         await expectSystemMessages(window, [
           // none
@@ -212,11 +213,7 @@ describe('pnp/merge', function (this: Mocha.Suite) {
         }
 
         const messages = window.locator('.module-message__text');
-        assert.strictEqual(
-          await messages.count(),
-          withPNIMessage ? 2 : 1,
-          'message count'
-        );
+        await expect(messages).toHaveCount(withPNIMessage ? 2 : 1);
 
         if (withPNIMessage) {
           if (pniSignatureVerified) {
@@ -332,7 +329,7 @@ describe('pnp/merge', function (this: Mocha.Suite) {
           .waitFor();
 
         const messages = window.locator('.module-message__text');
-        assert.strictEqual(await messages.count(), 1, 'message count');
+        await expect(messages).toHaveCount(1);
       }
 
       debug('Open PNI conversation');
@@ -343,7 +340,7 @@ describe('pnp/merge', function (this: Mocha.Suite) {
       debug('Verify absence of messages in the PNI conversation');
       {
         const messages = window.locator('.module-message__text');
-        assert.strictEqual(await messages.count(), 0, 'message count');
+        await expect(messages).toHaveCount(0);
       }
     });
   }
@@ -470,7 +467,7 @@ describe('pnp/merge', function (this: Mocha.Suite) {
       await window.locator('.module-message__text >> "Hello merged"').waitFor();
 
       const messages = window.locator('.module-message__text');
-      assert.strictEqual(await messages.count(), 1, 'message count');
+      await expect(messages).toHaveCount(1);
     }
 
     debug('Open PNI conversation');
@@ -487,7 +484,7 @@ describe('pnp/merge', function (this: Mocha.Suite) {
     debug('Verify absence of messages in the PNI conversation');
     {
       const messages = window.locator('.module-message__text');
-      assert.strictEqual(await messages.count(), 0, 'message count');
+      await expect(messages).toHaveCount(0);
     }
   });
 
@@ -550,7 +547,7 @@ describe('pnp/merge', function (this: Mocha.Suite) {
         .waitFor();
 
       const messages = window.locator('.module-message__text');
-      assert.strictEqual(await messages.count(), 1, 'message count');
+      await expect(messages).toHaveCount(1);
     }
 
     debug('Search for phone number, see that nothing comes up');

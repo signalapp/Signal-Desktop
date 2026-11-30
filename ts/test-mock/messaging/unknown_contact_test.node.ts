@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { Proto, EMPTY_DATA_MESSAGE } from '@signalapp/mock-server';
 import createDebug from 'debug';
 import type { Page } from 'playwright';
+import { expect } from 'playwright/test';
 
 import type { Group, PrimaryDevice } from '@signalapp/mock-server';
 
@@ -99,8 +100,7 @@ describe('unknown contacts', function (this: Mocha.Suite) {
     await page.getByText('message you and share your name').waitFor({
       state: 'detached',
     });
-    assert.strictEqual(
-      await page.getByText('message you and share your name').count(),
+    await expect(page.getByText('message you and share your name')).toHaveCount(
       0
     );
   });

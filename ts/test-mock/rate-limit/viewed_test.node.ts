@@ -11,6 +11,7 @@ import type { App } from '../bootstrap.node.ts';
 import { ReceiptType } from '../../types/Receipt.std.ts';
 import {
   acceptConversation,
+  sendComposerMessage,
   typeIntoInput,
   waitForEnabledComposer,
 } from '../helpers.node.ts';
@@ -328,9 +329,7 @@ describe('challenge/receipts', function (this: Mocha.Suite) {
 
     debug('Sending another message - this time it should not trigger captcha!');
     {
-      const input = await waitForEnabledComposer(window);
-      await typeIntoInput(input, 'How have you been lately?', '');
-      await input.press('Enter');
+      await sendComposerMessage(window, 'How have you been lately?');
     }
 
     debug('Sending a message from Contact B');
@@ -348,9 +347,7 @@ describe('challenge/receipts', function (this: Mocha.Suite) {
       'Sending to Contact B - we should not pop captcha because we are waiting!'
     );
     {
-      const input = await waitForEnabledComposer(window);
-      await typeIntoInput(input, 'You the cow guy from craigslist?', '');
-      await input.press('Enter');
+      await sendComposerMessage(window, 'You the cow guy from craigslist?');
     }
 
     debug('Checking for no other captcha dialogs');

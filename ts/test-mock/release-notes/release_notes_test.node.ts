@@ -103,10 +103,7 @@ describe('release notes', function (this: Mocha.Suite) {
       .locator('[data-spoiler]')
       .getByText('the', { exact: true });
 
-    assert.isTrue(
-      (await spoilerBodyRange.count()) > 0,
-      'expected message to have spoiler text'
-    );
+    await expect(spoilerBodyRange).not.toHaveCount(0);
 
     const monospaceBodyRange = timelineMessage
       .locator('[data-monospace]')
@@ -127,14 +124,11 @@ describe('release notes', function (this: Mocha.Suite) {
     const boldCallBodyRanges = secondTimelineMessage.locator('span > strong');
 
     // 1 for the title
-    assert.isTrue((await boldCallBodyRanges.count()) === 1);
+    await expect(boldCallBodyRanges).toHaveCount(1);
 
     const italicBodyRanges = secondTimelineMessage.locator('span > em');
 
-    assert.isTrue(
-      (await italicBodyRanges.count()) === 1,
-      'expected message to have italic text'
-    );
+    await expect(italicBodyRanges).toHaveCount(1);
   });
 
   it('handles note with donate cta', async () => {
