@@ -162,7 +162,7 @@ import {
 } from '../../groups.preload.ts';
 import { getMessageById } from '../../messages/getMessageById.dom.ts';
 import { copyAttachmentsToClipboard } from '../../util/copyAttachmentsToClipboard.preload.ts';
-import { showConfirmationDialog } from '../../util/showConfirmationDialog.dom.tsx';
+import { confirmPlaintextFileCopy } from '../../util/confirmPlaintextFileCopy.dom.ts';
 import type { PanelArgsType } from '../../types/Panels.std.ts';
 import type { ConversationQueueJobData } from '../../jobs/conversationJobQueue.preload.ts';
 import { areWeAdmin } from '../../util/areWeAdmin.dom.ts';
@@ -2630,23 +2630,6 @@ function copyMessageText(messageId: string): AsyncStateThunk<NoopActionType> {
 
     dispatch(noopAction('copyMessageText'));
   };
-}
-
-function confirmPlaintextFileCopy(fileCount: number): Promise<boolean> {
-  const { i18n } = window.SignalContext;
-  return new Promise(resolve => {
-    showConfirmationDialog({
-      title: i18n('icu:CopyAttachmentsConfirmation__title', {
-        count: fileCount,
-      }),
-      description: i18n('icu:CopyAttachmentsConfirmation__description', {
-        count: fileCount,
-      }),
-      okText: i18n('icu:CopyAttachmentsConfirmation__copy'),
-      resolve: () => resolve(true),
-      reject: () => resolve(false),
-    });
-  });
 }
 
 function copyMessageAttachments(
