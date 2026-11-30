@@ -1,12 +1,12 @@
 // Copyright 2020 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { createRef } from 'react';
 import _ from 'lodash';
 import { Delta } from '@signalapp/quill-cjs';
 import Emitter from '@signalapp/quill-cjs/core/emitter.js';
 import type Quill from '@signalapp/quill-cjs';
-import type { RefObject, JSX } from 'react';
+import { useLayoutEffect, useRef } from 'react';
+import type { RefObject, JSX, ReactNode } from 'react';
 import { Popover } from 'radix-ui';
 import classNames from 'classnames';
 
@@ -37,6 +37,44 @@ export type MentionCompletionOptions = {
 const MENTION_REGEX = /(?:^|\W)@([-+\p{L}\p{M}\p{N}]*)$/u;
 type MentionRegexMatch = RegExpMatchArray & { 1: string };
 
+type MentionCompletionOptionProps = Readonly<{
+  id: string;
+  selected: boolean;
+  onClick: () => void;
+  children: ReactNode;
+}>;
+
+function MentionCompletionOption(
+  props: MentionCompletionOptionProps
+): ReactNode {
+  const { selected } = props;
+  const ref = useRef<HTMLButtonElement>(null);
+
+  useLayoutEffect(() => {
+    if (selected) {
+      ref.current?.scrollIntoView({ block: 'nearest' });
+    }
+  }, [selected]);
+
+  return (
+    <button
+      ref={ref}
+      type="button"
+      id={props.id}
+      role="option"
+      aria-selected={selected}
+      onClick={props.onClick}
+      className={classNames(
+        'module-composition-input__suggestions__row',
+        'module-composition-input__suggestions__row--mention',
+        selected ? 'module-composition-input__suggestions__row--selected' : null
+      )}
+    >
+      {props.children}
+    </button>
+  );
+}
+
 // oxlint-disable-next-line react/prefer-function-component
 export class MentionCompletion {
   results: ReadonlyArray<MemberType>;
@@ -47,8 +85,6 @@ export class MentionCompletion {
 
   options: MentionCompletionOptions;
 
-  suggestionListRef: RefObject<HTMLDivElement | null>;
-
   readonly #listId = `mention-completion-${crypto.randomUUID()}`;
 
   constructor(quill: Quill, options: MentionCompletionOptions) {
@@ -56,7 +92,6 @@ export class MentionCompletion {
     this.index = 0;
     this.options = options;
     this.quill = quill;
-    this.suggestionListRef = createRef<HTMLDivElement>();
 
     const clearResults = () => {
       if (this.results.length) {
@@ -101,15 +136,6 @@ export class MentionCompletion {
   changeIndex(by: number): void {
     this.index = (this.index + by + this.results.length) % this.results.length;
     this.render();
-    const suggestionList = this.suggestionListRef.current;
-    if (suggestionList) {
-      const selectedElement = suggestionList.querySelector<HTMLElement>(
-        '[aria-selected="true"]'
-      );
-      if (selectedElement) {
-        selectedElement.scrollIntoViewIfNeeded(false);
-      }
-    }
   }
 
   onSelectionChange(): void {
@@ -285,27 +311,15 @@ export class MentionCompletion {
               style={{ width: 'var(--radix-popper-anchor-width)' }}
               role="listbox"
             >
-              <div
-                ref={this.suggestionListRef}
-                className="module-composition-input__suggestions--scroller"
-              >
+              <div className="module-composition-input__suggestions--scroller">
                 {memberResults.map((member, index) => (
-                  <button
-                    type="button"
+                  <MentionCompletionOption
                     key={member.aci}
                     id={`${this.#listId}-${index}`}
-                    role="option"
-                    aria-selected={memberResultsIndex === index}
+                    selected={memberResultsIndex === index}
                     onClick={() => {
                       this.completeMention(index);
                     }}
-                    className={classNames(
-                      'module-composition-input__suggestions__row',
-                      'module-composition-input__suggestions__row--mention',
-                      memberResultsIndex === index
-                        ? 'module-composition-input__suggestions__row--selected'
-                        : null
-                    )}
                   >
                     <Avatar
                       avatarPlaceholderGradient={
@@ -323,7 +337,7 @@ export class MentionCompletion {
                     <div className="module-composition-input__suggestions__title">
                       <UserText text={member.title} />
                     </div>
-                  </button>
+                  </MentionCompletionOption>
                 ))}
               </div>
             </div>
