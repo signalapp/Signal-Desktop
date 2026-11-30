@@ -2643,10 +2643,17 @@ function copyMessageAttachments(
           `copyMessageAttachments: Message ${messageId} missing!`
         );
       }
-      await copyAttachmentsToClipboard(
+      const result = await copyAttachmentsToClipboard(
         message.attributes,
         confirmPlaintextFileCopy
       );
+      if (result === 'dangerous') {
+        dispatch({
+          type: SHOW_TOAST,
+          payload: { toastType: ToastType.DangerousFileType },
+        });
+        return;
+      }
       dispatch(noopAction('copyMessageAttachments'));
     } catch (error) {
       log.error('copyMessageAttachments failed', Errors.toLogFormat(error));
