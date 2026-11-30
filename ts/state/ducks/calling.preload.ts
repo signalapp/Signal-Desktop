@@ -1999,6 +1999,8 @@ function setLocalAudio(
   };
 }
 
+let setLocalVideoAbortController: AbortController | null = null;
+
 function setLocalVideo(
   payload: Parameters<SetLocalVideoType>[0]
 ): AsyncStateThunk<SetLocalVideoFulfilledActionType> {
@@ -2009,6 +2011,10 @@ function setLocalVideo(
       return;
     }
 
+    setLocalVideoAbortController?.abort();
+    const abortController = new AbortController();
+    setLocalVideoAbortController = abortController;
+
     let enabled = payload.enabled;
     if (await requestCameraPermissions()) {
       if (
@@ -2017,7 +2023,8 @@ function setLocalVideo(
       ) {
         await calling.setOutgoingVideo(
           activeCall.conversationId,
-          payload.enabled
+          payload.enabled,
+          abortController.signal
         );
       } else if (payload.enabled) {
         await calling.enableLocalCamera(activeCall.callMode);
@@ -2027,6 +2034,11 @@ function setLocalVideo(
     } else {
       enabled = false;
     }
+
+    if (abortController.signal.aborted) {
+      return;
+    }
+    setLocalVideoAbortController = null;
 
     dispatch({
       type: SET_LOCAL_VIDEO_FULFILLED,

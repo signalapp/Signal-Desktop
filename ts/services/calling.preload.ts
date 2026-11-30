@@ -2749,7 +2749,8 @@ class CallingClass {
 
   async setOutgoingVideo(
     conversationId: string,
-    enabled: boolean
+    enabled: boolean,
+    signal: AbortSignal
   ): Promise<void> {
     const call = getOwn(this.#callsLookup, conversationId);
     if (!call) {
@@ -2764,6 +2765,9 @@ class CallingClass {
         'camera',
         'call'
       );
+      if (signal.aborted) {
+        return;
+      }
     }
 
     this.#cameraEnabled = enabled;
@@ -2772,6 +2776,9 @@ class CallingClass {
       if (enabled) {
         // Start sending video from the camera.
         await this.enableCaptureAndSend(call);
+        if (signal.aborted) {
+          return;
+        }
       } else {
         // Stop the camera.
         this.disableLocalVideo();
