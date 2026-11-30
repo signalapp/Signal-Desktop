@@ -396,6 +396,7 @@ function CollapseSetButton(
       onRetryMessageSend={null}
       onRetryDeleteForEveryone={null}
       onCopy={null}
+      onCopyAttachments={null}
       onSelect={props.onSelect}
       onForward={null}
       onMoreInfo={null}

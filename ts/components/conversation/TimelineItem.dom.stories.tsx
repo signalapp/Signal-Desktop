@@ -67,6 +67,7 @@ const getDefaultProps = () => ({
   setQuoteByMessageId: action('setQuoteByMessageId'),
   replyPrivately: action('replyPrivately'),
   copyMessageText: action('copyMessageText'),
+  copyMessageAttachments: action('copyMessageAttachments'),
   retryDeleteForEveryone: action('retryDeleteForEveryone'),
   retryMessageSend: action('retryMessageSend'),
   sendPollVote: action('sendPollVote'),
