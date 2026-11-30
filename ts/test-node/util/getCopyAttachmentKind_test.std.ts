@@ -104,6 +104,26 @@ describe('getCopyAttachmentKind', () => {
     assert.strictEqual(getCopyAttachmentKind({ ...base, sticker }), 'image');
   });
 
+  it('lets a sticker win over attachments', () => {
+    const sticker = fakeAttachment({ contentType: IMAGE_WEBP });
+    const attachments = [fakeAttachment({ contentType: VIDEO_MP4 })];
+    assert.strictEqual(
+      getCopyAttachmentKind({ ...base, sticker, attachments }),
+      'image'
+    );
+  });
+
+  it('labels a mixed image and video set as files', () => {
+    const attachments = [
+      fakeAttachment({ contentType: IMAGE_JPEG }),
+      fakeAttachment({ contentType: VIDEO_MP4 }),
+    ];
+    assert.strictEqual(
+      getCopyAttachmentKind({ ...base, attachments }),
+      'files'
+    );
+  });
+
   it('hides the item when any attachment is not downloaded', () => {
     const attachments = [fakeAttachment(), fakeAttachment({ path: undefined })];
     assert.isNull(getCopyAttachmentKind({ ...base, attachments }));
@@ -115,6 +135,10 @@ describe('getCopyAttachmentKind', () => {
     const attachments = [fakeAttachment()];
     assert.isNull(
       getCopyAttachmentKind({ ...base, attachments, isViewOnce: true })
+    );
+    const sticker = fakeAttachment({ contentType: IMAGE_WEBP });
+    assert.isNull(
+      getCopyAttachmentKind({ ...base, sticker, isViewOnce: true })
     );
     assert.isNull(
       getCopyAttachmentKind({
