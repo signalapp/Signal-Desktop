@@ -10,24 +10,21 @@ import { IMAGE_PNG } from '../types/MIME.std.ts';
 import { saveAttachment } from './attachments.preload.ts';
 import { convertImageToPng } from './convertImageToPng.dom.ts';
 import { getCopyAttachmentKind } from './getCopyAttachmentKind.std.ts';
-import { readAttachmentData, readStickerData } from './migrations.preload.ts';
+import { readAttachmentData } from './migrations.preload.ts';
 import { strictAssert } from './assert.std.ts';
+import { isTapToView } from '../state/selectors/message.preload.ts';
 
 /** Resolves true only if the user agreed to a plaintext copy on disk. */
 export type ConfirmFileCopyType = (fileCount: number) => Promise<boolean>;
 
-async function copyImage(
-  attachment: AttachmentType,
-  isSticker: boolean
-): Promise<void> {
-  await ipcRenderer.invoke('attachment-clipboard:prepare');
-  const bytes = isSticker
-    ? await readStickerData(attachment)
-    : await readAttachmentData(attachment);
+async function copyImage(attachment: AttachmentType): Promise<void> {
+  const bytes = await readAttachmentData(attachment);
   const png = await convertImageToPng(
     new Blob([bytes], { type: attachment.contentType })
   );
   await navigator.clipboard.write([new ClipboardItem({ [IMAGE_PNG]: png })]);
+  // After the write, so a failure leaves the previous clipboard's files intact.
+  await ipcRenderer.invoke('attachment-clipboard:prepare');
 }
 
 async function copyFiles(
@@ -65,7 +62,7 @@ export async function copyAttachmentsToClipboard(
   const kind = getCopyAttachmentKind({
     attachments,
     sticker,
-    isViewOnce: Boolean(message.isViewOnce),
+    isViewOnce: isTapToView(message),
     isDeletedForEveryone: Boolean(message.deletedForEveryone),
     isBlockedByMessageRequest: false,
   });
@@ -75,7 +72,7 @@ export async function copyAttachmentsToClipboard(
   if (kind === 'image') {
     const image = sticker ?? attachments[0];
     strictAssert(image, 'copyAttachmentsToClipboard: missing image');
-    await copyImage(image, Boolean(sticker));
+    await copyImage(image);
     return;
   }
   if (await confirmFileCopy(attachments.length)) {
