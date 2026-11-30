@@ -45,6 +45,7 @@ export default {
   title: 'Components/BackupMediaDownloadProgress',
   args: {
     isPaused: false,
+    isPausedForCall: false,
     isOnline: true,
     downloadedBytes: 600 * KIBIBYTE,
     totalBytes: 1000 * KIBIBYTE,
@@ -69,6 +70,9 @@ export function Increasing(args: PropsType): JSX.Element {
 
 export function Paused(args: PropsType): JSX.Element {
   return <Template {...args} isPaused />;
+}
+export function PausedForCall(args: PropsType): JSX.Element {
+  return <Template {...args} isPausedForCall />;
 }
 export function PausedAndOffline(args: PropsType): JSX.Element {
   return <Template {...args} isPaused isOnline={false} />;

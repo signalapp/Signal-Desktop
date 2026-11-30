@@ -15,6 +15,7 @@ export type PropsType = Readonly<{
   completedBytes: number;
   totalBytes: number;
   isPaused: boolean;
+  isPausedForCall: boolean;
   handleCancel: VoidFunction;
   handleResume: VoidFunction;
   handlePause: VoidFunction;
@@ -25,6 +26,7 @@ export function BackupMediaDownloadProgressSettings({
   completedBytes,
   totalBytes,
   isPaused,
+  isPausedForCall,
   handleCancel,
   handleResume,
   handlePause,
@@ -45,6 +47,15 @@ export function BackupMediaDownloadProgressSettings({
   if (isCompleted) {
     return null;
   }
+
+  const progressHint = i18n(
+    'icu:BackupMediaDownloadProgressSettings__progressbar-hint',
+    {
+      currentSize: formatFileSize(completedBytes),
+      totalSize: formatFileSize(totalBytes),
+      fractionComplete,
+    }
+  );
 
   let title: string;
   let description: string;
@@ -69,16 +80,15 @@ export function BackupMediaDownloadProgressSettings({
         {i18n('icu:BackupMediaDownloadProgressSettings__button-resume')}
       </Button>
     );
+  } else if (isPausedForCall) {
+    // Downloads resume on their own after the call, so there's no button
+    title = i18n('icu:BackupMediaDownloadProgressSettings__paused--title');
+    description = i18n(
+      'icu:BackupMediaDownloadProgressSettings__paused-for-call--description'
+    );
   } else {
     title = i18n('icu:BackupMediaDownloadProgressSettings__title-in-progress');
-    description = i18n(
-      'icu:BackupMediaDownloadProgressSettings__progressbar-hint',
-      {
-        currentSize: formatFileSize(completedBytes),
-        totalSize: formatFileSize(totalBytes),
-        fractionComplete,
-      }
-    );
+    description = progressHint;
     actionButton = (
       <Button
         onClick={handlePause}

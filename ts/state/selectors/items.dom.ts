@@ -20,6 +20,7 @@ import { DurationInSeconds } from '../../util/durations/index.std.ts';
 import { isNotUpdatable } from '../../util/version.std.ts';
 import { BackupLevel } from '../../services/backups/types.std.ts';
 import type { StateSelector } from '../types.std.ts';
+import { isInCall } from './calling.std.ts';
 import { Emoji } from '../../axo/emoji.std.ts';
 import { DEFAULT_SHOW_UNREAD_REMINDERS } from '../../util/unreadReminders.std.ts';
 
@@ -253,13 +254,16 @@ export const getHasUnidentifiedDeliveryIndicators = createSelector(
 
 export const getBackupMediaDownloadProgress = createSelector(
   getItems,
+  isInCall,
   (
-    state: ItemsStateType
+    state: ItemsStateType,
+    inCall: boolean
   ): {
     isBackupMediaEnabled: boolean;
     totalBytes: number;
     downloadedBytes: number;
     isPaused: boolean;
+    isPausedForCall: boolean;
     downloadBannerDismissed: boolean;
     isIdle: boolean;
   } => ({
@@ -267,6 +271,7 @@ export const getBackupMediaDownloadProgress = createSelector(
     totalBytes: state.backupMediaDownloadTotalBytes ?? 0,
     downloadedBytes: state.backupMediaDownloadCompletedBytes ?? 0,
     isPaused: state.backupMediaDownloadPaused ?? false,
+    isPausedForCall: inCall,
     isIdle: state.attachmentDownloadManagerIdled ?? false,
     downloadBannerDismissed: state.backupMediaDownloadBannerDismissed ?? false,
   })

@@ -39,6 +39,7 @@ export type BackupMediaDownloadStatusType = {
   totalBytes: number;
   completedBytes: number;
   isPaused: boolean;
+  isPausedForCall: boolean;
   isIdle: boolean;
 };
 

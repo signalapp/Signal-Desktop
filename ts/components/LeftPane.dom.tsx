@@ -82,6 +82,7 @@ export type PropsType = {
     downloadedBytes: number;
     isIdle: boolean;
     isPaused: boolean;
+    isPausedForCall: boolean;
     downloadBannerDismissed: boolean;
   };
   otherTabsUnreadCount: number;

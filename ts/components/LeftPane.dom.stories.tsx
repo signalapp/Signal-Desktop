@@ -91,6 +91,7 @@ const backupMediaDownloadProgress = {
   downloadBannerDismissed: false,
   isIdle: false,
   isPaused: false,
+  isPausedForCall: false,
 };
 const defaultArchivedConversations: Array<ConversationType> = [
   getDefaultConversation({
@@ -152,6 +153,7 @@ const useProps = (overrideProps: OverridePropsType = {}): PropsType => {
       downloadBannerDismissed: false,
       isIdle: false,
       isPaused: false,
+      isPausedForCall: false,
       totalBytes: 0,
       downloadedBytes: 0,
     },

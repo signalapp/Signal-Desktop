@@ -19,6 +19,7 @@ export type PropsType = Readonly<{
   isIdle: boolean;
   isOnline: boolean;
   isPaused: boolean;
+  isPausedForCall: boolean;
   widthBreakpoint: WidthBreakpoint;
   handleCancel: VoidFunction;
   handleClose: VoidFunction;
@@ -33,6 +34,7 @@ export function BackupMediaDownloadProgress({
   isIdle,
   isOnline,
   isPaused,
+  isPausedForCall,
   handleCancel: handleConfirmedCancel,
   handleClose,
   handleResume,
@@ -75,11 +77,12 @@ export function BackupMediaDownloadProgress({
             />
           </AxoDropdownMenu.Trigger>
           <AxoDropdownMenu.Content align="end">
-            {isPaused ? (
+            {isPaused && (
               <AxoDropdownMenu.Item onSelect={handleResume}>
                 {i18n('icu:BackupMediaDownloadProgress__button-resume')}
               </AxoDropdownMenu.Item>
-            ) : (
+            )}
+            {!isPaused && !isPausedForCall && (
               <AxoDropdownMenu.Item onSelect={handlePause}>
                 {i18n('icu:BackupMediaDownloadProgress__button-pause')}
               </AxoDropdownMenu.Item>
@@ -109,13 +112,15 @@ export function BackupMediaDownloadProgress({
         </div>
       </>
     );
-  } else if (isPaused) {
+  } else if (isPaused || isPausedForCall) {
+    const pausedTitle = isPaused
+      ? i18n('icu:BackupMediaDownloadProgress__title-paused')
+      : i18n('icu:BackupMediaDownloadProgress__title-paused-for-call');
+    // Resuming does nothing during a call, so only offer it for a user pause
     content = (
       <>
-        <div className="BackupMediaDownloadProgress__title">
-          {i18n('icu:BackupMediaDownloadProgress__title-paused')}
-        </div>
-        {widthBreakpoint !== WidthBreakpoint.Narrow ? (
+        <div className="BackupMediaDownloadProgress__title">{pausedTitle}</div>
+        {isPaused && widthBreakpoint !== WidthBreakpoint.Narrow ? (
           <button
             type="button"
             onClick={handleResume}
@@ -137,7 +142,7 @@ export function BackupMediaDownloadProgress({
           max={totalBytes}
           value={downloadedBytes}
           variant="brand"
-          ariaLabel={i18n('icu:BackupMediaDownloadProgress__title-paused')}
+          ariaLabel={pausedTitle}
         />
       </div>
     );

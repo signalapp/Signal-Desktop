@@ -24,6 +24,7 @@ import {
   getHasRegistrationLock,
   getHasSvrPin,
   getIsSvrPinPending,
+  getBackupMediaDownloadProgress,
   getItems,
   getNavTabsCollapsed,
   getPreferredLeftPaneWidth,
@@ -281,6 +282,9 @@ export function SmartPreferences(): JSX.Element | null {
   const i18n = useSelector(getIntl);
   const dialogType = useSelector(getUpdateDialogType);
   const items = useSelector(getItems);
+  const backupMediaDownloadProgress = useSelector(
+    getBackupMediaDownloadProgress
+  );
   const hasFailedStorySends = useSelector(getHasAnyFailedStorySends);
   const me = useSelector(getMe);
   const navTabsCollapsed = useSelector(getNavTabsCollapsed);
@@ -627,7 +631,6 @@ export function SmartPreferences(): JSX.Element | null {
     backupMediaDownloadCompletedBytes,
     backupMediaDownloadTotalBytes,
     attachmentDownloadManagerIdled,
-    backupMediaDownloadPaused,
   } = items;
 
   const emojiSkinToneDefault =
@@ -1045,7 +1048,8 @@ export function SmartPreferences(): JSX.Element | null {
         backupMediaDownloadStatus={{
           completedBytes: backupMediaDownloadCompletedBytes ?? 0,
           totalBytes: backupMediaDownloadTotalBytes ?? 0,
-          isPaused: Boolean(backupMediaDownloadPaused),
+          isPaused: backupMediaDownloadProgress.isPaused,
+          isPausedForCall: backupMediaDownloadProgress.isPausedForCall,
           isIdle: Boolean(attachmentDownloadManagerIdled),
         }}
         badge={badge}
