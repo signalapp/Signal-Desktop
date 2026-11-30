@@ -1,12 +1,13 @@
 // Copyright 2025 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 import type { ReactNode, JSX } from 'react';
-import { useCallback } from 'react';
+import { useCallback, useEffect, useId } from 'react';
 import classNames from 'classnames';
 import { Popover, Tooltip } from 'radix-ui';
 import { ThemeType } from '../../../types/Util.std.ts';
 import { tw } from '../../../axo/tw.dom.tsx';
 import { AxoBaseLayer } from '../../../axo/_internal/AxoBaseLayer.dom.tsx';
+import { useFunContext } from '../FunProvider.dom.tsx';
 
 export type FunPopoverPlacement = 'top' | 'top start' | 'bottom';
 
@@ -22,16 +23,30 @@ const SidesAndAligns: Record<FunPopoverPlacement, SideAndAlign> = {
 };
 
 export type FunPopoverProps = Readonly<{
-  /** Usually the id of the `Popover.Trigger` */
-  'aria-labelledby': string;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  trigger: ReactNode;
   placement?: FunPopoverPlacement;
   theme?: ThemeType;
   children: ReactNode;
 }>;
 
-/** Must be rendered inside a `Popover.Root` */
 export function FunPopover(props: FunPopoverProps): JSX.Element {
+  const { open } = props;
   const { side, align } = SidesAndAligns[props.placement ?? 'bottom'];
+  const triggerId = useId();
+  const { onAnyOpenChange } = useFunContext();
+
+  // Also runs when the picker unmounts while open, which Radix doesn't report
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+    onAnyOpenChange(true);
+    return () => {
+      onAnyOpenChange(false);
+    };
+  }, [open, onAnyOpenChange]);
 
   const handleInteractOutside = useCallback((event: Event) => {
     const { target } = event;
@@ -57,31 +72,36 @@ export function FunPopover(props: FunPopoverProps): JSX.Element {
   }, []);
 
   return (
-    <Popover.Portal>
-      <AxoBaseLayer>
-        <Tooltip.Provider>
-          <Popover.Content
-            aria-labelledby={props['aria-labelledby']}
-            className={classNames(
-              'FunPopover',
-              {
-                // oxlint-disable-next-line signal-desktop/enforce-class-name-has-styles
-                'light-theme': props.theme === ThemeType.light,
-                'dark-theme': props.theme === ThemeType.dark,
-              },
-              tw('legacy-z-index-above-popup')
-            )}
-            side={side}
-            align={align}
-            sideOffset={8}
-            collisionPadding={12}
-            onInteractOutside={handleInteractOutside}
-            onEscapeKeyDown={handleEscapeKeyDown}
-          >
-            <div className="FunPopover__Dialog">{props.children}</div>
-          </Popover.Content>
-        </Tooltip.Provider>
-      </AxoBaseLayer>
-    </Popover.Portal>
+    <Popover.Root open={open} onOpenChange={props.onOpenChange} modal>
+      <Popover.Trigger id={triggerId} asChild>
+        {props.trigger}
+      </Popover.Trigger>
+      <Popover.Portal>
+        <AxoBaseLayer>
+          <Tooltip.Provider>
+            <Popover.Content
+              aria-labelledby={triggerId}
+              className={classNames(
+                'FunPopover',
+                {
+                  // oxlint-disable-next-line signal-desktop/enforce-class-name-has-styles
+                  'light-theme': props.theme === ThemeType.light,
+                  'dark-theme': props.theme === ThemeType.dark,
+                },
+                tw('legacy-z-index-above-popup')
+              )}
+              side={side}
+              align={align}
+              sideOffset={8}
+              collisionPadding={12}
+              onInteractOutside={handleInteractOutside}
+              onEscapeKeyDown={handleEscapeKeyDown}
+            >
+              <div className="FunPopover__Dialog">{props.children}</div>
+            </Popover.Content>
+          </Tooltip.Provider>
+        </AxoBaseLayer>
+      </Popover.Portal>
+    </Popover.Root>
   );
 }
