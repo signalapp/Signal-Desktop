@@ -1067,11 +1067,22 @@ export class Server extends BaseServer {
         afterVersion,
       );
 
-      await this.waitForStorageManifest(
-        aci,
-        afterVersion,
-        deadline - Date.now(),
-      );
+      try {
+        await this.waitForStorageManifest(
+          aci,
+          afterVersion,
+          deadline - Date.now(),
+        );
+      } catch (error) {
+        const checkedVersion = afterVersion?.toString() ?? 'none';
+        const current =
+          this.getStorageManifest(aci)?.version?.toString() ?? 'none';
+        throw new Error(
+          `waitForStorageState: no new matching manifest within ${timeout}ms ` +
+            `(checked up to version=${checkedVersion}, current version=${current})`,
+          { cause: error },
+        );
+      }
 
       const state = await this.getStorageState({ aci, storageKey, recordIkm });
       assert(state, 'Missing storage state');

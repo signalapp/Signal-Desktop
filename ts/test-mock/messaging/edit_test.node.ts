@@ -153,6 +153,8 @@ describe('editing', function (this: Mocha.Suite) {
     const input = await waitForEnabledComposer(page);
     await typeIntoInput(input, additionalText, previousText);
     await input.press('Enter');
+    // The send can reach the server before the composer leaves edit mode
+    await expect(input).toHaveText('');
   }
 
   beforeEach(async () => {

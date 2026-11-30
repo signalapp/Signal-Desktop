@@ -140,6 +140,7 @@ describe('pnp/merge', function (this: Mocha.Suite) {
 
         await typeIntoInput(compositionInput, 'Hello ACI', '');
         await compositionInput.press('Enter');
+        await window.locator('.module-message__text >> "Hello ACI"').waitFor();
       }
 
       debug('opening conversation with the pni contact');
@@ -167,6 +168,8 @@ describe('pnp/merge', function (this: Mocha.Suite) {
 
         await typeIntoInput(compositionInput, 'Hello PNI', '');
         await compositionInput.press('Enter');
+        // The merge notification needs messages in both conversations
+        await window.locator('.module-message__text >> "Hello PNI"').waitFor();
       }
 
       if (finalContact === ServiceIdKind.ACI) {

@@ -295,6 +295,7 @@ describe('standalone/registration', function (this: Mocha.Suite) {
         ).toBeVisible();
 
         await window.getByRole('button', { name: 'OK' }).click();
+        await expect(window.getByRole('alertdialog')).toBeHidden();
       }
 
       const CORRECT_PIN = '876543';
@@ -520,6 +521,7 @@ describe('standalone/registration', function (this: Mocha.Suite) {
       ).toBeVisible();
 
       await window.getByRole('button', { name: 'OK' }).click();
+      await expect(window.getByRole('alertdialog')).toBeHidden();
     }
 
     const CORRECT_PIN = '876543';
@@ -697,6 +699,7 @@ describe('standalone/registration', function (this: Mocha.Suite) {
       ).toBeVisible();
 
       await window.getByRole('button', { name: 'OK' }).click();
+      await expect(window.getByRole('alertdialog')).toBeHidden();
     }
 
     {
