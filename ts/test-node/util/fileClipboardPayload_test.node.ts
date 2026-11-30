@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { assert } from 'chai';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 import {
   buildFileUriList,
@@ -11,6 +12,8 @@ import {
 } from '../../util/fileClipboardPayload.node.ts';
 
 const dir = join('/', 'signal', 'temp', 'clipboard');
+const tmp = resolve('/tmp');
+const tmpUri = pathToFileURL(tmp).href;
 
 describe('fileClipboardPayload', () => {
   describe('resolveClipboardFilePaths', () => {
@@ -29,6 +32,11 @@ describe('fileClipboardPayload', () => {
         '../evil',
         'sub/x.txt',
         '/etc/passwd',
+        '...',
+        ' ',
+        'x.',
+        'a\u0000b',
+        'a\nb',
       ]) {
         assert.throws(() => resolveClipboardFilePaths(dir, [name]), /invalid/);
       }
@@ -41,15 +49,15 @@ describe('fileClipboardPayload', () => {
 
   it('builds a CRLF-separated file URI list with escaping', () => {
     assert.strictEqual(
-      buildFileUriList(['/tmp/a b.txt', '/tmp/c#.md']),
-      'file:///tmp/a%20b.txt\r\nfile:///tmp/c%23.md'
+      buildFileUriList([join(tmp, 'a b.txt'), join(tmp, 'c#.md')]),
+      `${tmpUri}/a%20b.txt\r\n${tmpUri}/c%23.md`
     );
   });
 
   it('builds the GNOME copied-files payload', () => {
     assert.strictEqual(
-      buildGnomeCopiedFiles(['/tmp/a.txt', '/tmp/b.txt']),
-      'copy\nfile:///tmp/a.txt\nfile:///tmp/b.txt'
+      buildGnomeCopiedFiles([join(tmp, 'a.txt'), join(tmp, 'b.txt')]),
+      `copy\n${tmpUri}/a.txt\n${tmpUri}/b.txt`
     );
   });
 });
