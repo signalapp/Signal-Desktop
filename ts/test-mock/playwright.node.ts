@@ -17,6 +17,7 @@ import { drop } from '../util/drop.std.ts';
 import { toNumber } from '../util/toNumber.std.ts';
 import type { MessageAttributesType } from '../model-types.std.ts';
 import type { SocketStatuses } from '../textsecure/SocketManager.preload.ts';
+import type { RegisterStandaloneOptionsType } from '../CI.preload.ts';
 import type {
   RestoreResponseType,
   StoreParameters,
@@ -419,6 +420,15 @@ export class App extends EventEmitter {
   public async fetchManifestForPrimary(): Promise<void> {
     const window = await this.getWindow();
     return window.evaluate('window.SignalCI.fetchManifestForPrimary()');
+  }
+
+  public async registerStandalone(
+    options: RegisterStandaloneOptionsType
+  ): Promise<void> {
+    const window = await this.getWindow();
+    await window.evaluate(
+      `window.SignalCI.registerStandalone(${JSON.stringify(options)})`
+    );
   }
 
   public async pauseStorageService(): Promise<void> {

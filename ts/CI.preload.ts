@@ -4,6 +4,7 @@
 import { createLogger } from './logging/log.std.ts';
 import { formatPrintArgs } from './util/formatPrintArgs.std.ts';
 import { explodePromise } from './util/explodePromise.std.ts';
+import { missingCaseError } from './util/missingCaseError.std.ts';
 import { backupsService } from './services/backups/index.preload.ts';
 import { notificationService } from './services/notifications.dom.ts';
 import { challengeHandler } from './services/challengeHandler.preload.ts';
@@ -16,8 +17,24 @@ import { MessageModel } from './models/messages.dom.ts';
 import { itemStorage } from './textsecure/Storage.dom.ts';
 import { BackupLevel } from './services/backups/types.std.ts';
 import { fromHex } from './Bytes.std.ts';
+import { RegistrationStage } from './types/StandaloneRegistration.std.ts';
+import { PhoneNumberDiscoverability } from './util/phoneNumberDiscoverability.std.ts';
+import {
+  createPIN,
+  finishProfileEntryStage,
+  moveToCaptchaStage,
+  moveToVerificationStage,
+  startConfirmingPIN,
+  submitVerificationCode,
+} from './state/ducks/standaloneInstaller.preload.ts';
 
-import type { IPCResponse as ChallengeResponseType } from './challenge.dom.ts';
+import type {
+  IPCRequest as ChallengeRequestType,
+  IPCResponse as ChallengeResponseType,
+} from './challenge.dom.ts';
+import type { RegistrationWorkflow } from './types/StandaloneRegistration.std.ts';
+import type { StateDispatch } from './state/types.std.ts';
+import type { StandaloneInstallerActionType } from './state/ducks/standaloneInstaller.preload.ts';
 import type { MessageAttributesType } from './model-types.std.ts';
 import type { SocketStatuses } from './textsecure/SocketManager.preload.ts';
 import {
@@ -68,12 +85,21 @@ export type CIType = {
   maybeUpdateMaxAudioLevel: (level: number) => void;
   getAndResetMaxAudioLevel: () => number | undefined;
   startStandaloneRegistration: () => void;
+  registerStandalone: (options: RegisterStandaloneOptionsType) => Promise<void>;
   saveSVR2RestoreResponse: (response: RestoreResponseType) => void;
   getSVR2RestoreResponse: () => RestoreResponseType | undefined;
   fetchManifestForPrimary: () => void;
   pauseStorageService: () => Promise<void>;
   resumeStorageService: () => void;
 };
+
+/** Answers for each standalone registration screen. */
+export type RegisterStandaloneOptionsType = Readonly<{
+  e164: string;
+  verificationCode: string;
+  firstName: string;
+  pin: string;
+}>;
 
 export type GetCIOptionsType = Readonly<{
   deviceName: string;
@@ -290,6 +316,184 @@ export function getCI({
     window.reduxActions.app.openStandalone();
   }
 
+  function describeStandaloneWorkflow(
+    workflow: RegistrationWorkflow | undefined
+  ): string {
+    if (workflow == null) {
+      return '<none>';
+    }
+    if (workflow.status == null) {
+      return workflow.stage;
+    }
+    return `${workflow.stage} (${workflow.status.type})`;
+  }
+
+  function isStandaloneStageFailed(workflow: RegistrationWorkflow): boolean {
+    return workflow.status?.type === 'failed';
+  }
+
+  function isStandaloneStageReady(workflow: RegistrationWorkflow): boolean {
+    if (workflow.status == null) {
+      return true;
+    }
+    if (workflow.status.type !== 'ready') {
+      return false;
+    }
+    if (workflow.stage === RegistrationStage.VERIFICATION_CODE) {
+      return workflow.codeSendCount > 0;
+    }
+    return true;
+  }
+
+  /** Resolves with the next stage waiting for input, or null once registration is done. */
+  function waitForNextStandaloneStage(
+    previousStage: RegistrationStage | null
+  ): Promise<RegistrationWorkflow | null> {
+    const store = window.reduxStore;
+
+    return new Promise((resolve, reject) => {
+      function stopWaiting(): void {
+        clearTimeout(timer);
+        unsubscribe();
+      }
+
+      function check(): void {
+        const { workflow, fatalError } = store.getState().standaloneInstaller;
+        if (fatalError != null) {
+          stopWaiting();
+          reject(new Error(`registerStandalone: fatal error ${fatalError}`));
+          return;
+        }
+        // Not started yet
+        if (workflow == null && previousStage == null) {
+          return;
+        }
+        // Done after the last stage
+        if (workflow == null) {
+          stopWaiting();
+          resolve(null);
+          return;
+        }
+        if (isStandaloneStageFailed(workflow)) {
+          stopWaiting();
+          reject(
+            new Error(
+              `registerStandalone: ${describeStandaloneWorkflow(workflow)}`
+            )
+          );
+          return;
+        }
+        if (workflow.stage === previousStage) {
+          return;
+        }
+        if (!isStandaloneStageReady(workflow)) {
+          return;
+        }
+        stopWaiting();
+        resolve(workflow);
+      }
+
+      // Below the mock tests' 60s timeout, so this error names the stuck stage
+      const timer = setTimeout(() => {
+        stopWaiting();
+        const { workflow } = store.getState().standaloneInstaller;
+        reject(
+          new Error(
+            `registerStandalone: timed out after ${previousStage ?? '<start>'}, ` +
+              `at ${describeStandaloneWorkflow(workflow)}`
+          )
+        );
+      }, 15 * SECOND);
+      const unsubscribe = store.subscribe(check);
+      check();
+    });
+  }
+
+  /** Runs the actions each standalone registration screen would, without the UI. */
+  async function registerStandalone({
+    e164,
+    verificationCode,
+    firstName,
+    pin,
+  }: RegisterStandaloneOptionsType): Promise<void> {
+    const dispatch = window.reduxStore
+      .dispatch as StateDispatch<StandaloneInstallerActionType>;
+
+    async function handleStage(workflow: RegistrationWorkflow): Promise<void> {
+      if (workflow.stage === RegistrationStage.PHONE_NUMBER) {
+        await dispatch(moveToCaptchaStage({ phoneNumber: e164, workflow }));
+        return;
+      }
+
+      if (workflow.stage === RegistrationStage.CAPTCHA) {
+        const verificationStarted = dispatch(
+          moveToVerificationStage({ workflow })
+        );
+        const challengeEvent = await waitForEvent('challenge', {});
+        const challenge = challengeEvent as ChallengeRequestType;
+        solveChallenge({ seq: challenge.seq, data: { captcha: 'unused' } });
+        await verificationStarted;
+        return;
+      }
+
+      if (workflow.stage === RegistrationStage.VERIFICATION_CODE) {
+        await dispatch(
+          submitVerificationCode({ code: verificationCode, workflow })
+        );
+        return;
+      }
+
+      if (workflow.stage === RegistrationStage.PROFILE_ENTRY) {
+        const phoneNumberDiscoverability =
+          workflow.profileData?.phoneNumberDiscoverability ??
+          PhoneNumberDiscoverability.Discoverable;
+        await dispatch(
+          finishProfileEntryStage({
+            profileData: { firstName, phoneNumberDiscoverability },
+            workflow,
+          })
+        );
+        return;
+      }
+
+      if (workflow.stage === RegistrationStage.CREATE_PIN) {
+        dispatch(startConfirmingPIN({ pin, workflow }));
+        return;
+      }
+
+      if (workflow.stage === RegistrationStage.CREATE_PIN_CONFIRM) {
+        await dispatch(createPIN({ pin, workflow }));
+        return;
+      }
+
+      // Not reached when registering a new number without a PIN
+      if (
+        workflow.stage === RegistrationStage.VERIFY_PIN ||
+        workflow.stage === RegistrationStage.ACCOUNT_LOCKED ||
+        workflow.stage === RegistrationStage.UPDATE_REQUIRED
+      ) {
+        throw new Error(
+          `registerStandalone: ${workflow.stage} is not supported`
+        );
+      }
+
+      throw missingCaseError(workflow);
+    }
+
+    async function next(
+      previousStage: RegistrationStage | null
+    ): Promise<void> {
+      const workflow = await waitForNextStandaloneStage(previousStage);
+      if (workflow == null) {
+        return;
+      }
+      await handleStage(workflow);
+      await next(workflow.stage);
+    }
+
+    await next(null);
+  }
+
   let svr2RestoreResponse: RestoreResponseType | undefined;
   function saveSVR2RestoreResponse(response: RestoreResponseType): void {
     if (response.success) {
@@ -370,6 +574,7 @@ export function getCI({
     maybeUpdateMaxAudioLevel,
     getAndResetMaxAudioLevel,
     startStandaloneRegistration,
+    registerStandalone,
     saveSVR2RestoreResponse,
     getSVR2RestoreResponse,
     fetchManifestForPrimary,
