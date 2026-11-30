@@ -1618,7 +1618,8 @@ export async function mergeContactRecord(
     };
   }
 
-  await conversation.updateUsername(dropNull(contactRecord.username || null), {
+  const remoteUsername = dropNull(contactRecord.username || null);
+  await conversation.updateUsername(remoteUsername, {
     shouldSave: false,
     fromStorageService: true,
   });
@@ -1762,6 +1763,18 @@ export async function mergeContactRecord(
     }
   } else if (haveRemoteKey && haveLocalKey && !keysMatch && aci) {
     needsProfileFetch = true;
+    needsStorageServiceSync = true;
+  }
+
+  // A new name drops the username, which the remote record still has
+  if (
+    remoteUsername != null &&
+    !canHaveUsername(
+      conversation.attributes,
+      window.ConversationController.getOurConversationId()
+    )
+  ) {
+    details.push('dropping username');
     needsStorageServiceSync = true;
   }
 

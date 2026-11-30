@@ -581,6 +581,27 @@ export async function waitForEnabledComposer(page: Page): Promise<Locator> {
   return composeContainer.locator('.ql-editor');
 }
 
+/**
+ * Types `text` into the composer, presses Enter, and waits for the message to
+ * appear in the timeline and for the composer to be empty.
+ */
+export async function sendComposerMessage(
+  page: Page,
+  text: string
+): Promise<void> {
+  const input = await waitForEnabledComposer(page);
+  await typeIntoInput(input, text, '');
+  await input.press('Enter');
+
+  // The server can receive the message before the conversation is updated
+  await getTimeline(page)
+    .locator('.module-message__text')
+    .getByText(text, { exact: true })
+    .last()
+    .waitFor();
+  await expect(input).toHaveText('');
+}
+
 export async function createCallLink(
   page: Page,
   {

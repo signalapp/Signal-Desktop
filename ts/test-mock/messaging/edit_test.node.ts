@@ -243,7 +243,7 @@ describe('editing', function (this: Mocha.Suite) {
         .waitFor();
 
       const messages = window.locator('.module-message__text');
-      assert.strictEqual(await messages.count(), 1, 'message count');
+      await expect(messages).toHaveCount(1);
     });
 
     it('handles incoming edited messages contact to desktop', async () => {
@@ -321,7 +321,7 @@ describe('editing', function (this: Mocha.Suite) {
         .waitFor();
 
       const messages = window.locator('.module-message__text');
-      assert.strictEqual(await messages.count(), 1, 'message count');
+      await expect(messages).toHaveCount(1);
 
       debug('waiting for receipt for edited message');
       const editedReceipt = await friend.waitForReceipt();
@@ -429,7 +429,7 @@ describe('editing', function (this: Mocha.Suite) {
         .getByRole('dialog', { name: 'Edit History' })
         .locator('.module-message');
 
-      assert.strictEqual(await history.count(), 3);
+      await expect(history).toHaveCount(3);
 
       assert.isTrue(await history.locator('"edit message 1"').isVisible());
       assert.isTrue(await history.locator('"edit message 1.2"').isVisible());
@@ -504,7 +504,7 @@ describe('editing', function (this: Mocha.Suite) {
       await window.locator('.module-message__text >> "v5"').waitFor();
 
       const messages = window.locator('.module-message__text');
-      assert.strictEqual(await messages.count(), 1, 'message count');
+      await expect(messages).toHaveCount(1);
     });
 
     it('is fine with out of order edits with quotes removed', async () => {
@@ -549,9 +549,9 @@ describe('editing', function (this: Mocha.Suite) {
       debug('checking for latest message');
       await window.locator('.module-message__text >> "v2"').waitFor();
       const messages = window.locator('.module-message__text');
-      assert.strictEqual(await messages.count(), 1, 'message count');
+      await expect(messages).toHaveCount(1);
       const quotes = window.locator('.module-quote');
-      assert.strictEqual(await quotes.count(), 0, 'quote count');
+      await expect(quotes).toHaveCount(0);
     });
 
     it('tracks message send state for edits', async () => {
@@ -906,9 +906,9 @@ describe('editing', function (this: Mocha.Suite) {
       debug('checking for latest message');
       await window.locator('.module-message__text >> "v2"').waitFor();
       const messages = window.locator('.module-message__text');
-      assert.strictEqual(await messages.count(), 1, 'message count');
+      await expect(messages).toHaveCount(1);
       const quotes = window.locator('.module-quote');
-      assert.strictEqual(await quotes.count(), 0, 'quote count');
+      await expect(quotes).toHaveCount(0);
     });
 
     it('is fine with out of order edit processing', async () => {
@@ -979,7 +979,7 @@ describe('editing', function (this: Mocha.Suite) {
       await window.locator('.module-message__text >> "v5"').waitFor();
 
       const messages = window.locator('.module-message__text');
-      assert.strictEqual(await messages.count(), 1, 'message count');
+      await expect(messages).toHaveCount(1);
     });
   });
 });

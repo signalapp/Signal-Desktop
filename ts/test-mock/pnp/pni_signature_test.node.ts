@@ -241,7 +241,7 @@ describe('pnp/PNI Signature', function (this: Mocha.Suite) {
     {
       // One incoming, three outgoing
       const messages = window.locator('.module-message__text');
-      assert.strictEqual(await messages.count(), 4, 'message count');
+      await expect(messages).toHaveCount(4);
 
       await expectSystemMessages(window, [
         "You accepted Mysterious Stranger's message request",
