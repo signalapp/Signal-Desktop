@@ -213,7 +213,6 @@ export async function onStoryRecipientUpdate(
       });
 
       if (handledMessages.length) {
-        window.Whisper.events.emit('incrementProgress');
         confirm();
       }
     })

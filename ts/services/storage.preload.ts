@@ -113,6 +113,7 @@ import type {
   HiddenStickerPackType,
 } from '../types/Stickers.preload.ts';
 import { redactPackId } from '../util/Stickers.std.ts';
+import { explodePromise } from '../util/explodePromise.std.ts';
 
 const { debounce, isNumber, chunk } = lodash;
 
@@ -3277,6 +3278,12 @@ export const runStorageServiceUploadJob = debounce(
   isMockEnvironment() ? 0 : 500
 );
 
+let nextSyncComplete = explodePromise<void>();
+
+export function waitForStorageServiceSyncComplete(): Promise<void> {
+  return nextSyncComplete.promise;
+}
+
 export const runStorageServiceSyncJob = debounce(
   ({ reason }: { reason: string }) => {
     const logId = `runStorageServiceSyncJob(${reason})`;
@@ -3309,8 +3316,8 @@ export const runStorageServiceSyncJob = debounce(
             }
           }
 
-          // Notify listeners about sync completion
-          window.Whisper.events.emit('storageService:syncComplete');
+          nextSyncComplete.resolve();
+          nextSyncComplete = explodePromise<void>();
         },
         `${logId} v${itemStorage.get('manifestVersion')}`
       )

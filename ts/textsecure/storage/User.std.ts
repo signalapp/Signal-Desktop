@@ -17,6 +17,24 @@ import { unencodeNumber } from '../../util/unencodeNumber.std.ts';
 
 const log = createLogger('User');
 
+type UserChangedListener = (reconnect: boolean) => void;
+type Unsubscribe = () => void;
+
+const userChangedListeners = new Set<UserChangedListener>();
+
+export function onUserChanged(listener: UserChangedListener): Unsubscribe {
+  userChangedListeners.add(listener);
+  return () => {
+    userChangedListeners.delete(listener);
+  };
+}
+
+export function notifyUserChanged(reconnect: boolean): void {
+  for (const listener of userChangedListeners) {
+    listener(reconnect);
+  }
+}
+
 export type SetCredentialsOptions = {
   aci: AciString;
   pni: PniString | undefined;
@@ -61,7 +79,7 @@ export class User {
     ]);
 
     // Notify redux about phone number change
-    window.Whisper.events.emit('userChanged', true);
+    notifyUserChanged(true);
   }
 
   public getOptionalNumber(): string | undefined {

@@ -1708,6 +1708,7 @@ const PARSE_GROUP_LOG_RANGE_HEADER =
 const mightBeUnlinkedListeners = new Set<() => void>();
 const remoteBuildExpirationListeners = new Set<RemoteBuildExpirationListener>();
 const unlinkRequestedListeners = new Set<() => void>();
+const manualConnectListeners = new Set<() => void>();
 
 export function onMightBeUnlinked(listener: () => void): Unsubscribe {
   mightBeUnlinkedListeners.add(listener);
@@ -1740,6 +1741,19 @@ export function onUnlinkRequested(listener: () => void): Unsubscribe {
 
 export function requestUnlink(): void {
   for (const listener of unlinkRequestedListeners) {
+    listener();
+  }
+}
+
+export function onManualConnect(listener: () => void): Unsubscribe {
+  manualConnectListeners.add(listener);
+  return () => {
+    manualConnectListeners.delete(listener);
+  };
+}
+
+export function requestManualConnect(): void {
+  for (const listener of manualConnectListeners) {
     listener();
   }
 }

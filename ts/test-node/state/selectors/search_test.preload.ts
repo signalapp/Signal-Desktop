@@ -12,7 +12,7 @@ import { getEmptyState as getEmptyConversationState } from '../../../state/ducks
 import { noopAction } from '../../../state/ducks/noop.std.ts';
 import type { MessageSearchResultType } from '../../../state/ducks/search.preload.ts';
 import { getEmptyState as getEmptySearchState } from '../../../state/ducks/search.preload.ts';
-import { getEmptyState as getEmptyUserState } from '../../../state/ducks/user.dom.ts';
+import { getEmptyState as getEmptyUserState } from '../../../state/ducks/user.preload.ts';
 import {
   getIsSearching,
   getIsSearchingGlobally,

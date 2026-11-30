@@ -14,7 +14,6 @@ import type { assert } from 'chai';
 import type { MochaOptions } from 'mocha';
 import type { TestElectronArgs } from './types/TestElectronArgs.std.ts';
 
-import type { WhisperEventMap } from './shims/events.dom.ts';
 import type {
   IPCRequest as IPCChallengeRequest,
   IPCResponse as IPCChallengeResponse,
@@ -374,5 +373,5 @@ declare global {
 }
 
 export type WhisperType = {
-  events: EventEmitter<WhisperEventMap>;
+  events: EventEmitter;
 };

@@ -4,8 +4,8 @@
 import { assert } from 'chai';
 
 import type { StateType } from '../../../state/reducer.preload.ts';
-import type { UserStateType } from '../../../state/ducks/user.dom.ts';
-import { getEmptyState } from '../../../state/ducks/user.dom.ts';
+import type { UserStateType } from '../../../state/ducks/user.preload.ts';
+import { getEmptyState } from '../../../state/ducks/user.preload.ts';
 
 import { getIsNightly } from '../../../state/selectors/user.std.ts';
 

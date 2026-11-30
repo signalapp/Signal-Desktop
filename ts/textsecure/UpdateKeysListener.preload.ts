@@ -12,15 +12,12 @@ import { isOnline, onOnline } from './WebAPI.preload.ts';
 import { itemStorage } from './Storage.dom.ts';
 import { accountManager } from './AccountManager.preload.ts';
 import { checkOurPniIdentityKey } from '../util/checkOurPniIdentityKey.preload.ts';
+import { onTimeTravel } from '../util/startTimeTravelDetector.std.ts';
 
 const log = createLogger('UpdateKeysListener');
 
 const UPDATE_INTERVAL = 2 * durations.DAY;
 const UPDATE_TIME_STORAGE_KEY = 'nextScheduledUpdateKeyTime';
-
-export type MinimalEventsType = {
-  on: (event: 'timetravel', callback: () => void) => void;
-};
 
 let initComplete = false;
 
@@ -104,7 +101,7 @@ export class UpdateKeysListener {
     }
   }
 
-  public static init(events: MinimalEventsType, newVersion: boolean): void {
+  public static init(newVersion: boolean): void {
     if (initComplete) {
       log.info('Already initialized');
       return;
@@ -118,7 +115,7 @@ export class UpdateKeysListener {
     }
     listener.setTimeoutForNextRun();
 
-    events.on('timetravel', () => {
+    onTimeTravel(() => {
       if (Registration.isDone()) {
         listener.setTimeoutForNextRun();
       }

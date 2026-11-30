@@ -39,6 +39,8 @@ import { MediaTier } from '../types/AttachmentDownload.std.ts';
 import { waitForOnline } from '../util/waitForOnline.std.ts';
 import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { INITIAL_EXPIRE_TIMER_VERSION } from '../util/expirationTimer.std.ts';
+import { explodePromise } from '../util/explodePromise.std.ts';
+import { runTaskWithTimeout } from '../textsecure/TaskWithTimeout.std.ts';
 
 const { noop } = lodash;
 
@@ -54,6 +56,16 @@ export function setIsInitialContactSync(newValue: boolean): void {
 }
 export function getIsInitialContactSync(): boolean {
   return isInitialSync;
+}
+
+let nextContactSyncComplete = explodePromise<void>();
+
+export function waitForContactSyncComplete(): Promise<void> {
+  return runTaskWithTimeout(
+    () => nextContactSyncComplete.promise,
+    'waitForContactSyncComplete',
+    'short-lived'
+  );
 }
 
 async function updateConversationFromContactSync(
@@ -104,8 +116,6 @@ async function updateConversationFromContactSync(
       `${logId}: Expire timer from contact sync is different from our data, but isInitialSync=${isInitialSync} so we won't apply it.`
     );
   }
-
-  window.Whisper.events.emit('incrementProgress');
 }
 
 const queue = new PQueue({ concurrency: 1 });
@@ -272,7 +282,8 @@ async function doContactSync({
   await Promise.all(promises);
 
   await itemStorage.put('synced_at', Date.now());
-  window.Whisper.events.emit('contactSync:complete');
+  nextContactSyncComplete.resolve();
+  nextContactSyncComplete = explodePromise<void>();
   if (isInitialSync) {
     isInitialSync = false;
   }

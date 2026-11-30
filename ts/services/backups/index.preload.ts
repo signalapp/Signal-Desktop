@@ -49,7 +49,10 @@ import { constantTimeEqual } from '../../Crypto.node.ts';
 import { measureSize } from '../../AttachmentCrypto.node.ts';
 import { signalProtocolStore } from '../../SignalProtocolStore.preload.ts';
 import { isTestOrMockEnvironment } from '../../environment.std.ts';
-import { runStorageServiceSyncJob } from '../storage.preload.ts';
+import {
+  runStorageServiceSyncJob,
+  waitForStorageServiceSyncComplete,
+} from '../storage.preload.ts';
 import { BackupExportStream } from './export.preload.ts';
 import { AttachmentBackupManager } from '../../jobs/AttachmentBackupManager.preload.ts';
 import { getBackupContentPolicy } from './policy.std.ts';
@@ -113,6 +116,7 @@ import {
   unlink as unlinkAccount,
 } from '../../textsecure/WebAPI.preload.ts';
 import { itemStorage } from '../../textsecure/Storage.dom.ts';
+import { onUserChanged } from '../../textsecure/storage/User.std.ts';
 import { addSensitivePath } from '../../util/privacy.node.ts';
 import { LOCAL_BACKUP_VERSION } from './constants.std.ts';
 import { getTimestampForFolder } from '../../util/timestamp.std.ts';
@@ -220,8 +224,8 @@ export class BackupsService {
     drop(this.#runPeriodicRefresh());
     this.credentials.start();
 
-    window.Whisper.events.on('userChanged', async () => {
-      await this.resetCachedData();
+    onUserChanged(() => {
+      drop(this.resetCachedData());
     });
   }
 
@@ -1553,8 +1557,7 @@ export class BackupsService {
   ) {
     // Make sure we are up-to-date on storage service
     {
-      const { promise: storageService, resolve } = explodePromise<void>();
-      window.Whisper.events.once('storageService:syncComplete', resolve);
+      const storageService = waitForStorageServiceSyncComplete();
 
       runStorageServiceSyncJob({ reason });
       runStorageServiceSyncJob.flush();

@@ -3,7 +3,6 @@
 
 import { assert } from 'chai';
 import * as sinon from 'sinon';
-import { EventEmitter } from 'node:events';
 import { v4 as uuid } from 'uuid';
 
 import { ReleaseNoteAndMegaphoneFetcher } from '../../services/releaseNoteAndMegaphoneFetcher.preload.ts';
@@ -152,7 +151,6 @@ describe('ReleaseNoteAndMegaphoneFetcher', () => {
       now = 1621500000000,
     } = options;
 
-    const events = new EventEmitter();
     const fakeNoteUuid = uuid();
     fakeMegaphoneUuid = uuid();
 
@@ -256,11 +254,7 @@ describe('ReleaseNoteAndMegaphoneFetcher', () => {
 
     // Helper to run fetcher and wait for completion
     const runFetcherAndWaitForCompletion = async () => {
-      await ReleaseNoteAndMegaphoneFetcher.init(
-        serverStubs,
-        events,
-        isNewVersion
-      );
+      await ReleaseNoteAndMegaphoneFetcher.init(serverStubs, isNewVersion);
 
       // Wait for SignalCI.handleEvent to be called
       const signalCI = window.SignalCI as unknown as {
@@ -311,7 +305,6 @@ describe('ReleaseNoteAndMegaphoneFetcher', () => {
     return {
       // Core objects
       sandbox,
-      events,
       fakeConversation,
       serverStubs,
 

@@ -3,14 +3,28 @@
 
 const INTERVAL = 1000;
 
-export function startTimeTravelDetector(callback: () => unknown): void {
+type Listener = () => void;
+type Unsubscribe = () => void;
+
+const listeners = new Set<Listener>();
+
+export function onTimeTravel(listener: Listener): Unsubscribe {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+export function startTimeTravelDetector(): void {
   let lastTime = Date.now();
   setInterval(() => {
     const currentTime = Date.now();
 
     const sinceLastTime = currentTime - lastTime;
     if (sinceLastTime > INTERVAL * 2) {
-      callback();
+      for (const listener of listeners) {
+        listener();
+      }
     }
 
     lastTime = currentTime;

@@ -42,7 +42,7 @@ import { getEmptyState as storiesEmptyState } from './ducks/stories.preload.ts';
 import { getEmptyState as storyDistributionListsEmptyState } from './ducks/storyDistributionLists.preload.ts';
 import { getEmptyState as toastEmptyState } from './ducks/toast.dom.ts';
 import { getEmptyState as updatesEmptyState } from './ducks/updates.dom.ts';
-import { getEmptyState as userEmptyState } from './ducks/user.dom.ts';
+import { getEmptyState as userEmptyState } from './ducks/user.preload.ts';
 import { getEmptyState as usernameEmptyState } from './ducks/username.preload.ts';
 
 import OS from '../util/os/osPreload.dom.ts';
@@ -62,7 +62,7 @@ import type {
   StoryDistributionListStateType,
 } from './ducks/storyDistributionLists.preload.ts';
 import type { ThemeType } from '../types/Util.std.ts';
-import type { UserStateType } from './ducks/user.dom.ts';
+import type { UserStateType } from './ducks/user.preload.ts';
 import type { ReduxInitData } from './initializeRedux.preload.ts';
 import { itemStorage } from '../textsecure/Storage.dom.ts';
 

@@ -68,7 +68,8 @@ import { PhoneNumberSharingMode } from '../../types/PhoneNumberSharingMode.std.t
 import { writeProfile } from '../../services/writeProfile.preload.ts';
 import { keyTransparency } from '../../services/keyTransparency.preload.ts';
 import { getConversation } from '../../util/getConversation.preload.ts';
-import { waitForEvent } from '../../shims/events.dom.ts';
+import { waitForContactSyncComplete } from '../../services/contactSync.preload.ts';
+import { onDeviceNameChanged } from '../../util/onDeviceNameChangeSync.preload.ts';
 import { DAY } from '../../util/durations/index.std.ts';
 import { sendSyncRequests } from '../../textsecure/syncRequests.preload.ts';
 import { SmartUpdateDialog } from './UpdateDialog.dom.tsx';
@@ -325,7 +326,7 @@ export function SmartPreferences(): JSX.Element | null {
       );
     }
 
-    const contactSyncComplete = waitForEvent('contactSync:complete');
+    const contactSyncComplete = waitForContactSyncComplete();
     return Promise.all([sendSyncRequests(), contactSyncComplete]);
   };
 
@@ -388,19 +389,17 @@ export function SmartPreferences(): JSX.Element | null {
   );
   useEffect(() => {
     let canceled = false;
-    const onDeviceNameChanged = () => {
+    const unsubscribe = onDeviceNameChanged(() => {
       const value = itemStorage.user.getDeviceName();
       if (canceled) {
         return;
       }
       setDeviceName(value);
-    };
-
-    window.Whisper.events.on('deviceNameChanged', onDeviceNameChanged);
+    });
 
     return () => {
       canceled = true;
-      window.Whisper.events.off('deviceNameChanged', onDeviceNameChanged);
+      unsubscribe();
     };
   }, []);
 
@@ -749,7 +748,7 @@ export function SmartPreferences(): JSX.Element | null {
       'badge-count-muted-conversations',
       STORAGE_KEY_DEFAULTS['badge-count-muted-conversations'],
       () => {
-        window.Whisper.events.emit('updateUnreadCount');
+        window.ConversationController.queueUnreadCountUpdate();
         const account =
           window.ConversationController.getOurConversationOrThrow();
         account.captureChange('badge-count-muted-conversations');
@@ -763,7 +762,7 @@ export function SmartPreferences(): JSX.Element | null {
         const account =
           window.ConversationController.getOurConversationOrThrow();
         account.captureChange('unreadCountBadgeType');
-        window.Whisper.events.emit('updateUnreadCount');
+        window.ConversationController.queueUnreadCountUpdate();
       }
     );
   const [hasHideMenuBar, onHideMenuBarChange] = createItemsAccess(

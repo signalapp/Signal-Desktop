@@ -42,7 +42,7 @@ import type { actions as stories } from './ducks/stories.preload.ts';
 import type { actions as storyDistributionLists } from './ducks/storyDistributionLists.preload.ts';
 import type { actions as toast } from './ducks/toast.dom.ts';
 import type { actions as updates } from './ducks/updates.dom.ts';
-import type { actions as user } from './ducks/user.dom.ts';
+import type { actions as user } from './ducks/user.preload.ts';
 import type { actions as username } from './ducks/username.preload.ts';
 
 export type ReduxActions = {

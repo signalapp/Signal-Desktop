@@ -38,6 +38,7 @@ import type {
   MegaphoneResponseType,
 } from '../textsecure/WebAPI.preload.ts';
 import { onOnline } from '../textsecure/WebAPI.preload.ts';
+import { onTimeTravel } from '../util/startTimeTravelDetector.std.ts';
 import type { WithRequiredProperties } from '../types/Util.std.ts';
 import { MessageModel } from '../models/messages.dom.ts';
 import { stringToMIMEType } from '../types/MIME.std.ts';
@@ -65,10 +66,6 @@ const NEXT_FETCH_TIME_STORAGE_KEY = 'releaseNotesNextFetchTime';
 const PREVIOUS_MANIFEST_HASH_STORAGE_KEY = 'releaseNotesPreviousManifestHash';
 const VERSION_WATERMARK_STORAGE_KEY = 'releaseNotesVersionWatermark';
 const BUCKET_VALUE_HASH_SALT = 'ReleaseNoteAndMegaphoneFetcher';
-
-type MinimalEventsType = {
-  on: (event: 'timetravel', callback: () => void) => void;
-};
 
 type FetchOptions = {
   isNewVersion?: boolean;
@@ -675,7 +672,6 @@ export class ReleaseNoteAndMegaphoneFetcher {
 
   public static async init(
     server: ServerType,
-    events: MinimalEventsType,
     isNewVersion: boolean
   ): Promise<void> {
     if (ReleaseNoteAndMegaphoneFetcher.initComplete) {
@@ -691,7 +687,7 @@ export class ReleaseNoteAndMegaphoneFetcher {
     }
     listener.setTimeoutForNextRun({ isNewVersion });
 
-    events.on('timetravel', () => {
+    onTimeTravel(() => {
       if (Registration.isDone()) {
         listener.setTimeoutForNextRun();
       }

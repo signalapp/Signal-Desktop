@@ -177,7 +177,7 @@ class NotificationProfilesService {
       updateCurrentState(currentState, currentActiveProfile);
 
       // The active profile can influence the overall badge count
-      window.Whisper.events.emit('updateUnreadCount');
+      window.ConversationController.queueUnreadCountUpdate();
     }
 
     if (previousActiveProfile?.id === currentActiveProfileId) {
