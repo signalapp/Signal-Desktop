@@ -6494,6 +6494,10 @@
     "messageformat": "Syncing paused",
     "description": "Label indicating media (attachment) download progress has been paused (due to user interaction)"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Syncing paused during call",
+    "description": "Label indicating media (attachment) download progress is paused because the user is in a call. It resumes automatically after the call."
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{currentSize} of {totalSize} restored",
     "description": "Label indicating media (attachment) download progress"
@@ -6553,6 +6557,10 @@
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "Click “{resumeButtonText}” to continue syncing",
     "description": "Shown below progress bar when the transfer has been paused. {resumeButtonText} will be 'icu:BackupMediaDownloadProgressSettings__button-resume'"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Syncing will resume after your call",
+    "description": "Shown below progress bar when the transfer is paused because the user is in a call. It resumes automatically after the call."
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Resume",

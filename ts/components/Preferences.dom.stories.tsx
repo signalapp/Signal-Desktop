@@ -1341,6 +1341,7 @@ BackupDetailsMediaDownloadActive.args = {
     completedBytes: 123_456_789,
     totalBytes: 987_654_321,
     isPaused: false,
+    isPausedForCall: false,
     isIdle: false,
   },
 };
@@ -1364,6 +1365,19 @@ BackupDetailsMediaDownloadPaused.args = {
     completedBytes: 123_456_789,
     totalBytes: 987_654_321,
     isPaused: true,
+    isPausedForCall: false,
+    isIdle: false,
+  },
+};
+
+export const BackupDetailsMediaDownloadPausedForCall = Template.bind({});
+BackupDetailsMediaDownloadPausedForCall.args = {
+  ...BackupDetailsMediaDownloadPaused.args,
+  backupMediaDownloadStatus: {
+    completedBytes: 123_456_789,
+    totalBytes: 987_654_321,
+    isPaused: false,
+    isPausedForCall: true,
     isIdle: false,
   },
 };
