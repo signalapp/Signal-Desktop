@@ -3,6 +3,7 @@
 
 import lodash from 'lodash';
 import classNames from 'classnames';
+import { createKeybindingsHandler } from 'tinykeys';
 import type { ReactNode, UIEvent, JSX, FocusEvent, KeyboardEvent } from 'react';
 import { Component, createRef } from 'react';
 
@@ -48,7 +49,7 @@ import type { CollapseSet } from '../../util/CollapseSet.std.ts';
 import { tw } from '../../axo/tw.dom.tsx';
 import { TargetedMessageSource } from '../../state/ducks/conversationsEnums.std.ts';
 
-const { first, get, isNumber, last, throttle } = lodash;
+const { first, isNumber, last, throttle } = lodash;
 
 const AT_BOTTOM_THRESHOLD = 15;
 const AT_BOTTOM_DETECTOR_STYLE = { height: AT_BOTTOM_THRESHOLD };
@@ -918,192 +919,209 @@ export class Timeline extends Component<PropsType, StateType, SnapshotType> {
   };
 
   readonly #handleKeyDown = (event: KeyboardEvent<HTMLDivElement>): void => {
-    const { targetMessage, targetedMessageId, items, id } = this.props;
-    const commandKey = get(window, 'platform') === 'darwin' && event.metaKey;
-    const controlKey = get(window, 'platform') !== 'darwin' && event.ctrlKey;
-    const commandOrCtrl = commandKey || controlKey;
-
+    const { items } = this.props;
     if (!items || items.length < 1) {
       return;
     }
+    this.#handleKeybindings(event.nativeEvent);
+  };
 
-    if (
-      targetedMessageId &&
-      !commandOrCtrl &&
-      (event.key === 'ArrowUp' || event.key === 'ArrowDown')
-    ) {
-      const direction = event.key === 'ArrowUp' ? -1 : 1;
-      const currentTargetIndex = items.findIndex(
-        item =>
-          item.id === targetedMessageId ||
-          item.messages?.some(message => message.id === targetedMessageId)
+  readonly #handleKeybindings = createKeybindingsHandler(
+    {
+      '[Shift]+ArrowUp': event => this.#targetAdjacentMessage(event, -1),
+      '[Shift]+ArrowDown': event => this.#targetAdjacentMessage(event, 1),
+      '[Shift]+PageUp': event => this.#targetMessageOnePageAway(event, -1),
+      '[Shift]+PageDown': event => this.#targetMessageOnePageAway(event, 1),
+      '[$mod]+Home': event => this.#targetFirstItem(event),
+      '$mod+ArrowUp': event => this.#targetFirstItem(event),
+      '[$mod]+End': event => this.#scrollToBottomFromKeyboard(event),
+      '$mod+ArrowDown': event => this.#scrollToBottomFromKeyboard(event),
+    },
+    {
+      // Holding an arrow key keeps moving between messages
+      ignore: () => false,
+    }
+  );
+
+  #targetAdjacentMessage(
+    event: globalThis.KeyboardEvent,
+    direction: -1 | 1
+  ): void {
+    const { targetMessage, targetedMessageId, items, id } = this.props;
+    if (!targetedMessageId) {
+      return;
+    }
+
+    const currentTargetIndex = items.findIndex(
+      item =>
+        item.id === targetedMessageId ||
+        item.messages?.some(message => message.id === targetedMessageId)
+    );
+    if (currentTargetIndex < 0) {
+      return;
+    }
+
+    const currentItem = items[currentTargetIndex];
+    strictAssert(currentItem, 'No item at currentTargetIndex');
+
+    if (currentItem.type !== 'none') {
+      const innerIndex = currentItem.messages.findIndex(
+        message => message.id === targetedMessageId
       );
-      if (currentTargetIndex < 0) {
+      const targetIndex = innerIndex + direction;
+
+      if (targetIndex >= 0 && targetIndex < currentItem.messages.length) {
+        const targetInnerMessage = currentItem.messages[targetIndex];
+        strictAssert(
+          targetInnerMessage,
+          'No message at targetIndex in items.messages'
+        );
+        targetMessage(
+          targetInnerMessage.id,
+          id,
+          TargetedMessageSource.NavigateToMessage
+        );
+
+        event.preventDefault();
+        event.stopPropagation();
+
         return;
       }
+    }
 
-      const currentItem = items[currentTargetIndex];
-      strictAssert(currentItem, 'No item at currentTargetIndex');
+    const targetIndex = currentTargetIndex + direction;
+    if (targetIndex < 0 || targetIndex >= items.length) {
+      return;
+    }
 
-      if (currentItem.type !== 'none') {
-        const innerIndex = currentItem.messages.findIndex(
-          message => message.id === targetedMessageId
-        );
-        const targetIndex = innerIndex + direction;
+    const targetItem = items[targetIndex];
+    strictAssert(targetItem, 'Missing item at targetIndex');
+    if (targetItem.type === 'none') {
+      targetMessage(targetItem.id, id, TargetedMessageSource.Focus);
 
-        if (targetIndex >= 0 && targetIndex < currentItem.messages.length) {
-          const targetInnerMessage = currentItem.messages[targetIndex];
-          strictAssert(
-            targetInnerMessage,
-            'No message at targetIndex in items.messages'
-          );
-          targetMessage(
-            targetInnerMessage.id,
-            id,
-            TargetedMessageSource.NavigateToMessage
-          );
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+
+    const targetInnerMessage =
+      direction === -1 ? last(targetItem.messages) : first(targetItem.messages);
+
+    strictAssert(targetInnerMessage, 'Expect to get first/last of target');
+    targetMessage(targetInnerMessage.id, id, TargetedMessageSource.Focus);
+
+    event.preventDefault();
+    event.stopPropagation();
+  }
+
+  #targetMessageOnePageAway(
+    event: globalThis.KeyboardEvent,
+    direction: -1 | 1
+  ): void {
+    const { targetMessage, targetedMessageId, items, id } = this.props;
+    if (!targetedMessageId) {
+      return;
+    }
+
+    if (!this.#containerRef.current) {
+      return;
+    }
+
+    const currentTargetIndex = items.findIndex(
+      item =>
+        item.id === targetedMessageId ||
+        item.messages?.some(message => message.id === targetedMessageId)
+    );
+    if (currentTargetIndex < 0) {
+      return;
+    }
+
+    const currentItem = items[currentTargetIndex];
+    strictAssert(currentItem, 'No item at currentTargetIndex');
+
+    let startingEl = this.#containerRef.current.querySelector(
+      `[data-item-index='${currentTargetIndex}']`
+    );
+    if (currentItem.type !== 'none') {
+      const innerIndex = currentItem.messages.findIndex(
+        message => message.id === targetedMessageId
+      );
+      const message = currentItem.messages[innerIndex];
+      strictAssert(message, 'No message found at innerIndex');
+
+      startingEl = this.#containerRef.current.querySelector(
+        `[data-message-id='${message.id}']`
+      );
+    }
+
+    if (!startingEl) {
+      return;
+    }
+    const allMessageList =
+      this.#containerRef.current.querySelectorAll('[data-message-id]');
+    if (!allMessageList) {
+      return;
+    }
+    const allMessageEls = Array.from(allMessageList);
+    const startingIndex = allMessageEls.findIndex(el => el === startingEl);
+    if (startingIndex < 0) {
+      return;
+    }
+
+    const containerRect = this.#containerRef.current.getBoundingClientRect();
+    const startingRect = startingEl.getBoundingClientRect();
+    const targetTop = startingRect.y - containerRect.height;
+    const targetBottom = startingRect.y + containerRect.height;
+
+    let index = startingIndex + direction;
+    const max = allMessageEls.length;
+
+    while (index >= 0 && index < max) {
+      const currentEl = allMessageEls[index];
+      strictAssert(currentEl, 'No currentEl in allMessageEls at index');
+      const currentMessageId = currentEl.getAttribute('data-message-id');
+      strictAssert(currentMessageId, 'No data-message-id in currentEl');
+      const currentRect = currentEl.getBoundingClientRect();
+      const currentTop = currentRect.y;
+
+      if (direction === -1) {
+        if (currentTop <= targetTop || index === 0) {
+          targetMessage(currentMessageId, id, TargetedMessageSource.Focus);
 
           event.preventDefault();
           event.stopPropagation();
+          return;
+        }
+      } else {
+        const currentBottom = currentTop + currentRect.height;
 
+        if (currentBottom > targetBottom || index === max - 1) {
+          targetMessage(currentMessageId, id, TargetedMessageSource.Focus);
+
+          event.preventDefault();
+          event.stopPropagation();
           return;
         }
       }
-
-      const targetIndex = currentTargetIndex + direction;
-      if (targetIndex < 0 || targetIndex >= items.length) {
-        return;
-      }
-
-      const targetItem = items[targetIndex];
-      strictAssert(targetItem, 'Missing item at targetIndex');
-      if (targetItem.type === 'none') {
-        targetMessage(targetItem.id, id, TargetedMessageSource.Focus);
-
-        event.preventDefault();
-        event.stopPropagation();
-        return;
-      }
-
-      const targetInnerMessage =
-        direction === -1
-          ? last(targetItem.messages)
-          : first(targetItem.messages);
-
-      strictAssert(targetInnerMessage, 'Expect to get first/last of target');
-      targetMessage(targetInnerMessage.id, id, TargetedMessageSource.Focus);
-
-      event.preventDefault();
-      event.stopPropagation();
-      return;
+      index += direction;
     }
+  }
 
-    if (
-      targetedMessageId &&
-      !commandOrCtrl &&
-      (event.key === 'PageUp' || event.key === 'PageDown')
-    ) {
-      if (!this.#containerRef.current) {
-        return;
-      }
-
-      const direction = event.key === 'PageUp' ? -1 : 1;
-      const currentTargetIndex = items.findIndex(
-        item =>
-          item.id === targetedMessageId ||
-          item.messages?.some(message => message.id === targetedMessageId)
-      );
-      if (currentTargetIndex < 0) {
-        return;
-      }
-
-      const currentItem = items[currentTargetIndex];
-      strictAssert(currentItem, 'No item at currentTargetIndex');
-
-      let startingEl = this.#containerRef.current.querySelector(
-        `[data-item-index='${currentTargetIndex}']`
-      );
-      if (currentItem.type !== 'none') {
-        const innerIndex = currentItem.messages.findIndex(
-          message => message.id === targetedMessageId
-        );
-        const message = currentItem.messages[innerIndex];
-        strictAssert(message, 'No message found at innerIndex');
-
-        startingEl = this.#containerRef.current.querySelector(
-          `[data-message-id='${message.id}']`
-        );
-      }
-
-      if (!startingEl) {
-        return;
-      }
-      const allMessageList =
-        this.#containerRef.current.querySelectorAll('[data-message-id]');
-      if (!allMessageList) {
-        return;
-      }
-      const allMessageEls = Array.from(allMessageList);
-      const startingIndex = allMessageEls.findIndex(el => el === startingEl);
-      if (startingIndex < 0) {
-        return;
-      }
-
-      const containerRect = this.#containerRef.current.getBoundingClientRect();
-      const startingRect = startingEl.getBoundingClientRect();
-      const targetTop = startingRect.y - containerRect.height;
-      const targetBottom = startingRect.y + containerRect.height;
-
-      let index = startingIndex + direction;
-      const max = allMessageEls.length;
-
-      while (index >= 0 && index < max) {
-        const currentEl = allMessageEls[index];
-        strictAssert(currentEl, 'No currentEl in allMessageEls at index');
-        const currentMessageId = currentEl.getAttribute('data-message-id');
-        strictAssert(currentMessageId, 'No data-message-id in currentEl');
-        const currentRect = currentEl.getBoundingClientRect();
-        const currentTop = currentRect.y;
-
-        if (direction === -1) {
-          if (currentTop <= targetTop || index === 0) {
-            targetMessage(currentMessageId, id, TargetedMessageSource.Focus);
-
-            event.preventDefault();
-            event.stopPropagation();
-            return;
-          }
-        } else {
-          const currentBottom = currentTop + currentRect.height;
-
-          if (currentBottom > targetBottom || index === max - 1) {
-            targetMessage(currentMessageId, id, TargetedMessageSource.Focus);
-
-            event.preventDefault();
-            event.stopPropagation();
-            return;
-          }
-        }
-        index += direction;
-      }
-    }
-
-    if (event.key === 'Home' || (commandOrCtrl && event.key === 'ArrowUp')) {
-      const firstMessageId = first(items);
-      if (firstMessageId) {
-        targetMessage(firstMessageId.id, id, TargetedMessageSource.Focus);
-        event.preventDefault();
-        event.stopPropagation();
-      }
-      return;
-    }
-
-    if (event.key === 'End' || (commandOrCtrl && event.key === 'ArrowDown')) {
-      this.#scrollDown(true);
+  #targetFirstItem(event: globalThis.KeyboardEvent): void {
+    const { targetMessage, items, id } = this.props;
+    const firstMessageId = first(items);
+    if (firstMessageId) {
+      targetMessage(firstMessageId.id, id, TargetedMessageSource.Focus);
       event.preventDefault();
       event.stopPropagation();
     }
-  };
+  }
+
+  #scrollToBottomFromKeyboard(event: globalThis.KeyboardEvent): void {
+    this.#scrollDown(true);
+    event.preventDefault();
+    event.stopPropagation();
+  }
 
   public override render(): JSX.Element | null {
     const {
