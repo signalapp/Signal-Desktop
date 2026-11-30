@@ -2155,6 +2155,8 @@ export class PrimaryDevice {
     const identity = this.identity.get(ServiceIdKind.ACI);
     assert(identity, 'Should have an ACI identity');
 
+    await this.replaceArchivedSession(target, serviceIdKind);
+
     if (sealed) {
       assert(
         serviceIdKind === ServiceIdKind.ACI,
@@ -2269,6 +2271,26 @@ export class PrimaryDevice {
     debug('encrypting envelope finish');
 
     return envelope;
+  }
+
+  // libsignal may archive the session on its own. We will automatically start
+  // a new session on the phone in that case. But only if there was already an
+  // existing session.
+  private async replaceArchivedSession(
+    target: Device,
+    serviceIdKind: ServiceIdKind,
+  ): Promise<void> {
+    const address = target.getAddressByKind(serviceIdKind);
+    assert(address != null, `No address for ${serviceIdKind}`);
+
+    const session = await this.sessions.getSession(address);
+    if (session == null || session.hasCurrentState()) {
+      return;
+    }
+
+    debug('session with %s was archived, starting a new one', target.debugId);
+    const key = await target.popSingleUseKey(serviceIdKind);
+    await this.addSingleUseKey(target, key, serviceIdKind);
   }
 
   private async decrypt(

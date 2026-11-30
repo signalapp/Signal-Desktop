@@ -148,4 +148,47 @@ describe('PrimaryDevice', () => {
     assert.strictEqual(message.body, 'Hello');
     assert.strictEqual(message.source, alice.device);
   });
+
+  it('should fail to send without a session', async () => {
+    const alice = await createPrimaryDevice('Alice');
+    const bob = await createPrimaryDevice('Bob');
+
+    await assert.rejects(
+      alice.encryptText(bob.device, 'Hello'),
+      /session with .* not found/,
+    );
+  });
+
+  it('should start a new session when libsignal archives the active one', async () => {
+    const phone = await createPrimaryDevice('Phone');
+    const desktop = await createPrimaryDevice('Desktop');
+
+    const phoneKey = await phone.device.popSingleUseKey(ServiceIdKind.ACI);
+    await desktop.addSingleUseKey(phone.device, phoneKey);
+
+    async function receiveFromDesktop(): Promise<void> {
+      const encrypted = await desktop.encryptText(phone.device, 'request');
+      await phone.receive(desktop.device, encrypted);
+      await phone.waitForMessage();
+    }
+
+    await receiveFromDesktop();
+
+    // Desktop never reads these, so its session stays archived on the phone
+    // and every exchange flips direction.
+    const desktopKey = await desktop.device.popSingleUseKey(ServiceIdKind.ACI);
+    await phone.addSingleUseKey(desktop.device, desktopKey);
+    await receiveFromDesktop();
+    await phone.encryptText(desktop.device, 'reply');
+    await receiveFromDesktop();
+    await phone.encryptText(desktop.device, 'reply');
+    await receiveFromDesktop();
+    await phone.encryptText(desktop.device, 'reply');
+    await receiveFromDesktop();
+
+    const reply = await phone.encryptText(desktop.device, 'reply');
+    await desktop.receive(phone.device, reply);
+    const message = await desktop.waitForMessage();
+    assert.strictEqual(message.body, 'reply');
+  });
 });
