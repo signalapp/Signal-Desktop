@@ -4,15 +4,18 @@
 import { basename, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+// Control characters anywhere, or a trailing '.' or ' ' (which Windows strips,
+// so the name on disk would differ from the one checked; this also rejects '.'
+// and '..').
+const UNSAFE_FILE_NAME = /[\u0000-\u001f]|[. ]$/;
+
 function isPlainFileName(name: string): boolean {
-  return (
-    name !== '' && name !== '.' && name !== '..' && basename(name) === name
-  );
+  return name !== '' && basename(name) === name && !UNSAFE_FILE_NAME.test(name);
 }
 
 /**
- * The renderer sends only file names; the main process builds the paths, so a
- * renderer can never put an arbitrary path on the clipboard.
+ * The renderer sends only file names, and the main process builds the paths,
+ * so clipboard file references always point inside its own clipboard folder.
  */
 export function resolveClipboardFilePaths(
   clipboardDir: string,
