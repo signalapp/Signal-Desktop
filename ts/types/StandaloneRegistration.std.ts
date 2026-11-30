@@ -370,6 +370,7 @@ export type CreatePINStage = {
   // Completion requirements:
   //   - a valid PIN has been entered
   stage: RegistrationStage.CREATE_PIN;
+  status?: never;
 
   // Go to CREATE_PIN_CONFIRM
 };
@@ -410,6 +411,7 @@ export type AccountLockedStage = {
   // Behaviors:
   //   - user can try again with a different phone number
   stage: RegistrationStage.ACCOUNT_LOCKED;
+  status?: never;
 };
 
 export type UpdateRequiredStage = {
@@ -422,6 +424,7 @@ export type UpdateRequiredStage = {
   //   - show any errors that happen during the process
   //   - restart the app to finish the installation
   stage: RegistrationStage.UPDATE_REQUIRED;
+  status?: never;
 };
 
 export type RegistrationWorkflow =

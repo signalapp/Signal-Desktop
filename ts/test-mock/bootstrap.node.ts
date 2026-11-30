@@ -36,7 +36,6 @@ import {
   generateAttachmentKeys,
 } from '../AttachmentCrypto.node.ts';
 import { isVideoTypePlayable } from '../util/GoogleChrome.std.ts';
-import { typeIntoInput, typeVerificationCode } from './helpers.node.ts';
 
 import type { RendererConfigType } from '../types/RendererConfig.std.ts';
 import type { MIMEType } from '../types/MIME.std.ts';
@@ -470,6 +469,7 @@ export class Bootstrap {
     return app;
   }
 
+  /** Registers without driving the screens; registration_test covers the UI. */
   public async doStandaloneRegistration({
     aci: providedAci,
     app,
@@ -497,64 +497,13 @@ export class Bootstrap {
       this.server.setNextAci(aci);
     }
 
-    {
-      debug('doStandaloneRegistration: PHONE_NUMBER');
-      const phoneInput = window.getByPlaceholder('Phone number');
-      await typeIntoInput(phoneInput, e164, '');
-      await window.getByRole('button', { name: 'Continue' }).click();
-
-      const dialogText = window.getByText(
-        'Is your phone number above correct?'
-      );
-      await expect(dialogText).toBeVisible();
-
-      await window.getByRole('button', { name: 'Yes' }).click();
-    }
-
-    {
-      debug('doStandaloneRegistration: CAPTCHA');
-
-      await window.getByRole('button', { name: 'Verify in Browser' }).click();
-
-      const { seq, reason } = await app.waitForChallenge();
-      assert.strictEqual(reason, 'standalone registration');
-
-      await app.solveChallenge({ seq, data: { captcha: 'unused' } });
-    }
-
-    {
-      debug('doStandaloneRegistration: VERIFICATION_CODE');
-      await typeVerificationCode(window, verificationCode);
-
-      await window.getByRole('button', { name: 'Continue' }).click();
-    }
-
-    {
-      debug('doStandaloneRegistration: PROFILE_ENTRY');
-
-      const firstNameInput = window.getByPlaceholder('First name (required)');
-      await typeIntoInput(firstNameInput, 'John', '');
-
-      await window.getByRole('button', { name: 'Continue' }).click();
-    }
-
-    {
-      debug('doStandaloneRegistration: CREATE_PIN');
-
-      const phoneInput = window.getByPlaceholder('Create your PIN');
-      await typeIntoInput(phoneInput, pin, '');
-
-      await window.getByRole('button', { name: 'Continue' }).click();
-    }
-
-    {
-      debug('doStandaloneRegistration: CREATE_PIN_CONFIRM');
-
-      const phoneInput = window.getByPlaceholder('Enter your PIN');
-      await typeIntoInput(phoneInput, pin, '');
-
-      await window.getByRole('button', { name: 'Continue' }).click();
-    }
+    debug('doStandaloneRegistration: registering without UI');
+    await app.registerStandalone({
+      e164,
+      verificationCode,
+      firstName: 'John',
+      pin,
+    });
 
     {
       debug('doStandaloneRegistration: COMPLETE');
