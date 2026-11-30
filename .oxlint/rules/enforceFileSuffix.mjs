@@ -274,6 +274,7 @@ const STD_PACKAGES = new Set([
   'heic-convert',
   'humanize-duration',
   'js-yaml',
+  'jsqr',
   'linkify-it',
   'lodash',
   'lru-cache',

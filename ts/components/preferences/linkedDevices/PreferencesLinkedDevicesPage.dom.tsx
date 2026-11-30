@@ -30,6 +30,8 @@ import { createLogger } from '../../../logging/log.std.ts';
 import { AxoCheckbox } from '../../../axo/AxoCheckbox.dom.tsx';
 import { openLinkInWebBrowser } from '../../../util/openLinkInWebBrowser.dom.ts';
 import { LINKED_DEVICES_URL } from '../../../types/support.std.ts';
+import { QrScanner } from '../../QrScanner.dom.tsx';
+import { linkDeviceRoute } from '../../../util/signalRoutes.std.ts';
 
 import type { LocalizerType } from '../../../types/I18N.std.ts';
 import type { ActionCreator } from '../../../state/types.std.ts';
@@ -70,6 +72,7 @@ export type Props = Readonly<{
   moveToChoosingTransferMessages: ActionCreator<
     typeof doMoveToChoosingTransferMessages
   >;
+  preferredCameraId: string | undefined;
   recoverFromFailedTransferMessagesUpload: ActionCreator<
     typeof doRecoverFromFailedTransferMessagesUpload
   >;
@@ -93,6 +96,7 @@ export function PreferencesLinkedDevicesPage({
   goToQRCodeScanning,
   i18n,
   moveToChoosingTransferMessages,
+  preferredCameraId,
   recoverFromFailedTransferMessagesUpload,
   refreshDevices,
   removeDevice,
@@ -133,6 +137,7 @@ export function PreferencesLinkedDevicesPage({
           cancelLinking={cancelLinking}
           sendInfoForLink={sendInfoForLink}
           moveToChoosingTransferMessages={moveToChoosingTransferMessages}
+          preferredCameraId={preferredCameraId}
           workflow={workflow}
         />
       );
@@ -440,6 +445,7 @@ function ScanQRCodeDialog({
   i18n,
   cancelLinking,
   moveToChoosingTransferMessages,
+  preferredCameraId,
   sendInfoForLink,
   workflow,
 }: {
@@ -448,50 +454,24 @@ function ScanQRCodeDialog({
   moveToChoosingTransferMessages: ActionCreator<
     typeof doMoveToChoosingTransferMessages
   >;
+  preferredCameraId: string | undefined;
   sendInfoForLink: ActionCreator<typeof doSendInfoForLink>;
   workflow: ScanningQRCodeStage;
 }): ReactNode {
-  const [url, setURL] = useState('');
   const [shouldShowQRCodeErrorDialog, setShouldShowQRCodeErrorDialog] =
     useState(false);
 
   const processURL = useCallback(
     (targetURL: string) => {
-      const logId = 'ScanQRCodeDialog';
-      const data = URL.parse(targetURL);
-
-      if (data?.protocol !== 'sgnl:') {
-        log.warn(`${logId}: Expected protocol 'sgnl:', got ${data?.protocol}`);
-        setShouldShowQRCodeErrorDialog(true);
-        return;
-      }
-      if (data?.host !== 'linkdevice') {
-        log.warn(`${logId}: Expected host 'linkdevice', got ${data?.host}`);
+      const result = linkDeviceRoute.fromUrl(targetURL);
+      if (result == null) {
+        log.warn('ScanQRCodeDialog: Not a valid link device URL');
         setShouldShowQRCodeErrorDialog(true);
         return;
       }
 
-      const address = data?.searchParams.get('uuid');
-      const publicKeyBase64 = data?.searchParams.get('pub_key');
-      const capabilitiesString = data?.searchParams.get('capabilities');
-
-      if (!address) {
-        log.warn(`${logId}: uuid field not provided`);
-        setShouldShowQRCodeErrorDialog(true);
-        return;
-      }
-      if (!publicKeyBase64) {
-        log.warn(`${logId}: pub_key field not provided`);
-        setShouldShowQRCodeErrorDialog(true);
-        return;
-      }
-      if (!capabilitiesString) {
-        log.warn(`${logId}: capabilities field not provided`);
-        setShouldShowQRCodeErrorDialog(true);
-        return;
-      }
-
-      const capabilities = capabilitiesString.split(',').filter(item => {
+      const { uuid, pubKey } = result.args;
+      const capabilities = result.args.capabilities.filter(item => {
         return (
           item === LinkedDeviceCapabilities.backup5 ||
           item === LinkedDeviceCapabilities.nopni ||
@@ -499,8 +479,8 @@ function ScanQRCodeDialog({
         );
       });
       const candidateDeviceInfo = {
-        address,
-        publicKey: fromBase64(publicKeyBase64),
+        address: uuid,
+        publicKey: fromBase64(pubKey),
         capabilities,
       };
 
@@ -537,53 +517,29 @@ function ScanQRCodeDialog({
         }
       }}
     >
-      <AxoDialog.Content size="lg" escape="cancel-is-destructive">
+      <AxoDialog.Content size="fit" escape="cancel-is-destructive">
         <AxoDialog.Header>
           <AxoDialog.Title>
             {i18n('icu:Preferences--LinkedDevices--ScanQRCodeDialog--title')}
           </AxoDialog.Title>
           <AxoDialog.Close />
         </AxoDialog.Header>
-        <AxoDialog.Body>
-          <div
-            className={tw(
-              'flex size-full flex-col items-center overflow-hidden'
-            )}
-          >
-            <div className={tw('mt-2 mb-7 text-center type-body-small')}>
+        <AxoDialog.StaticBody>
+          <AxoDialog.Description>
+            <p className={tw('mb-5 text-center')}>
               {i18n(
                 'icu:Preferences--LinkedDevices--ScanQRCodeDialog--description'
               )}
-            </div>
-            <div
-              className={tw(
-                'h-119.5 max-h-full w-131.5 max-w-full shrink grow rounded-3xl bg-surface-primary'
-              )}
-            >
-              <div>TODO: This is where the camera would display.</div>
-              <br />
-              <div>
-                TODO: For now, manually enter the sgnl:// URL, then press Enter.
-              </div>
-              <br />
-              <form
-                className={tw('max-w-full')}
-                onSubmit={event => {
-                  event.preventDefault();
-                  processURL(url);
-                }}
-              >
-                <AxoTextField.Root
-                  maxBytes={512}
-                  maxGraphemes={512}
-                  onValueChange={newURL => setURL(newURL)}
-                  value={url}
-                >
-                  <AxoTextField.Input autoFocus placeholder="TODO: Enter URL" />
-                </AxoTextField.Root>
-              </form>
-            </div>
-          </div>
+            </p>
+          </AxoDialog.Description>
+          <QrScanner
+            preferredCameraId={preferredCameraId}
+            onDetect={value => {
+              if (!shouldShowQRCodeErrorDialog) {
+                processURL(value);
+              }
+            }}
+          />
           <AxoAlertDialog.Root
             open={shouldShowQRCodeErrorDialog}
             onOpenChange={open => {
@@ -624,7 +580,7 @@ function ScanQRCodeDialog({
               </AxoAlertDialog.Footer>
             </AxoAlertDialog.Content>
           </AxoAlertDialog.Root>
-        </AxoDialog.Body>
+        </AxoDialog.StaticBody>
       </AxoDialog.Content>
     </AxoDialog.Root>
   );

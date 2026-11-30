@@ -23,6 +23,8 @@ if (forCalling) {
   } else {
     message = i18n('icu:audioCallingPermissionNeeded');
   }
+} else if (forCamera) {
+  message = i18n('icu:cameraPermissionNeeded');
 } else {
   message = i18n('icu:audioPermissionNeeded');
 }

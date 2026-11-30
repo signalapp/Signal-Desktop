@@ -1394,6 +1394,10 @@
     "messageformat": "For video calling, you must allow Signal Desktop to access your camera.",
     "description": "Shown if the user attempts access the camera for video calling without video permissions turned on"
   },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Allow Signal Desktop to access your camera.",
+    "description": "Shown if the user attempts to access the camera outside of calling without camera permissions turned on"
+  },
   "icu:allowAccess": {
     "messageformat": "Allow Access",
     "description": "Button shown in popup asking to enable microphone/video permissions to send audio messages"

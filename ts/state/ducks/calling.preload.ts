@@ -2016,7 +2016,7 @@ function setLocalVideo(
     setLocalVideoAbortController = abortController;
 
     let enabled = payload.enabled;
-    if (await requestCameraPermissions()) {
+    if (await requestCameraPermissions({ forCalling: true })) {
       if (
         isGroupOrAdhocCallState(activeCall) ||
         (activeCall.callMode === CallMode.Direct && activeCall.callState)

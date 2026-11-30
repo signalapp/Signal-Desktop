@@ -9,6 +9,7 @@ import { useLinkedDevicesActions } from '../ducks/linkedDevices.preload.ts';
 import { getIntl, getTheme } from '../selectors/user.std.ts';
 import { PreferencesLinkedDevicesPage } from '../../components/preferences/linkedDevices/PreferencesLinkedDevicesPage.dom.tsx';
 import { getDevices, getWorkflow } from '../selectors/linkedDevices.std.ts';
+import { getPreferredCameraId } from '../selectors/items.dom.ts';
 import { uploadDebugLogs } from '../../util/uploadDebugLogs.dom.ts';
 import { createSupportUrl } from '../../util/createSupportUrl.std.ts';
 import { openLinkInWebBrowser } from '../../util/openLinkInWebBrowser.dom.ts';
@@ -33,6 +34,7 @@ export function SmartPreferencesLinkedDevicesPage(): ReactNode {
   const theme = useSelector(getTheme);
   const workflow = useSelector(getWorkflow);
   const devices = useSelector(getDevices);
+  const preferredCameraId = useSelector(getPreferredCameraId);
 
   const contactSupport = useCallback(
     async ({ shareDebugLog }: { shareDebugLog: boolean }) => {
@@ -59,6 +61,7 @@ export function SmartPreferencesLinkedDevicesPage(): ReactNode {
       goToQRCodeScanning={goToQRCodeScanning}
       i18n={i18n}
       moveToChoosingTransferMessages={moveToChoosingTransferMessages}
+      preferredCameraId={preferredCameraId}
       recoverFromFailedTransferMessagesUpload={
         recoverFromFailedTransferMessagesUpload
       }

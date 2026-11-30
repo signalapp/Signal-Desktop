@@ -407,6 +407,7 @@ function renderPreferencesLinkedDevicesPage() {
       goToQRCodeScanning={action('goToQRCodeScanning')}
       i18n={i18n}
       moveToChoosingTransferMessages={action('moveToChoosingTransferMessages')}
+      preferredCameraId={undefined}
       recoverFromFailedTransferMessagesUpload={action(
         'recoverFromFailedTransferMessagesUpload'
       )}
