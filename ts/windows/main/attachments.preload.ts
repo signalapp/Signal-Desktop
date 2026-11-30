@@ -170,32 +170,6 @@ export const createAbsolutePathGetter =
     return normalized;
   };
 
-export const createDoesExist = (
-  root: string
-): ((relativePath: string) => Promise<boolean>) => {
-  if (!isString(root)) {
-    throw new TypeError("'root' must be a path");
-  }
-
-  return async (relativePath: string): Promise<boolean> => {
-    if (!isString(relativePath)) {
-      throw new TypeError("'relativePath' must be a string");
-    }
-
-    const absolutePath = join(root, relativePath);
-    const normalized = normalize(absolutePath);
-    if (!isPathInside(normalized, root)) {
-      throw new Error('Invalid relative path');
-    }
-    try {
-      await fse.access(normalized, fse.constants.F_OK);
-      return true;
-    } catch (error) {
-      return false;
-    }
-  };
-};
-
 async function writeWithAttributes(
   target: string,
   data: Readable
