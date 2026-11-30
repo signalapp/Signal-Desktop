@@ -154,6 +154,7 @@ export type IPCType = {
   showScreenShare: (source: string | undefined) => void;
   setIsCallActive: (isCallActive: boolean) => void;
   getOptionalResourceData: (name: string) => Promise<Uint8Array<ArrayBuffer>>;
+  getFreeDiskSpace: () => Promise<number>;
   preferencesChanged: () => void;
   bounceAppIconStart: (isCritical?: boolean) => void;
   bounceAppIconStop: () => void;

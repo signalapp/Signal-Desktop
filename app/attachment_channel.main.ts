@@ -660,6 +660,11 @@ export async function handleAttachmentRequest(req: Request): Promise<Response> {
     return new Response('Access denied', { status: 401 });
   }
 
+  if (req.method === 'HEAD') {
+    const fileExists = await pathExists(path);
+    return new Response(null, { status: fileExists ? 200 : 404 });
+  }
+
   // Some attachments have weak references (e.g. old copied quotes) and we
   // don't want to treat those attachments missing as an error
   const weakReferenceParam = url.searchParams.get('weakReference');

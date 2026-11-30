@@ -145,6 +145,7 @@ import { getAppErrorIcon } from '../ts/util/getAppErrorIcon.node.ts';
 import { promptOSAuth } from '../ts/util/os/promptOSAuthMain.main.ts';
 import { appRelaunch } from '../ts/util/relaunch.main.ts';
 import { getAppRootDir } from '../ts/util/appRootDir.main.ts';
+import { getFreeDiskSpace } from '../ts/util/getFreeDiskSpace.node.ts';
 import { trackHeapSize } from '../ts/util/oomNotifier.node.ts';
 import { sendDummyKeystroke } from './WindowsNotifications.main.ts';
 import { maybeMigrateSafeStorageBackend } from '../ts/util/linuxPasswordStoreMigration.main.ts';
@@ -3126,6 +3127,10 @@ ipc.handle('DebugLogs.upload', async (_event, content: string) => {
     appVersion: app.getVersion(),
     logger: log,
   });
+});
+
+ipc.handle('get-free-disk-space', () => {
+  return getFreeDiskSpace(app.getPath('userData'));
 });
 
 // Refresh the settings window whenever preferences change

@@ -1,13 +1,16 @@
 // Copyright 2025 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { createWriteStream, existsSync } from 'node:fs';
+import { createWriteStream } from 'node:fs';
 import { extname } from 'pathe';
 import { mkdir, rename } from 'node:fs/promises';
 import { exists } from 'fs-extra';
 import { clonefile } from '@signalapp/clonefile';
 
-import { getAbsoluteAttachmentPath as doGetAbsoluteAttachmentPath } from '../util/migrations.preload.ts';
+import {
+  doesAttachmentExist,
+  getAbsoluteAttachmentPath as doGetAbsoluteAttachmentPath,
+} from '../util/migrations.preload.ts';
 import {
   decryptAttachmentV2ToSink,
   safeUnlink,
@@ -50,8 +53,8 @@ export async function runAttachmentBackupJob(
     throw new AttachmentPermanentlyMissingError('No path property');
   }
 
-  const absolutePath = dependencies.getAbsoluteAttachmentPath(path);
-  if (!existsSync(absolutePath)) {
+  const attachmentExists = await doesAttachmentExist(path);
+  if (!attachmentExists) {
     throw new AttachmentPermanentlyMissingError('No file at provided path');
   }
 

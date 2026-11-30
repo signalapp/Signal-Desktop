@@ -1,7 +1,6 @@
 // Copyright 2024 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 // oxlint-disable max-classes-per-file
-import { existsSync } from 'node:fs';
 import { PassThrough } from 'node:stream';
 
 import { ErrorCode, LibSignalErrorBase } from '@signalapp/libsignal-client';
@@ -18,7 +17,10 @@ import {
   type JobManagerJobResultType,
 } from './JobManager.std.ts';
 import { strictAssert } from '../util/assert.std.ts';
-import { getAbsoluteAttachmentPath as doGetAbsoluteAttachmentPath } from '../util/migrations.preload.ts';
+import {
+  doesAttachmentExist as doDoesAttachmentExist,
+  getAbsoluteAttachmentPath as doGetAbsoluteAttachmentPath,
+} from '../util/migrations.preload.ts';
 import {
   type BackupsService,
   backupsService,
@@ -187,6 +189,7 @@ class FileNotFoundOnTransitTierError extends Error {}
 
 type RunAttachmentBackupJobDependenciesType = {
   getAbsoluteAttachmentPath: typeof doGetAbsoluteAttachmentPath;
+  doesAttachmentExist: typeof doDoesAttachmentExist;
   copyBackupMedia?: typeof doCopyBackupMedia;
   backupsService: BackupsService;
   encryptAndUploadAttachment: typeof encryptAndUploadAttachment;
@@ -201,6 +204,7 @@ export async function runAttachmentBackupJob(
   },
   dependencies: RunAttachmentBackupJobDependenciesType = {
     getAbsoluteAttachmentPath: doGetAbsoluteAttachmentPath,
+    doesAttachmentExist: doDoesAttachmentExist,
     backupsService,
     copyBackupMedia: doCopyBackupMedia,
     encryptAndUploadAttachment,
@@ -336,7 +340,8 @@ async function backupStandardAttachment(
   }
 
   const absolutePath = dependencies.getAbsoluteAttachmentPath(path);
-  if (!existsSync(absolutePath)) {
+  const attachmentExists = await dependencies.doesAttachmentExist(path);
+  if (!attachmentExists) {
     throw new AttachmentPermanentlyMissingError('No file at provided path');
   }
 
@@ -391,10 +396,8 @@ async function backupThumbnailAttachment(
     throw new AttachmentPermanentlyMissingError('No fullsizePath property');
   }
 
-  const fullsizeAbsolutePath =
-    dependencies.getAbsoluteAttachmentPath(fullsizePath);
-
-  if (!existsSync(fullsizeAbsolutePath)) {
+  const fullsizeExists = await dependencies.doesAttachmentExist(fullsizePath);
+  if (!fullsizeExists) {
     throw new AttachmentPermanentlyMissingError(
       'No fullsize file at provided path'
     );

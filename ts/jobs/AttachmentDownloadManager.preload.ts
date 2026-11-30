@@ -1,7 +1,6 @@
 // Copyright 2024 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 import lodash from 'lodash';
-import { statfs } from 'node:fs/promises';
 
 import * as durations from '../util/durations/index.std.ts';
 import { createLogger } from '../logging/log.std.ts';
@@ -157,7 +156,7 @@ type AttachmentDownloadManagerParamsType = Omit<
   maxCiphertextAttachmentSize?: number;
   maxPlaintextTextAttachmentSize?: number;
   minimumFreeDiskSpace?: number;
-  statfs: typeof statfs;
+  getFreeDiskSpace: () => Promise<number>;
 };
 
 function getJobId(job: CoreAttachmentDownloadJobType): string {
@@ -187,7 +186,7 @@ export class AttachmentDownloadManager extends JobManager<CoreAttachmentDownload
   readonly #onLowDiskSpaceBackupImport: (bytesNeeded: number) => Promise<void>;
   readonly #getMessageQueueTime: () => number;
   readonly #hasMediaBackups: () => boolean;
-  readonly #statfs: typeof statfs;
+  readonly #getFreeDiskSpace: () => Promise<number>;
   readonly #maxCiphertextAttachmentSize: number;
   readonly #maxPlaintextTextAttachmentSize: number;
   readonly #minimumFreeDiskSpace: number;
@@ -241,7 +240,7 @@ export class AttachmentDownloadManager extends JobManager<CoreAttachmentDownload
     },
     hasMediaBackups: () => backupsService.hasMediaBackups(),
     getMessageQueueTime: () => doGetMessageQueueTime(),
-    statfs,
+    getFreeDiskSpace: () => window.IPC.getFreeDiskSpace(),
   };
 
   constructor(params: AttachmentDownloadManagerParamsType) {
@@ -305,7 +304,7 @@ export class AttachmentDownloadManager extends JobManager<CoreAttachmentDownload
     this.#minimumFreeDiskSpace =
       params.minimumFreeDiskSpace ?? 5 * this.#maxCiphertextAttachmentSize;
 
-    this.#statfs = params.statfs;
+    this.#getFreeDiskSpace = params.getFreeDiskSpace;
   }
 
   // @ts-expect-error we are overriding the return type of JobManager's addJob
@@ -421,13 +420,6 @@ export class AttachmentDownloadManager extends JobManager<CoreAttachmentDownload
 
   updateVisibleTimelineMessages(messageIds: Array<string>): void {
     this.#visibleTimelineMessages = new Set(messageIds);
-  }
-
-  async #getFreeDiskSpace(): Promise<number> {
-    const { bsize, bavail } = await this.#statfs(
-      window.SignalContext.getPath('userData')
-    );
-    return bsize * bavail;
   }
 
   async #checkFreeDiskSpaceForBackupImport(): Promise<{

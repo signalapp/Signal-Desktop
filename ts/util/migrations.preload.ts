@@ -16,7 +16,6 @@ import {
   createAbsolutePathGetter,
   createPlaintextReader,
   createWriterForNew,
-  createDoesExist,
   getUnusedFilename,
   saveAttachmentToDisk,
   copyIntoAttachmentsDirectory,
@@ -54,6 +53,7 @@ import {
 import { DataReader } from '../sql/Client.dom.ts';
 import { getExistingAttachmentDataForReuse } from './attachments/deduplicateAttachment.preload.ts';
 import { getPlaintextHashForInMemoryAttachment } from '../AttachmentCrypto.node.ts';
+import { getLocalAttachmentUrl } from './getLocalAttachmentUrl.std.ts';
 
 const logger = createLogger('migrations');
 
@@ -130,7 +130,13 @@ export const maybeDeleteAttachmentFile = async (
 
 export const writeNewAttachmentData =
   createEncryptedWriterForNew(ATTACHMENTS_PATH);
-export const doesAttachmentExist = createDoesExist(ATTACHMENTS_PATH);
+export async function doesAttachmentExist(
+  relativePath: string
+): Promise<boolean> {
+  const url = getLocalAttachmentUrl({ path: relativePath });
+  const response = await fetch(url, { method: 'HEAD' });
+  return response.ok;
+}
 
 export const writeNewStickerData = createEncryptedWriterForNew(STICKERS_PATH);
 export const deleteSticker = createDeleter(STICKERS_PATH);

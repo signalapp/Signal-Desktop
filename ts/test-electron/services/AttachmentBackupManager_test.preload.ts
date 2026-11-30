@@ -4,7 +4,7 @@
 import * as sinon from 'sinon';
 import { assert } from 'chai';
 import { join } from 'node:path';
-import { createWriteStream } from 'node:fs';
+import { createWriteStream, existsSync } from 'node:fs';
 import fsExtra from 'fs-extra';
 
 import * as Bytes from '../../Bytes.std.ts';
@@ -154,6 +154,8 @@ describe('AttachmentBackupManager/JobManager', function attachmentBackupManager(
           backupsService,
           copyBackupMedia,
           getAbsoluteAttachmentPath,
+          doesAttachmentExist: async relativePath =>
+            existsSync(getAbsoluteAttachmentPath(relativePath)),
           encryptAndUploadAttachment,
           decryptAttachmentV2ToSink,
         }
