@@ -32,6 +32,7 @@ import { openLinkInWebBrowser } from '../../../util/openLinkInWebBrowser.dom.ts'
 import { LINKED_DEVICES_URL } from '../../../types/support.std.ts';
 import { QrScanner } from '../../QrScanner.dom.tsx';
 import { linkDeviceRoute } from '../../../util/signalRoutes.std.ts';
+import { Environment, getEnvironment } from '../../../environment.std.ts';
 
 import type { LocalizerType } from '../../../types/I18N.std.ts';
 import type { ActionCreator } from '../../../state/types.std.ts';
@@ -458,6 +459,7 @@ function ScanQRCodeDialog({
   sendInfoForLink: ActionCreator<typeof doSendInfoForLink>;
   workflow: ScanningQRCodeStage;
 }): ReactNode {
+  const [debugUrl, setDebugURL] = useState('');
   const [shouldShowQRCodeErrorDialog, setShouldShowQRCodeErrorDialog] =
     useState(false);
 
@@ -540,6 +542,24 @@ function ScanQRCodeDialog({
               }
             }}
           />
+          {getEnvironment() === Environment.Development && (
+            <form
+              className={tw('mt-3')}
+              onSubmit={event => {
+                event.preventDefault();
+                processURL(debugUrl);
+              }}
+            >
+              <AxoTextField.Root
+                maxBytes={512}
+                maxGraphemes={512}
+                onValueChange={setDebugURL}
+                value={debugUrl}
+              >
+                <AxoTextField.Input placeholder="sgnl://linkdevice?…" />
+              </AxoTextField.Root>
+            </form>
+          )}
           <AxoAlertDialog.Root
             open={shouldShowQRCodeErrorDialog}
             onOpenChange={open => {
