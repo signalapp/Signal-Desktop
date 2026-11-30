@@ -2476,15 +2476,33 @@ const _startCallLinkLobby = async ({
     });
 
     let callLinkState: CallLinkStateType | null = null;
-    callLinkState = await calling.readCallLink(callLinkRootKey);
-
-    if (callLinkState == null) {
+    try {
+      callLinkState = await calling.readCallLink(callLinkRootKey);
+    } catch (error) {
+      log.error(
+        `${logId}: Failed to read call link`,
+        Errors.toLogFormat(error)
+      );
       const i18n = getIntl(getState());
       dispatch({
         type: SHOW_ERROR_MODAL,
         payload: {
           title: i18n('icu:calling__cant-join'),
           description: i18n('icu:calling__call-link-connection-issues'),
+          buttonVariant: ButtonVariant.Primary,
+        },
+      });
+      return;
+    }
+
+    // readCallLink returns null only when the server responds 404
+    if (callLinkState == null) {
+      const i18n = getIntl(getState());
+      dispatch({
+        type: SHOW_ERROR_MODAL,
+        payload: {
+          title: i18n('icu:calling__cant-join'),
+          description: i18n('icu:calling__call-link-no-longer-valid'),
           buttonVariant: ButtonVariant.Primary,
         },
       });
