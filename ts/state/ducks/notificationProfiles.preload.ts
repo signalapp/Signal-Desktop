@@ -300,6 +300,11 @@ function setIsSyncEnabled(
             await DataWriter.createNotificationProfile(profile);
           })
         );
+
+        if (fromStorageService) {
+          // Profiles created while sync was off have never been uploaded
+          updateStorageService(logId);
+        }
       }
     } finally {
       dispatch({

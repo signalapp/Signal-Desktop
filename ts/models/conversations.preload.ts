@@ -391,6 +391,7 @@ export class ConversationModel {
   readonly #privVerifiedEnum?: typeof signalProtocolStore.VerifiedStatus;
   #isShuttingDown = false;
   readonly #savePromises = new Set<Promise<void>>();
+  #updateUnreadGeneration = 0;
 
   public get id(): string {
     return this.#_attributes.id;
@@ -5311,6 +5312,9 @@ export class ConversationModel {
   }
 
   async #updateUnread(): Promise<void> {
+    this.#updateUnreadGeneration += 1;
+    const generation = this.#updateUnreadGeneration;
+
     const options = {
       storyId: undefined,
       includeStoryReplies: !isGroup(this.attributes),
@@ -5319,6 +5323,11 @@ export class ConversationModel {
       DataReader.getTotalUnreadForConversation(this.id, options),
       DataReader.getTotalUnreadMentionsOfMeForConversation(this.id, options),
     ]);
+
+    // Reads run on a worker pool, so an older run can finish after a newer one
+    if (generation !== this.#updateUnreadGeneration) {
+      return;
+    }
 
     const prevUnreadCount = this.get('unreadCount');
     const prevUnreadMentionsCount = this.get('unreadMentionsCount');

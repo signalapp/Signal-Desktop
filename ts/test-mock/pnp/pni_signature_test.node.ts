@@ -11,6 +11,7 @@ import {
   EMPTY_DATA_MESSAGE,
 } from '@signalapp/mock-server';
 import createDebug from 'debug';
+import { expect } from 'playwright/test';
 
 import * as durations from '../../util/durations/index.std.ts';
 import { uuidToBytes } from '../../util/uuidToBytes.std.ts';
@@ -21,6 +22,7 @@ import type { App } from '../bootstrap.node.ts';
 import {
   acceptConversation,
   expectSystemMessages,
+  getTimelineMessageWithText,
   typeIntoInput,
   waitForNonProfileKeyUpdateMessage,
   waitForEnabledComposer,
@@ -381,8 +383,7 @@ describe('pnp/PNI Signature', function (this: Mocha.Suite) {
 
     debug('Wait for MR state to disappear');
     await conversationStack
-      .getByTestId('message-request-actions')
-      .getByRole('button', { name: 'Continue' })
+      .getByTestId('profile-sharing-actions')
       .waitFor({ state: 'hidden' });
 
     debug('Send back the response with profile key and pni signature');
@@ -398,6 +399,9 @@ describe('pnp/PNI Signature', function (this: Mocha.Suite) {
 
     debug('Wait for merge to happen');
     await leftPane.locator(`[data-testid="${stranger.device.aci}"]`).waitFor();
+
+    debug('Wait for the merged conversation to open');
+    await getTimelineMessageWithText(window, 'Hello Desktop!').waitFor();
 
     {
       debug('Wait for composition input to clear');
@@ -447,7 +451,7 @@ describe('pnp/PNI Signature', function (this: Mocha.Suite) {
 
       // Two outgoing, one incoming
       const messages = window.locator('.module-message__text');
-      assert.strictEqual(await messages.count(), 3, 'messages');
+      await expect(messages).toHaveCount(3);
 
       // Title transition notification
       await expectSystemMessages(window, [/You started this chat with/]);
