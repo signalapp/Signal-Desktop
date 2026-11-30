@@ -411,6 +411,25 @@ const shouldDropReceipt = (
   }
 };
 
+/** Whether settings drop every receipt of this type, whatever its message */
+export function shouldDropAllReceiptsOfType(type: MessageReceiptType): boolean {
+  if (type === messageReceiptTypeSchema.enum.Delivery) {
+    return false;
+  }
+  if (itemStorage.get('read-receipt-setting')) {
+    return false;
+  }
+  if (type === messageReceiptTypeSchema.enum.Read) {
+    return true;
+  }
+  // Non-story view receipts (e.g. view-once) follow read receipts, which are
+  // off here, so only story view receipts can still be kept
+  if (type === messageReceiptTypeSchema.enum.View) {
+    return !areStoryViewReceiptsEnabled();
+  }
+  throw missingCaseError(type);
+}
+
 export async function forMessage(
   message: ReadonlyMessageAttributesType
 ): Promise<Array<MessageReceiptAttributesType>> {

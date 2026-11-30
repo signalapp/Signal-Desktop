@@ -3885,6 +3885,14 @@ async function startApp(): Promise<void> {
     const { receipts, envelopeId, envelopeTimestamp, confirm } = event;
     const logId = `onReadOrViewReceipt(type=${type}, envelope=${envelopeTimestamp}, envelopeId=${envelopeId})`;
 
+    if (MessageReceipts.shouldDropAllReceiptsOfType(type)) {
+      log.info(
+        `${logId}: Dropping ${receipts.length} receipts, setting is off`
+      );
+      confirm();
+      return;
+    }
+
     const syncTasks = receipts
       .map((receipt): SyncTaskType | undefined => {
         const {
