@@ -99,7 +99,7 @@ import { getIntl, getRegionCode, getTheme } from '../selectors/user.std.ts';
 import { SmartCaptchaDialog } from './CaptchaDialog.dom.tsx';
 import { SmartCrashReportDialog } from './CrashReportDialog.dom.tsx';
 import { SmartMessageSearchResult } from './MessageSearchResult.preload.tsx';
-import { SmartNetworkStatus } from './NetworkStatus.dom.tsx';
+import { SmartNetworkStatus } from './NetworkStatus.preload.tsx';
 import { SmartRelinkDialog } from './RelinkDialog.preload.tsx';
 import {
   renderToastManagerWithoutMegaphone,

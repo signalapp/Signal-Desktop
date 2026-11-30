@@ -193,6 +193,7 @@ import { sleep } from '../util/sleep.std.ts';
 import OS from '../util/os/osPreload.dom.ts';
 import { signalProtocolStore } from '../SignalProtocolStore.preload.ts';
 import { itemStorage } from '../textsecure/Storage.dom.ts';
+import { onUserChanged } from '../textsecure/storage/User.std.ts';
 import { CallQualitySurvey } from '../types/CallQualitySurvey.std.ts';
 import {
   isCallFailure,
@@ -673,7 +674,7 @@ class CallingClass {
       this.#handleGroupCallRingUpdate.bind(this);
 
     this.#attemptToGiveOurServiceIdToRingRtc();
-    window.Whisper.events.on('userChanged', () => {
+    onUserChanged(() => {
       this.#attemptToGiveOurServiceIdToRingRtc();
     });
 

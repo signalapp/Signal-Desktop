@@ -251,14 +251,6 @@ export class ConversationController {
     maxSize: Infinity,
   });
 
-  constructor() {
-    // A few things can cause us to update the app-level unread count
-    window.Whisper.events.on(
-      'updateUnreadCount',
-      this.#debouncedUpdateUnreadCount
-    );
-  }
-
   registerDelayBeforeUpdatingRedux(
     delayBeforeUpdatingRedux: () => number
   ): void {
@@ -386,6 +378,10 @@ export class ConversationController {
 
     // The redux update call will happen inside the batcher
     this.#convoUpdateBatcher.add({ type: 'remove', id });
+  }
+
+  queueUnreadCountUpdate(): void {
+    this.#debouncedUpdateUnreadCount();
   }
 
   updateUnreadCount(): void {

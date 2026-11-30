@@ -96,8 +96,12 @@ import { areWeASubscriberService } from './services/areWeASubscriber.std.ts';
 import {
   onContactSync,
   setIsInitialContactSync,
+  waitForContactSyncComplete,
 } from './services/contactSync.preload.ts';
-import { startTimeTravelDetector } from './util/startTimeTravelDetector.std.ts';
+import {
+  onTimeTravel,
+  startTimeTravelDetector,
+} from './util/startTimeTravelDetector.std.ts';
 import { startTimeZoneChangeDetector } from './util/startTimeZoneChangeDetector.std.ts';
 import { clearDateTimeFormatterCache } from './util/formatTimestamp.dom.ts';
 import { LatestQueue } from './util/LatestQueue.std.ts';
@@ -150,6 +154,7 @@ import {
   logout,
   onExpiration,
   onFirstEnvelope,
+  onManualConnect,
   onMightBeUnlinked,
   onNavigatorOffline,
   onNavigatorOnline,
@@ -165,6 +170,10 @@ import {
   getHasClockSkew,
 } from './textsecure/WebAPI.preload.ts';
 import { accountManager } from './textsecure/AccountManager.preload.ts';
+import {
+  notifyUserChanged,
+  onUserChanged,
+} from './textsecure/storage/User.std.ts';
 import * as KeyChangeListener from './textsecure/KeyChangeListener.dom.ts';
 import { UpdateKeysListener } from './textsecure/UpdateKeysListener.preload.ts';
 import { isGroup, isMe } from './util/whatTypeOfConversation.dom.ts';
@@ -280,7 +289,6 @@ import {
 import { postSaveUpdates } from './util/cleanup.preload.ts';
 import { handleDataMessage } from './messages/handleDataMessage.preload.ts';
 import { MessageModel } from './models/messages.dom.ts';
-import { waitForEvent } from './shims/events.dom.ts';
 import { sendSyncRequests } from './textsecure/syncRequests.preload.ts';
 import { handleServerAlerts } from './util/handleServerAlerts.dom.ts';
 import { NavTab, SettingsPage, ProfileEditorPage } from './types/Nav.std.ts';
@@ -494,7 +502,7 @@ async function startApp(): Promise<void> {
   });
 
   accountManager.addEventListener('endRegistration', () => {
-    window.Whisper.events.emit('userChanged', false);
+    notifyUserChanged(false);
 
     drop(itemStorage.put('postRegistrationSyncsStatus', 'incomplete'));
     registrationCompleted?.resolve();
@@ -1331,7 +1339,7 @@ async function startApp(): Promise<void> {
   function setupAppState() {
     initializeRedux(getParametersForRedux());
 
-    window.Whisper.events.on('userChanged', (reconnect = false) => {
+    onUserChanged(reconnect => {
       const newDeviceId = itemStorage.user.getDeviceId();
       const newNumber = itemStorage.user.getOptionalNumber();
       const newACI = itemStorage.user.getAci();
@@ -1644,9 +1652,7 @@ async function startApp(): Promise<void> {
     window.IPC.setAutoHideMenuBar(hideMenuBar);
     window.IPC.setMenuBarVisibility(!hideMenuBar);
 
-    startTimeTravelDetector(() => {
-      window.Whisper.events.emit('timetravel');
-    });
+    startTimeTravelDetector();
 
     startTimeZoneChangeDetector(() => {
       log.info('time zone changed');
@@ -1658,7 +1664,7 @@ async function startApp(): Promise<void> {
     updateExpiringMessagesService();
     updateNotificationProfileService();
     tapToViewMessagesDeletionService.update();
-    window.Whisper.events.on('timetravel', () => {
+    onTimeTravel(() => {
       updateExpiringMessagesService();
       updateNotificationProfileService();
       tapToViewMessagesDeletionService.update();
@@ -1957,7 +1963,7 @@ async function startApp(): Promise<void> {
         log.info(`${logId}: postRegistrationSyncs not complete, sending sync`);
 
         setIsInitialContactSync(true);
-        contactSyncComplete = waitForEvent('contactSync:complete');
+        contactSyncComplete = waitForContactSyncComplete();
 
         drop(sendSyncRequests());
         hasSentSyncRequests = true;
@@ -1986,8 +1992,10 @@ async function startApp(): Promise<void> {
       ) {
         log.info(`${logId}: triggering storage service sync`);
 
-        storageServiceSyncComplete = waitForEvent(
-          'storageService:syncComplete'
+        storageServiceSyncComplete = runTaskWithTimeout(
+          StorageService.waitForStorageServiceSyncComplete,
+          'waitForStorageServiceSyncComplete',
+          'short-lived'
         );
         enableStorageService({
           andSync: 'afterFirstAuthSocketConnect',
@@ -2305,7 +2313,7 @@ async function startApp(): Promise<void> {
     window.ConversationController.onEmpty();
 
     // Start listeners here, after we get through our queue.
-    UpdateKeysListener.init(window.Whisper.events, newVersion);
+    UpdateKeysListener.init(newVersion);
 
     restartQueuesAndNotificationsOnEmpty();
 
@@ -2353,7 +2361,6 @@ async function startApp(): Promise<void> {
           getReleaseNotesManifest,
           getReleaseNotesManifestHash,
         },
-        window.Whisper.events,
         newVersion
       )
     );
@@ -2399,7 +2406,7 @@ async function startApp(): Promise<void> {
     }
   }
 
-  window.Whisper.events.on('manualConnect', manualConnect);
+  onManualConnect(manualConnect);
   function manualConnect() {
     if (isSocketOnline()) {
       log.info('manualConnect: already online; not connecting again');
@@ -3619,8 +3626,6 @@ async function startApp(): Promise<void> {
   }
 
   async function unlinkAndDisconnect(): Promise<void> {
-    window.Whisper.events.emit('unauthorized');
-
     log.warn(
       'unlinkAndDisconnect: Client is no longer authorized; ' +
         'deleting local configuration'

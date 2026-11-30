@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { ReadonlyDeep } from 'type-fest';
-import { trigger } from '../../shims/events.dom.ts';
+import { requestManualConnect } from '../../textsecure/WebAPI.preload.ts';
 import type { LocaleMessagesType } from '../../types/I18N.std.ts';
 import type { LocalizerType } from '../../types/Util.std.ts';
 import type { MenuOptionsType } from '../../types/menu.std.ts';
@@ -101,7 +101,7 @@ function userChanged(attributes: {
 }
 
 function manualReconnect(): NoopActionType {
-  trigger('manualConnect');
+  requestManualConnect();
 
   return noopAction('manualReconnect');
 }

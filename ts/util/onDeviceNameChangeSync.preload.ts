@@ -21,6 +21,18 @@ import type { DeviceNameChangeSyncEvent } from '../textsecure/messageReceiverEve
 
 const log = createLogger('onDeviceNameChangeSync');
 
+type Listener = () => void;
+type Unsubscribe = () => void;
+
+const deviceNameChangedListeners = new Set<Listener>();
+
+export function onDeviceNameChanged(listener: Listener): Unsubscribe {
+  deviceNameChangedListeners.add(listener);
+  return () => {
+    deviceNameChangedListeners.delete(listener);
+  };
+}
+
 const deviceNameFetchQueue = new PQueue({
   concurrency: 1,
   timeout: 5 * MINUTE,
@@ -99,7 +111,9 @@ async function fetchAndUpdateDeviceInfo() {
   }
 
   await itemStorage.user.setDeviceName(newName);
-  window.Whisper.events.emit('deviceNameChanged');
+  for (const listener of deviceNameChangedListeners) {
+    listener();
+  }
   log.info(
     'fetchAndUpdateDeviceInfo: successfully updated new device name locally'
   );

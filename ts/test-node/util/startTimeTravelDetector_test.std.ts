@@ -3,23 +3,32 @@
 
 import * as sinon from 'sinon';
 
-import { startTimeTravelDetector } from '../../util/startTimeTravelDetector.std.ts';
+import {
+  onTimeTravel,
+  startTimeTravelDetector,
+} from '../../util/startTimeTravelDetector.std.ts';
 
 describe('startTimeTravelDetector', () => {
   let sandbox: sinon.SinonSandbox;
+  let unsubscribe: (() => void) | null = null;
 
   beforeEach(() => {
     sandbox = sinon.createSandbox({ useFakeTimers: true });
   });
 
   afterEach(() => {
+    if (unsubscribe != null) {
+      unsubscribe();
+      unsubscribe = null;
+    }
     sandbox.restore();
   });
 
   it('calls the callback when the time between checks is more than 2 seconds', async () => {
     const callback = sandbox.fake();
 
-    startTimeTravelDetector(callback);
+    unsubscribe = onTimeTravel(callback);
+    startTimeTravelDetector();
 
     // Normal clock behavior
     await sandbox.clock.tickAsync(1234);
@@ -50,7 +59,8 @@ describe('startTimeTravelDetector', () => {
   it('can detect time travel right after initialization', async () => {
     const callback = sandbox.fake();
 
-    startTimeTravelDetector(callback);
+    unsubscribe = onTimeTravel(callback);
+    startTimeTravelDetector();
 
     sandbox.clock.setSystemTime(Date.now() + 2001);
     await sandbox.clock.nextAsync();

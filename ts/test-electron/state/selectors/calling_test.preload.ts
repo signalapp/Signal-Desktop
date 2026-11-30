@@ -4,7 +4,7 @@
 import { assert } from 'chai';
 import { reducer as rootReducer } from '../../../state/reducer.preload.ts';
 import { noopAction } from '../../../state/ducks/noop.std.ts';
-import { actions as userActions } from '../../../state/ducks/user.dom.ts';
+import { actions as userActions } from '../../../state/ducks/user.preload.ts';
 import {
   CallState,
   CallViewMode,

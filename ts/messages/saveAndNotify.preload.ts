@@ -63,7 +63,6 @@ export async function saveAndNotify(
       conversation.incrementSentMessageCount();
     }
 
-    window.Whisper.events.emit('incrementProgress');
     confirm();
 
     if (!isStory(message.attributes)) {

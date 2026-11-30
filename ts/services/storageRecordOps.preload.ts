@@ -2184,7 +2184,7 @@ export async function mergeAccountRecord(
     );
     await itemStorage.put('unreadCountBadgeType', unreadCountBadgeType);
     if (previousUnreadCountBadgeType !== unreadCountBadgeType) {
-      window.Whisper.events.emit('updateUnreadCount');
+      window.ConversationController.queueUnreadCountUpdate();
     }
   }
   await itemStorage.put('hasSetMyStoriesPrivacy', hasSetMyStoriesPrivacy);
@@ -2218,7 +2218,7 @@ export async function mergeAccountRecord(
       countMutedConversations
     );
     if (previous !== countMutedConversations) {
-      window.Whisper.events.emit('updateUnreadCount');
+      window.ConversationController.queueUnreadCountUpdate();
     }
   }
   await itemStorage.put(

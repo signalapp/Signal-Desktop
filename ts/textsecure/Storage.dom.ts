@@ -5,7 +5,7 @@ import type {
   StorageAccessType as Access,
   StorageInterface,
 } from '../types/Storage.d.ts';
-import { User } from './storage/User.dom.ts';
+import { User } from './storage/User.std.ts';
 import { Blocked } from './storage/Blocked.std.ts';
 
 import type { DataReader, DataWriter } from '../sql/Client.dom.ts';
