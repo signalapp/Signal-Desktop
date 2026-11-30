@@ -185,6 +185,8 @@ describe('callMessages', function callMessages(this: Mocha.Suite) {
       .locator('.CallControls')
       .getByRole('button', { name: 'Start' })
       .click();
+    // Leaving the lobby remounts the call UI and closes dialogs opened in it
+    await win.locator('.module-ongoing-call__footer').waitFor();
   }
 
   // Wait until the calling modal is not populated.

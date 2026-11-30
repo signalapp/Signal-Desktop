@@ -318,6 +318,15 @@ describe('backups', function (this: Mocha.Suite) {
           .locator('.module-message', { hasText: 'cat photo' })
           .waitFor();
 
+        debug('Waiting for pinned conversation to be marked read');
+        await expect(
+          leftPane
+            .getByTestId(pinned.device.aci)
+            .locator(
+              '.module-conversation-list__item--contact-or-conversation__unread-indicator'
+            )
+        ).toBeHidden();
+
         const contactElem = leftPane.locator(
           `[data-testid="${friend.device.aci}"] >> "respond 4"`
         );
