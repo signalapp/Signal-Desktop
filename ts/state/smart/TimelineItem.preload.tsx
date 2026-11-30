@@ -159,6 +159,7 @@ export const SmartTimelineItem = memo(function SmartTimelineItem(
     cancelAttachmentDownload,
     clearTargetedMessage: clearSelectedMessage,
     copyMessageText,
+    copyMessageAttachments,
     doubleCheckMissingQuoteReference,
     kickOffAttachmentDownload,
     markAttachmentAsCorrupted,
@@ -301,6 +302,7 @@ export const SmartTimelineItem = memo(function SmartTimelineItem(
       endPoll={endPoll}
       reactToMessage={reactToMessage}
       copyMessageText={copyMessageText}
+      copyMessageAttachments={copyMessageAttachments}
       handleClickCtaButton={handleClickCtaButton}
       handleDebugMessage={handleDebugMessage}
       onOpenEditNicknameAndNoteModal={onOpenEditNicknameAndNoteModal}

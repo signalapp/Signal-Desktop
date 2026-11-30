@@ -161,6 +161,8 @@ import {
   initiateMigrationToGroupV2 as doInitiateMigrationToGroupV2,
 } from '../../groups.preload.ts';
 import { getMessageById } from '../../messages/getMessageById.dom.ts';
+import { copyAttachmentsToClipboard } from '../../util/copyAttachmentsToClipboard.preload.ts';
+import { showConfirmationDialog } from '../../util/showConfirmationDialog.dom.tsx';
 import type { PanelArgsType } from '../../types/Panels.std.ts';
 import type { ConversationQueueJobData } from '../../jobs/conversationJobQueue.preload.ts';
 import { areWeAdmin } from '../../util/areWeAdmin.dom.ts';
@@ -1236,6 +1238,7 @@ export const actions = {
   resetAllChatColors,
   resetAllNotificationSettings,
   copyMessageText,
+  copyMessageAttachments,
   retryDeleteForEveryone,
   retryMessageSend,
   reviewConversationNameCollision,
@@ -2626,6 +2629,46 @@ function copyMessageText(messageId: string): AsyncStateThunk<NoopActionType> {
     await navigator.clipboard.writeText(body);
 
     dispatch(noopAction('copyMessageText'));
+  };
+}
+
+function confirmPlaintextFileCopy(fileCount: number): Promise<boolean> {
+  const { i18n } = window.SignalContext;
+  return new Promise(resolve => {
+    showConfirmationDialog({
+      title: i18n('icu:CopyAttachmentsConfirmation__title', {
+        count: fileCount,
+      }),
+      description: i18n('icu:CopyAttachmentsConfirmation__description', {
+        count: fileCount,
+      }),
+      okText: i18n('icu:CopyAttachmentsConfirmation__copy'),
+      resolve: () => resolve(true),
+      reject: () => resolve(false),
+    });
+  });
+}
+
+function copyMessageAttachments(
+  messageId: string
+): AsyncStateThunk<ShowToastActionType | NoopActionType> {
+  return async dispatch => {
+    try {
+      const message = await getMessageById(messageId);
+      if (!message) {
+        throw new Error(
+          `copyMessageAttachments: Message ${messageId} missing!`
+        );
+      }
+      await copyAttachmentsToClipboard(
+        message.attributes,
+        confirmPlaintextFileCopy
+      );
+      dispatch(noopAction('copyMessageAttachments'));
+    } catch (error) {
+      log.error('copyMessageAttachments failed', Errors.toLogFormat(error));
+      dispatch({ type: SHOW_TOAST, payload: { toastType: ToastType.Error } });
+    }
   };
 }
 
