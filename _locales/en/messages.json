@@ -12130,6 +12130,10 @@
     "messageformat": "Reply privately",
     "description": "Shown on the drop-down menu for a message in a group, opens a 1:1 chat with the message's author with a reply to the message"
   },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Reply directly",
+    "description": "Shown on the drop-down menu for a message in a group, opens a 1:1 chat with the message's author with a reply to the message"
+  },
   "icu:WhatsNew__modal-title": {
     "messageformat": "What's New",
     "description": "Title for the whats new modal"
