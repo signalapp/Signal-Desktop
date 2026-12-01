@@ -36,6 +36,7 @@ import {
   generateAttachmentKeys,
 } from '../AttachmentCrypto.node.ts';
 import { isVideoTypePlayable } from '../util/GoogleChrome.std.ts';
+import { isLogEntry } from '../logging/shared.std.ts';
 
 import type { RendererConfigType } from '../types/RendererConfig.std.ts';
 import type { MIMEType } from '../types/MIME.std.ts';
@@ -50,6 +51,8 @@ const ELECTRON_BINARY_PATH = electronPath as unknown as string;
 const CI_SCRIPT = path.join(__dirname, '..', '..', 'ci.js');
 
 const CLOSE_TIMEOUT = 10 * 1000;
+
+const CI_APP_LOG_TAIL_LINES = 150;
 
 const CONTACT_FIRST_NAMES = [
   'Alice',
@@ -222,6 +225,19 @@ const DEFAULT_REMOTE_CONFIG = [
     { enabled: true, value: 'ws' },
   ],
 ] as const;
+
+function formatAppLogLine(line: string): string {
+  let entry: unknown;
+  try {
+    entry = JSON.parse(line);
+  } catch {
+    return line;
+  }
+  if (!isLogEntry(entry)) {
+    return line;
+  }
+  return `${entry.time} ${entry.msg}`;
+}
 
 //
 // Bootstrap is a class that prepares mock server and desktop for running
@@ -783,6 +799,8 @@ export class Bootstrap {
     // oxlint-disable-next-line no-console
     console.error(`Saving logs to ${outDir}`);
 
+    await this.#printAppLogTail(testName);
+
     const { logsDir } = this;
     await fs.rename(logsDir, path.join(outDir, 'logs'));
 
@@ -793,6 +811,34 @@ export class Bootstrap {
         .tracing.stop({ path: path.join(outDir, 'trace.zip') });
     }
     await this.screenshot(app, testName);
+  }
+
+  /** On CI, prints the end of `app.log` as a collapsed group in the job output */
+  async #printAppLogTail(testName?: string): Promise<void> {
+    if (!process.env.CI) {
+      return;
+    }
+
+    const logFile = path.join(this.logsDir, 'app.log');
+    let contents: string;
+    try {
+      contents = await fs.readFile(logFile, 'utf8');
+    } catch (error) {
+      debug(`Failed to read ${logFile}`, error);
+      return;
+    }
+
+    const tail = contents.trimEnd().split('\n').slice(-CI_APP_LOG_TAIL_LINES);
+    const output = [
+      `::group::Last ${tail.length} lines of app.log for ${testName ?? 'app'}`,
+    ];
+    for (const line of tail) {
+      output.push(formatAppLogLine(line));
+    }
+    output.push('::endgroup::');
+
+    // oxlint-disable-next-line no-console
+    console.error(output.join('\n'));
   }
 
   public async createScreenshotComparator(
