@@ -58,7 +58,7 @@ import type { StoryDistributionIdString } from '../types/StoryDistributionId.std
 import type { ServiceIdString } from '../types/ServiceId.std.ts';
 import { ServiceIdKind, normalizeServiceId } from '../types/ServiceId.std.ts';
 import { isAciString } from '../util/isAciString.std.ts';
-import { isSignalServiceId } from '../types/SignalConversation.std.ts';
+import { isReservedServiceId } from '../types/ReservedConversations.std.ts';
 import * as Stickers from '../types/Stickers.preload.ts';
 import type {
   StoryDistributionWithMembersType,
@@ -1581,8 +1581,8 @@ export async function mergeContactRecord(
   }
 
   // Release notes chat state is synced via AccountRecord, not ContactRecord
-  if (isSignalServiceId(serviceId)) {
-    return { shouldDrop: true, details: ['signal release notes aci'] };
+  if (isReservedServiceId(serviceId)) {
+    return { shouldDrop: true, details: ['reserved aci'] };
   }
 
   const { conversation } = window.ConversationController.maybeMergeContacts({

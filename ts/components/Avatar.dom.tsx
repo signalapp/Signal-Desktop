@@ -27,7 +27,7 @@ import { assertDev } from '../util/assert.std.ts';
 import { getBadgeImageFileLocalPath } from '../badges/getBadgeImageFileLocalPath.std.ts';
 import { getInitials } from '../util/getInitials.std.ts';
 import { isBadgeVisible } from '../badges/isBadgeVisible.std.ts';
-import { SIGNAL_AVATAR_PATH } from '../types/SignalConversation.std.ts';
+import { SIGNAL_AVATAR_PATH } from '../types/ReservedConversations.std.ts';
 import { getAvatarPlaceholderGradient } from '../utils/getAvatarPlaceholderGradient.std.ts';
 import { AxoTokens } from '../axo/AxoTokens.std.ts';
 

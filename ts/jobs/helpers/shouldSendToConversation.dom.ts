@@ -6,7 +6,7 @@ import type { LoggerType } from '../../types/Logging.std.ts';
 import { getRecipients } from '../../util/getRecipients.dom.ts';
 import { isConversationAccepted } from '../../util/isConversationAccepted.dom.ts';
 import { isConversationUnregistered } from '../../util/isConversationUnregistered.std.ts';
-import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
+import { isReservedConversation } from '../../util/isReservedConversation.dom.ts';
 import { getUntrustedConversationServiceIds } from './getUntrustedConversationServiceIds.dom.ts';
 
 type ConversationForDirectSendType = Pick<
@@ -53,9 +53,9 @@ export function shouldSendToConversation(
     return false;
   }
 
-  if (isSignalConversation(conversation.attributes)) {
+  if (isReservedConversation(conversation.attributes)) {
     log.info(
-      `conversation ${conversation.idForLogging()} is Signal conversation; refusing to send`
+      `conversation ${conversation.idForLogging()} is a reserved conversation; refusing to send`
     );
     return false;
   }

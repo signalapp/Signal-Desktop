@@ -3,7 +3,10 @@
 
 import type { ConversationAttributesType } from '../model-types.std.ts';
 import { isAciString } from './isAciString.std.ts';
-import { isSignalServiceId } from '../types/SignalConversation.std.ts';
+import {
+  isSignalServiceId,
+  isReservedServiceId,
+} from '../types/ReservedConversations.std.ts';
 import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 export function isBlocked(
@@ -13,6 +16,10 @@ export function isBlocked(
 
   if (serviceId != null && isSignalServiceId(serviceId)) {
     return itemStorage.blocked.isReleaseNotesChatBlocked();
+  }
+
+  if (serviceId != null && isReservedServiceId(serviceId)) {
+    return false;
   }
 
   if (

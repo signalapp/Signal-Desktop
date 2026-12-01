@@ -202,7 +202,10 @@ import { getConversationIdForLogging } from '../util/idForLogging.dom.ts';
 import { getSendTarget } from '../util/getSendTarget.std.ts';
 import { getRecipients } from '../util/getRecipients.dom.ts';
 import { validateConversation } from '../util/validateConversation.dom.ts';
-import { isSignalConversation } from '../util/isSignalConversation.dom.ts';
+import {
+  isReservedConversation,
+  isSignalConversation,
+} from '../util/isReservedConversation.dom.ts';
 import { removePendingMember } from '../util/removePendingMember.preload.ts';
 import {
   isMember,
@@ -290,7 +293,10 @@ import { isUsernameValid } from '../util/Username.std.ts';
 import type { Emoji } from '../axo/emoji.std.ts';
 import { keyTransparency } from '../services/keyTransparency.preload.ts';
 import type { PollSource } from '../messageModifiers/Polls.preload.ts';
-import { isSignalServiceId } from '../types/SignalConversation.std.ts';
+import {
+  isReservedServiceId,
+  isSignalServiceId,
+} from '../types/ReservedConversations.std.ts';
 import { QualifiedAddress } from '../types/QualifiedAddress.std.ts';
 import { registrationJobQueue } from '../jobs/registrationJobQueue.preload.ts';
 import { areWeInGroupWith } from '../util/areWeInGroupWith.dom.ts';
@@ -1021,6 +1027,10 @@ export class ConversationModel {
       drop(itemStorage.blocked.setReleaseNotesChatBlocked(true, timestamp));
       blocked = true;
     } else if (serviceId && isAciString(serviceId)) {
+      strictAssert(
+        !isReservedServiceId(serviceId),
+        "Can't block reserved service id"
+      );
       drop(itemStorage.blocked.addBlockedServiceId(serviceId, timestamp));
 
       const profileKey = itemStorage.get('profileKey');
@@ -1078,6 +1088,10 @@ export class ConversationModel {
       drop(itemStorage.blocked.setReleaseNotesChatBlocked(false, undefined));
       unblocked = true;
     } else if (serviceId && isAciString(serviceId)) {
+      strictAssert(
+        !isReservedServiceId(serviceId),
+        "Can't unblock reserved service id"
+      );
       drop(itemStorage.blocked.removeBlockedServiceId(serviceId));
       unblocked = true;
     }
@@ -1484,7 +1498,7 @@ export class ConversationModel {
       return;
     }
 
-    if (isSignalConversation(this.attributes)) {
+    if (isReservedConversation(this.attributes)) {
       return;
     }
 
@@ -3801,7 +3815,7 @@ export class ConversationModel {
       return;
     }
 
-    if (isSignalConversation(this.attributes)) {
+    if (isReservedConversation(this.attributes)) {
       return;
     }
 
@@ -4380,7 +4394,7 @@ export class ConversationModel {
       return;
     }
 
-    if (isSignalConversation(this.attributes)) {
+    if (isReservedConversation(this.attributes)) {
       return;
     }
 
@@ -5101,7 +5115,7 @@ export class ConversationModel {
   ): Promise<void> {
     const isSetByOther = providedSource || providedSentAt !== undefined;
 
-    if (isSignalConversation(this.attributes)) {
+    if (isReservedConversation(this.attributes)) {
       return;
     }
 
@@ -5774,9 +5788,9 @@ export class ConversationModel {
 
     const doWeHaveOtherDevices =
       window.ConversationController.doWeHaveOtherDevices();
-    const isSignalConvo = isSignalConversation(this.attributes);
+    const isReservedConvo = isReservedConversation(this.attributes);
     const shouldSync =
-      source === 'local-delete' && doWeHaveOtherDevices && !isSignalConvo;
+      source === 'local-delete' && doWeHaveOtherDevices && !isReservedConvo;
 
     if (shouldSync) {
       log.info(`${logId}: Preparing sync message`);
@@ -5840,7 +5854,7 @@ export class ConversationModel {
       log.info(`${logId}: not syncing`, {
         source,
         doWeHaveOtherDevices,
-        isSignalConvo,
+        isReservedConvo,
       });
     }
 

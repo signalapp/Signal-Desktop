@@ -20,7 +20,10 @@ import { getAddedByForGroup } from '../../util/getAddedByForGroup.dom.ts';
 import { getGroupMemberships } from '../../util/getGroupMemberships.std.ts';
 import { isConversationSMSOnly } from '../../util/isConversationSMSOnly.std.ts';
 import { isGroupOrAdhocCallState } from '../../util/isGroupOrAdhocCall.std.ts';
-import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
+import {
+  isSignalConversation,
+  isReservedConversation,
+} from '../../util/isReservedConversation.dom.ts';
 import { missingCaseError } from '../../util/missingCaseError.std.ts';
 import { getConversationCallMode } from '../../util/getConversationCallMode.std.ts';
 import { useCallingActions } from '../ducks/calling.preload.ts';
@@ -301,6 +304,7 @@ export const SmartConversationHeader = memo(function SmartConversationHeader({
       i18n={i18n}
       isMissingMandatoryProfileSharing={isMissingMandatoryProfileSharing}
       isSelectMode={isSelectMode}
+      isReservedConversation={isReservedConversation(conversation)}
       isSignalConversation={isSignalConversation(conversation)}
       isSmsOnlyOrUnregistered={
         isDirectConversation(conversation) &&

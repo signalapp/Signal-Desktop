@@ -12,7 +12,7 @@ import { About } from '../conversation/About.dom.tsx';
 import { ListTile } from '../ListTile.dom.tsx';
 import { Avatar, AvatarSize } from '../Avatar.dom.tsx';
 import { I18n } from '../I18n.dom.tsx';
-import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
+import { isSignalConversation } from '../../util/isReservedConversation.dom.ts';
 import { isInSystemContacts } from '../../util/isInSystemContacts.std.ts';
 import { AxoContactName } from '../../axo/AxoContactName.dom.tsx';
 import { AxoConfirmDialog } from '../../axo/dialogs/AxoConfirmDialog.dom.tsx';

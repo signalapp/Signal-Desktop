@@ -11,7 +11,7 @@ import {
   getReleaseNotesChatBlocked,
   getReleaseNotesChatBlockedAt,
 } from './items.dom.ts';
-import { SIGNAL_ACI } from '../../types/SignalConversation.std.ts';
+import { SIGNAL_ACI } from '../../types/ReservedConversations.std.ts';
 
 import type { GetConversationByIdType } from './conversations.dom.ts';
 import type { ConversationType } from '../ducks/conversations.preload.ts';

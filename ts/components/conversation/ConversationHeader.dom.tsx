@@ -147,6 +147,7 @@ export type PropsDataType = {
   hasActiveCall?: boolean;
   isMissingMandatoryProfileSharing?: boolean;
   isSelectMode: boolean;
+  isReservedConversation?: boolean;
   isSignalConversation?: boolean;
   isSmsOnlyOrUnregistered?: boolean;
   outgoingCallButtonStyle: OutgoingCallButtonStyle;
@@ -210,6 +211,7 @@ export const ConversationHeader = memo(function ConversationHeader({
   hasStories,
   i18n,
   isMissingMandatoryProfileSharing,
+  isReservedConversation,
   isSelectMode,
   isSignalConversation,
   isSmsOnlyOrUnregistered,
@@ -365,7 +367,7 @@ export const ConversationHeader = memo(function ConversationHeader({
             />
             <div className={tw(`flex flex-row gap-1 px-4 @min-[500px]:gap-3`)}>
               {!isSmsOnlyOrUnregistered &&
-                !isSignalConversation &&
+                !isReservedConversation &&
                 !isTerminated && (
                   <OutgoingCallButtons
                     conversation={conversation}

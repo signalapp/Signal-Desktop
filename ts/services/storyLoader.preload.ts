@@ -17,7 +17,7 @@ import { isNotNil } from '../util/isNotNil.std.ts';
 import { strictAssert } from '../util/assert.std.ts';
 import { dropNull } from '../util/dropNull.std.ts';
 import { DurationInSeconds } from '../util/durations/index.std.ts';
-import { SIGNAL_ACI } from '../types/SignalConversation.std.ts';
+import { SIGNAL_ACI } from '../types/ReservedConversations.std.ts';
 import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { backupsService } from './backups/index.preload.ts';
 

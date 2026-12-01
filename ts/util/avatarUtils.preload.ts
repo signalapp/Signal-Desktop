@@ -4,7 +4,7 @@
 import type { ConversationAttributesType } from '../model-types.std.ts';
 import type { ContactAvatarType } from '../types/Avatar.std.ts';
 import { isMe } from './whatTypeOfConversation.dom.ts';
-import { isSignalConversation } from './isSignalConversation.dom.ts';
+import { isSignalConversation } from './isReservedConversation.dom.ts';
 import { getLocalAttachmentUrl } from './getLocalAttachmentUrl.std.ts';
 import { getAbsoluteAttachmentPath } from './migrations.preload.ts';
 import { itemStorage } from '../textsecure/Storage.dom.ts';

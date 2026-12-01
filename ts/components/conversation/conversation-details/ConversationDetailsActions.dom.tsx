@@ -22,7 +22,7 @@ export type Props = {
   isBlocked: boolean;
   isGroup: boolean;
   isGroupTerminated: boolean;
-  isSignalConversation: boolean;
+  isReservedConversation: boolean;
   left: boolean;
   onArchive: () => void;
   onDelete: () => void;
@@ -45,7 +45,7 @@ export function ConversationDetailsActions({
   isBlocked,
   isGroup,
   isGroupTerminated,
-  isSignalConversation,
+  isReservedConversation,
   left,
   onArchive,
   onDelete,
@@ -130,7 +130,7 @@ export function ConversationDetailsActions({
   }
 
   let reportSpamNode: ReactNode;
-  if (!isSignalConversation) {
+  if (!isReservedConversation) {
     reportSpamNode = (
       <AxoClickableItem.Root
         variant="destructive"

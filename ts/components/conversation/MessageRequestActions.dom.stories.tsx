@@ -10,7 +10,7 @@ import {
   getDefaultConversation,
   getDefaultGroup,
 } from '../../test-helpers/getDefaultConversation.std.ts';
-import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
+import { isSignalConversation } from '../../util/isReservedConversation.dom.ts';
 
 const { i18n } = window.SignalContext;
 

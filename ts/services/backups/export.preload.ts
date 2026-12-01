@@ -163,7 +163,7 @@ import {
   isTestEnvironment,
   isTestOrMockEnvironment,
 } from '../../environment.std.ts';
-import { isSignalServiceId } from '../../types/SignalConversation.std.ts';
+import { isReservedServiceId } from '../../types/ReservedConversations.std.ts';
 import { isValidE164 } from '../../util/isValidE164.std.ts';
 import { toDayOfWeekArray } from '../../types/NotificationProfile.std.ts';
 import {
@@ -1233,7 +1233,7 @@ export class BackupExportStream {
     }
 
     if (isDirectConversation(convo)) {
-      if (convo.serviceId != null && isSignalServiceId(convo.serviceId)) {
+      if (convo.serviceId != null && isReservedServiceId(convo.serviceId)) {
         return null;
       }
 

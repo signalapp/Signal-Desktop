@@ -132,7 +132,9 @@ export class ProfileService {
       );
     }
 
-    if (window.ConversationController.isSignalConversationId(conversationId)) {
+    if (
+      window.ConversationController.isReservedConversationId(conversationId)
+    ) {
       return;
     }
 

@@ -9,7 +9,7 @@ import type { App } from '../playwright.node.ts';
 import { Bootstrap } from '../bootstrap.node.ts';
 import { MINUTE } from '../../util/durations/index.std.ts';
 
-import { SIGNAL_ACI } from '../../types/SignalConversation.std.ts';
+import { SIGNAL_ACI } from '../../types/ReservedConversations.std.ts';
 import {
   clickOnConversationWithAci,
   getTimelineMessageWithText,

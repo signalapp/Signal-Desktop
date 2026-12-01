@@ -94,7 +94,10 @@ import { isPrivateReplySendEnabled } from '../../util/isPrivateReplySendEnabled.
 import { isGroupV2 } from '../../util/whatTypeOfConversation.dom.ts';
 import { isConversationUnregistered } from '../../util/isConversationUnregistered.std.ts';
 import { isAciString } from '../../util/isAciString.std.ts';
-import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
+import {
+  isSignalConversation,
+  isReservedConversation,
+} from '../../util/isReservedConversation.dom.ts';
 import * as iterables from '../../util/iterables.std.ts';
 import { strictAssert } from '../../util/assert.std.ts';
 import { canEditMessage } from '../../util/canEditMessage.dom.ts';
@@ -2481,7 +2484,7 @@ function canReplyOrReact(
     return false;
   }
 
-  if (isSignalConversation(conversation)) {
+  if (isReservedConversation(conversation)) {
     return false;
   }
 
@@ -2855,7 +2858,7 @@ export function canForward(message: ReadonlyMessageAttributesType): boolean {
 }
 
 export function canPinMessages(conversation: ConversationType): boolean {
-  if (isSignalConversation(conversation)) {
+  if (isReservedConversation(conversation)) {
     return false;
   }
   return (

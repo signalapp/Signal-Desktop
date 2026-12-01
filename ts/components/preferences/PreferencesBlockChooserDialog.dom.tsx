@@ -26,7 +26,7 @@ import type { ConversationType } from '../../state/ducks/conversations.preload.t
 import type { PreferredBadgeSelectorType } from '../../state/selectors/badges.preload.ts';
 import type { LocalizerType } from '../../types/I18N.std.ts';
 import type { ThemeType } from '../../types/Util.std.ts';
-import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
+import { isSignalConversation } from '../../util/isReservedConversation.dom.ts';
 
 export type Props = Readonly<{
   i18n: LocalizerType;

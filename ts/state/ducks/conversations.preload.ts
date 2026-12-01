@@ -265,7 +265,10 @@ import {
   getPinnedConversationLimit,
 } from '../../util/Conversation.preload.ts';
 import type { Emoji } from '../../axo/emoji.std.ts';
-import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
+import {
+  isDeletedConversation,
+  isReservedConversation,
+} from '../../util/isReservedConversation.dom.ts';
 import {
   type DurationSecs,
   MuteExpiration,
@@ -1931,7 +1934,7 @@ function deleteMessages({
       return;
     }
 
-    if (isSignalConversation(conversation.attributes)) {
+    if (isReservedConversation(conversation.attributes)) {
       return;
     }
 
@@ -2145,9 +2148,9 @@ export const markViewed = (messageId: string): void => {
   const conversationId = message.get('conversationId');
   const convo = window.ConversationController.get(conversationId);
 
-  if (convo != null && isSignalConversation(convo.attributes)) {
+  if (convo != null && isReservedConversation(convo.attributes)) {
     log.info(
-      'markViewed: Signal conversation; not sending view receipt or sync'
+      'markViewed: reserved conversation; not sending view receipt or sync'
     );
     return;
   }
@@ -3723,8 +3726,9 @@ async function syncMessageRequestResponse(
     { shouldSave }
   );
 
-  // Signal conversation block status is synced via storage service's AccountRecord
-  if (isSignalConversation(conversation)) {
+  // Signal conversation block status is synced via storage service's AccountRecord,
+  // Deleted conversation is not synced.
+  if (isReservedConversation(conversation)) {
     return;
   }
 
@@ -4795,7 +4799,12 @@ export function showConversation({
     const { nav } = getState();
     const { selectedLocation: originalLocation } = nav;
 
-    window.ConversationController.get(conversationId)?.onOpenStart();
+    const convo = window.ConversationController.get(conversationId);
+    if (convo != null && isDeletedConversation(convo)) {
+      return;
+    }
+
+    convo?.onOpenStart();
 
     // Optimistically update state to prepare for this load
     dispatch({
