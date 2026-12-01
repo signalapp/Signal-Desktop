@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useId, useState } from 'react';
 
 import type { ReactNode } from 'react';
+import type { ThunkActionDispatch } from 'redux-thunk';
 
 import { I18n } from '../../I18n.dom.tsx';
 import { tw } from '../../../axo/tw.dom.tsx';
@@ -33,6 +34,7 @@ import { LINKED_DEVICES_URL } from '../../../types/support.std.ts';
 import { QrScanner } from '../../QrScanner.dom.tsx';
 import { linkDeviceRoute } from '../../../util/signalRoutes.std.ts';
 import { Environment, getEnvironment } from '../../../environment.std.ts';
+import { drop } from '../../../util/drop.std.ts';
 
 import type { LocalizerType } from '../../../types/I18N.std.ts';
 import type { ActionCreator } from '../../../state/types.std.ts';
@@ -40,18 +42,16 @@ import type {
   ChoosingTransferMessagesStage,
   LinkDeviceWorkflow,
   ScanningQRCodeStage,
-  TransferMessagesLinkingProgress,
   TransferringMessagesStage,
 } from '../../../types/LinkedDevices.std.ts';
 import type { ThemeType } from '../../../types/Util.std.ts';
 import type {
   cancelLinking as doCancelLinking,
-  finishLinking as doFinishLinking,
   moveToChoosingTransferMessages as doMoveToChoosingTransferMessages,
-  recoverFromFailedTransferMessagesUpload as doRecoverFromFailedTransferMessagesUpload,
   refreshDevices as doRefreshDevices,
   removeDevice as doRemoveDevice,
   renameDevice as doRenameDevice,
+  resolveTransferMessagesError as doResolveTransferMessagesError,
   sendInfoForLink as doSendInfoForLink,
   startLinking as doStartLinking,
   goToQRCodeScanning as doGoToQRCodeScanning,
@@ -67,19 +67,18 @@ export type Props = Readonly<{
   cancelLinking: ActionCreator<typeof doCancelLinking>;
   contactSupport: (options: { shareDebugLog: boolean }) => Promise<void>;
   devices: ReadonlyArray<LinkedDevice> | undefined;
-  finishLinking: ActionCreator<typeof doFinishLinking>;
   goToQRCodeScanning: ActionCreator<typeof doGoToQRCodeScanning>;
   i18n: LocalizerType;
   moveToChoosingTransferMessages: ActionCreator<
     typeof doMoveToChoosingTransferMessages
   >;
   preferredCameraId: string | undefined;
-  recoverFromFailedTransferMessagesUpload: ActionCreator<
-    typeof doRecoverFromFailedTransferMessagesUpload
-  >;
   refreshDevices: ActionCreator<typeof doRefreshDevices>;
   removeDevice: ActionCreator<typeof doRemoveDevice>;
   renameDevice: ActionCreator<typeof doRenameDevice>;
+  resolveTransferMessagesError: ThunkActionDispatch<
+    typeof doResolveTransferMessagesError
+  >;
   sendInfoForLink: ActionCreator<typeof doSendInfoForLink>;
   startLinking: ActionCreator<typeof doStartLinking>;
   theme: ThemeType;
@@ -93,15 +92,14 @@ export function PreferencesLinkedDevicesPage({
   cancelLinking,
   contactSupport,
   devices,
-  finishLinking,
   goToQRCodeScanning,
   i18n,
   moveToChoosingTransferMessages,
   preferredCameraId,
-  recoverFromFailedTransferMessagesUpload,
   refreshDevices,
   removeDevice,
   renameDevice,
+  resolveTransferMessagesError,
   sendInfoForLink,
   startLinking,
   theme,
@@ -155,16 +153,13 @@ export function PreferencesLinkedDevicesPage({
       if (workflow.willTransferMessages) {
         workflowDialog = (
           <TransferringMessagesProgressDialog
-            abortController={workflow.abortController}
             cancelLinking={cancelLinking}
             i18n={i18n}
-            progress={undefined}
           />
         );
       } else {
         workflowDialog = (
           <LinkingDeviceProgressDialog
-            abortController={workflow.abortController}
             cancelLinking={cancelLinking}
             i18n={i18n}
           />
@@ -175,16 +170,13 @@ export function PreferencesLinkedDevicesPage({
       if (workflow.transferMessagesData) {
         workflowDialog = (
           <TransferringMessagesProgressDialog
-            abortController={workflow.abortController}
             cancelLinking={cancelLinking}
             i18n={i18n}
-            progress={undefined}
           />
         );
       } else {
         workflowDialog = (
           <LinkingDeviceProgressDialog
-            abortController={workflow.abortController}
             cancelLinking={cancelLinking}
             i18n={i18n}
           />
@@ -198,15 +190,16 @@ export function PreferencesLinkedDevicesPage({
         if (error === 'not-enough-space') {
           workflowDialog = (
             <NotEnoughSpaceErrorDialog
-              cancelLinking={cancelLinking}
               i18n={i18n}
+              resolveTransferMessagesError={resolveTransferMessagesError}
+              workflow={workflow}
             />
           );
         } else if (error === 'failed-to-make-backup') {
           workflowDialog = (
             <FailedToMakeBackupErrorDialog
               i18n={i18n}
-              finishLinking={finishLinking}
+              resolveTransferMessagesError={resolveTransferMessagesError}
               workflow={workflow}
               contactSupport={contactSupport}
               viewDebugLog={viewDebugLog}
@@ -215,9 +208,7 @@ export function PreferencesLinkedDevicesPage({
         } else if (error === 'failed-to-upload') {
           workflowDialog = (
             <FailedToUploadErrorDialog
-              recoverFromFailedTransferMessagesUpload={
-                recoverFromFailedTransferMessagesUpload
-              }
+              resolveTransferMessagesError={resolveTransferMessagesError}
               workflow={workflow}
               i18n={i18n}
             />
@@ -228,10 +219,8 @@ export function PreferencesLinkedDevicesPage({
       } else {
         workflowDialog = (
           <TransferringMessagesProgressDialog
-            abortController={workflow.abortController}
             cancelLinking={cancelLinking}
             i18n={i18n}
-            progress={workflow.progress}
           />
         );
       }
@@ -584,7 +573,7 @@ function ScanQRCodeDialog({
               <AxoAlertDialog.Footer>
                 <AxoAlertDialog.Action
                   variant="subtle-secondary"
-                  onClick={() => cancelLinking()}
+                  onClick={cancelLinking}
                 >
                   {i18n('icu:cancel')}
                 </AxoAlertDialog.Action>
@@ -689,19 +678,57 @@ function GenericErrorDialog({
     </>
   );
 }
+function useResolveTransferMessagesError(
+  resolveTransferMessagesError: ThunkActionDispatch<
+    typeof doResolveTransferMessagesError
+  >,
+  workflow: TransferringMessagesStage
+): {
+  resolving: 'continue' | 'relink' | undefined;
+  resolve: (resolution: 'continue' | 'relink') => void;
+} {
+  const [resolving, setResolving] = useState<'continue' | 'relink'>();
+
+  const resolve = useCallback(
+    (resolution: 'continue' | 'relink') => {
+      if (resolving) {
+        return;
+      }
+      setResolving(resolution);
+      drop(
+        // oxlint-disable-next-line promise/prefer-await-to-then
+        resolveTransferMessagesError({ resolution, workflow }).finally(() =>
+          setResolving(undefined)
+        )
+      );
+    },
+    [resolveTransferMessagesError, resolving, workflow]
+  );
+
+  return { resolving, resolve };
+}
 function NotEnoughSpaceErrorDialog({
-  cancelLinking,
   i18n,
+  resolveTransferMessagesError,
+  workflow,
 }: {
-  cancelLinking: ActionCreator<typeof doCancelLinking>;
   i18n: LocalizerType;
+  resolveTransferMessagesError: ThunkActionDispatch<
+    typeof doResolveTransferMessagesError
+  >;
+  workflow: TransferringMessagesStage;
 }): ReactNode {
+  const { resolving, resolve } = useResolveTransferMessagesError(
+    resolveTransferMessagesError,
+    workflow
+  );
+
   return (
     <AxoDialog.Root
       open
       onOpenChange={open => {
         if (!open) {
-          cancelLinking();
+          resolve('relink');
         }
       }}
     >
@@ -724,7 +751,12 @@ function NotEnoughSpaceErrorDialog({
         </AxoDialog.Body>
         <AxoDialog.Footer>
           <AxoDialog.Actions width="fill" forceAlwaysBreakToSeparateLines>
-            <AxoDialog.Action variant="strong-primary" onClick={cancelLinking}>
+            <AxoDialog.Action
+              variant="strong-primary"
+              pending={resolving === 'relink'}
+              disabled={Boolean(resolving)}
+              onClick={() => resolve('relink')}
+            >
               {i18n('icu:ok')}
             </AxoDialog.Action>
           </AxoDialog.Actions>
@@ -735,19 +767,25 @@ function NotEnoughSpaceErrorDialog({
 }
 function FailedToMakeBackupErrorDialog({
   contactSupport,
-  finishLinking,
   i18n,
+  resolveTransferMessagesError,
   viewDebugLog,
   workflow,
 }: {
   contactSupport: (options: { shareDebugLog: boolean }) => Promise<void>;
-  finishLinking: ActionCreator<typeof doFinishLinking>;
   i18n: LocalizerType;
+  resolveTransferMessagesError: ThunkActionDispatch<
+    typeof doResolveTransferMessagesError
+  >;
   viewDebugLog: () => void;
   workflow: TransferringMessagesStage;
 }): ReactNode {
   const [shouldShowContactSupportDialog, setShouldShowContactSupportDialog] =
     useState(false);
+  const { resolving, resolve } = useResolveTransferMessagesError(
+    resolveTransferMessagesError,
+    workflow
+  );
 
   return (
     <>
@@ -755,7 +793,7 @@ function FailedToMakeBackupErrorDialog({
         open
         onOpenChange={isOpen => {
           if (!isOpen) {
-            finishLinking({ workflow });
+            resolve('continue');
           }
         }}
       >
@@ -780,7 +818,9 @@ function FailedToMakeBackupErrorDialog({
             <AxoDialog.Actions width="fill" forceAlwaysBreakToSeparateLines>
               <AxoDialog.Action
                 variant="strong-primary"
-                onClick={() => finishLinking({ workflow })}
+                pending={resolving === 'continue'}
+                disabled={Boolean(resolving)}
+                onClick={() => resolve('continue')}
               >
                 {i18n(
                   'icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue'
@@ -820,24 +860,26 @@ function FailedToMakeBackupErrorDialog({
 }
 function FailedToUploadErrorDialog({
   i18n,
-  recoverFromFailedTransferMessagesUpload,
+  resolveTransferMessagesError,
   workflow,
 }: {
   i18n: LocalizerType;
-  recoverFromFailedTransferMessagesUpload: ActionCreator<
-    typeof doRecoverFromFailedTransferMessagesUpload
+  resolveTransferMessagesError: ThunkActionDispatch<
+    typeof doResolveTransferMessagesError
   >;
   workflow: TransferringMessagesStage;
 }): ReactNode {
+  const { resolving, resolve } = useResolveTransferMessagesError(
+    resolveTransferMessagesError,
+    workflow
+  );
+
   return (
     <AxoDialog.Root
       open
       onOpenChange={isOpen => {
         if (!isOpen) {
-          recoverFromFailedTransferMessagesUpload({
-            status: 'retry',
-            workflow,
-          });
+          resolve('relink');
         }
       }}
     >
@@ -860,12 +902,9 @@ function FailedToUploadErrorDialog({
           <AxoDialog.Actions width="fill" forceAlwaysBreakToSeparateLines>
             <AxoDialog.Action
               variant="strong-primary"
-              onClick={() =>
-                recoverFromFailedTransferMessagesUpload({
-                  status: 'retry',
-                  workflow,
-                })
-              }
+              pending={resolving === 'relink'}
+              disabled={Boolean(resolving)}
+              onClick={() => resolve('relink')}
             >
               {i18n(
                 'icu:Preferences--LinkedDevices--FailedToUploadError--retry'
@@ -873,12 +912,9 @@ function FailedToUploadErrorDialog({
             </AxoDialog.Action>
             <AxoDialog.Action
               variant="subtle-secondary"
-              onClick={() =>
-                recoverFromFailedTransferMessagesUpload({
-                  status: 'continue',
-                  workflow,
-                })
-              }
+              pending={resolving === 'continue'}
+              disabled={Boolean(resolving)}
+              onClick={() => resolve('continue')}
             >
               {i18n(
                 'icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer'
@@ -1104,60 +1140,17 @@ function ChooseTransferMessagesDialog({
 
 // TODO: it might be a good idea to pop a confirmation dialog if the user clicks cancel here
 function TransferringMessagesProgressDialog({
-  abortController,
   cancelLinking,
   i18n,
-  progress,
 }: {
-  abortController: AbortController;
   cancelLinking: ActionCreator<typeof doCancelLinking>;
   i18n: LocalizerType;
-  progress: TransferMessagesLinkingProgress;
 }): ReactNode {
-  let progressElements;
-  if (progress) {
-    const fractionComplete =
-      progress.totalBytes > 0 ? progress.currentBytes / progress.totalBytes : 0;
-
-    progressElements = (
-      <>
-        <div className={tw('mx-auto mb-4 w-82.5')}>
-          <ProgressBar
-            fractionComplete={fractionComplete}
-            isRTL={i18n.getLocaleDirection() === 'rtl'}
-          />
-        </div>
-        <div
-          className={tw(
-            'mb-1.5 text-center type-body-small font-semibold text-primary'
-          )}
-        >
-          {i18n(
-            'icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress',
-            {
-              percentage: fractionComplete,
-            }
-          )}
-        </div>
-      </>
-    );
-  } else {
-    progressElements = (
-      <div className={tw('mx-auto mb-4 w-82.5')}>
-        <ProgressBar
-          fractionComplete={null}
-          isRTL={i18n.getLocaleDirection() === 'rtl'}
-        />
-      </div>
-    );
-  }
-
   return (
     <AxoDialog.Root
       open
       onOpenChange={isOpen => {
         if (!isOpen) {
-          abortController.abort();
           cancelLinking();
         }
       }}
@@ -1173,7 +1166,12 @@ function TransferringMessagesProgressDialog({
               </div>
             </AxoDialog.Title>
             <div className={tw('mt-6 mb-8')}>
-              {progressElements}
+              <div className={tw('mx-auto mb-4 w-82.5')}>
+                <ProgressBar
+                  fractionComplete={null}
+                  isRTL={i18n.getLocaleDirection() === 'rtl'}
+                />
+              </div>
               <AxoDialog.Description>
                 <p className={tw('type-body-small text-secondary')}>
                   {i18n(
@@ -1185,17 +1183,16 @@ function TransferringMessagesProgressDialog({
           </div>
         </AxoDialog.Body>
         <AxoDialog.Footer>
-          <AxoDialog.Actions>
-            <AxoDialog.Action
-              variant="subtle-secondary"
-              onClick={() => {
-                abortController.abort();
-                cancelLinking();
-              }}
-            >
-              {i18n('icu:cancel')}
-            </AxoDialog.Action>
-          </AxoDialog.Actions>
+          <div className={tw('mx-auto')}>
+            <AxoDialog.Actions>
+              <AxoDialog.Action
+                variant="subtle-secondary"
+                onClick={cancelLinking}
+              >
+                {i18n('icu:cancel')}
+              </AxoDialog.Action>
+            </AxoDialog.Actions>
+          </div>
         </AxoDialog.Footer>
       </AxoDialog.Content>
     </AxoDialog.Root>
@@ -1203,11 +1200,9 @@ function TransferringMessagesProgressDialog({
 }
 
 function LinkingDeviceProgressDialog({
-  abortController,
   cancelLinking,
   i18n,
 }: {
-  abortController: AbortController;
   cancelLinking: ActionCreator<typeof doCancelLinking>;
   i18n: LocalizerType;
 }): ReactNode {
@@ -1224,7 +1219,6 @@ function LinkingDeviceProgressDialog({
       open
       onOpenChange={isOpen => {
         if (!isOpen) {
-          abortController.abort();
           cancelLinking();
         }
       }}
@@ -1259,17 +1253,16 @@ function LinkingDeviceProgressDialog({
           </div>
         </AxoDialog.Body>
         <AxoDialog.Footer>
-          <AxoDialog.Actions>
-            <AxoDialog.Action
-              variant="subtle-secondary"
-              onClick={() => {
-                abortController.abort();
-                cancelLinking();
-              }}
-            >
-              {i18n('icu:cancel')}
-            </AxoDialog.Action>
-          </AxoDialog.Actions>
+          <div className={tw('mx-auto')}>
+            <AxoDialog.Actions>
+              <AxoDialog.Action
+                variant="subtle-secondary"
+                onClick={cancelLinking}
+              >
+                {i18n('icu:cancel')}
+              </AxoDialog.Action>
+            </AxoDialog.Actions>
+          </div>
         </AxoDialog.Footer>
       </AxoDialog.Content>
     </AxoDialog.Root>
