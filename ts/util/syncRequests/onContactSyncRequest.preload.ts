@@ -29,8 +29,7 @@ export async function onContactSyncRequest(
       conversation =>
         conversation.id !== ourConversation.id &&
         isDirectConversation(conversation.attributes) &&
-        conversation.getAci() &&
-        conversation.get('profileSharing') &&
+        (conversation.getAci() || conversation.getNumber()) &&
         !conversation.isUnregistered()
     );
     const contacts = [ourConversation, ...otherConversations];

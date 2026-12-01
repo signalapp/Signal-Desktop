@@ -44,15 +44,28 @@ export default {
 function getDefaultProps(): Props {
   return {
     cancelLinking: action('cancelLinking'),
+    contactSupport: async (...props) => action('contactSupport')(...props),
     devices: [],
+    finishLinking: action('finishLinking'),
+    goToQRCodeScanning: action('goToQRCodeScanning'),
     i18n,
     moveToChoosingTransferMessages: action('moveToChoosingTransferMessages'),
+    recoverFromFailedTransferMessagesUpload: action(
+      'recoverFromFailedTransferMessagesUpload'
+    ),
     refreshDevices: action('refreshDevices'),
-    removeDevice: action('removeDevice'),
-    renameDevice: action('renameDevice'),
+    removeDevice: (...props) => {
+      setTimeout(() => props[0].onComplete('success'), 1000);
+      action('removeDevice')(props);
+    },
+    renameDevice: (...props) => {
+      setTimeout(() => props[0].onComplete('success'), 1000);
+      action('renameDevice')(props);
+    },
     sendInfoForLink: action('sendInfoForLink'),
     startLinking: action('startLinking'),
     theme: ThemeType.light,
+    viewDebugLog: action('viewDebugLog'),
     workflow: undefined,
   };
 }
@@ -92,6 +105,49 @@ export function WithDevices(): ReactNode {
   return (
     <PreferencesLinkedDevicesPage
       {...getDefaultProps()}
+      theme={theme}
+      devices={devices}
+    />
+  );
+}
+
+export function WithDevicesAndError(): ReactNode {
+  const theme = useTheme();
+  const devices: ReadonlyArray<LinkedDevice> = [
+    {
+      name: 'Laptop',
+      id: 2,
+      registrationId: 12345,
+      lastSeenAt: now - 30 * DAY,
+      createdAt: null,
+    },
+    {
+      name: null,
+      id: 3,
+      registrationId: 11111,
+      lastSeenAt: now,
+      createdAt: null,
+    },
+    {
+      name: 'iPad',
+      id: 5,
+      registrationId: 11111,
+      lastSeenAt: now - DAY,
+      createdAt: now - 2 * DAY,
+    },
+  ];
+
+  return (
+    <PreferencesLinkedDevicesPage
+      {...getDefaultProps()}
+      removeDevice={(...props) => {
+        setTimeout(() => props[0].onComplete('error'), 1000);
+        action('removeDevice')(props);
+      }}
+      renameDevice={(...props) => {
+        setTimeout(() => props[0].onComplete('error'), 1000);
+        action('renameDevice')(props);
+      }}
       theme={theme}
       devices={devices}
     />
@@ -331,5 +387,13 @@ export function ErrorGeneric(): ReactNode {
 }
 
 export function ContactSupportDialogStory(): ReactNode {
-  return <ContactSupportDialog i18n={i18n} />;
+  return (
+    <ContactSupportDialog
+      contactSupport={async (...props) => action('contactSupport')(...props)}
+      open
+      setClosed={action('setClosed')}
+      viewDebugLog={action('viewDebugLog')}
+      i18n={i18n}
+    />
+  );
 }

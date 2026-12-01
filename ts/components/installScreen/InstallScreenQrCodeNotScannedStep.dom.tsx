@@ -26,6 +26,7 @@ import { AxoAlertDialog } from '../../axo/dialogs/AxoAlertDialog.dom.tsx';
 import { AxoIconButton } from '../../axo/AxoIconButton.dom.tsx';
 import { tw } from '../../axo/tw.dom.tsx';
 import { AxoTheme } from '../../axo/AxoTheme.dom.tsx';
+import { LINKED_DEVICES_URL } from '../../types/support.std.ts';
 
 const { noop } = lodash;
 
@@ -49,9 +50,6 @@ export type PropsType = Readonly<{
   continueInstallWithDataDeletion: () => void;
   restartInstall: () => void;
 }>;
-
-const SUPPORT_PAGE =
-  'https://support.signal.org/hc/articles/360007320551-Linked-Devices';
 
 export function InstallScreenQrCodeNotScannedStep({
   currentVersion,
@@ -147,7 +145,7 @@ export function InstallScreenQrCodeNotScannedStep({
           {isStaging ? (
             'THIS IS A STAGING DESKTOP'
           ) : (
-            <a target="_blank" rel="noreferrer" href={SUPPORT_PAGE}>
+            <a target="_blank" rel="noreferrer" href={LINKED_DEVICES_URL}>
               {i18n('icu:Install__support-link')}
             </a>
           )}
@@ -267,7 +265,7 @@ function InstallScreenQrCode(
                 className="module-InstallScreenQrCodeNotScannedStep__qr-code__get-help"
                 target="_blank"
                 rel="noreferrer"
-                href={SUPPORT_PAGE}
+                href={LINKED_DEVICES_URL}
               >
                 {i18n('icu:Install__qr-failed-load__get-help')}
               </a>
