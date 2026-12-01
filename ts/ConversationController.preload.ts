@@ -34,9 +34,10 @@ import { isNotNil } from './util/isNotNil.std.ts';
 import { MINUTE, SECOND } from './util/durations/index.std.ts';
 import { getServiceIdsForE164s } from './util/getServiceIdsForE164s.dom.ts';
 import {
+  DELETED_ACI,
   SIGNAL_ACI,
   SIGNAL_AVATAR_PATH,
-} from './types/SignalConversation.std.ts';
+} from './types/ReservedConversations.std.ts';
 import { getTitleNoDefault } from './util/getTitle.dom.ts';
 import * as StorageService from './services/storage.preload.ts';
 import { cdsLookup } from './textsecure/WebAPI.preload.ts';
@@ -184,7 +185,8 @@ export class ConversationController {
   readonly #_conversationOpenStart = new Map<string, number>();
   #_hasQueueEmptied = false;
   readonly #_combineConversationsQueue = new PQueue({ concurrency: 1 });
-  #_signalConversationId: undefined | string;
+  #signalConversationId: undefined | string;
+  #deletedConversationId: undefined | string;
 
   #delayBeforeUpdatingRedux: (() => number) | undefined;
   #isAppStillLoading: (() => boolean) | undefined;
@@ -706,13 +708,33 @@ export class ConversationController {
       await updateConversation(conversation.attributes);
     }
 
-    this.#_signalConversationId = conversation.id;
+    this.#signalConversationId = conversation.id;
 
     return conversation;
   }
 
+  async ensureReservedConversations(): Promise<void> {
+    await this.getOrCreateSignalConversation();
+
+    const deleted = await this.getOrCreateAndWait(DELETED_ACI, 'private', {
+      muteExpiresAt: MuteExpiration.ALWAYS,
+    });
+    this.#deletedConversationId = deleted.id;
+  }
+
+  isReservedConversationId(conversationId: string): boolean {
+    return (
+      this.isSignalConversationId(conversationId) ||
+      this.isDeletedConversationId(conversationId)
+    );
+  }
+
   isSignalConversationId(conversationId: string): boolean {
-    return this.#_signalConversationId === conversationId;
+    return this.#signalConversationId === conversationId;
+  }
+
+  isDeletedConversationId(conversationId: string): boolean {
+    return this.#deletedConversationId === conversationId;
   }
 
   areWePrimaryDevice(): boolean {

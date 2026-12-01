@@ -40,7 +40,7 @@ import { useNavActions } from '../ducks/nav.std.ts';
 import { DataReader } from '../../sql/Client.dom.ts';
 import { isInternalFeaturesEnabled } from '../../util/isInternalFeaturesEnabled.std.ts';
 import type { CollapseSet } from '../../util/CollapseSet.std.ts';
-import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
+import { isSignalConversation } from '../../util/isReservedConversation.dom.ts';
 import { NavTab, SettingsPage } from '../../types/Nav.std.ts';
 import { createLogger } from '../../logging/log.std.ts';
 import { useStickersActions } from '../ducks/stickers.preload.ts';

@@ -33,7 +33,7 @@ import { getCallHistorySelector } from '../selectors/callHistory.std.ts';
 import { getCallIdFromEra } from '../../util/callDisposition.preload.ts';
 import { mapItemsIntoCollapseSets } from '../../util/CollapseSet.std.ts';
 import type { CollapseSet } from '../../util/CollapseSet.std.ts';
-import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
+import { isSignalConversation } from '../../util/isReservedConversation.dom.ts';
 import { getIsInFullScreenCall } from '../selectors/isInFullScreenCall.std.ts';
 
 type ExternalProps = {

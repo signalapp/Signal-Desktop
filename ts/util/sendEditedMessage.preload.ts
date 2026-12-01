@@ -37,7 +37,7 @@ import { handleEditMessage } from './handleEditMessage.preload.ts';
 import { incrementMessageCounter } from './incrementMessageCounter.dom.ts';
 import { isGroupV1 } from './whatTypeOfConversation.dom.ts';
 import { isNotNil } from './isNotNil.std.ts';
-import { isSignalConversation } from './isSignalConversation.dom.ts';
+import { isReservedConversation } from './isReservedConversation.dom.ts';
 import { strictAssert } from './assert.std.ts';
 import { timeAndLogIfTooLong } from './timeAndLogIfTooLong.std.ts';
 import { makeQuote } from './makeQuote.preload.ts';
@@ -83,8 +83,8 @@ export async function sendEditedMessage(
     return;
   }
 
-  if (isSignalConversation(conversation.attributes)) {
-    log.warn(`${idLog}: can't send to Signal`);
+  if (isReservedConversation(conversation.attributes)) {
+    log.warn(`${idLog}: can't send to a reserved conversation`);
     return;
   }
 

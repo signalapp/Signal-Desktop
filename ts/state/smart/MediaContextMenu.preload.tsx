@@ -23,7 +23,7 @@ import {
   getConversationIdentifier,
   getAddressableMessage,
 } from '../../util/syncIdentifiers.dom.ts';
-import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
+import { isReservedConversation } from '../../util/isReservedConversation.dom.ts';
 import { getMessageById } from '../../messages/getMessageById.dom.ts';
 import { createLogger } from '../../logging/log.std.ts';
 import { singleProtoJobQueue } from '../../jobs/singleProtoJobQueue.preload.ts';
@@ -79,7 +79,7 @@ async function doRemoveAttachment(
 
   const shouldSync =
     window.ConversationController.doWeHaveOtherDevices() &&
-    !isSignalConversation(convo.attributes);
+    !isReservedConversation(convo.attributes);
 
   const { attachment } = mediaItem;
 

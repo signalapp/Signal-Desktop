@@ -66,7 +66,7 @@ import {
 } from './items.dom.ts';
 import { createLogger } from '../../logging/log.std.ts';
 import { TimelineMessageLoadingState } from '../../util/timelineUtil.std.ts';
-import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
+import { isReservedConversation } from '../../util/isReservedConversation.dom.ts';
 import { reduce } from '../../util/iterables.std.ts';
 import type { HasStories } from '../../types/Stories.std.ts';
 import { getHasStoriesSelector } from './stories2.dom.ts';
@@ -719,7 +719,7 @@ function canComposeConversation(
   serviceIdsInGroups: Set<string>
 ): boolean {
   return (
-    !isSignalConversation(conversation) &&
+    !isReservedConversation(conversation) &&
     !conversation.isBlocked &&
     !conversation.removalStage &&
     !conversation.terminated &&
@@ -761,8 +761,8 @@ export const getAllComposableConversations = createSelector(
   ): Array<ConversationType> =>
     displayReadyConversations.filter(
       conversation =>
-        // Can't compose a message to the release notes channel
-        !isSignalConversation(conversation) &&
+        // Can't compose a message to the reserved conversation
+        !isReservedConversation(conversation) &&
         // You must be in the group, or...
         ((isGroupV2(conversation) && !conversation.left) ||
           // ...the user must be registered

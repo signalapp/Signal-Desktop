@@ -7,7 +7,7 @@ import { ConversationHero } from '../../components/conversation/ConversationHero
 import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
 import { getIntl, getTheme } from '../selectors/user.std.ts';
 import { getHasStoriesSelector } from '../selectors/stories2.dom.ts';
-import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
+import { isSignalConversation } from '../../util/isReservedConversation.dom.ts';
 import {
   getConversationByServiceIdSelector,
   getConversationSelector,

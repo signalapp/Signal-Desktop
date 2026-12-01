@@ -59,7 +59,7 @@ import {
   getChangesForPropAtTimestamp,
 } from '../../util/editHelpers.std.ts';
 import { getMessageSentTimestamp } from '../../util/getMessageSentTimestamp.std.ts';
-import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
+import { isReservedConversation } from '../../util/isReservedConversation.dom.ts';
 import {
   isBodyTooLong,
   MAX_PLAINTEXT_BODY_ATTACHMENT_BYTE_LENGTH,
@@ -109,9 +109,9 @@ export async function sendNormalMessage(
     return;
   }
 
-  if (isSignalConversation(messageConversation)) {
+  if (isReservedConversation(messageConversation)) {
     log.error(
-      `Message conversation '${messageConversation?.idForLogging()}' is the Signal serviceId, not sending`
+      `Message conversation '${messageConversation?.idForLogging()}' is a reserved serviceId, not sending`
     );
     return;
   }

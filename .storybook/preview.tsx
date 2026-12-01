@@ -166,6 +166,7 @@ window.SignalContext = {
 
 window.ConversationController ??= {};
 window.ConversationController.isSignalConversationId = () => false;
+window.ConversationController.isReservedConversationId = () => false;
 window.ConversationController.onConvoMessageMount = noop;
 window.reduxStore = mockStore;
 window.Signal = {

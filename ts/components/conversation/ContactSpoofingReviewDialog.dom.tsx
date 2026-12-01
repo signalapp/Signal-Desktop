@@ -20,7 +20,7 @@ import type { ContactModalStateType } from '../../types/globalModals.std.ts';
 import { AxoDialog } from '../../axo/dialogs/AxoDialog.dom.tsx';
 import { tw } from '../../axo/tw.dom.tsx';
 import { AxoButton } from '../../axo/AxoButton.dom.tsx';
-import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
+import { isSignalConversation } from '../../util/isReservedConversation.dom.ts';
 
 export type ReviewPropsType = Readonly<
   | {

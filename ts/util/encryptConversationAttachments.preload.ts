@@ -20,7 +20,7 @@ import {
   writeNewAvatarData,
   writeNewDraftData,
 } from './migrations.preload.ts';
-import { isSignalConversation } from './isSignalConversation.dom.ts';
+import { isReservedConversation } from './isReservedConversation.dom.ts';
 import { getConversationIdForLogging } from './idForLogging.dom.ts';
 import { itemStorage } from '../textsecure/Storage.dom.ts';
 
@@ -79,7 +79,7 @@ async function encryptOne(attributes: ConversationAttributesType): Promise<
     }
   | undefined
 > {
-  if (isSignalConversation(attributes)) {
+  if (isReservedConversation(attributes)) {
     return undefined;
   }
 

@@ -103,6 +103,7 @@ const createProps = (
     isEditMemberLabelEnabled: true,
     isGroup: true,
     isSignalConversation: false,
+    isReservedConversation: false,
     isTerminateGroupEnabled: true,
     leaveGroup: action('leaveGroup'),
     hasMedia: true,

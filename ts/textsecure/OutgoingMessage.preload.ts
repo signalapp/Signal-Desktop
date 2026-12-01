@@ -44,7 +44,7 @@ import { getKeysForServiceId } from './getKeysForServiceId.preload.ts';
 import { SignalService as Proto } from '../protobuf/index.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 import type { GroupSendToken } from '../types/GroupSendEndorsements.std.ts';
-import { isSignalServiceId } from '../types/SignalConversation.std.ts';
+import { isReservedServiceId } from '../types/ReservedConversations.std.ts';
 import * as Bytes from '../Bytes.std.ts';
 import { signalProtocolStore } from '../SignalProtocolStore.preload.ts';
 import { itemStorage } from './Storage.dom.ts';
@@ -760,7 +760,7 @@ export default class OutgoingMessage {
   }
 
   async sendToServiceId(serviceId: ServiceIdString): Promise<void> {
-    if (isSignalServiceId(serviceId)) {
+    if (isReservedServiceId(serviceId)) {
       this.registerError(
         serviceId,
         'Failed to send to Signal serviceId',

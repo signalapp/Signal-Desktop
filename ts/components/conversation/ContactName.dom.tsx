@@ -6,7 +6,7 @@ import classNames from 'classnames';
 
 import type { ReactNode, JSX, MouseEvent } from 'react';
 
-import { isSignalConversation as getIsSignalConversation } from '../../util/isSignalConversation.dom.ts';
+import { isSignalConversation as getIsSignalConversation } from '../../util/isReservedConversation.dom.ts';
 import { FunStaticEmoji } from '../fun/FunEmoji.dom.tsx';
 import { missingEmojiPlaceholder } from '../../types/GroupMemberLabels.std.ts';
 

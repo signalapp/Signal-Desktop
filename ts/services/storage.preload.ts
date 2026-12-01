@@ -85,7 +85,7 @@ import type {
 } from '../sql/Interface.std.ts';
 import { MY_STORY_ID } from '../types/Stories.std.ts';
 import { isNotNil } from '../util/isNotNil.std.ts';
-import { isSignalConversation } from '../util/isSignalConversation.dom.ts';
+import { isReservedConversation } from '../util/isReservedConversation.dom.ts';
 import {
   redactExtendedStorageID,
   redactStorageID,
@@ -346,7 +346,7 @@ async function generateManifest(
 
     // Metadata for the Signal (release notes) and self conversation is included in AccountRecord
     if (
-      isSignalConversation(conversation.attributes) ||
+      isReservedConversation(conversation.attributes) ||
       conversationType === ConversationTypes.Me
     ) {
       continue;

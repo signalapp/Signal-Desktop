@@ -14,7 +14,7 @@ import { TypingAnimation } from '../conversation/TypingAnimation.dom.tsx';
 import type { LocalizerType, ThemeType } from '../../types/Util.std.ts';
 import type { ConversationType } from '../../state/ducks/conversations.preload.ts';
 import type { BadgeType } from '../../badges/types.std.ts';
-import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
+import { isSignalConversation } from '../../util/isReservedConversation.dom.ts';
 import { RenderLocation } from '../conversation/MessageTextRenderer.dom.tsx';
 import type { LastMessageStatus } from '../../model-types.std.ts';
 

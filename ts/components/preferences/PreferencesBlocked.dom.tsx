@@ -25,7 +25,7 @@ import type { ConversationType } from '../../state/ducks/conversations.preload.t
 import type { PreferredBadgeSelectorType } from '../../state/selectors/badges.preload.ts';
 import type { ThemeType } from '../../types/Util.std.ts';
 import type { BlockedConversation } from '../../state/selectors/blocked.dom.ts';
-import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
+import { isSignalConversation } from '../../util/isReservedConversation.dom.ts';
 
 export type Props = {
   blockedContacts: ReadonlyArray<BlockedConversation>;

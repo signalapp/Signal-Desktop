@@ -39,7 +39,7 @@ import { getDistributionListSelector } from './storyDistributionLists.dom.ts';
 import { calculateExpirationTimestamp } from '../../util/expirationTimer.std.ts';
 import { getMessageIdForLogging } from '../../util/idForLogging.dom.ts';
 import { createLogger } from '../../logging/log.std.ts';
-import { SIGNAL_ACI } from '../../types/SignalConversation.std.ts';
+import { SIGNAL_ACI } from '../../types/ReservedConversations.std.ts';
 import {
   reduceStorySendStatus,
   resolveStorySendStatus,

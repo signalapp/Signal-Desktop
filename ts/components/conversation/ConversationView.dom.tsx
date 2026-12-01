@@ -11,7 +11,7 @@ import classNames from 'classnames';
 import { useEscapeHandling } from '../../hooks/useEscapeHandling.dom.ts';
 import { getSuggestedFilename } from '../../util/Attachment.std.ts';
 import { IMAGE_PNG, type MIMEType } from '../../types/MIME.std.ts';
-import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
+import { isSignalConversation } from '../../util/isReservedConversation.dom.ts';
 import { SignalConversationBackground } from './SignalConversationBackground.dom.tsx';
 
 export type PropsType = {

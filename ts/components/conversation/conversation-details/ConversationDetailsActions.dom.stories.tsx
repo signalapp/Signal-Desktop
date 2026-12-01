@@ -40,7 +40,7 @@ const createProps = (overrideProps: Partial<Props> = {}): Props => ({
   isGroupTerminated: isBoolean(overrideProps.isGroupTerminated)
     ? overrideProps.isGroupTerminated
     : false,
-  isSignalConversation: false,
+  isReservedConversation: false,
   left: isBoolean(overrideProps.left) ? overrideProps.left : false,
   onArchive: action('onArchive'),
   onDelete: action('onDelet'),

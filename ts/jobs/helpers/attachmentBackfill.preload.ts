@@ -41,7 +41,7 @@ import * as RemoteConfig from '../../RemoteConfig.std.ts';
 import { isTestOrMockEnvironment } from '../../environment.std.ts';
 import { BackfillFailureModalKind } from '../../components/BackfillFailureModal.dom.tsx';
 import { markAttachmentAsErrored } from '../../util/attachments/markAttachmentAsErrored.std.ts';
-import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
+import { isReservedConversation } from '../../util/isReservedConversation.dom.ts';
 
 const log = createLogger('attachmentBackfill');
 
@@ -84,9 +84,9 @@ export class AttachmentBackfill {
     const convo = window.ConversationController.get(message.conversationId);
     strictAssert(convo != null, 'Missing message conversation');
 
-    if (isSignalConversation(convo.attributes)) {
+    if (isReservedConversation(convo.attributes)) {
       log.info(
-        'attachmentBackfill: Signal conversation; not sending sync request'
+        'attachmentBackfill: reserved conversation; not sending sync request'
       );
       return;
     }

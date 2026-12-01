@@ -278,7 +278,7 @@ import {
 } from './services/allLoaders.preload.ts';
 import { checkFirstEnvelope } from './util/checkFirstEnvelope.dom.ts';
 import { BLOCKED_UUIDS_ID } from './textsecure/storage/Blocked.std.ts';
-import { isSignalServiceId } from './types/SignalConversation.std.ts';
+import { isSignalServiceId } from './types/ReservedConversations.std.ts';
 import { ReleaseNoteAndMegaphoneFetcher } from './services/releaseNoteAndMegaphoneFetcher.preload.ts';
 import { initMegaphoneCheckService } from './services/megaphone.preload.ts';
 import { BuildExpirationService } from './services/buildExpiration.dom.ts';
@@ -1269,7 +1269,7 @@ async function startApp(): Promise<void> {
       await window.ConversationController.load();
 
       await Promise.all([
-        window.ConversationController.getOrCreateSignalConversation(),
+        window.ConversationController.ensureReservedConversations(),
         signalProtocolStore.hydrateCaches(),
         loadAll(),
       ]);
@@ -1555,16 +1555,16 @@ async function startApp(): Promise<void> {
       await ourProfileKeyService.set(convoProfileKey);
     }
 
-    const signalItem = blockedAcis.find(item =>
+    const reservedItem = blockedAcis.find(item =>
       isSignalServiceId(item.serviceId)
     );
-    if (signalItem) {
+    if (reservedItem) {
       log.warn(
         'Release notes chat block migration: found in blocked list. Moving.'
       );
       await itemStorage.blocked.setReleaseNotesChatBlocked(
         true,
-        signalItem.blockedAt
+        reservedItem.blockedAt
       );
       await itemStorage.put(
         BLOCKED_UUIDS_ID,

@@ -25,7 +25,7 @@ import {
 import { ReceiptType } from '../types/Receipt.std.ts';
 import type { AciString } from '../types/ServiceId.std.ts';
 import { isAciString } from './isAciString.std.ts';
-import { isSignalConversation } from './isSignalConversation.dom.ts';
+import { isReservedConversation } from './isReservedConversation.dom.ts';
 import type { MessageModel } from '../models/messages.dom.ts';
 import { postSaveUpdates } from './cleanup.preload.ts';
 import { itemStorage } from '../textsecure/Storage.dom.ts';
@@ -254,8 +254,8 @@ export async function markConversationRead(
     //   to a contact, we need accessKeys for both.
     if (!window.ConversationController.doWeHaveOtherDevices()) {
       log.info(logId, 'We have no other devices; not sending read syncs');
-    } else if (isSignalConversation(conversationAttrs)) {
-      log.info(logId, 'Signal conversation; not sending read syncs');
+    } else if (isReservedConversation(conversationAttrs)) {
+      log.info(logId, 'Reserved conversation; not sending read syncs');
     } else {
       drop(readSyncJobQueue.add({ readSyncs }));
     }

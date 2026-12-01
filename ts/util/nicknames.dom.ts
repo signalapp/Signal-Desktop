@@ -2,14 +2,14 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { ConversationType } from '../state/ducks/conversations.preload.ts';
-import { isSignalConversation } from './isSignalConversation.dom.ts';
+import { isReservedConversation } from './isReservedConversation.dom.ts';
 
 export function canHaveNicknameAndNote(
   conversation: ConversationType
 ): boolean {
   return (
     conversation.type !== 'group' &&
-    !isSignalConversation(conversation) &&
+    !isReservedConversation(conversation) &&
     !conversation.isMe
   );
 }

@@ -3,7 +3,7 @@
 
 import { createLogger } from '../../logging/log.std.ts';
 import { isAciString } from '../../util/isAciString.std.ts';
-import { isSignalServiceId } from '../../types/SignalConversation.std.ts';
+import { isReservedServiceId } from '../../types/ReservedConversations.std.ts';
 import { isNotNil } from '../../util/isNotNil.std.ts';
 import { fromBase64 } from '../../Bytes.std.ts';
 
@@ -117,7 +117,7 @@ export class Blocked {
     serviceId: ServiceIdString,
     blockedAt: number | undefined
   ): Promise<void> {
-    if (isSignalServiceId(serviceId)) {
+    if (isReservedServiceId(serviceId)) {
       log.error('Attempting to block release notes chat by serviceId');
       return;
     }
@@ -138,7 +138,7 @@ export class Blocked {
   public async removeBlockedServiceId(
     serviceId: ServiceIdString
   ): Promise<void> {
-    if (isSignalServiceId(serviceId)) {
+    if (isReservedServiceId(serviceId)) {
       log.error('Attempting to unblock release notes chat by serviceId');
       return;
     }

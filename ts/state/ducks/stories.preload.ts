@@ -29,7 +29,7 @@ import { isAciString } from '../../util/isAciString.std.ts';
 import { promoteDraftAttachment } from '../../util/promoteDraftAttachment.preload.ts';
 import { createLogger } from '../../logging/log.std.ts';
 import { TARGETED_CONVERSATION_CHANGED } from './conversations.preload.ts';
-import { SIGNAL_ACI } from '../../types/SignalConversation.std.ts';
+import { SIGNAL_ACI } from '../../types/ReservedConversations.std.ts';
 import { TEXT_ATTACHMENT } from '../../types/MIME.std.ts';
 import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 import { ReadStatus } from '../../messages/MessageReadStatus.std.ts';

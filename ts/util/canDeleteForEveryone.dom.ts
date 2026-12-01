@@ -13,7 +13,7 @@ import {
 } from './getDeleteMaxAgeMs.std.ts';
 import { DAY } from './durations/index.std.ts';
 import { isGroupV2, isMe } from './whatTypeOfConversation.dom.ts';
-import { isSignalConversation } from './isSignalConversation.dom.ts';
+import { isReservedConversation } from './isReservedConversation.dom.ts';
 import { getSourceServiceId } from '../messages/sources.dom.ts';
 import { SignalService as Proto } from '../protobuf/index.std.ts';
 
@@ -52,8 +52,8 @@ function checkCommon(
   targetMessage: DeleteForEveryoneMessage,
   options?: { allowAlreadyDeleted?: boolean }
 ): Result {
-  if (isSignalConversation(targetConversation)) {
-    return { ok: false, reason: 'signal conversation' };
+  if (isReservedConversation(targetConversation)) {
+    return { ok: false, reason: 'reserved conversation' };
   }
   if (isMe(targetConversation)) {
     return { ok: false, reason: 'note to self conversation' };
