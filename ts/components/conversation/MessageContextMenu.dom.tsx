@@ -120,7 +120,7 @@ export function MessageContextMenu({
               onReplyPrivately();
             }}
           >
-            {i18n('icu:MessageContextMenu__reply-privately')}
+            {i18n('icu:MessageContextMenu__reply-directly')}
           </AxoMenuBuilder.Item>
         )}
         {onEndPoll && (
