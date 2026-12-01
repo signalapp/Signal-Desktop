@@ -57,7 +57,9 @@ export function getTitleNoDefault(
 
   return (
     nicknameValue ||
-    (isShort ? attributes.systemGivenName : undefined) ||
+    (isShort
+      ? attributes.systemNickname || attributes.systemGivenName
+      : undefined) ||
     getSystemName(attributes) ||
     (isShort ? attributes.profileName : undefined) ||
     getProfileName(attributes) ||
