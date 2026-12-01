@@ -49,6 +49,7 @@ import { drop } from '../util/drop.std.ts';
 import { dropNull } from '../util/dropNull.std.ts';
 import * as durations from '../util/durations/index.std.ts';
 import { BackOff } from '../util/BackOff.std.ts';
+import { TaskDeduplicator } from '../util/TaskDeduplicator.std.ts';
 import { storageJobQueue } from '../util/JobQueue.std.ts';
 import { sleep } from '../util/sleep.std.ts';
 import { isMoreRecentThan, isOlderThan } from '../util/timestamp.std.ts';
@@ -1350,10 +1351,20 @@ async function uploadManifest(
   }
 }
 
-async function stopStorageServiceSync(reason: Error) {
-  const logId = 'stopStorageServiceSync';
+// Several queued jobs can fail at once, but they only need one retry.
+// Retrying for each one would use up the whole backOff at once.
+const storageServiceStop = new TaskDeduplicator(
+  'stopStorageServiceSync',
+  runStopStorageServiceSync
+);
 
-  log.warn(logId, Errors.toLogFormat(reason));
+async function stopStorageServiceSync(reason: Error): Promise<void> {
+  log.warn('stopStorageServiceSync', Errors.toLogFormat(reason));
+  await storageServiceStop.run();
+}
+
+async function runStopStorageServiceSync(): Promise<void> {
+  const logId = 'stopStorageServiceSync';
 
   await sleep(backOff.getAndIncrement());
 
