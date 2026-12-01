@@ -182,6 +182,11 @@ jobs:
         with:
           apt-packages: libpulse0
 
+      - name: Register problem matchers
+        run: |
+          node .github/scripts/problemMatchers.mjs > "$RUNNER_TEMP/problem-matchers.json"
+          echo "::add-matcher::$RUNNER_TEMP/problem-matchers.json"
+
       - id: generate
         name: Run generate
         background: true
@@ -194,10 +199,14 @@ jobs:
       - name: Check prettier
         background: true
         run: pnpm run lint-prettier --cache-location=~/.cache/prettier
+        env:
+          FORCE_COLOR: 1
 
       - name: Lint styles
         background: true
         run: pnpm run lint-css
+        env:
+          FORCE_COLOR: 1
 
       - name: Lint deps
         background: true
@@ -209,11 +218,15 @@ jobs:
 
       - name: Check Knip (All)
         background: true
-        run: pnpm run lint-knip:all --reporter github-actions
+        run: pnpm run lint-knip:all
+        env:
+          FORCE_COLOR: 1
 
       - name: Check Knip (Prod)
         background: true
-        run: pnpm run lint-knip:prod --reporter github-actions
+        run: pnpm run lint-knip:prod
+        env:
+          FORCE_COLOR: 1
 
       - name: Check acknowledgments
         background: true
@@ -235,11 +248,15 @@ jobs:
 
       - name: Check TypeScript
         background: true
-        run: pnpm run check:types
+        run: pnpm run check:types --pretty
+        env:
+          FORCE_COLOR: 1
 
       - name: Check Oxlint
         background: true
-        run: pnpm run oxlint:ci
+        run: pnpm run oxlint
+        env:
+          FORCE_COLOR: 1
 
       - name: Check Oxlint Tests
         background: true

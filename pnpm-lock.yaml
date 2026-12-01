@@ -318,9 +318,6 @@ importers:
       '@changesets/cli':
         specifier: 3.0.1
         version: 3.0.1
-      '@csstools/stylelint-formatter-github':
-        specifier: 2.0.0
-        version: 2.0.0(stylelint@17.11.1)
       '@electron/asar':
         specifier: 3.4.1
         version: 3.4.1
@@ -1653,12 +1650,6 @@ packages:
     engines: {node: '>=20.19.0'}
     peerDependencies:
       postcss-selector-parser: ^7.1.1
-
-  '@csstools/stylelint-formatter-github@2.0.0':
-    resolution: {integrity: sha512-LAzHf7W1FmBNi/cA4n7ZqGW063UK+KZgcaoAmtkJZlbAxRlnthA/VEojmO06+eBAczKMMU1yslqsDh6Etvok8g==, tarball: https://registry.npmjs.org/@csstools/stylelint-formatter-github/-/stylelint-formatter-github-2.0.0.tgz}
-    engines: {node: '>=20.19.0'}
-    peerDependencies:
-      stylelint: ^17.0.0
 
   '@develar/schema-utils@2.6.5':
     resolution: {integrity: sha512-0cp4PsWQ/9avqTVMCtZ+GirikIA36ikvjtHweU4/j8yLtgObI0+JUPhYFScgwlteveGB1rt3Cm8UhN04XayDig==, tarball: https://registry.npmjs.org/@develar/schema-utils/-/schema-utils-2.6.5.tgz}
@@ -12549,10 +12540,6 @@ snapshots:
   '@csstools/selector-specificity@6.0.0(postcss-selector-parser@7.1.6)':
     dependencies:
       postcss-selector-parser: 7.1.6
-
-  '@csstools/stylelint-formatter-github@2.0.0(stylelint@17.11.1)':
-    dependencies:
-      stylelint: 17.11.1(@typescript/typescript6@6.0.2)(supports-color@8.1.1)
 
   '@develar/schema-utils@2.6.5':
     dependencies:
