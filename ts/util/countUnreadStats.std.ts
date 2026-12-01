@@ -89,6 +89,7 @@ export type ConversationPropsForUnreadStats = Readonly<
     | 'unreadCount'
     | 'unreadMentionsCount'
     | 'left'
+    | 'isBlocked'
   >
 >;
 
@@ -122,6 +123,9 @@ export function _canCountConversation(
     return false;
   }
   if (conversation.left) {
+    return false;
+  }
+  if (conversation.isBlocked) {
     return false;
   }
   return true;
