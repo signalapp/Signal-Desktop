@@ -2357,6 +2357,7 @@ const DEVICE_CAPABILITY_BY_KEY: Record<
   DeviceCapability
 > = {
   attachmentBackfill: 'attachmentBackfill',
+  replyPrivately: 'replyPrivately',
   spqr: 'sparsePostQuantumRatchet',
   usernameChangeSyncMessage: 'usernameChangeSyncMessage',
   optionalPhoneNumber: 'optionalPhoneNumber',

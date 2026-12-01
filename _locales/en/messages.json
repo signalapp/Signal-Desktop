@@ -12130,6 +12130,10 @@
     "messageformat": "Reply privately",
     "description": "Shown on the drop-down menu for a message in a group, opens a 1:1 chat with the message's author with a reply to the message"
   },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "This person is on a version of Signal that does not support direct replies",
+    "description": "Toast shown when you choose 'Reply directly' on a group message but the message's author is on a version of Signal that can't receive direct replies"
+  },
   "icu:MessageContextMenu__reply-directly": {
     "messageformat": "Reply directly",
     "description": "Shown on the drop-down menu for a message in a group, opens a 1:1 chat with the message's author with a reply to the message"

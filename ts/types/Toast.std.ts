@@ -80,6 +80,7 @@ export enum ToastType {
   PinChangeCompleted = 'PinChangeCompleted',
   PinReminderCompleted = 'PinReminderCompleted',
   PollNotFound = 'PollNotFound',
+  PrivateReplyNotSupported = 'PrivateReplyNotSupported',
   ReactionFailed = 'ReactionFailed',
   ReceiptSaved = 'ReceiptSaved',
   ReceiptSaveFailed = 'ReceiptSaveFailed',
@@ -247,6 +248,7 @@ export type AnyToast =
   | { toastType: ToastType.PinChangeCompleted }
   | { toastType: ToastType.PinReminderCompleted }
   | { toastType: ToastType.PollNotFound }
+  | { toastType: ToastType.PrivateReplyNotSupported }
   | { toastType: ToastType.ReactionFailed }
   | {
       toastType: ToastType.RemoteConfigChanged;

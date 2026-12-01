@@ -236,6 +236,8 @@ function getToast(toastType: ToastType): AnyToast {
       return { toastType: ToastType.PinReminderCompleted };
     case ToastType.PollNotFound:
       return { toastType: ToastType.PollNotFound };
+    case ToastType.PrivateReplyNotSupported:
+      return { toastType: ToastType.PrivateReplyNotSupported };
     case ToastType.ReactionFailed:
       return { toastType: ToastType.ReactionFailed };
     case ToastType.ReceiptSaved:

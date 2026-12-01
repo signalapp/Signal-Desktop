@@ -784,6 +784,14 @@ function renderToast({
     return <Toast onClose={hideToast}>{i18n('icu:Toast--PollNotFound')}</Toast>;
   }
 
+  if (toastType === ToastType.PrivateReplyNotSupported) {
+    return (
+      <Toast onClose={hideToast}>
+        {i18n('icu:Toast--PrivateReplyNotSupported')}
+      </Toast>
+    );
+  }
+
   if (toastType === ToastType._InternalMainProcessLoggingError) {
     return (
       <Toast

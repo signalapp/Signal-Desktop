@@ -1118,7 +1118,9 @@ function isValidPrivateReplyQuote(
 function replyPrivately(
   messageId: string
 ): AsyncStateThunk<
-  SetQuotedMessageActionType | TargetedConversationChangedActionType
+  | SetQuotedMessageActionType
+  | ShowToastActionType
+  | TargetedConversationChangedActionType
 > {
   return async dispatch => {
     if (!isPrivateReplySendEnabled()) {
@@ -1135,6 +1137,12 @@ function replyPrivately(
     const author = getAuthor(message.attributes);
     if (!author || !isDirectConversation(author.attributes)) {
       log.warn(`replyPrivately: no author for ${messageId}`);
+      return;
+    }
+
+    if (author.get('capabilities')?.replyPrivately !== true) {
+      log.warn('replyPrivately: author does not support private replies');
+      dispatch(showToast({ toastType: ToastType.PrivateReplyNotSupported }));
       return;
     }
 
