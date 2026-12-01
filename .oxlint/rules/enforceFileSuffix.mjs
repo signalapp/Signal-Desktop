@@ -166,7 +166,6 @@ const PRELOAD_PACKAGES = new Set([
   'tinyglobby',
 
   'node:crypto',
-  'node:events',
   'node:fs',
   'node:fs/promises',
   'node:path',

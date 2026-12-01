@@ -1,7 +1,6 @@
 // Copyright 2022 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import EventEmitter from 'node:events';
 import * as semver from 'semver';
 
 import { parseIntWithFallback } from '../../util/parseIntWithFallback.std.ts';
@@ -31,9 +30,6 @@ window.Flags = Flags;
 
 window.RETRY_DELAY = false;
 
-window.Whisper = {
-  events: new EventEmitter(),
-};
 window.ConversationController = new ConversationController();
 window.platform = process.platform;
 window.getTitle = () => title;

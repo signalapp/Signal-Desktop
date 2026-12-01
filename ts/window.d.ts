@@ -3,7 +3,6 @@
 
 // Captures the globals put in place by preload.js, background.js and others
 
-import type EventEmitter from 'node:events';
 import type { Store } from 'redux';
 import type {
   SystemPreferences,
@@ -276,7 +275,6 @@ declare global {
     ConversationController: ConversationController;
     Events: IPCEventsType;
     MessageCache: MessageCache;
-    Whisper: WhisperType;
     // Note: used in background.html, and not type-checked
     startApp: () => void;
 
@@ -371,7 +369,3 @@ declare global {
     ): [string, ...Array<string>];
   }
 }
-
-export type WhisperType = {
-  events: EventEmitter;
-};

@@ -124,21 +124,12 @@ describe('both/state/ducks/conversations', () => {
   const getEmptyRootState = () =>
     rootReducer(undefined, noopAction('getEmptyRootState'));
 
-  let sinonSandbox: sinon.SinonSandbox;
   let createGroupStub: sinon.SinonStub;
 
   beforeEach(async () => {
     await window.ConversationController.load();
 
-    sinonSandbox = sinon.createSandbox();
-
-    sinonSandbox.stub(window.Whisper.events, 'emit');
-
     createGroupStub = sinon.stub();
-  });
-
-  afterEach(() => {
-    sinonSandbox.restore();
   });
 
   describe('helpers', () => {
