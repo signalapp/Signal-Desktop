@@ -3556,7 +3556,7 @@ class CallingClass {
     const microphonePermission = await requestMicrophonePermissions(true);
     if (microphonePermission) {
       if (isVideoCall) {
-        return requestCameraPermissions();
+        return requestCameraPermissions({ forCalling: true });
       }
 
       return true;

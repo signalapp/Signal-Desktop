@@ -50,6 +50,7 @@ function getDefaultProps(): Props {
     goToQRCodeScanning: action('goToQRCodeScanning'),
     i18n,
     moveToChoosingTransferMessages: action('moveToChoosingTransferMessages'),
+    preferredCameraId: undefined,
     recoverFromFailedTransferMessagesUpload: action(
       'recoverFromFailedTransferMessagesUpload'
     ),

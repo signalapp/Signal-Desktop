@@ -217,6 +217,12 @@ export const getNavTabsCollapsed = createSelector(
   (state: ItemsStateType): boolean => state.navTabsCollapsed ?? false
 );
 
+export const getPreferredCameraId = createSelector(
+  getItems,
+  (state: ItemsStateType): string | undefined =>
+    state['preferred-video-input-device']
+);
+
 export const getShowStickerPickerHint = createSelector(
   getItems,
   (state: ItemsStateType): boolean => {
