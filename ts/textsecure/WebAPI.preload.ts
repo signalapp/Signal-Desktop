@@ -125,7 +125,7 @@ import { HOUR, MINUTE, SECOND } from '../util/durations/index.std.ts';
 import { safeParseNumber } from '../util/numbers.std.ts';
 import { getLibsignalNet } from './preconnect.preload.ts';
 import type { GroupSendToken } from '../types/GroupSendEndorsements.std.ts';
-import { parseUnknown, safeParseUnknown } from '../util/schemas.std.ts';
+import { parseUnknown } from '../util/schemas.std.ts';
 import type {
   ProfileFetchAuthRequestOptions,
   ProfileFetchUnauthRequestOptions,
@@ -348,13 +348,6 @@ type GetAttachmentFromBackupTierArgsType = {
   };
 };
 
-export const multiRecipient200ResponseSchema = z.object({
-  uuids404: z.array(serviceIdSchema).optional(),
-  needsSync: z.boolean().optional(),
-});
-export type MultiRecipient200ResponseType = z.infer<
-  typeof multiRecipient200ResponseSchema
->;
 export type SendMultiResponseType = {
   uuids404: Array<ServiceIdString>;
 };
@@ -844,7 +837,6 @@ const CHAT_CALLS = {
   keys: 'v2/keys',
   linkDevice: 'v1/devices/link',
   messages: 'v1/messages',
-  multiRecipient: 'v1/messages/multi_recipient',
   profile: 'v1/profile',
   provisioningCode: 'v1/devices/provisioning/code',
   provisioningMessage: 'v1/provisioning',
@@ -4168,55 +4160,6 @@ export async function sendMulti(
   return {
     uuids404: result.unregisteredIds.map(fromServiceIdObject),
   };
-}
-
-export async function sendMultiLegacy(
-  data: Uint8Array<ArrayBuffer>,
-  accessKeys: Uint8Array<ArrayBuffer> | null,
-  groupSendToken: GroupSendToken | null,
-  timestamp: number,
-  {
-    online,
-    urgent = true,
-    story = false,
-  }: {
-    online?: boolean;
-    story?: boolean;
-    urgent?: boolean;
-  }
-): Promise<MultiRecipient200ResponseType> {
-  const onlineParam = `&online=${booleanToString(online)}`;
-  const urgentParam = `&urgent=${booleanToString(urgent)}`;
-  const storyParam = `&story=${booleanToString(story)}`;
-
-  log.info(`send/${timestamp}/<multiple>/sendMultiLegacy`);
-  const response = await _ajax({
-    host: 'chatService',
-    call: 'multiRecipient',
-    httpType: 'PUT',
-    contentType: 'application/vnd.signal-messenger.mrm',
-    data,
-    urlParameters: `?ts=${timestamp}${onlineParam}${urgentParam}${storyParam}`,
-    responseType: 'json',
-    unauthenticated: true,
-    accessKey: accessKeys != null ? Bytes.toBase64(accessKeys) : undefined,
-    groupSendToken: groupSendToken ?? undefined,
-    // TODO DESKTOP-8719
-    zodSchema: z.unknown(),
-  });
-  const parseResult = safeParseUnknown(
-    multiRecipient200ResponseSchema,
-    response
-  );
-  if (parseResult.success) {
-    return parseResult.data;
-  }
-
-  log.error(
-    'sendMultiLegacy: invalid response from server',
-    toLogFormat(parseResult.error)
-  );
-  return response as MultiRecipient200ResponseType;
 }
 
 function redactStickerUrl(stickerUrl: string): string {

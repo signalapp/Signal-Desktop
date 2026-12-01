@@ -66,24 +66,20 @@ import { parseIntOrThrow } from './parseIntOrThrow.std.ts';
 import {
   getKeysForServiceId as doGetKeysForServiceId,
   getKeysForServiceIdUnauth as doGetKeysForServiceIdUnauth,
-  multiRecipient200ResponseSchema,
   multiRecipient409ResponseSchema,
   multiRecipient410ResponseSchema,
   sendMulti,
-  sendMultiLegacy,
 } from '../textsecure/WebAPI.preload.ts';
 import { SignalService as Proto } from '../protobuf/index.std.ts';
 
-import { strictAssert } from './assert.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 import { waitForAll } from './waitForAll.std.ts';
 import type { GroupSendEndorsementState } from './groupSendEndorsements.preload.ts';
 import { maybeCreateGroupSendEndorsementState } from './groupSendEndorsements.preload.ts';
 import type { GroupSendToken } from '../types/GroupSendEndorsements.std.ts';
 import { isAciString } from './isAciString.std.ts';
-import { safeParseStrict, safeParseUnknown } from './schemas.std.ts';
+import { safeParseUnknown } from './schemas.std.ts';
 import { itemStorage } from '../textsecure/Storage.dom.ts';
-import { isFeaturedEnabledNoRedux } from './isFeatureEnabled.dom.ts';
 import { handleMismatchedDevicesError } from './handleMismatchedDevicesError.preload.ts';
 
 const { differenceWith, omit } = lodash;
@@ -100,8 +96,6 @@ const DAY = 24 * HOUR;
 
 // sendWithSenderKey is recursive, but we don't want to loop back too many times.
 const MAX_RECURSION = 10;
-
-const ACCESS_KEY_LENGTH = 16;
 
 // Public API:
 
@@ -295,14 +289,9 @@ async function sendToGroupViaSenderKey(
     urgent,
   } = options;
 
-  const isAccessKeySendRetired = isFeaturedEnabledNoRedux({
-    betaKey: 'desktop.retireAccessKeyGroupSend.beta',
-    prodKey: 'desktop.retireAccessKeyGroupSend.prod',
-  });
-
   const logId = `sendToGroupViaSenderKey/${sendTarget.idForLogging()}`;
   log.info(
-    `${logId}: Starting ${timestamp}, recursion count ${recursion.count}, reason: ${recursion.reason}, accessKeyRetired: ${isAccessKeySendRetired}...`
+    `${logId}: Starting ${timestamp}, recursion count ${recursion.count}, reason: ${recursion.reason}...`
   );
 
   if (recursion.count > MAX_RECURSION) {
@@ -534,16 +523,13 @@ async function sendToGroupViaSenderKey(
   });
 
   let groupSendToken: GroupSendToken | null = null;
-  let accessKeys: Uint8Array<ArrayBuffer> | null = null;
   if (groupSendEndorsementState != null) {
     groupSendToken = groupSendEndorsementState.buildToken(
       new Set(senderKeyRecipients)
     );
-  } else if (!isAccessKeySendRetired) {
-    accessKeys = getXorOfAccessKeys(devicesForSenderKey, { story });
   }
 
-  if (isAccessKeySendRetired && !groupSendToken && !story) {
+  if (!groupSendToken && !story) {
     throw new Error(
       'sendToGroup: missing groupSendToken and story=false. Failing over.'
     );
@@ -558,50 +544,24 @@ async function sendToGroupViaSenderKey(
       groupId,
     });
 
-    if (isAccessKeySendRetired) {
-      const result = await sendMulti(messageBuffer, groupSendToken, timestamp, {
-        online,
-        story,
-        urgent,
+    const result = await sendMulti(messageBuffer, groupSendToken, timestamp, {
+      online,
+      story,
+      urgent,
+    });
+    if (result.uuids404.length > 0) {
+      await waitForAll({
+        tasks: result.uuids404.map(
+          serviceId => async () => markServiceIdUnregistered(serviceId)
+        ),
       });
-      if (result.uuids404.length > 0) {
-        await waitForAll({
-          tasks: result.uuids404.map(
-            serviceId => async () => markServiceIdUnregistered(serviceId)
-          ),
-        });
-      }
-    } else {
-      const result = await sendMultiLegacy(
-        messageBuffer,
-        accessKeys,
-        groupSendToken,
-        timestamp,
-        { online, story, urgent }
+
+      // NB: this will result in these accounts being shown as "pending". We should
+      // consider removing them altogether from sendStateByConversationId.
+      senderKeyRecipientsWithDevices = omit(
+        senderKeyRecipientsWithDevices,
+        result.uuids404
       );
-
-      const parsed = safeParseStrict(multiRecipient200ResponseSchema, result);
-      if (parsed.success) {
-        const { uuids404 } = parsed.data;
-        if (uuids404 && uuids404.length > 0) {
-          await waitForAll({
-            tasks: uuids404.map(
-              serviceId => async () => markServiceIdUnregistered(serviceId)
-            ),
-          });
-        }
-
-        senderKeyRecipientsWithDevices = omit(
-          senderKeyRecipientsWithDevices,
-          uuids404 || []
-        );
-      } else {
-        log.error(
-          `${logId}: Server returned unexpected 200 response ${JSON.stringify(
-            parsed.error.flatten()
-          )}`
-        );
-      }
     }
 
     if (shouldSaveProto(sendType)) {
@@ -745,6 +705,10 @@ async function sendToGroupViaSenderKey(
     throw error;
   }
 
+  const sentSenderKeyRecipients = senderKeyRecipients.filter(
+    serviceId => senderKeyRecipientsWithDevices[serviceId] != null
+  );
+
   // 11. Return early if there are no normal send recipients
   if (normalSendRecipients.length === 0) {
     return {
@@ -754,8 +718,8 @@ async function sendToGroupViaSenderKey(
       editMessage: contentMessage.content?.editMessage
         ? Proto.EditMessage.encode(contentMessage.content.editMessage)
         : undefined,
-      successfulServiceIds: senderKeyRecipients,
-      unidentifiedDeliveries: senderKeyRecipients,
+      successfulServiceIds: sentSenderKeyRecipients,
+      unidentifiedDeliveries: sentSenderKeyRecipients,
 
       contentHint,
       timestamp,
@@ -817,14 +781,14 @@ async function sendToGroupViaSenderKey(
 
     return mergeSendResult({
       result: normalSendResult,
-      senderKeyRecipients,
+      senderKeyRecipients: sentSenderKeyRecipients,
       senderKeyRecipientsWithDevices,
     });
   } catch (error: unknown) {
     if (error instanceof SendMessageProtoError) {
       const callbackResult = mergeSendResult({
         result: error,
-        senderKeyRecipients,
+        senderKeyRecipients: sentSenderKeyRecipients,
         senderKeyRecipientsWithDevices,
       });
       throw new SendMessageProtoError(callbackResult);
@@ -1162,51 +1126,6 @@ async function handle410Response(
     );
     throw error;
   }
-}
-
-function getXorOfAccessKeys(
-  devices: Array<DeviceType>,
-  { story }: { story?: boolean } = {}
-): Uint8Array<ArrayBuffer> {
-  const uuids = getServiceIdsFromDevices(devices);
-
-  const result = new Uint8Array(ACCESS_KEY_LENGTH);
-  strictAssert(
-    result.length === ACCESS_KEY_LENGTH,
-    'getXorOfAccessKeys starting value'
-  );
-
-  uuids.forEach(uuid => {
-    const conversation = window.ConversationController.get(uuid);
-    if (!conversation) {
-      throw new Error(
-        `getXorOfAccessKeys: Unable to fetch conversation for UUID ${uuid}`
-      );
-    }
-
-    const accessKey = getAccessKey(conversation.attributes, { story });
-    if (!accessKey) {
-      throw new Error(`getXorOfAccessKeys: No accessKey for UUID ${uuid}`);
-    }
-    strictAssert(
-      typeof accessKey === 'string',
-      'Cannot be endorsement in getXorOfAccessKeys'
-    );
-
-    const accessKeyBuffer = Bytes.fromBase64(accessKey);
-    if (accessKeyBuffer.length !== ACCESS_KEY_LENGTH) {
-      throw new Error(
-        `getXorOfAccessKeys: Access key for ${uuid} had length ${accessKeyBuffer.length}`
-      );
-    }
-
-    for (let i = 0; i < ACCESS_KEY_LENGTH; i += 1) {
-      // oxlint-disable-next-line no-bitwise, typescript/no-non-null-assertion
-      result[i]! ^= accessKeyBuffer[i]!;
-    }
-  });
-
-  return result;
 }
 
 async function encryptForSenderKey({
