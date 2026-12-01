@@ -44,8 +44,6 @@ const SemverKeys = [
   'desktop.privateReply.send.prod',
   'desktop.remoteMute.send.beta',
   'desktop.remoteMute.send.prod',
-  'desktop.retireAccessKeyGroupSend.beta',
-  'desktop.retireAccessKeyGroupSend.prod',
   'desktop.sendMessageViaLibsignal.beta',
   'desktop.sendMessageViaLibsignal.prod',
   'desktop.shareContact.beta',
