@@ -73,16 +73,35 @@ export function QrScanner({
           preferred: preferredCameraId ?? null,
         });
 
-        stream = await navigator.mediaDevices.getUserMedia({
-          audio: false,
-          video: {
-            deviceId: cameraId != null ? { ideal: cameraId } : undefined,
-            width: { ideal: 1280 },
-            height: { ideal: 720 },
-          },
-        });
+        const videoConstraints: MediaTrackConstraints = {
+          width: { ideal: 1280 },
+          height: { ideal: 720 },
+        };
+
+        if (cameraId != null) {
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({
+              audio: false,
+              video: { ...videoConstraints, deviceId: { exact: cameraId } },
+            });
+          } catch (error) {
+            log.warn(
+              'Unable to start preferred camera, falling back',
+              toLogFormat(error)
+            );
+            stream = await navigator.mediaDevices.getUserMedia({
+              audio: false,
+              video: videoConstraints,
+            });
+          }
+        }
       } catch (error) {
         log.error('Unable to start camera', toLogFormat(error));
+        return;
+      }
+
+      if (!stream) {
+        log.error('Unable to start camera');
         return;
       }
 
