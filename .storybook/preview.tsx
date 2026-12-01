@@ -106,12 +106,6 @@ const mockStore: Store<StateType> = createStore(
 // oxlint-disable-next-line
 const noop = () => {};
 
-window.Whisper ??= {};
-window.Whisper.events = {
-  on: noop,
-  off: noop,
-};
-
 window.SignalContext = {
   i18n,
 
