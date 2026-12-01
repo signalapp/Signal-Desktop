@@ -1506,10 +1506,11 @@ function ConfirmUnlinkDialog({
                   }
 
                   const onComplete = (status: 'error' | 'success') => {
+                    setPending(false);
+
                     if (status === 'success') {
                       setClosed();
                     } else if (status === 'error') {
-                      setPending(false);
                       setShouldShowErrorDialog(true);
                     } else {
                       throw missingCaseError(status);
