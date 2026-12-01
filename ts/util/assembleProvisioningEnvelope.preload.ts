@@ -13,13 +13,14 @@ import { SignalService as Proto } from '../protobuf/index.std.ts';
 import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { signalProtocolStore } from '../SignalProtocolStore.preload.ts';
 import { toUntaggedPni } from '../types/ServiceId.std.ts';
+import type { BackupKey } from '@signalapp/libsignal-client/dist/AccountKeys';
 
 export function assembleProvisioningEnvelope({
   ephemeralBackupKey,
   theirPublicKey,
   verificationCode: provisioningCode,
 }: {
-  ephemeralBackupKey: Uint8Array<ArrayBuffer> | undefined;
+  ephemeralBackupKey: BackupKey | undefined;
   theirPublicKey: ProvisioningPublicKey;
   verificationCode: string;
 }): Bytes {
@@ -61,7 +62,7 @@ export function assembleProvisioningEnvelope({
     readReceipts,
     provisioningVersion: 1,
     masterKey: null,
-    ephemeralBackupKey: ephemeralBackupKey ?? null,
+    ephemeralBackupKey: ephemeralBackupKey?.serialize() ?? null,
     accountEntropyPool,
     mediaRootBackupKey: mediaRootBackupKey ?? null,
     aciBinary: toAciObject(aci).getRawUuidBytes(),

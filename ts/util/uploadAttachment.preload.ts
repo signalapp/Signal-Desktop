@@ -310,10 +310,12 @@ export async function uploadFile({
   absoluteCiphertextPath,
   ciphertextFileSize,
   uploadForm,
+  abortSignal,
 }: {
   absoluteCiphertextPath: string;
   ciphertextFileSize: number;
   uploadForm: AttachmentUploadFormType;
+  abortSignal?: AbortSignal;
 }): Promise<void> {
   if (CDNS_SUPPORTING_TUS.has(uploadForm.cdn)) {
     const fetchFn = createFetchForAttachmentUpload(uploadForm);
@@ -326,12 +328,14 @@ export async function uploadFile({
       fileSize: ciphertextFileSize,
       reader: defaultFileReader,
       fetchFn,
+      signal: abortSignal,
     });
   } else {
     await putEncryptedAttachment(
       (start, end) => createReadStream(absoluteCiphertextPath, { start, end }),
       ciphertextFileSize,
-      uploadForm
+      uploadForm,
+      abortSignal
     );
   }
 }

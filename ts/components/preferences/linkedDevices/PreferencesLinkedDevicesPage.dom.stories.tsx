@@ -30,12 +30,14 @@ import type {
   WaitingForLinkCompleteStage,
 } from '../../../types/LinkedDevices.std.ts';
 import type { LinkedDevice } from '../../../sql/Interface.std.ts';
+import type { BackupKey } from '@signalapp/libsignal-client/dist/AccountKeys';
 
 const useTheme = () => useContext(StorybookThemeContext);
 
 const i18n = setupI18n('en', messages);
 const now = Date.now();
 
+const EPHEMERAL_BACKUP_KEY = new Uint8Array() as unknown as BackupKey;
 export default {
   component: PreferencesLinkedDevicesPage,
   title: 'Components/PreferencesLinkedDevicesPage',
@@ -46,14 +48,10 @@ function getDefaultProps(): Props {
     cancelLinking: action('cancelLinking'),
     contactSupport: async (...props) => action('contactSupport')(...props),
     devices: [],
-    finishLinking: action('finishLinking'),
     goToQRCodeScanning: action('goToQRCodeScanning'),
     i18n,
     moveToChoosingTransferMessages: action('moveToChoosingTransferMessages'),
     preferredCameraId: undefined,
-    recoverFromFailedTransferMessagesUpload: action(
-      'recoverFromFailedTransferMessagesUpload'
-    ),
     refreshDevices: action('refreshDevices'),
     removeDevice: (...props) => {
       setTimeout(() => props[0].onComplete('success'), 1000);
@@ -62,6 +60,9 @@ function getDefaultProps(): Props {
     renameDevice: (...props) => {
       setTimeout(() => props[0].onComplete('success'), 1000);
       action('renameDevice')(props);
+    },
+    resolveTransferMessagesError: async (...args) => {
+      action('resolveTransferMessagesError')(...args);
     },
     sendInfoForLink: action('sendInfoForLink'),
     startLinking: action('startLinking'),
@@ -262,7 +263,7 @@ export function WaitingForLinkCompleteWithLinkNSync(): ReactNode {
   const workflow: WaitingForLinkCompleteStage = {
     stage: LinkDeviceWorkflowStage.WaitingForLinkComplete,
     transferMessagesData: {
-      ephemeralBackupKey: new Uint8Array(),
+      ephemeralBackupKey: EPHEMERAL_BACKUP_KEY,
     },
     tokenIdentifier: 'token',
     abortController: new AbortController(),
@@ -281,13 +282,9 @@ export function TransferringMessages(): ReactNode {
   const theme = useTheme();
   const workflow: TransferringMessagesStage = {
     stage: LinkDeviceWorkflowStage.TransferringMessages,
-    progress: {
-      totalBytes: 100_000,
-      currentBytes: 60_000,
-    },
     deviceId: 2,
     deviceRegistrationId: 999,
-    ephemeralBackupKey: new Uint8Array(),
+    ephemeralBackupKey: EPHEMERAL_BACKUP_KEY,
     abortController: new AbortController(),
   };
 
@@ -304,13 +301,9 @@ export function ErrorNotEnoughSpace(): ReactNode {
   const theme = useTheme();
   const workflow: TransferringMessagesStage = {
     stage: LinkDeviceWorkflowStage.TransferringMessages,
-    progress: {
-      totalBytes: 100_000,
-      currentBytes: 60_000,
-    },
     deviceId: 2,
     deviceRegistrationId: 999,
-    ephemeralBackupKey: new Uint8Array(),
+    ephemeralBackupKey: EPHEMERAL_BACKUP_KEY,
     abortController: new AbortController(),
     error: 'not-enough-space',
   };
@@ -328,13 +321,9 @@ export function ErrorFailedToMakeBackup(): ReactNode {
   const theme = useTheme();
   const workflow: TransferringMessagesStage = {
     stage: LinkDeviceWorkflowStage.TransferringMessages,
-    progress: {
-      totalBytes: 100_000,
-      currentBytes: 60_000,
-    },
     deviceId: 2,
     deviceRegistrationId: 999,
-    ephemeralBackupKey: new Uint8Array(),
+    ephemeralBackupKey: EPHEMERAL_BACKUP_KEY,
     abortController: new AbortController(),
     error: 'failed-to-make-backup',
   };
@@ -352,13 +341,9 @@ export function ErrorFailedToUploadBackup(): ReactNode {
   const theme = useTheme();
   const workflow: TransferringMessagesStage = {
     stage: LinkDeviceWorkflowStage.TransferringMessages,
-    progress: {
-      totalBytes: 100_000,
-      currentBytes: 60_000,
-    },
     deviceId: 2,
     deviceRegistrationId: 999,
-    ephemeralBackupKey: new Uint8Array(),
+    ephemeralBackupKey: EPHEMERAL_BACKUP_KEY,
     abortController: new AbortController(),
     error: 'failed-to-upload',
   };

@@ -1,6 +1,8 @@
 // Copyright 2026 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import type { BackupKey } from '@signalapp/libsignal-client/dist/AccountKeys';
+
 export enum LinkDeviceWorkflowStage {
   ConfirmingWithOS = 'ConfirmingWithOS',
   ScanningQRCode = 'ScanningQRCode',
@@ -49,13 +51,6 @@ export const ValidStepsBeforeComplete = new Set([
   LinkDeviceWorkflowStage.WaitingForLinkComplete, // If no link'n'sync, we're done!
 ]);
 
-export type TransferMessagesLinkingProgress =
-  | {
-      totalBytes: number;
-      currentBytes: number;
-    }
-  | undefined;
-
 export enum LinkedDeviceCapabilities {
   nopni = 'nopni', // legacy e164-less linking
   nopni2 = 'nopni2', // e164-less linking
@@ -100,21 +95,25 @@ export type WaitingForLinkCompleteStage = {
   stage: LinkDeviceWorkflowStage.WaitingForLinkComplete;
   transferMessagesData:
     | {
-        ephemeralBackupKey: Uint8Array<ArrayBuffer>;
+        ephemeralBackupKey: BackupKey;
       }
     | undefined;
   tokenIdentifier: string;
   abortController: AbortController;
 };
 
+export type TransferringMessagesError =
+  | 'not-enough-space'
+  | 'failed-to-upload'
+  | 'failed-to-make-backup';
+
 export type TransferringMessagesStage = {
   // We show a progress dialog to the user while we run a local backup and upload it.
   stage: LinkDeviceWorkflowStage.TransferringMessages;
   deviceId: number;
   deviceRegistrationId: number;
-  ephemeralBackupKey: Uint8Array<ArrayBuffer>;
-  progress: TransferMessagesLinkingProgress;
-  error?: 'not-enough-space' | 'failed-to-upload' | 'failed-to-make-backup';
+  ephemeralBackupKey: BackupKey;
+  error?: TransferringMessagesError;
   abortController: AbortController;
 };
 

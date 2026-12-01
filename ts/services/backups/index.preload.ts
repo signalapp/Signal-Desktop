@@ -283,18 +283,25 @@ export class BackupsService {
       log.info('exportForLinkAndSync: offline; skipping wait for empty queues');
     }
 
-    return this.#runExclusiveExport(() =>
-      this.#exportEncryptedAndValidate({
-        path,
-        policy: getBackupContentPolicy({ type: 'link-and-sync' }),
-        abortSignal,
-        encoding: {
-          type: 'encrypted',
-          backupKey: ephemeralBackupKey,
-          purpose: Purpose.DeviceTransfer,
-        },
-      })
-    );
+    try {
+      return await this.#runExclusiveExport(() =>
+        this.#exportEncryptedAndValidate({
+          path,
+          policy: getBackupContentPolicy({ type: 'link-and-sync' }),
+          abortSignal,
+          encoding: {
+            type: 'encrypted',
+            backupKey: ephemeralBackupKey,
+            purpose: Purpose.DeviceTransfer,
+          },
+        })
+      );
+    } catch (error) {
+      if (error?.code === 'ENOSPC') {
+        throw new RanOutOfStorageError(0);
+      }
+      throw error;
+    }
   }
 
   public async exportLocalBackup(options: {

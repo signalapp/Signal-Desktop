@@ -19,13 +19,12 @@ const viewDebugLog = () => window.IPC.showDebugLog({ mode: 'close' });
 export function SmartPreferencesLinkedDevicesPage(): ReactNode {
   const {
     cancelLinking,
-    finishLinking,
     goToQRCodeScanning,
     moveToChoosingTransferMessages,
-    recoverFromFailedTransferMessagesUpload,
     refreshDevices,
     removeDevice,
     renameDevice,
+    resolveTransferMessagesError,
     sendInfoForLink,
     startLinking,
   } = useLinkedDevicesActions();
@@ -62,17 +61,14 @@ export function SmartPreferencesLinkedDevicesPage(): ReactNode {
       i18n={i18n}
       moveToChoosingTransferMessages={moveToChoosingTransferMessages}
       preferredCameraId={preferredCameraId}
-      recoverFromFailedTransferMessagesUpload={
-        recoverFromFailedTransferMessagesUpload
-      }
       refreshDevices={refreshDevices}
       renameDevice={renameDevice}
+      resolveTransferMessagesError={resolveTransferMessagesError}
       removeDevice={removeDevice}
       sendInfoForLink={sendInfoForLink}
       startLinking={startLinking}
       theme={theme}
       workflow={workflow}
-      finishLinking={finishLinking}
       viewDebugLog={viewDebugLog}
     />
   );

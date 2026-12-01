@@ -403,17 +403,16 @@ function renderPreferencesLinkedDevicesPage() {
       cancelLinking={action('cancelLinking')}
       contactSupport={async (...props) => action('contactSupport')(...props)}
       devices={[]}
-      finishLinking={action('finishLinking')}
       goToQRCodeScanning={action('goToQRCodeScanning')}
       i18n={i18n}
       moveToChoosingTransferMessages={action('moveToChoosingTransferMessages')}
       preferredCameraId={undefined}
-      recoverFromFailedTransferMessagesUpload={action(
-        'recoverFromFailedTransferMessagesUpload'
-      )}
       refreshDevices={action('refreshDevices')}
       removeDevice={action('removeDevice')}
       renameDevice={action('renameDevice')}
+      resolveTransferMessagesError={async (...args) => {
+        action('resolveTransferMessagesError')(...args);
+      }}
       sendInfoForLink={action('sendInfoForLink')}
       startLinking={action('startLinking')}
       theme={ThemeType.light}

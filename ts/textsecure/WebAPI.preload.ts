@@ -4550,12 +4550,14 @@ export async function getAttachmentUploadForm({
 export async function putEncryptedAttachment(
   encryptedBin: (start: number, end?: number) => Readable,
   encryptedSize: number,
-  uploadForm: AttachmentUploadFormType
+  uploadForm: AttachmentUploadFormType,
+  abortSignal?: AbortSignal
 ): Promise<void> {
   const { signedUploadLocation, headers } = uploadForm;
 
   // This is going to the CDN, not the service, so we use _outerAjax
   const { response: uploadResponse } = await _outerAjax(signedUploadLocation, {
+    abortSignal,
     responseType: 'byteswithdetails',
     certificateAuthority,
     proxyUrl,
@@ -4589,6 +4591,8 @@ export async function putEncryptedAttachment(
   ) {
     const logId = `putEncryptedAttachment(attempt=${retries})`;
 
+    abortSignal?.throwIfAborted();
+
     if (retries !== 0) {
       log.warn(`${logId}: resuming from ${start}`);
     }
@@ -4597,6 +4601,7 @@ export async function putEncryptedAttachment(
       // This is going to the CDN, not the service, so we use _outerAjax
       // oxlint-disable-next-line no-await-in-loop
       await _outerAjax(uploadLocation, {
+        abortSignal,
         disableRetries: true,
         certificateAuthority,
         proxyUrl,
@@ -4619,10 +4624,12 @@ export async function putEncryptedAttachment(
       log.warn(
         `${logId}: Failed to upload attachment chunk: ${toLogFormat(error)}`
       );
+      abortSignal?.throwIfAborted();
     }
 
     // oxlint-disable-next-line no-await-in-loop
     const result: BytesWithDetailsType = await _outerAjax(uploadLocation, {
+      abortSignal,
       certificateAuthority,
       proxyUrl,
       type: 'PUT',
