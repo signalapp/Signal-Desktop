@@ -233,6 +233,7 @@ export type StorageAccessType = {
   notificationProfileSyncDisabled: boolean;
   observedCapabilities: {
     attachmentBackfill?: true;
+    replyPrivately?: true;
     usernameChangeSyncMessage?: true;
 
     // Note: Upon capability deprecation - change the value type to `never` and

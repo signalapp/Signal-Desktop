@@ -649,7 +649,7 @@ describe('backup/bubble messages', () => {
           timestamp: 3,
           body: '123',
           quote: {
-            authorAci: CONTACT_A,
+            authorAci: OUR_ACI,
             attachments: [],
             id: 42,
             isGiftBadge: false,
@@ -677,7 +677,7 @@ describe('backup/bubble messages', () => {
           timestamp: 3,
           body: '123',
           quote: {
-            authorAci: CONTACT_A,
+            authorAci: OUR_ACI,
             attachments: [],
             id: 42,
             isGiftBadge: false,
@@ -704,7 +704,7 @@ describe('backup/bubble messages', () => {
         timestamp: 3,
         body: '123',
         quote: {
-          authorAci: CONTACT_A,
+          authorAci: OUR_ACI,
           attachments: [],
           id: 42,
           isGiftBadge: false,
@@ -721,7 +721,7 @@ describe('backup/bubble messages', () => {
           {
             ...message,
             quote: {
-              authorAci: CONTACT_A,
+              authorAci: OUR_ACI,
               attachments: [],
               id: 42,
               isGiftBadge: false,

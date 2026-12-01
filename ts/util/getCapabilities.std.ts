@@ -12,6 +12,7 @@ export function getCapabilities({
 }): CapabilitiesUploadType {
   return {
     attachmentBackfill: true,
+    replyPrivately: true,
     spqr: true,
     usernameChangeSyncMessage: true,
     optionalPhoneNumber,

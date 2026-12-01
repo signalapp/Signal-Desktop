@@ -91,6 +91,7 @@ type JobType = {
 
 const OBSERVED_CAPABILITY_KEYS = Object.keys({
   attachmentBackfill: true,
+  replyPrivately: true,
   usernameChangeSyncMessage: true,
 } satisfies CapabilitiesType) as ReadonlyArray<keyof CapabilitiesType>;
 
