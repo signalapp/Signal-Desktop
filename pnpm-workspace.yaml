@@ -39,6 +39,7 @@ minimumReleaseAgeExclude:
   - '@oxlint/binding-win32-x64-msvc@1.88.0'
   - oxlint@1.88.0
   - mediabunny@1.65.0
+  - cross-spawn@7.1.2
 
 trustPolicy: no-downgrade
 trustPolicyExclude:
@@ -96,6 +97,8 @@ overrides:
   joi@>=18.0.0 <18.3.1: ^18.3.1
   glob@>=9.0.0 <14.0.2: ^14.0.2
   minimatch@>=7.0.0 <11.0.1: ^11.0.1
+  cross-spawn@>=7.0.0 <7.1.2: ^7.1.2
+  react-router@>=7.0.0 <7.18.5: ^7.18.5
 
 allowUnusedPatches: false
 patchedDependencies:
