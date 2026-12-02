@@ -206,9 +206,8 @@ async function transcodeVideo(
     }),
   });
 
-  // Compute rough bitrate over a second or so
   const { averageBitrate: sourceVideoBitrate } =
-    await videoTrack.computePacketStats(30);
+    await videoTrack.computePacketStats();
 
   const quality = new Quality({
     bitrate: Math.floor(
@@ -237,7 +236,6 @@ async function transcodeVideo(
             ...videoOptions,
             width: Math.min(width, options.resolution),
           },
-    // TODO(indutny): verify that creation time is not preserved
     // Don't preserve metadata
     tags: () => ({
       creationTime: null,
