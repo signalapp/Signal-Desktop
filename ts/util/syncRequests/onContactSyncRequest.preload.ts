@@ -9,6 +9,7 @@ import { encodeContactsV2 } from '../../textsecure/ContactsParser.preload.ts';
 import { uploadAttachment } from '../uploadAttachment.preload.ts';
 import { maybeDeleteAttachmentFile } from '../migrations.preload.ts';
 import { isDirectConversation } from '../whatTypeOfConversation.dom.ts';
+import { isReservedConversation } from '../isReservedConversation.dom.ts';
 
 import type { SignalService as Proto } from '../../protobuf/index.std.ts';
 import type { ContactSyncRequestEvent } from '../../textsecure/messageReceiverEvents.std.ts';
@@ -29,6 +30,7 @@ export async function onContactSyncRequest(
       conversation =>
         conversation.id !== ourConversation.id &&
         isDirectConversation(conversation.attributes) &&
+        !isReservedConversation(conversation.attributes) &&
         (conversation.getAci() || conversation.getNumber()) &&
         !conversation.isUnregistered()
     );
