@@ -34,14 +34,16 @@ jobs:
     name: Auto-fix pnpm advisories
     # Every comment in the repo triggers this workflow
     if: >-
-      github.event_name != 'issue_comment' || (
-        contains(github.event.issue.labels.*.name, 'pnpm-audit-autofix') &&
-        github.event.comment.user.login != 'automated-signal' &&
-        contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association) &&
-        (
-          contains(github.event.comment.body, '!ignore') ||
-          contains(github.event.comment.body, '!unignore') ||
-          contains(github.event.comment.body, '!override')
+      github.repository == 'signalapp/Signal-Desktop-Private' && (
+        github.event_name != 'issue_comment' || (
+          contains(github.event.issue.labels.*.name, 'pnpm-audit-autofix') &&
+          github.event.comment.user.login != 'automated-signal' &&
+          contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association) &&
+          (
+            contains(github.event.comment.body, '!ignore') ||
+            contains(github.event.comment.body, '!unignore') ||
+            contains(github.event.comment.body, '!override')
+          )
         )
       )
     runs-on: ubuntu-26.04-8-cores
