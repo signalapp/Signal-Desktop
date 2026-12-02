@@ -1,8 +1,8 @@
 // Copyright 2019 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 // @ts-check
-import { execSync } from 'node:child_process';
 import { realpath } from 'node:fs/promises';
+import spawn from 'nano-spawn';
 
 /** @import { CustomWindowsSignTaskConfiguration } from 'electron-builder' */
 
@@ -29,12 +29,7 @@ export async function sign(configuration) {
   const target = await realpath(configuration.path);
 
   // The script will update the file in-place
-  const returnCode = execSync(`bash "${scriptPath}" "${target}"`, {
-    stdio: [null, process.stdout, process.stderr],
+  await spawn('bash', [scriptPath, target], {
+    stdio: ['ignore', 'inherit', 'inherit'],
   });
-
-  if (returnCode) {
-    // oxlint-disable-next-line typescript/restrict-template-expressions
-    throw new Error(`sign-windows: Script returned code ${returnCode}`);
-  }
 }

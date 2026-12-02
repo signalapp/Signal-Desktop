@@ -1,19 +1,19 @@
 // Copyright 2024 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 // @ts-check
-import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { readFileSync, writeFileSync } from 'node:fs';
+import spawn from 'nano-spawn';
 import { DELETED_REGEXP } from './utils/intlMessages.mjs';
 
 const rootDir = path.resolve(import.meta.dirname, '..');
 const messagesPath = path.join(rootDir, '_locales/en/messages.json');
 
 /**
- * @returns {Set<string>}
+ * @returns {Promise<Set<string>>}
  */
-function getIcuLikeStrings() {
-  const { status, stdout } = spawnSync(
+async function getIcuLikeStrings() {
+  const { stdout } = await spawn(
     'grep',
     [
       // Match 'icu:Example__Element--StateAnd123'
@@ -31,12 +31,8 @@ function getIcuLikeStrings() {
     {
       cwd: rootDir,
       stdio: ['ignore', 'pipe', 'inherit'],
-      encoding: 'utf-8',
     }
   );
-  if (status !== 0) {
-    throw new Error(`grep failed with status ${status}`);
-  }
   return new Set(stdout.trim().split('\n'));
 }
 
@@ -51,7 +47,7 @@ function getDateStr(date) {
 }
 
 const dateStr = getDateStr(new Date());
-const lines = getIcuLikeStrings();
+const lines = await getIcuLikeStrings();
 const messages = JSON.parse(readFileSync(messagesPath, 'utf-8'));
 let deletedCount = 0;
 for (const key of Object.keys(messages)) {

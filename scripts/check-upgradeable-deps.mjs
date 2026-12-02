@@ -7,7 +7,7 @@ import { styleText } from 'node:util';
 import semver from 'semver';
 import { got, HTTPError } from 'got';
 import enquirer from 'enquirer';
-import { execa } from 'execa';
+import spawn from 'nano-spawn';
 import { assert } from './utils/assert.mjs';
 
 const rootDir = join(import.meta.dirname, '..');
@@ -202,7 +202,7 @@ for (const dep of upgradeableDeps) {
     }
 
     // oxlint-disable-next-line no-await-in-loop
-    const gitStatusBefore = await execa('git', ['status', '--porcelain']);
+    const gitStatusBefore = await spawn('git', ['status', '--porcelain']);
     if (gitStatusBefore.stdout.trim() !== '') {
       console.error(styleText('red', 'Found uncommitted changes, exiting'));
       console.error(styleText('red', gitStatusBefore.stdout));
@@ -215,7 +215,7 @@ for (const dep of upgradeableDeps) {
         `to ${styleText('magenta', dep.latestVersion)}`
     );
     // oxlint-disable-next-line no-await-in-loop
-    await execa(
+    await spawn(
       'npm',
       ['install', '--save-exact', `${dep.name}@${dep.latestVersion}`],
       { stdio: 'inherit' }
@@ -256,7 +256,7 @@ for (const dep of upgradeableDeps) {
       while (true) {
         try {
           // oxlint-disable-next-line no-await-in-loop
-          await execa('npm', ['run', script], { stdio: 'inherit' });
+          await spawn('npm', ['run', script], { stdio: 'inherit' });
           break;
         } catch (error) {
           console.log(
@@ -287,7 +287,7 @@ for (const dep of upgradeableDeps) {
 
     console.log('Changes after upgrade:');
     // oxlint-disable-next-line no-await-in-loop
-    await execa('git', ['status', '--porcelain'], { stdio: 'inherit' });
+    await spawn('git', ['status', '--porcelain'], { stdio: 'inherit' });
 
     /** @type {{ commitChanges: boolean }} */
     // oxlint-disable-next-line no-await-in-loop
@@ -304,15 +304,15 @@ for (const dep of upgradeableDeps) {
     if (!commitChanges) {
       console.log('Reverting changes, and skipping');
       // oxlint-disable-next-line no-await-in-loop
-      await execa('git', ['checkout', '.']);
+      await spawn('git', ['checkout', '.']);
       continue;
     }
 
     console.log('Committing changes');
     // oxlint-disable-next-line no-await-in-loop
-    await execa('git', ['add', '.']);
+    await spawn('git', ['add', '.']);
     // oxlint-disable-next-line no-await-in-loop
-    await execa('git', [
+    await spawn('git', [
       'commit',
       '-m',
       `Upgrade ${dep.name} ${dep.depType} from ${dep.requestedVersion} to ${dep.latestVersion}`,
@@ -323,6 +323,6 @@ for (const dep of upgradeableDeps) {
       styleText('red', `Failed to upgrade ${dep.name}, reverting and skipping`)
     );
     // oxlint-disable-next-line no-await-in-loop
-    await execa('git', ['checkout', '.']);
+    await spawn('git', ['checkout', '.']);
   }
 }
