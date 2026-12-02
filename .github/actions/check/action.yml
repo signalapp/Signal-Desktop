@@ -1,0 +1,66 @@
+# Copyright 2026 Signal Messenger, LLC
+# SPDX-License-Identifier: AGPL-3.0-only
+
+name: Check
+description: Runs a check and reports it as its own commit status
+
+inputs:
+  status:
+    description: Commit status name, for example "Lint / Prettier"
+    required: true
+  run:
+    description: Bash script to run
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - id: start
+      name: Report pending status
+      run: |
+        echo "time=$(date +%s)" >> "$GITHUB_OUTPUT"
+        gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" --silent \
+          -f state=pending -f description=Running \
+          -f context="$STATUS" -f target_url="$TARGET_URL" \
+          || echo "Couldn't report status"
+      shell: bash
+      env:
+        STATUS: ${{ inputs.status }}
+        SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        GH_TOKEN: ${{ github.token }}
+        TARGET_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/job/${{ job.check_run_id }}
+
+    - id: check
+      name: Run check
+      run: bash -e -c "$RUN"
+      shell: bash
+      env:
+        RUN: ${{ inputs.run }}
+
+    - name: Report result status
+      # Also when cancelled, so the pending status doesn't stay forever
+      if: ${{ always() }}
+      run: |
+        seconds=$(( $(date +%s) - START_TIME ))
+        if [ "$OUTCOME" = success ]; then
+          state=success
+          description="Passed in ${seconds}s"
+        elif [ "$OUTCOME" = cancelled ]; then
+          state=error
+          description="Cancelled after ${seconds}s"
+        else
+          state=failure
+          description="Failed in ${seconds}s"
+        fi
+        gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" --silent \
+          -f state="$state" -f description="$description" \
+          -f context="$STATUS" -f target_url="$TARGET_URL" \
+          || echo "Couldn't report status"
+      shell: bash
+      env:
+        STATUS: ${{ inputs.status }}
+        SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        GH_TOKEN: ${{ github.token }}
+        TARGET_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/job/${{ job.check_run_id }}
+        START_TIME: ${{ steps.start.outputs.time }}
+        OUTCOME: ${{ steps.check.outcome }}

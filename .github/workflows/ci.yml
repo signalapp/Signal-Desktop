@@ -161,6 +161,9 @@ jobs:
     name: Lint
     runs-on: ubuntu-26.04-8-cores
     timeout-minutes: 8
+    permissions:
+      contents: read
+      statuses: write
     steps:
       - name: Checkout code
         id: checkout
@@ -169,6 +172,8 @@ jobs:
         continue-on-error: true
         with: &lint-checkout-with
           filter: blob:none
+          # The job token can write statuses, keep it out of .git/config
+          persist-credentials: false
 
       - name: Retry checkout code
         if: ${{ steps.checkout.outcome == 'failure' }}
@@ -194,45 +199,69 @@ jobs:
 
       - name: Check license comments
         background: true
-        run: pnpm run lint-license-comments
+        uses: ./.github/actions/check
+        with:
+          status: Lint / License comments
+          run: pnpm run lint-license-comments
 
       - name: Check prettier
         background: true
-        run: pnpm run lint-prettier --cache-location=~/.cache/prettier
+        uses: ./.github/actions/check
+        with:
+          status: Lint / Prettier
+          run: pnpm run lint-prettier --cache-location=~/.cache/prettier
         env:
           FORCE_COLOR: 1
 
       - name: Lint styles
         background: true
-        run: pnpm run lint-css
+        uses: ./.github/actions/check
+        with:
+          status: Lint / Stylelint
+          run: pnpm run lint-css
         env:
           FORCE_COLOR: 1
 
       - name: Lint deps
         background: true
-        run: pnpm run lint-deps
+        uses: ./.github/actions/check
+        with:
+          status: Lint / Deps
+          run: pnpm run lint-deps
 
       - name: Lint intl
         background: true
-        run: pnpm run lint-intl
+        uses: ./.github/actions/check
+        with:
+          status: Lint / Intl
+          run: pnpm run lint-intl
 
       - name: Check Knip (All)
         background: true
-        run: pnpm run lint-knip:all
+        uses: ./.github/actions/check
+        with:
+          status: Lint / Knip (All)
+          run: pnpm run lint-knip:all
         env:
           FORCE_COLOR: 1
 
       - name: Check Knip (Prod)
         background: true
-        run: pnpm run lint-knip:prod
+        uses: ./.github/actions/check
+        with:
+          status: Lint / Knip (Prod)
+          run: pnpm run lint-knip:prod
         env:
           FORCE_COLOR: 1
 
       - name: Check acknowledgments
         background: true
-        run: |
-          pnpm run build:acknowledgments
-          git diff --exit-code
+        uses: ./.github/actions/check
+        with:
+          status: Lint / Acknowledgments
+          run: |
+            pnpm run build:acknowledgments
+            git diff --exit-code
         env:
           REQUIRE_SIGNAL_LIB_FILES: 1
 
@@ -244,31 +273,49 @@ jobs:
 
       - name: Check database schema
         background: true
-        run: pnpm run build:db-schema --check
+        uses: ./.github/actions/check
+        with:
+          status: Lint / Database schema
+          run: pnpm run build:db-schema --check
 
       - name: Check TypeScript
         background: true
-        run: pnpm run check:types --pretty
+        uses: ./.github/actions/check
+        with:
+          status: Lint / TypeScript
+          run: pnpm run check:types --pretty
         env:
           FORCE_COLOR: 1
 
       - name: Check Oxlint
         background: true
-        run: pnpm run oxlint
+        uses: ./.github/actions/check
+        with:
+          status: Lint / Oxlint
+          run: pnpm run oxlint
         env:
           FORCE_COLOR: 1
 
       - name: Check Oxlint Tests
         background: true
-        run: pnpm run test-oxlint
+        uses: ./.github/actions/check
+        with:
+          status: Lint / Oxlint tests
+          run: pnpm run test-oxlint
 
       - name: Check unused icons
         background: true
-        run: pnpm run check:unused-icons
+        uses: ./.github/actions/check
+        with:
+          status: Lint / Unused icons
+          run: pnpm run check:unused-icons
 
       - name: Check unused styles
         background: true
-        run: pnpm run check:unused-styles:check
+        uses: ./.github/actions/check
+        with:
+          status: Lint / Unused styles
+          run: pnpm run check:unused-styles:check
 
   test-node-macos:
     name: Test Node (macOS)
