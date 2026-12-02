@@ -42,7 +42,7 @@ export function SignalAccountKeys({
         <span className={tw('print:hidden')}>{display}</span>
         <span
           className={tw(
-            'hidden grid-cols-4 gap-x-13 print:grid print:leading-6'
+            'hidden grid-cols-4 gap-x-13 print:grid print:leading-10'
           )}
         >
           {print}
@@ -107,6 +107,14 @@ export function SignalAccountKeys({
           {backupKeyForDisplay}
         </KeySection>
       )}
+
+      <div
+        className={tw(
+          'hidden text-center type-caption text-secondary print:block'
+        )}
+      >
+        {i18n('icu:signalNonProfit')}
+      </div>
 
       {doSaveAccountKeysPDF && (
         <div className={tw('mx-auto')}>
