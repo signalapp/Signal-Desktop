@@ -268,8 +268,7 @@ export async function makeVideoScreenshot({
     throw new Error('No video track');
   }
 
-  // Compute rough bitrate over a second or so
-  const { averageBitrate: videoBitrate } = await track.computePacketStats(30);
+  const { averageBitrate: videoBitrate } = await track.computePacketStats();
 
   const sink = new CanvasSink(track);
 
