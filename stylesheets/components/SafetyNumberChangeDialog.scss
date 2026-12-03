@@ -34,6 +34,8 @@
     &--wrapper {
       flex-grow: 1;
       margin-inline-start: 12px;
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     &--name {
