@@ -110,6 +110,10 @@ export type IPCType = {
     filePath?: string;
   }>;
   saveHeapSnapshot: () => Promise<void>;
+  prepareAttachmentClipboard: () => Promise<string>;
+  writeAttachmentClipboardFiles: (
+    fileNames: ReadonlyArray<string>
+  ) => Promise<void>;
   showOpenFolderDialog: (options?: {
     useMainWindow?: boolean;
     title?: string;
