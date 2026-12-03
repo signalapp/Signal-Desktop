@@ -2,7 +2,14 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { ReactNode, JSX, RefObject, MouseEvent } from 'react';
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import classNames from 'classnames';
 import lodash from 'lodash';
 import type { DraftBodyRanges } from '../types/BodyRange.std.ts';
@@ -222,6 +229,11 @@ export function StoryViewsNRepliesModal({
     }
   }, [currentTab, replies.length]);
 
+  // Only on open: switching tabs must leave focus on the tab
+  useEffect(() => {
+    inputApiRef.current?.focus();
+  }, []);
+
   const tryClose = useRef<(() => void) | null>(null);
   const [confirmDiscardModal, confirmDiscardIf] = useConfirmDiscard({
     i18n,
@@ -248,6 +260,7 @@ export function StoryViewsNRepliesModal({
     composerElement = (
       <>
         <ReactionPicker
+          autoFocus={false}
           i18n={i18n}
           onPick={emoji => {
             onReact(emoji);
