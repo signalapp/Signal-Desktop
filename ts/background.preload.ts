@@ -507,6 +507,16 @@ async function startApp(): Promise<void> {
     drop(itemStorage.put('postRegistrationSyncsStatus', 'incomplete'));
     registrationCompleted?.resolve();
     drop(keyTransparency.onRegistrationDone());
+
+    if (window.ConversationController.areWePrimaryDevice()) {
+      drop(
+        registrationJobQueue.add({
+          type: 'SetBackupId',
+          id: generateUuid(),
+          reason: 'endRegistration',
+        })
+      );
+    }
   });
 
   const cancelInitializationMessage = setAppLoadingScreenMessage(
