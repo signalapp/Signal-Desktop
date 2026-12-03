@@ -124,6 +124,7 @@ import { PowerChannel } from '../ts/main/powerChannel.main.ts';
 import { SettingsChannel } from '../ts/main/settingsChannel.main.ts';
 import { PDFWindowPropsSchema } from '../ts/windows/pdf/types.std.ts';
 import '../ts/main/clipboardMain.main.ts';
+import '../ts/main/attachmentClipboard.main.ts';
 import { maybeParseUrl, setUrlSearchParams } from '../ts/util/url.std.ts';
 import { getHeicConverter } from '../ts/workers/heicConverterMain.main.ts';
 

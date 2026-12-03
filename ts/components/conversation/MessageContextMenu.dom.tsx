@@ -5,6 +5,8 @@ import { useRef, type ReactNode, type JSX } from 'react';
 import type { LocalizerType } from '../../types/I18N.std.ts';
 import { AxoMenuBuilder } from '../../axo/menus/AxoMenuBuilder.dom.tsx';
 import { isInternalFeaturesEnabled } from '../../util/isInternalFeaturesEnabled.std.ts';
+import type { CopyAttachmentKind } from '../../util/getCopyAttachmentKind.std.ts';
+import { missingCaseError } from '../../util/missingCaseError.std.ts';
 
 type MessageContextMenuProps = Readonly<{
   i18n: LocalizerType;
@@ -22,6 +24,10 @@ type MessageContextMenuProps = Readonly<{
   onRetryMessageSend: (() => void) | null;
   onRetryDeleteForEveryone: (() => void) | null;
   onCopy: (() => void) | null;
+  onCopyAttachments: Readonly<{
+    kind: CopyAttachmentKind;
+    onSelect: () => void;
+  }> | null;
   onForward: (() => void) | null;
   onDeleteMessage: (() => void) | null;
   onFavoriteSticker: (() => void) | null;
@@ -32,6 +38,26 @@ type MessageContextMenuProps = Readonly<{
   onSelect: (() => void) | null;
   children: ReactNode;
 }>;
+
+function getCopyAttachmentsLabel(
+  i18n: LocalizerType,
+  kind: CopyAttachmentKind
+): string {
+  switch (kind) {
+    case 'image':
+      return i18n('icu:MessageContextMenu__copyImage');
+    case 'gif':
+      return i18n('icu:MessageContextMenu__copyGif');
+    case 'video':
+      return i18n('icu:MessageContextMenu__copyVideo');
+    case 'file':
+      return i18n('icu:MessageContextMenu__copyFile');
+    case 'files':
+      return i18n('icu:MessageContextMenu__copyFiles');
+    default:
+      throw missingCaseError(kind);
+  }
+}
 
 export function MessageContextMenu({
   i18n,
@@ -50,6 +76,7 @@ export function MessageContextMenu({
   onEndPoll,
   onMoreInfo,
   onCopy,
+  onCopyAttachments,
   onSelect,
   onRetryMessageSend,
   onRetryDeleteForEveryone,
@@ -160,6 +187,14 @@ export function MessageContextMenu({
         {onCopy && (
           <AxoMenuBuilder.Item symbol="copy" onSelect={onCopy}>
             {i18n('icu:copy')}
+          </AxoMenuBuilder.Item>
+        )}
+        {onCopyAttachments && (
+          <AxoMenuBuilder.Item
+            symbol="copy"
+            onSelect={onCopyAttachments.onSelect}
+          >
+            {getCopyAttachmentsLabel(i18n, onCopyAttachments.kind)}
           </AxoMenuBuilder.Item>
         )}
         {onPinMessage && (

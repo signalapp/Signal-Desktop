@@ -22,6 +22,7 @@ function getMockMessageProps(): MessagePropsType {
     canCopy: false,
     canDeleteForEveryone: false,
     canDownload: false,
+    copyAttachmentKind: null,
     canEditMessage: false,
     canEndPoll: false,
     canForward: false,

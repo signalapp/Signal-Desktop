@@ -37,6 +37,7 @@ import { MessageContextMenu } from './MessageContextMenu.dom.tsx';
 import { ForwardMessagesModalType } from '../ForwardMessagesModal.dom.tsx';
 import { useGroupedAndOrderedReactions } from '../../util/groupAndOrderReactions.std.ts';
 import { isNotNil } from '../../util/isNotNil.std.ts';
+import type { CopyAttachmentKind } from '../../util/getCopyAttachmentKind.std.ts';
 import type { AxoMenuBuilder } from '../../axo/menus/AxoMenuBuilder.dom.tsx';
 import { AxoContextMenu } from '../../axo/menus/AxoContextMenu.dom.tsx';
 import type { Emoji } from '../../axo/emoji.std.ts';
@@ -47,6 +48,7 @@ const { useAxoContextMenuOutsideKeyboardTrigger } = AxoContextMenu;
 export type PropsData = {
   canDownload: boolean;
   canCopy: boolean;
+  copyAttachmentKind: CopyAttachmentKind | null;
   canEditMessage: boolean;
   canEndPoll: boolean;
   canForward: boolean;
@@ -79,6 +81,7 @@ export type PropsActions = {
     optionIndexes: ReadonlyArray<number>;
   }) => void;
   copyMessageText: (id: string) => void;
+  copyMessageAttachments: (id: string) => void;
   retryDeleteForEveryone: (id: string) => void;
   setMessageToEdit: (conversationId: string, messageId: string) => unknown;
   setQuoteByMessageId: (conversationId: string, messageId: string) => void;
@@ -117,6 +120,7 @@ export function TimelineMessage(props: Props): JSX.Element {
     attachments,
     canDownload,
     canCopy,
+    copyAttachmentKind,
     canEditMessage,
     canEndPoll,
     canForward,
@@ -139,6 +143,7 @@ export function TimelineMessage(props: Props): JSX.Element {
     isTargeted,
     kickOffAttachmentDownload,
     copyMessageText,
+    copyMessageAttachments,
     endPoll,
     expirationLength,
     handleDebugMessage,
@@ -345,6 +350,14 @@ export function TimelineMessage(props: Props): JSX.Element {
             canRetryDeleteForEveryone ? () => retryDeleteForEveryone(id) : null
           }
           onCopy={canCopy ? () => copyMessageText(id) : null}
+          onCopyAttachments={
+            copyAttachmentKind
+              ? {
+                  kind: copyAttachmentKind,
+                  onSelect: () => copyMessageAttachments(id),
+                }
+              : null
+          }
           onSelect={
             canSelect
               ? () => toggleSelectMessage(conversationId, id, false, true)
@@ -398,7 +411,9 @@ export function TimelineMessage(props: Props): JSX.Element {
       canEndPoll,
       canRetryDeleteForEveryone,
       conversationId,
+      copyAttachmentKind,
       copyMessageText,
+      copyMessageAttachments,
       handleDebugMessage,
       handleDownload,
       handleFavoriteSticker,

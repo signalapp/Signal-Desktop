@@ -1634,6 +1634,38 @@
     "messageformat": "Download",
     "description": "Shown on the drop-down menu for an individual message when there isnt room for a dedicated button and when there's only a single attachment, downloads an attachment"
   },
+  "icu:MessageContextMenu__copyImage": {
+    "messageformat": "Copy image",
+    "description": "Shown on the menu for a message with one image or sticker, copies the image to the clipboard"
+  },
+  "icu:MessageContextMenu__copyGif": {
+    "messageformat": "Copy GIF",
+    "description": "Shown on the menu for a message with one GIF, copies it to the clipboard as a file"
+  },
+  "icu:MessageContextMenu__copyVideo": {
+    "messageformat": "Copy video",
+    "description": "Shown on the menu for a message with one video, copies it to the clipboard as a file"
+  },
+  "icu:MessageContextMenu__copyFile": {
+    "messageformat": "Copy file",
+    "description": "Shown on the menu for a message with one file or voice message, copies it to the clipboard as a file"
+  },
+  "icu:MessageContextMenu__copyFiles": {
+    "messageformat": "Copy files",
+    "description": "Shown on the menu for a message with several attachments, copies them to the clipboard as files"
+  },
+  "icu:CopyAttachmentsConfirmation__title": {
+    "messageformat": "{count, plural, one {Copy decrypted file?} other {Copy decrypted files?}}",
+    "description": "Title of the confirmation shown before copying attachments to the clipboard as files"
+  },
+  "icu:CopyAttachmentsConfirmation__description": {
+    "messageformat": "{count, plural, one {The decrypted file will be saved unencrypted in Signal’s temporary folder until you copy something else or quit Signal.} other {The decrypted files will be saved unencrypted in Signal’s temporary folder until you copy something else or quit Signal.}}",
+    "description": "Body of the confirmation shown before copying attachments to the clipboard as files; explains that a plaintext copy stays on disk"
+  },
+  "icu:CopyAttachmentsConfirmation__copy": {
+    "messageformat": "Copy",
+    "description": "Confirm button of the copy-attachments confirmation"
+  },
   "icu:MessageContextMenu__deleteMessage": {
     "messageformat": "Delete",
     "description": "Show on the drop-down menu for an individual message, opens a modal to select if you want to 'delete for me' or 'delete for everyone'"
