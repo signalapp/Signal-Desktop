@@ -4,51 +4,51 @@
     "endpoints": [
       {
         "family": "ipv4",
-        "address": "99.86.224.114"
+        "address": "3.173.238.122"
       },
       {
         "family": "ipv4",
-        "address": "99.86.224.19"
+        "address": "3.173.238.127"
       },
       {
         "family": "ipv4",
-        "address": "99.86.224.90"
+        "address": "3.173.238.29"
       },
       {
         "family": "ipv4",
-        "address": "99.86.224.96"
+        "address": "3.173.238.56"
       },
       {
         "family": "ipv6",
-        "address": "2600:9000:208f:3600:1d:4f32:50c0:93a1"
+        "address": "2600:9000:295d:2200:1d:4f32:50c0:93a1"
       },
       {
         "family": "ipv6",
-        "address": "2600:9000:208f:6a00:1d:4f32:50c0:93a1"
+        "address": "2600:9000:295d:4800:1d:4f32:50c0:93a1"
       },
       {
         "family": "ipv6",
-        "address": "2600:9000:208f:a00:1d:4f32:50c0:93a1"
+        "address": "2600:9000:295d:5e00:1d:4f32:50c0:93a1"
       },
       {
         "family": "ipv6",
-        "address": "2600:9000:208f:a400:1d:4f32:50c0:93a1"
+        "address": "2600:9000:295d:9200:1d:4f32:50c0:93a1"
       },
       {
         "family": "ipv6",
-        "address": "2600:9000:208f:ac00:1d:4f32:50c0:93a1"
+        "address": "2600:9000:295d:9a00:1d:4f32:50c0:93a1"
       },
       {
         "family": "ipv6",
-        "address": "2600:9000:208f:da00:1d:4f32:50c0:93a1"
+        "address": "2600:9000:295d:a400:1d:4f32:50c0:93a1"
       },
       {
         "family": "ipv6",
-        "address": "2600:9000:208f:e00:1d:4f32:50c0:93a1"
+        "address": "2600:9000:295d:d800:1d:4f32:50c0:93a1"
       },
       {
         "family": "ipv6",
-        "address": "2600:9000:208f:ea00:1d:4f32:50c0:93a1"
+        "address": "2600:9000:295d:f800:1d:4f32:50c0:93a1"
       }
     ]
   },
@@ -146,11 +146,11 @@
     "endpoints": [
       {
         "family": "ipv4",
-        "address": "172.253.62.121"
+        "address": "142.251.23.121"
       },
       {
         "family": "ipv6",
-        "address": "2607:f8b0:4004:c07::79"
+        "address": "2404:6800:400b:c00c::79"
       }
     ]
   },
