@@ -182,6 +182,12 @@ export const SmartConversationDetails = memo(function SmartConversationDetails({
     remoteConfig: items.remoteConfig,
     prodKey: 'desktop.groupMemberLabels.edit.prod',
   });
+  const isGroupSuperRemoveEnabled = isFeaturedEnabledSelector({
+    betaKey: 'desktop.groupSuperRemove.send.beta',
+    currentVersion: version,
+    remoteConfig: items.remoteConfig,
+    prodKey: 'desktop.groupSuperRemove.send.prod',
+  });
   const isTerminateGroupEnabled = isFeaturedEnabledSelector({
     betaKey: 'desktop.groupTerminate.send.beta',
     currentVersion: version,
@@ -284,6 +290,7 @@ export const SmartConversationDetails = memo(function SmartConversationDetails({
       isGroup={isGroup}
       isReservedConversation={isReservedConversation(conversation)}
       isSignalConversation={isSignalConversation(conversation)}
+      isGroupSuperRemoveEnabled={isGroupSuperRemoveEnabled}
       isTerminateGroupEnabled={isTerminateGroupEnabled}
       leaveGroup={leaveGroup}
       hasMedia={hasMedia}

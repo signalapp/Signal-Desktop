@@ -34,6 +34,8 @@ const SemverKeys = [
   'desktop.disappearingCalls.prod',
   'desktop.groupMemberLabels.edit.beta',
   'desktop.groupMemberLabels.edit.prod',
+  'desktop.groupSuperRemove.send.beta',
+  'desktop.groupSuperRemove.send.prod',
   'desktop.groupTerminate.send.beta',
   'desktop.groupTerminate.send.prod',
   'desktop.keyTransparency.beta',

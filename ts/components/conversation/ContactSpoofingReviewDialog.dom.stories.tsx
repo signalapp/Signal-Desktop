@@ -30,6 +30,7 @@ const getCommonProps = () => ({
   getPreferredBadge: () => undefined,
   groupConversationId: 'convo-id',
   i18n,
+  isGroupSuperRemoveEnabled: true,
   onClose: action('onClose'),
   showContactModal: action('showContactModal'),
   toggleSignalConnectionsModal: action('toggleSignalConnectionsModal'),

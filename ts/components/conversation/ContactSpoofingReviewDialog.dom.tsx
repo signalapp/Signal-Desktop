@@ -61,11 +61,13 @@ export type PropsType = {
   toggleSignalConnectionsModal: () => void;
   getPreferredBadge: PreferredBadgeSelectorType;
   i18n: LocalizerType;
+  isGroupSuperRemoveEnabled: boolean;
   onClose: () => void;
   showContactModal: (payload: ContactModalStateType) => void;
   removeMember: (
     conversationId: string,
-    memberConversationId: string
+    memberConversationId: string,
+    options?: { deleteData: boolean }
   ) => unknown;
   theme: ThemeType;
 } & ReviewPropsType;
@@ -87,6 +89,7 @@ export function ContactSpoofingReviewDialog(props: PropsType): JSX.Element {
     toggleSignalConnectionsModal,
     getPreferredBadge,
     i18n,
+    isGroupSuperRemoveEnabled,
     onClose,
     showContactModal,
     removeMember,
@@ -173,11 +176,12 @@ export function ContactSpoofingReviewDialog(props: PropsType): JSX.Element {
             conversation={affectedConversation}
             group={group}
             i18n={i18n}
+            isGroupSuperRemoveEnabled={isGroupSuperRemoveEnabled}
             onClose={() => {
               setConfirmationState(undefined);
             }}
-            onRemove={() => {
-              removeMember(conversationId, affectedConversation.id);
+            onRemove={(options?: { deleteData: boolean }) => {
+              removeMember(conversationId, affectedConversation.id, options);
             }}
           />
         );

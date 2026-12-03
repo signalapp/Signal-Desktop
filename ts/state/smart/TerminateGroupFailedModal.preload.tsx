@@ -9,11 +9,13 @@ import { useGlobalModalActions } from '../ducks/globalModals.preload.ts';
 
 export type SmartTerminateGroupFailedModalProps = {
   conversationId: string;
+  options?: { deleteData: boolean };
 };
 
 export const SmartTerminateGroupFailedModal = memo(
   function SmartTerminateGroupFailedModal({
     conversationId,
+    options,
   }: SmartTerminateGroupFailedModalProps) {
     const i18n = useSelector(getIntl);
     const { terminateGroup } = useConversationsActions();
@@ -23,7 +25,7 @@ export const SmartTerminateGroupFailedModal = memo(
       <TerminateGroupFailedModal
         i18n={i18n}
         onClose={hideTerminateGroupFailedModal}
-        onRetry={() => terminateGroup(conversationId)}
+        onRetry={() => terminateGroup(conversationId, options)}
       />
     );
   }

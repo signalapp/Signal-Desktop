@@ -57,6 +57,7 @@ export type PropsDataType = {
   isAdmin: boolean;
   isMember: boolean;
   isMuted: boolean;
+  isGroupSuperRemoveEnabled: boolean;
   isRemoteMuteVisible: boolean;
   isRemoveFromCallVisible: boolean;
   theme: ThemeType;
@@ -73,7 +74,11 @@ type PropsActionType = {
   onOutgoingAudioCallInConversation: (conversationId: string) => unknown;
   onOutgoingVideoCallInConversation: (conversationId: string) => unknown;
   removeClientFromCall: (payload: RemoveClientType) => void;
-  removeMemberFromGroup: (conversationId: string, contactId: string) => void;
+  removeMemberFromGroup: (
+    conversationId: string,
+    contactId: string,
+    options?: { deleteData: boolean }
+  ) => void;
   sendRemoteMute: (demuxId: number) => void;
   showConversation: ShowConversationType;
   startAvatarDownload: () => void;
@@ -121,6 +126,7 @@ export function ContactModal({
   isInFullScreenCall,
   i18n,
   isAdmin,
+  isGroupSuperRemoveEnabled,
   isMember,
   isMuted,
   isRemoteMuteVisible,
@@ -287,14 +293,15 @@ export function ContactModal({
 
       modalNode = (
         <RemoveGroupMemberConfirmationDialog
+          isGroupSuperRemoveEnabled={isGroupSuperRemoveEnabled}
           conversation={contact}
           group={conversation}
           i18n={i18n}
           onClose={() => {
             setSubModalState(SubModalState.None);
           }}
-          onRemove={() => {
-            removeMemberFromGroup(conversation?.id, contact.id);
+          onRemove={(options?: { deleteData: boolean }) => {
+            removeMemberFromGroup(conversation?.id, contact.id, options);
           }}
         />
       );

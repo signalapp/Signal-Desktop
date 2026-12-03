@@ -91,6 +91,7 @@ export type StateProps = {
   isGroup: boolean;
   isSignalConversation: boolean;
   isReservedConversation: boolean;
+  isGroupSuperRemoveEnabled: boolean;
   isTerminateGroupEnabled: boolean;
   groupsInCommon: ReadonlyArray<ConversationType>;
   maxGroupSize: number;
@@ -146,7 +147,10 @@ type ActionProps = {
   ) => unknown;
   showContactModal: (payload: ContactModalStateType) => void;
   showConversation: ShowConversationType;
-  terminateGroup: (conversationId: string) => void;
+  terminateGroup: (
+    conversationId: string,
+    options?: { deleteData: boolean }
+  ) => void;
   toggleAboutContactModal: (options: ContactModalStateType) => void;
   toggleAddUserToAnotherGroupModal: (contactId?: string) => void;
   toggleSafetyNumberModal: (conversationId: string) => unknown;
@@ -194,6 +198,7 @@ export function ConversationDetails({
   isGroup,
   isReservedConversation,
   isSignalConversation,
+  isGroupSuperRemoveEnabled,
   isTerminateGroupEnabled,
   leaveGroup,
   memberships,
@@ -255,8 +260,11 @@ export function ConversationDetails({
     getCannotLeaveBecauseYouAreLastAdmin(memberships, isAdmin);
 
   const isGroupTerminated = Boolean(conversation.terminated);
+  const isGroupDataDeleted = Boolean(conversation.deleteData);
   const canTerminateGroup =
     isTerminateGroupEnabled && !isGroupTerminated && isAdmin;
+  const canSuperRemoveGroup =
+    isGroupSuperRemoveEnabled && !isGroupTerminated && isAdmin;
 
   const areWeMember = memberships.some(({ member }) => member.isMe);
 
@@ -431,34 +439,42 @@ export function ConversationDetails({
               }}
             />
           )}
-          {!conversation.isMe && !isReservedConversation && (
-            <>
-              {!conversation.terminated && (
-                <InAnotherCallTooltip i18n={i18n} inAnotherCall={hasActiveCall}>
-                  <AxoStackedButton.Root
-                    symbol="videocamera"
-                    label={i18n('icu:video')}
-                    discouraged={hasActiveCall}
-                    onClick={() =>
-                      onOutgoingVideoCallInConversation(conversation.id)
-                    }
-                  />
-                </InAnotherCallTooltip>
-              )}
-              {!isGroup && (
-                <InAnotherCallTooltip i18n={i18n} inAnotherCall={hasActiveCall}>
-                  <AxoStackedButton.Root
-                    symbol="phone"
-                    label={i18n('icu:audio')}
-                    discouraged={hasActiveCall}
-                    onClick={() =>
-                      onOutgoingAudioCallInConversation(conversation.id)
-                    }
-                  />
-                </InAnotherCallTooltip>
-              )}
-            </>
-          )}
+          {!conversation.isMe &&
+            !isReservedConversation &&
+            !isGroupDataDeleted && (
+              <>
+                {!conversation.terminated && (
+                  <InAnotherCallTooltip
+                    i18n={i18n}
+                    inAnotherCall={hasActiveCall}
+                  >
+                    <AxoStackedButton.Root
+                      symbol="videocamera"
+                      label={i18n('icu:video')}
+                      discouraged={hasActiveCall}
+                      onClick={() =>
+                        onOutgoingVideoCallInConversation(conversation.id)
+                      }
+                    />
+                  </InAnotherCallTooltip>
+                )}
+                {!isGroup && (
+                  <InAnotherCallTooltip
+                    i18n={i18n}
+                    inAnotherCall={hasActiveCall}
+                  >
+                    <AxoStackedButton.Root
+                      symbol="phone"
+                      label={i18n('icu:audio')}
+                      discouraged={hasActiveCall}
+                      onClick={() =>
+                        onOutgoingAudioCallInConversation(conversation.id)
+                      }
+                    />
+                  </InAnotherCallTooltip>
+                )}
+              </>
+            )}
 
           <MuteNotificationsDropdownMenu
             i18n={i18n}
@@ -663,7 +679,7 @@ export function ConversationDetails({
             )}
           </List>
         )}
-        {isGroup && (
+        {isGroup && memberships.length > 0 && (
           <ConversationDetailsMembershipList
             canAddLabel={canAddLabel}
             canAddNewMembers={canAddNewMembers}
@@ -690,7 +706,7 @@ export function ConversationDetails({
           />
         )}
 
-        {isGroup && !isGroupTerminated && (
+        {isGroup && !isGroupTerminated && !isGroupDataDeleted && (
           <List>
             {(isAdmin || hasGroupLink) && (
               <AxoClickableItem.Root
@@ -762,6 +778,7 @@ export function ConversationDetails({
             cannotLeaveBecauseYouAreLastAdmin={
               cannotLeaveBecauseYouAreLastAdmin
             }
+            canSuperRemoveGroup={canSuperRemoveGroup}
             canTerminateGroup={canTerminateGroup}
             conversationId={conversation.id}
             conversationTitle={conversation.title}
@@ -769,9 +786,11 @@ export function ConversationDetails({
             isArchived={Boolean(conversation.isArchived)}
             isBlocked={Boolean(conversation.isBlocked)}
             isGroup={isGroup}
+            isGroupDataDeleted={isGroupDataDeleted}
             isGroupTerminated={isGroupTerminated}
             isReservedConversation={isReservedConversation}
             left={Boolean(conversation.left)}
+            memberships={memberships}
             onArchive={onConversationArchive}
             onDelete={onConversationDeleteMessages}
             onUnarchive={onConversationUnarchive}
@@ -781,7 +800,9 @@ export function ConversationDetails({
               reportSpam(conversation.id);
               blockConversation(conversation.id);
             }}
-            onTerminateGroup={() => terminateGroup(conversation.id)}
+            onTerminateGroup={(options?: { deleteData: boolean }) =>
+              terminateGroup(conversation.id, options)
+            }
           />
         )}
       </AxoList.Group>

@@ -289,6 +289,7 @@ export const SmartGlobalModalContainer = memo(
         terminateGroupFailedModal ? (
           <SmartTerminateGroupFailedModal
             conversationId={terminateGroupFailedModal.conversationId}
+            options={terminateGroupFailedModal.options}
           />
         ) : null,
       [terminateGroupFailedModal]

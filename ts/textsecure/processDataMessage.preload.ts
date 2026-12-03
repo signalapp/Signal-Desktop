@@ -171,6 +171,14 @@ export function processGroupV2Context(
     groupChange: groupV2.groupChange
       ? Bytes.toBase64(groupV2.groupChange)
       : undefined,
+    deleteData: groupV2.deleteData
+      ? {
+          memberAcis: (groupV2.deleteData.memberAcis ?? []).map(aci =>
+            fromAciUuidBytes(aci)
+          ),
+          terminate: groupV2.deleteData.terminate ?? undefined,
+        }
+      : undefined,
     id: Bytes.toBase64(data.id),
     secretParams: Bytes.toBase64(data.secretParams),
     publicParams: Bytes.toBase64(data.publicParams),

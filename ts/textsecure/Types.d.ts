@@ -143,11 +143,17 @@ export type ProcessedGroupV2Context = {
   masterKey: string;
   revision?: number;
   groupChange?: string;
+  deleteData?: ProcessedGroupV2ContextDeleteData;
 
   // Computed fields
   id: string;
   secretParams: string;
   publicParams: string;
+};
+
+export type ProcessedGroupV2ContextDeleteData = {
+  memberAcis: ReadonlyArray<AciString>;
+  terminate?: boolean;
 };
 
 export type ProcessedQuoteAttachment = {

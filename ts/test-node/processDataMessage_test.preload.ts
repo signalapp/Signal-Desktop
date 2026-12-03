@@ -355,6 +355,7 @@ describe('processDataMessage', () => {
         masterKey: new Uint8Array(32),
         revision: 1,
         groupChange: new Uint8Array([4, 5, 6]),
+        deleteData: null,
       },
     });
 
@@ -362,6 +363,44 @@ describe('processDataMessage', () => {
       masterKey: 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=',
       revision: 1,
       groupChange: 'BAUG',
+      deleteData: undefined,
+      id: 'd/rq8//fR4RzhvN3G9KcKlQoj7cguQFjTOqLV6JUSbo=',
+      secretParams:
+        'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAd/rq8//fR' +
+        '4RzhvN3G9KcKlQoj7cguQFjTOqLV6JUSbrURzeILsUmsymGJmHt3kpBJ2zosqp4ex' +
+        'sg+qwF1z6YdB/rxKnxKRLZZP/V0F7bERslYILy2lUh3Sh3iA98yO4CGfzjjFVo1SI' +
+        '7U8XApLeVNQHJo7nkflf/JyBrqPft5gEucbKW/h+S3OYjfQ5zl2Cpw3XrV7N6OKEu' +
+        'tLUWPHQuJx11A4xDPrmtAOnGy2NBxoOybDNlWipeNbn1WQJqOjMF7YA80oEm+5qnM' +
+        'kEYcFVqbYaSzPcMhg3mQ0SYfQpxYgSOJpwp9f/8EDnwJV4ISPBOo2CiaSqVfnd8Dw' +
+        'ZOc58gQA==',
+      publicParams:
+        'AHf66vP/30eEc4bzdxvSnCpUKI+3ILkBY0zqi1eiVEm6LnGylv4fk' +
+        'tzmI30Oc5dgqcN161ezejihLrS1Fjx0LieOJpwp9f/8EDnwJV4ISPBOo2CiaSqVfn' +
+        'd8DwZOc58gQA==',
+    });
+  });
+
+  it('should process groupv2 context deleteData', () => {
+    const out = check({
+      groupV2: {
+        masterKey: new Uint8Array(32),
+        revision: 1,
+        groupChange: new Uint8Array([4, 5, 6]),
+        deleteData: {
+          memberAcis: [ACI_BINARY_1],
+          terminate: null,
+        },
+      },
+    });
+
+    assert.deepStrictEqual(out.groupV2, {
+      masterKey: 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=',
+      revision: 1,
+      groupChange: 'BAUG',
+      deleteData: {
+        memberAcis: [ACI_1],
+        terminate: undefined,
+      },
       id: 'd/rq8//fR4RzhvN3G9KcKlQoj7cguQFjTOqLV6JUSbo=',
       secretParams:
         'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAd/rq8//fR' +

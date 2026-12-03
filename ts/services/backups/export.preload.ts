@@ -1495,6 +1495,7 @@ export class BackupExportStream {
               announcementsOnly: convo.announcementsOnly === true,
               terminated: convo.terminated === true,
             },
+            deletedTombstone: convo.deleteData === true,
           },
         },
       };
@@ -3002,6 +3003,7 @@ export class BackupExportStream {
             groupMemberRemovedUpdate: {
               removerAci: from ? this.#aciToBytesOrNull(from) : null,
               removedAci: this.#aciToBytes(detail.aci),
+              deleteData: detail.deleteData ? detail.deleteData : null,
             },
           },
         });
@@ -3195,6 +3197,7 @@ export class BackupExportStream {
           update: {
             groupTerminateChangeUpdate: {
               updaterAci: from ? this.#aciToBytesOrNull(from) : null,
+              deleteData: detail.deleteData ? detail.deleteData : null,
             },
           },
         });

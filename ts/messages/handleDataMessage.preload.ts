@@ -278,7 +278,7 @@ export async function handleDataMessage(
           (isFirstUpdate || initialMessage.groupV2.revision > existingRevision);
 
         if (isV2GroupUpdate && initialMessage.groupV2) {
-          const { revision, groupChange } = initialMessage.groupV2;
+          const { revision, groupChange, deleteData } = initialMessage.groupV2;
           try {
             await maybeUpdateGroup({
               conversation,
@@ -286,6 +286,11 @@ export async function handleDataMessage(
                 ? {
                     base64: groupChange,
                     isTrusted: false,
+                    p2pGroupChangeOptions: deleteData
+                      ? {
+                          deleteData,
+                        }
+                      : undefined,
                   }
                 : undefined,
               newRevision: revision,

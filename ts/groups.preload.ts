@@ -1509,14 +1509,29 @@ export function buildPromoteMemberChange({
   });
 }
 
-export function buildTerminateChange(
-  group: ConversationAttributesType
-): Actions.Params {
+export type BuildTerminateChangeOptionsType = Readonly<{
+  group: ConversationAttributesType;
+  clearMembership: boolean;
+}>;
+
+export function buildTerminateChange({
+  group,
+  clearMembership,
+}: BuildTerminateChangeOptionsType): Actions.Params {
   return toGroupActionsParams({
     version: (group.revision || 0) + 1,
-    terminateGroup: {},
+    terminateGroup: {
+      clearMembership,
+    },
   });
 }
+
+export type P2PGroupChangeOptionsType = Readonly<{
+  deleteData?: {
+    memberAcis: ReadonlyArray<AciString>;
+    terminate?: boolean;
+  };
+}>;
 
 async function uploadGroupChange({
   actions,
@@ -1548,6 +1563,7 @@ export async function modifyGroupV2({
   conversation,
   usingCredentialsFrom,
   createGroupChange,
+  p2pGroupChangeOptions,
   extraConversationsForSend,
   inviteLinkPassword,
   name,
@@ -1556,6 +1572,7 @@ export async function modifyGroupV2({
   conversation: ConversationModel;
   usingCredentialsFrom: ReadonlyArray<ConversationModel>;
   createGroupChange: () => Promise<Actions.Params | undefined>;
+  p2pGroupChangeOptions?: P2PGroupChangeOptionsType | undefined;
   extraConversationsForSend?: ReadonlyArray<string>;
   inviteLinkPassword?: string;
   name: string;
@@ -1641,6 +1658,7 @@ export async function modifyGroupV2({
           groupChange: {
             base64: groupChangeBase64,
             isTrusted: true,
+            p2pGroupChangeOptions,
           },
           newRevision,
         });
@@ -1655,6 +1673,7 @@ export async function modifyGroupV2({
           type: conversationQueueJobEnum.enum.GroupUpdate,
           conversationId: conversation.id,
           groupChangeBase64,
+          p2pGroupChangeOptions,
           recipients: syncMessageOnly ? [] : groupV2Info.members.slice(),
           revision: groupV2Info.revision,
         });
@@ -2167,6 +2186,7 @@ export function maybeDeriveGroupV2Id(conversation: ConversationModel): boolean {
 type WrappedGroupChangeType = Readonly<{
   base64: string;
   isTrusted: boolean;
+  p2pGroupChangeOptions?: P2PGroupChangeOptionsType;
 }>;
 
 type MigratePropsType = Readonly<{
@@ -3192,6 +3212,8 @@ async function updateGroup(
     newAttributes.pendingMembersV2?.some(
       item => item.serviceId === ourAci || (ourPni && item.serviceId === ourPni)
     );
+  const justTerminated =
+    !conversation.isTerminated() && Boolean(newAttributes.terminated);
 
   // Ensure that all generated messages are ordered properly.
   // Before the provided timestamp so update messages appear before the
@@ -3334,6 +3356,12 @@ async function updateGroup(
         viaStorageServiceSync: false,
       });
     }
+
+    if (conversation.get('deleteData') && !newAttributes.deleteData) {
+      log.info(
+        `updateGroup/${logId}: Readded to a group from which we were super removed.`
+      );
+    }
   }
   const justLeft = conversation.hasMember(ourAci) && !isMemberOrPending;
   const previousMemberACIs = (conversation.get('membersV2') || []).map(
@@ -3381,6 +3409,22 @@ async function updateGroup(
 
   // Save these most recent updates to conversation
   await updateConversation(conversation.attributes);
+
+  // Super remove message deletion
+  if ((justLeft || justTerminated) && newAttributes.deleteData) {
+    const lastChangeMessage = changeMessagesToSave.at(-1);
+    strictAssert(
+      lastChangeMessage,
+      'super remove or terminate occurred but change message was missing'
+    );
+    const receivedAtToPreserveLastMessage = lastChangeMessage.received_at - 1;
+    drop(
+      conversation.destroyMessages({
+        source: 'super-remove',
+        receivedAt: receivedAtToPreserveLastMessage,
+      })
+    );
+  }
 
   // Do these checks after group was updated - we want areWeInGroupWith to be accurate
   const profileKey = itemStorage.get('profileKey');
@@ -3706,7 +3750,7 @@ async function getGroupUpdates({
       groupChange.changeEpoch <= SUPPORTED_CHANGE_EPOCH;
 
     if (isChangeSupported) {
-      const { isTrusted } = wrappedGroupChange;
+      const { isTrusted, p2pGroupChangeOptions } = wrappedGroupChange;
       let isUntrustedChangeVerified = false;
 
       if (!isTrusted) {
@@ -3762,6 +3806,7 @@ async function getGroupUpdates({
           group,
           newRevision,
           groupChange,
+          p2pGroupChangeOptions,
         });
       }
     }
@@ -4037,10 +4082,12 @@ async function updateGroupViaSingleChange({
   group,
   groupChange,
   newRevision,
+  p2pGroupChangeOptions,
 }: {
   group: ConversationAttributesType;
   groupChange: Proto.GroupChange.Params;
   newRevision: number;
+  p2pGroupChangeOptions?: P2PGroupChangeOptionsType;
 }): Promise<UpdatesResultType> {
   const previouslyKnewAboutThisGroup =
     isNumber(group.revision) && group.membersV2?.length;
@@ -4052,6 +4099,7 @@ async function updateGroupViaSingleChange({
     group,
     groupChange,
     newRevision,
+    p2pGroupChangeOptions,
   });
 
   const nowInGroup = !singleChangeResult.newAttributes.left;
@@ -4476,11 +4524,13 @@ async function integrateGroupChange({
   groupChange,
   groupState,
   newRevision,
+  p2pGroupChangeOptions,
 }: {
   group: ConversationAttributesType;
   groupChange?: Proto.GroupChange.Params;
   groupState?: Proto.Group.Params;
   newRevision: number | undefined;
+  p2pGroupChangeOptions?: P2PGroupChangeOptionsType;
 }): Promise<UpdatesResultType> {
   const logId = idForLogging(group.groupId);
   if (!group.secretParams) {
@@ -4605,6 +4655,7 @@ async function integrateGroupChange({
       await applyGroupChange({
         group,
         actions: decryptedChangeActions,
+        p2pGroupChangeOptions,
         sourceServiceId,
       });
 
@@ -4613,6 +4664,7 @@ async function integrateGroupChange({
       current: newAttributes,
       sourceServiceId,
       promotedAciToPniMap,
+      p2pGroupChangeOptions,
     });
 
     attributes = newAttributes;
@@ -4659,6 +4711,7 @@ async function integrateGroupChange({
       current: newAttributes,
       sourceServiceId: isFirstFetch || isReJoin ? sourceServiceId : undefined,
       isReJoin,
+      p2pGroupChangeOptions,
     });
 
     const newProfileKeys = profileKeysToMap(newProfileKeysList);
@@ -4713,6 +4766,7 @@ function extractDiffs({
   old,
   promotedAciToPniMap,
   sourceServiceId,
+  p2pGroupChangeOptions,
 }: {
   current: ConversationAttributesType;
   dropInitialJoinMessage?: boolean;
@@ -4720,6 +4774,7 @@ function extractDiffs({
   old: ConversationAttributesType;
   promotedAciToPniMap?: ReadonlyMap<AciString, PniString>;
   sourceServiceId?: ServiceIdString;
+  p2pGroupChangeOptions?: P2PGroupChangeOptionsType;
 }): Array<GroupChangeMessageType> {
   const logId = idForLogging(old.groupId);
   const details: Array<GroupV2ChangeDetailType> = [];
@@ -4728,6 +4783,7 @@ function extractDiffs({
   const ACCESS_ENUM = Proto.AccessControl.AccessRequired;
 
   let areWeInGroup = false;
+  let areWeAdmin = false;
   let serviceIdKindInvitedToGroup: ServiceIdKind | undefined;
   let areWePendingApproval = false;
   let whoInvitedUsUserId = null;
@@ -4880,6 +4936,10 @@ function extractDiffs({
     (current.pendingMembersV2 || []).map(member => member.serviceId)
   );
 
+  const membersWithDeleteData = new Set<AciString>(
+    p2pGroupChangeOptions?.deleteData?.memberAcis
+  );
+
   const aciToPniMap = new Map(promotedAciToPniMap?.entries());
   if (ourAci && ourPni) {
     aciToPniMap.set(ourAci, ourPni);
@@ -4896,6 +4956,9 @@ function extractDiffs({
 
     if (uuidIsUs) {
       areWeInGroup = true;
+      if (currentMember.role === MemberRole.ADMINISTRATOR) {
+        areWeAdmin = true;
+      }
     }
 
     const oldMember = oldMemberLookup.get(aci);
@@ -4963,6 +5026,9 @@ function extractDiffs({
     details.push({
       type: 'member-remove',
       aci,
+      ...(membersWithDeleteData.has(aci) && (areWeAdmin || aci === ourAci)
+        ? { deleteData: true }
+        : {}),
     });
   });
 
@@ -5095,8 +5161,11 @@ function extractDiffs({
       current.terminated,
       'extractDiffs/terminated: terminated can only be set from false to true'
     );
+
+    const { deleteData } = current;
     details.push({
       type: 'terminated',
+      ...(deleteData ? { deleteData: true } : {}),
     });
   }
 
@@ -5314,10 +5383,12 @@ type GroupApplyChangeResultType = GroupApplyResultType & {
 async function applyGroupChange({
   actions,
   group,
+  p2pGroupChangeOptions,
   sourceServiceId,
 }: {
   actions: DecryptedGroupChangeActions;
   group: ConversationAttributesType;
+  p2pGroupChangeOptions?: P2PGroupChangeOptionsType;
   sourceServiceId: ServiceIdString;
 }): Promise<GroupApplyChangeResultType> {
   const logId = idForLogging(group.groupId);
@@ -5404,6 +5475,11 @@ async function applyGroupChange({
         aci: added.userId,
       });
     }
+
+    // If readded to a group from which we were super removed, unset the flag
+    if (group.deleteData) {
+      result.deleteData = false;
+    }
   });
 
   // deleteMembers?: Array<GroupChange.Actions.DeleteMemberAction>;
@@ -5417,6 +5493,18 @@ async function applyGroupChange({
 
     if (members[deletedUserId]) {
       delete members[deletedUserId];
+
+      if (
+        deletedUserId === ourAci &&
+        p2pGroupChangeOptions?.deleteData?.memberAcis.find(
+          aci => aci === ourAci
+        )
+      ) {
+        log.info(
+          `applyGroupChange/${logId}: deleteMember with p2pGroupChangeOptions.deleteData, setting deleteData`
+        );
+        result.deleteData = true;
+      }
     } else {
       log.warn(
         `applyGroupChange/${logId}: Attempt to remove member failed; was not in members.`
@@ -5878,6 +5966,11 @@ async function applyGroupChange({
 
   if (actions.terminateGroup) {
     result.terminated = true;
+
+    if (p2pGroupChangeOptions?.deleteData?.terminate) {
+      log.info(`applyGroupChange/${logId}: Setting deleteData`);
+      result.deleteData = true;
+    }
   }
 
   if (actions.addMembersBanned && actions.addMembersBanned.length > 0) {

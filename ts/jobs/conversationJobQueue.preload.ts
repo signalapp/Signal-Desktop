@@ -161,6 +161,16 @@ const groupUpdateJobDataSchema = z.object({
   type: z.literal(conversationQueueJobEnum.enum.GroupUpdate),
   conversationId: z.string(),
   groupChangeBase64: z.string().optional(),
+  p2pGroupChangeOptions: z
+    .object({
+      deleteData: z
+        .object({
+          memberAcis: z.array(aciSchema).readonly(),
+          terminate: z.boolean().optional(),
+        })
+        .optional(),
+    })
+    .optional(),
   recipients: z.array(z.string()),
   revision: z.number(),
 });

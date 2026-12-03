@@ -7,12 +7,14 @@ export type CapabilitiesType = {
   attachmentBackfill: boolean;
   replyPrivately: boolean;
   usernameChangeSyncMessage: boolean;
+  adminRemoveAndDelete: boolean;
 };
 export type CapabilitiesUploadType = Required<{
   attachmentBackfill: boolean;
   replyPrivately: true;
   spqr: true;
   usernameChangeSyncMessage: true;
+  adminRemoveAndDelete: true;
   optionalPhoneNumber: boolean;
   storage: boolean;
 }>;

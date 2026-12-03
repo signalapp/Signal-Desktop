@@ -453,12 +453,17 @@ function renderChangeDetail<T extends string | JSX.Element>(
     });
   }
   if (detail.type === 'member-remove') {
-    const { aci } = detail;
+    const { aci, deleteData } = detail;
     const weAreLeaver = isOurServiceId(aci);
 
     if (weAreLeaver) {
       if (fromYou) {
         return i18n('icu:GroupV2--member-remove--you--you');
+      }
+      if (from && deleteData) {
+        return i18n('icu:GroupV2--member-remove-super--you--other', {
+          adminName: renderContact(from),
+        });
       }
       if (from) {
         return i18n('icu:GroupV2--member-remove--you--other', {
@@ -469,6 +474,11 @@ function renderChangeDetail<T extends string | JSX.Element>(
     }
 
     if (fromYou) {
+      if (deleteData) {
+        return i18n('icu:GroupV2--member-remove-super--other--you', {
+          memberName: renderContact(aci),
+        });
+      }
       return i18n('icu:GroupV2--member-remove--other--you', {
         memberName: renderContact(aci),
       });
@@ -479,6 +489,12 @@ function renderChangeDetail<T extends string | JSX.Element>(
       });
     }
     if (from) {
+      if (deleteData) {
+        return i18n('icu:GroupV2--member-super-remove--other--other', {
+          adminName: renderContact(from),
+          memberName: renderContact(aci),
+        });
+      }
       return i18n('icu:GroupV2--member-remove--other--other', {
         adminName: renderContact(from),
         memberName: renderContact(aci),
@@ -914,8 +930,17 @@ function renderChangeDetail<T extends string | JSX.Element>(
     return i18n('icu:GroupV2--announcements--member--unknown');
   }
   if (detail.type === 'terminated') {
+    const { deleteData } = detail;
+    if (fromYou && deleteData) {
+      return i18n('icu:GroupV2--terminated-super--you');
+    }
     if (fromYou) {
       return i18n('icu:GroupV2--terminated--you');
+    }
+    if (from && deleteData) {
+      return i18n('icu:GroupV2--terminated-super--other', {
+        memberName: renderContact(from),
+      });
     }
     if (from) {
       return i18n('icu:GroupV2--terminated--other', {

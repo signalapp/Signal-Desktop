@@ -249,6 +249,7 @@ import {
   cleanupMessages,
   GENERIC_CLEANUP_FIELDS,
   GROUP_CLEANUP_FIELDS,
+  GROUP_SUPER_REMOVE_CLEANUP_FIELDS,
 } from '../util/cleanup.preload.ts';
 import { MessageModel } from './messages.dom.ts';
 import {
@@ -273,6 +274,7 @@ import {
   buildPromoteMemberChange,
   buildTerminateChange,
   generateGroupInviteLinkPassword,
+  type P2PGroupChangeOptionsType,
   hasV1GroupBeenMigrated,
   joinGroupV2ViaLinkAndMigrate,
   modifyGroupV2,
@@ -854,6 +856,7 @@ export class ConversationModel {
   async modifyGroupV2({
     usingCredentialsFrom,
     createGroupChange,
+    p2pGroupChangeOptions,
     extraConversationsForSend,
     inviteLinkPassword,
     name,
@@ -863,6 +866,7 @@ export class ConversationModel {
     createGroupChange: () => Promise<
       Proto.GroupChange.Actions.Params | undefined
     >;
+    p2pGroupChangeOptions?: P2PGroupChangeOptionsType | undefined;
     extraConversationsForSend?: ReadonlyArray<string>;
     inviteLinkPassword?: string;
     name: string;
@@ -872,6 +876,7 @@ export class ConversationModel {
       conversation: this,
       usingCredentialsFrom,
       createGroupChange,
+      p2pGroupChangeOptions,
       extraConversationsForSend,
       inviteLinkPassword,
       name,
@@ -1443,7 +1448,10 @@ export class ConversationModel {
 
   getGroupV2Info(
     options: Readonly<
-      { groupChange?: Uint8Array<ArrayBuffer> } & (
+      {
+        groupChange?: Uint8Array<ArrayBuffer>;
+        p2pGroupChangeOptions?: P2PGroupChangeOptionsType;
+      } & (
         | {
             includePendingMembers?: boolean;
             extraConversationsForSend?: ReadonlyArray<string>;
@@ -1455,6 +1463,7 @@ export class ConversationModel {
     if (isDirectConversation(this.attributes) || !isGroupV2(this.attributes)) {
       return undefined;
     }
+
     return {
       masterKey: Bytes.fromBase64(
         // oxlint-disable-next-line typescript/no-non-null-assertion
@@ -3044,11 +3053,15 @@ export class ConversationModel {
     });
   }
 
-  async removeFromGroupV2(conversationId: string): Promise<void> {
+  async removeFromGroupV2(
+    conversationId: string,
+    options: { deleteData: boolean } = { deleteData: false }
+  ): Promise<void> {
     if (!isGroupV2(this.attributes)) {
       return;
     }
 
+    const { deleteData } = options;
     const logId = this.idForLogging();
     const pendingMember = window.ConversationController.get(conversationId);
     if (!pendingMember) {
@@ -3077,10 +3090,26 @@ export class ConversationModel {
         extraConversationsForSend: [conversationId],
       });
     } else if (this.isMember(serviceId)) {
+      let p2pGroupChangeOptions: P2PGroupChangeOptionsType | undefined;
+      if (deleteData) {
+        strictAssert(
+          isAciString(serviceId),
+          'Member to remove is not ACI, cannot set deleteData'
+        );
+        p2pGroupChangeOptions = {
+          deleteData: {
+            memberAcis: [serviceId],
+          },
+        };
+      } else {
+        p2pGroupChangeOptions = undefined;
+      }
+
       await this.modifyGroupV2({
         name: 'removeFromGroup',
         usingCredentialsFrom: [],
         createGroupChange: () => this.#removeMember(serviceId),
+        p2pGroupChangeOptions,
         extraConversationsForSend: [conversationId],
       });
     } else {
@@ -5280,15 +5309,30 @@ export class ConversationModel {
     );
   }
 
-  async terminateGroup(): Promise<void> {
+  async terminateGroup(
+    options: { deleteData: boolean } = { deleteData: false }
+  ): Promise<void> {
     if (!isGroupV2(this.attributes)) {
       return;
     }
 
+    const { deleteData } = options;
     await this.modifyGroupV2({
       name: 'terminate',
       usingCredentialsFrom: [],
-      createGroupChange: async () => buildTerminateChange(this.attributes),
+      createGroupChange: async () =>
+        buildTerminateChange({
+          group: this.attributes,
+          clearMembership: deleteData,
+        }),
+      p2pGroupChangeOptions: deleteData
+        ? {
+            deleteData: {
+              memberAcis: [],
+              terminate: true,
+            },
+          }
+        : undefined,
     });
   }
 
@@ -5737,9 +5781,15 @@ export class ConversationModel {
   }
 
   async destroyMessages({
+    receivedAt,
     source,
   }: {
-    source: 'message-request' | 'local-delete-sync' | 'local-delete';
+    receivedAt?: number;
+    source:
+      | 'message-request'
+      | 'local-delete-sync'
+      | 'local-delete'
+      | 'super-remove';
   }): Promise<void> {
     const logId = `destroyMessages(${this.idForLogging()})/${source}`;
 
@@ -5748,25 +5798,36 @@ export class ConversationModel {
     await this.queueJob(logId, async () => {
       log.info(`${logId}: Starting...`);
 
-      await this.destroyMessagesInner({ logId, source });
+      await this.destroyMessagesInner({ logId, source, receivedAt });
     });
   }
 
   async destroyMessagesInner({
     logId: providedLogId,
+    receivedAt,
     source,
   }: {
     logId: string;
-    source: 'message-request' | 'local-delete-sync' | 'local-delete';
+    receivedAt?: number;
+    source:
+      | 'message-request'
+      | 'local-delete-sync'
+      | 'local-delete'
+      | 'super-remove';
   }): Promise<void> {
     const logId = `${providedLogId}/destroyMessagesInner`;
     await safeCleanupDraftFiles(this.attributes);
     await safeCleanupAvatarDraftFiles(this.attributes);
-    this.set(GENERIC_CLEANUP_FIELDS);
+
+    if (source === 'super-remove') {
+      this.set(GROUP_SUPER_REMOVE_CLEANUP_FIELDS);
+    } else {
+      this.set(GENERIC_CLEANUP_FIELDS);
+    }
 
     if (
       isGroup(this.attributes) &&
-      (this.get('left') || this.get('terminated'))
+      (this.get('left') || this.get('terminated') || this.get('deleteData'))
     ) {
       await safeCleanupAvatarFiles(this.attributes);
       const senderKeyInfo = this.get('senderKeyInfo');
@@ -5778,7 +5839,10 @@ export class ConversationModel {
           senderKeyInfo.distributionId
         );
       }
-      this.set(GROUP_CLEANUP_FIELDS);
+
+      if (source !== 'super-remove') {
+        this.set(GROUP_CLEANUP_FIELDS);
+      }
     }
 
     await DataWriter.updateConversation(this.attributes);
@@ -5855,11 +5919,12 @@ export class ConversationModel {
       });
     }
 
-    log.info(`${logId}: Starting delete`);
+    log.info(`${logId}: Starting delete, receivedAt: ${receivedAt}`);
     await DataWriter.removeMessagesInConversation(this.id, {
       cleanupMessages,
-      fromSync: source !== 'local-delete-sync',
+      fromSync: source !== 'local-delete-sync' && source !== 'super-remove',
       logId: this.idForLogging(),
+      receivedAt,
     });
     log.info(`${logId}: Delete complete`);
   }

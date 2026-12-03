@@ -1085,7 +1085,7 @@ export const CompositionArea = memo(function CompositionArea({
     return (
       <div
         className={tw(
-          'border-t border-primary py-[16px]',
+          'border-t border-primary py-4',
           'text-center type-body-small text-secondary'
         )}
         data-testid="CompositionArea--group-terminated"
@@ -1142,6 +1142,20 @@ export const CompositionArea = memo(function CompositionArea({
             </p>
           </>
         )}
+      </div>
+    );
+  }
+
+  if (left) {
+    return (
+      <div
+        className={tw(
+          'border-t border-primary py-4',
+          'text-center type-body-small text-secondary'
+        )}
+        data-testid="CompositionArea--group-no-longer-member"
+      >
+        {i18n('icu:CompositionArea--group-no-longer-member')}
       </div>
     );
   }
