@@ -15,6 +15,9 @@ export enum AttachmentDisposition {
   Download = 'download',
   Sticker = 'sticker',
   Temporary = 'temporary',
+  PlaintextBadges = 'plaintextBadges',
+  PlaintextMegaphones = 'plaintextMegaphones',
+  PlaintextTemporary = 'plaintextTemporary',
 }
 
 export type GetLocalAttachmentUrlOptionsType = Readonly<{

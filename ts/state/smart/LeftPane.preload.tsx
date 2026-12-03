@@ -35,7 +35,7 @@ import { useItemsActions } from '../ducks/items.preload.ts';
 import { useNetworkActions } from '../ducks/network.dom.ts';
 import { useSearchActions } from '../ducks/search.preload.ts';
 import { useUsernameActions } from '../ducks/username.preload.ts';
-import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
+import { getPreferredBadgeSelector } from '../selectors/badges.std.ts';
 import {
   getComposeAvatarData,
   getComposeGroupAvatar,

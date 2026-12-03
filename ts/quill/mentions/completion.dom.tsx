@@ -13,7 +13,7 @@ import classNames from 'classnames';
 import { Avatar, AvatarSize } from '../../components/Avatar.dom.tsx';
 import type { LocalizerType, ThemeType } from '../../types/Util.std.ts';
 import type { MemberType, MemberRepository } from '../memberRepository.std.ts';
-import type { PreferredBadgeSelectorType } from '../../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../../state/selectors/badges.std.ts';
 import {
   clearActiveCompletionOption,
   matchBlotTextPartitions,

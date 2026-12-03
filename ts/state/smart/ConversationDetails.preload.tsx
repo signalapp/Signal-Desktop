@@ -16,7 +16,7 @@ import { getGroupMemberships } from '../../util/getGroupMemberships.std.ts';
 import {
   getBadgesSelector,
   getPreferredBadgeSelector,
-} from '../selectors/badges.preload.ts';
+} from '../selectors/badges.std.ts';
 import { getActiveCallState } from '../selectors/calling.std.ts';
 import {
   getAllComposableConversations,

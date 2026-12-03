@@ -4,7 +4,7 @@ import type { MutableRefObject, JSX } from 'react';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import classNames from 'classnames';
 import type { ConversationType } from '../../../state/ducks/conversations.preload.ts';
-import type { PreferredBadgeSelectorType } from '../../../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../../../state/selectors/badges.std.ts';
 import type { LocalizerType } from '../../../types/I18N.std.ts';
 import type { ThemeType } from '../../../types/Util.std.ts';
 import { Input } from '../../Input.dom.tsx';

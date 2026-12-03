@@ -21,14 +21,14 @@ import type {
 import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import { getConversation } from '../util/getConversation.preload.ts';
 import {
-  copyAttachmentIntoTempDirectory,
   maybeDeleteAttachmentFile,
   doesAttachmentExist,
-  getAbsoluteAttachmentPath,
   getAbsoluteTempPath,
+  readAttachmentData,
   readStickerData,
   upgradeMessageSchema,
   writeNewAttachmentData,
+  writeNewPlaintextTempData,
 } from '../util/migrations.preload.ts';
 import { getExistingAttachmentDataForReuse } from '../util/attachments/deduplicateAttachment.preload.ts';
 import { drop } from '../util/drop.std.ts';
@@ -111,10 +111,7 @@ import {
   decryptProfileName,
   hashProfileKey,
 } from '../Crypto.node.ts';
-import {
-  decryptAttachmentV2,
-  getPlaintextHashForInMemoryAttachment,
-} from '../AttachmentCrypto.node.ts';
+import { getPlaintextHashForInMemoryAttachment } from '../AttachmentCrypto.node.ts';
 import * as Bytes from '../Bytes.std.ts';
 import type { DraftBodyRanges } from '../types/BodyRange.std.ts';
 import { migrateColor } from '../util/migrateColor.node.ts';
@@ -6054,24 +6051,9 @@ export class ConversationModel {
       return undefined;
     }
 
-    const { path: plaintextPath } = await decryptAttachmentV2({
-      ciphertextPath: avatarPath,
-      idForLogging: 'getAvatarOrIdenticon',
-      keysBase64: avatar.localKey,
-      size: avatar.size,
-
-      getAbsoluteAttachmentPath,
-      type: 'local',
-    });
-
-    try {
-      const { path: tempPath } = await copyAttachmentIntoTempDirectory(
-        getAbsoluteAttachmentPath(plaintextPath)
-      );
-      return getAbsoluteTempPath(tempPath);
-    } finally {
-      await maybeDeleteAttachmentFile(plaintextPath);
-    }
+    const data = await readAttachmentData(avatar);
+    const tempPath = await writeNewPlaintextTempData(data);
+    return getAbsoluteTempPath(tempPath);
   }
 
   async #getIdenticon({ saveToDisk }: { saveToDisk?: boolean } = {}): Promise<{

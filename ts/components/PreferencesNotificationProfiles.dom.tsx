@@ -42,7 +42,7 @@ import type { LocalizerType } from '../types/I18N.std.ts';
 import type { ThemeType } from '../types/Util.std.ts';
 import type { ConversationType } from '../state/ducks/conversations.preload.ts';
 import type { GetConversationByIdType } from '../state/selectors/conversations.dom.ts';
-import type { PreferredBadgeSelectorType } from '../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../state/selectors/badges.std.ts';
 import type {
   NotificationProfileIdString,
   NotificationProfileType,

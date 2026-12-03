@@ -37,7 +37,7 @@ import type { WidthBreakpoint } from '../../components/_util.std.ts';
 import { getToast } from '../selectors/toast.std.ts';
 import { useDonationsActions } from '../ducks/donations.preload.ts';
 import { itemStorage } from '../../textsecure/Storage.dom.ts';
-import { getVisibleMegaphonesForDisplay } from '../selectors/megaphones.preload.ts';
+import { getVisibleMegaphonesForDisplay } from '../selectors/megaphones.std.ts';
 import { useMegaphonesActions } from '../ducks/megaphones.dom.ts';
 import { shouldNeverBeCalled } from '../../util/shouldNeverBeCalled.std.ts';
 import { getIsInFullScreenCall } from '../selectors/isInFullScreenCall.std.ts';

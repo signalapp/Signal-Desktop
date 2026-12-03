@@ -8,7 +8,7 @@ import lodash from 'lodash';
 import type { ConversationType } from '../state/ducks/conversations.preload.ts';
 import type { ConversationWithStoriesType } from '../state/selectors/conversations.dom.ts';
 import type { LocalizerType, ThemeType } from '../types/Util.std.ts';
-import type { PreferredBadgeSelectorType } from '../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../state/selectors/badges.std.ts';
 import type { Row } from './ConversationList.dom.tsx';
 import type { StoryDistributionListWithMembersDataType } from '../types/Stories.std.ts';
 import type { StoryDistributionIdString } from '../types/StoryDistributionId.std.ts';

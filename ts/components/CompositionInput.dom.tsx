@@ -47,7 +47,7 @@ import {
 } from '../types/BodyRange.std.ts';
 import type { LocalizerType, ThemeType } from '../types/Util.std.ts';
 import type { ConversationType } from '../state/ducks/conversations.preload.ts';
-import type { PreferredBadgeSelectorType } from '../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../state/selectors/badges.std.ts';
 import { isAciString } from '../util/isAciString.std.ts';
 import { MentionBlot } from '../quill/mentions/blot.dom.tsx';
 import { matchEmojiBlot, matchEmojiText } from '../quill/emoji/matchers.dom.ts';

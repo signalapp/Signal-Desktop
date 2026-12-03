@@ -33,7 +33,7 @@ import type {
   UpdateGroupMemberLabelType,
 } from '../../../state/ducks/conversations.preload.ts';
 import type { LocalizerType, ThemeType } from '../../../types/Util.std.ts';
-import type { PreferredBadgeSelectorType } from '../../../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../../../state/selectors/badges.std.ts';
 import type { Location } from '../../../types/Nav.std.ts';
 import { usePreviousDeprecated } from '../../../hooks/usePrevious.std.ts';
 import type { Emoji } from '../../../axo/emoji.std.ts';

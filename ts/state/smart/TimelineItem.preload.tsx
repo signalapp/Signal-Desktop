@@ -13,7 +13,7 @@ import { useGlobalModalActions } from '../ducks/globalModals.preload.ts';
 import { useLightboxActions } from '../ducks/lightbox.preload.ts';
 import { useStoriesActions } from '../ducks/stories.preload.ts';
 import { useCallingActions } from '../ducks/calling.preload.ts';
-import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
+import { getPreferredBadgeSelector } from '../selectors/badges.std.ts';
 import { getIntl, getTheme, getPlatform } from '../selectors/user.std.ts';
 import {
   getSelectedMessageIds,

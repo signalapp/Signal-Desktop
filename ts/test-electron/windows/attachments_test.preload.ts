@@ -112,24 +112,6 @@ describe('Attachments', () => {
     });
   });
 
-  describe('createWriterForNew', () => {
-    it('should write file to disk and return path', async () => {
-      const input = Bytes.fromString('test string');
-      const tempDirectory = path.join(
-        tempRootDirectory,
-        'Attachments_createWriterForNew'
-      );
-
-      const outputPath =
-        await Attachments.createWriterForNew(tempDirectory)(input);
-      const output = await fse.readFile(path.join(tempDirectory, outputPath));
-
-      assert.lengthOf(outputPath, PATH_LENGTH);
-
-      assert.deepEqual(input, output);
-    });
-  });
-
   describe('createAbsolutePathGetter', () => {
     const isWindows = process.platform === 'win32';
 

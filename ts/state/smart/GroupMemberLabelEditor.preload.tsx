@@ -12,7 +12,7 @@ import {
 import { getIntl, getTheme, getUser } from '../selectors/user.std.ts';
 import { useConversationsActions } from '../ducks/conversations.preload.ts';
 import { createLogger } from '../../logging/log.std.ts';
-import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
+import { getPreferredBadgeSelector } from '../selectors/badges.std.ts';
 import { isNotNil } from '../../util/isNotNil.std.ts';
 import { useNavActions } from '../ducks/nav.std.ts';
 import { getCanAddLabel } from '../../types/GroupMemberLabels.std.ts';

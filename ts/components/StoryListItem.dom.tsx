@@ -8,7 +8,7 @@ import type {
 } from '../types/Stories.std.ts';
 import type { ConversationType } from '../state/ducks/conversations.preload.ts';
 import type { LocalizerType, ThemeType } from '../types/Util.std.ts';
-import type { PreferredBadgeSelectorType } from '../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../state/selectors/badges.std.ts';
 import type { ViewUserStoriesActionCreatorType } from '../state/ducks/stories.preload.ts';
 import { Avatar, AvatarSize } from './Avatar.dom.tsx';
 import { SIGNAL_ACI } from '../types/ReservedConversations.std.ts';

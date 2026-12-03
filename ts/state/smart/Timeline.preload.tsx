@@ -8,7 +8,7 @@ import { isEqual } from 'lodash';
 import { Timeline } from '../../components/conversation/Timeline.dom.tsx';
 import { useCallingActions } from '../ducks/calling.preload.ts';
 import { useConversationsActions } from '../ducks/conversations.preload.ts';
-import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
+import { getPreferredBadgeSelector } from '../selectors/badges.std.ts';
 import {
   getConversationMessagesSelector,
   getConversationSelector,

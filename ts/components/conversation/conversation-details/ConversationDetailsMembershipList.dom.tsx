@@ -5,7 +5,7 @@ import { useCallback, useState, type JSX } from 'react';
 import type { LocalizerType, ThemeType } from '../../../types/Util.std.ts';
 import { Avatar, AvatarSize } from '../../Avatar.dom.tsx';
 import type { ConversationType } from '../../../state/ducks/conversations.preload.ts';
-import type { PreferredBadgeSelectorType } from '../../../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../../../state/selectors/badges.std.ts';
 import { GroupMemberLabel } from '../ContactName.dom.tsx';
 import { AriaClickable } from '../../../axo/AriaClickable.dom.tsx';
 import type { ContactModalStateType } from '../../../types/globalModals.std.ts';

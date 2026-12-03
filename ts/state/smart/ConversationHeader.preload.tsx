@@ -32,7 +32,7 @@ import type { ConversationType } from '../ducks/conversations.preload.ts';
 import { useConversationsActions } from '../ducks/conversations.preload.ts';
 import { useSearchActions } from '../ducks/search.preload.ts';
 import { useStoriesActions } from '../ducks/stories.preload.ts';
-import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
+import { getPreferredBadgeSelector } from '../selectors/badges.std.ts';
 import {
   getActiveCallState,
   getCallSelector,

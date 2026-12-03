@@ -8,7 +8,7 @@ import { PreferencesBlocked } from '../../components/preferences/PreferencesBloc
 import { getIntl, getTheme } from '../selectors/user.std.ts';
 import { useConversationsActions } from '../ducks/conversations.preload.ts';
 import { getAllUnblockedConversations } from '../selectors/conversations.dom.ts';
-import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
+import { getPreferredBadgeSelector } from '../selectors/badges.std.ts';
 import {
   getBlockedContacts,
   getBlockedGroups,

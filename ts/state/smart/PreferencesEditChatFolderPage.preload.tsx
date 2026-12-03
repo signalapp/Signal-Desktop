@@ -11,7 +11,7 @@ import {
   getAllComposableConversations,
   getConversationSelector,
 } from '../selectors/conversations.dom.ts';
-import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
+import { getPreferredBadgeSelector } from '../selectors/badges.std.ts';
 import { useChatFolderActions } from '../ducks/chatFolders.preload.ts';
 import { getCurrentChatFolders } from '../selectors/chatFolders.std.ts';
 import { useNavActions } from '../ducks/nav.std.ts';

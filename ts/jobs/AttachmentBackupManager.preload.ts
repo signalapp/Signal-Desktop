@@ -1,7 +1,6 @@
 // Copyright 2024 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 // oxlint-disable max-classes-per-file
-import { PassThrough } from 'node:stream';
 
 import { ErrorCode, LibSignalErrorBase } from '@signalapp/libsignal-client';
 
@@ -17,18 +16,12 @@ import {
   type JobManagerJobResultType,
 } from './JobManager.std.ts';
 import { strictAssert } from '../util/assert.std.ts';
-import {
-  doesAttachmentExist as doDoesAttachmentExist,
-  getAbsoluteAttachmentPath as doGetAbsoluteAttachmentPath,
-} from '../util/migrations.preload.ts';
+import { doesAttachmentExist as doDoesAttachmentExist } from '../util/migrations.preload.ts';
 import {
   type BackupsService,
   backupsService,
 } from '../services/backups/index.preload.ts';
-import {
-  type EncryptedAttachmentV2,
-  decryptAttachmentV2ToSink,
-} from '../AttachmentCrypto.node.ts';
+import type { EncryptedAttachmentV2 } from '../AttachmentCrypto.node.ts';
 import {
   getBackupMediaRootKey,
   deriveBackupMediaEncryptionKey,
@@ -69,6 +62,7 @@ import { BackupCredentialType } from '../types/backups.node.ts';
 import { supportsIncrementalMac } from '../types/MIME.std.ts';
 import type { MIMEType } from '../types/MIME.std.ts';
 import { MediaTier } from '../types/AttachmentDownload.std.ts';
+import { readAttachment } from '../util/readAttachment.dom.ts';
 
 const log = createLogger('AttachmentBackupManager');
 
@@ -188,12 +182,11 @@ class AttachmentPermanentlyMissingError extends Error {}
 class FileNotFoundOnTransitTierError extends Error {}
 
 type RunAttachmentBackupJobDependenciesType = {
-  getAbsoluteAttachmentPath: typeof doGetAbsoluteAttachmentPath;
   doesAttachmentExist: typeof doDoesAttachmentExist;
   copyBackupMedia?: typeof doCopyBackupMedia;
   backupsService: BackupsService;
   encryptAndUploadAttachment: typeof encryptAndUploadAttachment;
-  decryptAttachmentV2ToSink: typeof decryptAttachmentV2ToSink;
+  readAttachment: typeof readAttachment;
 };
 
 export async function runAttachmentBackupJob(
@@ -203,12 +196,11 @@ export async function runAttachmentBackupJob(
     abortSignal: AbortSignal;
   },
   dependencies: RunAttachmentBackupJobDependenciesType = {
-    getAbsoluteAttachmentPath: doGetAbsoluteAttachmentPath,
     doesAttachmentExist: doDoesAttachmentExist,
     backupsService,
     copyBackupMedia: doCopyBackupMedia,
     encryptAndUploadAttachment,
-    decryptAttachmentV2ToSink,
+    readAttachment,
   }
 ): Promise<JobManagerJobResultType<CoreAttachmentBackupJobType>> {
   const jobIdForLogging = getJobIdForLogging(job);
@@ -339,7 +331,6 @@ async function backupStandardAttachment(
     );
   }
 
-  const absolutePath = dependencies.getAbsoluteAttachmentPath(path);
   const attachmentExists = await dependencies.doesAttachmentExist(path);
   if (!attachmentExists) {
     throw new AttachmentPermanentlyMissingError('No file at provided path');
@@ -347,7 +338,7 @@ async function backupStandardAttachment(
 
   log.info(`${logId}: uploading to transit tier`);
   const uploadResult = await uploadToTransitTier({
-    absolutePath,
+    path,
     contentType,
     dependencies,
     keys,
@@ -459,10 +450,10 @@ async function backupThumbnailAttachment(
 }
 
 type UploadToTransitTierArgsType = {
-  absolutePath: string;
+  path: string;
   contentType: MIMEType;
   dependencies: {
-    decryptAttachmentV2ToSink: typeof decryptAttachmentV2ToSink;
+    readAttachment: typeof readAttachment;
     encryptAndUploadAttachment: typeof encryptAndUploadAttachment;
   };
   keys: string;
@@ -478,7 +469,7 @@ type UploadResponseType = {
   encrypted: EncryptedAttachmentV2;
 };
 async function uploadToTransitTier({
-  absolutePath,
+  path,
   contentType,
   dependencies,
   keys,
@@ -496,25 +487,22 @@ async function uploadToTransitTier({
         'Missing localKey for version 2 attachment'
       );
 
-      const sink = new PassThrough();
+      const transform = new TransformStream();
 
       // This `Promise.all` is chaining two separate pipelines via
       // a pass-through `sink`.
       const [, result] = await Promise.all([
-        dependencies.decryptAttachmentV2ToSink(
-          {
-            ciphertextPath: absolutePath,
-            idForLogging: 'uploadToTransitTier',
-            keysBase64: localKey,
-            size,
-            type: 'local',
-          },
-          sink
-        ),
+        dependencies.readAttachment({
+          path,
+          localKey,
+          size,
+          sink: transform.writable,
+        }),
         dependencies.encryptAndUploadAttachment({
           keys: fromBase64(keys),
           needIncrementalMac,
-          plaintext: { stream: sink, size },
+          stream: transform.readable,
+          size,
           uploadType: 'backup',
         }),
       ]);
@@ -522,11 +510,19 @@ async function uploadToTransitTier({
       return result;
     }
 
+    const url = new URL('attachment://v1/');
+    url.pathname = path;
+    const res = await fetch(url);
+    if (!res.ok || res.body == null) {
+      throw new Error(await res.text());
+    }
+
     // Legacy attachments
     return await dependencies.encryptAndUploadAttachment({
       keys: fromBase64(keys),
       needIncrementalMac,
-      plaintext: { absolutePath },
+      stream: res.body,
+      size,
       uploadType: 'backup',
     });
   } catch (error) {
@@ -548,13 +544,14 @@ async function uploadThumbnailToTransitTier({
   keys: string;
   logPrefix: string;
   dependencies: {
-    decryptAttachmentV2ToSink: typeof decryptAttachmentV2ToSink;
+    readAttachment: typeof readAttachment;
     encryptAndUploadAttachment: typeof encryptAndUploadAttachment;
   };
 }): Promise<UploadResponseType> {
   try {
     const uploadResult = await dependencies.encryptAndUploadAttachment({
-      plaintext: { data },
+      stream: data,
+      size: data.byteLength,
       keys: fromBase64(keys),
       needIncrementalMac: false,
       uploadType: 'backup',

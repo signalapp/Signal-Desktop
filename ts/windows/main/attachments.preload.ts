@@ -25,32 +25,11 @@ import { toHex } from '../../Bytes.std.ts';
 import { getRandomBytes } from '../../Crypto.node.ts';
 import { createLogger } from '../../logging/log.std.ts';
 
-const { isString, isTypedArray } = lodash;
+const { isString } = lodash;
 
 const log = createLogger('attachments');
 
 const GET_UNUSED_FILENAME_MAX_ATTEMPTS = 100;
-
-export const createPlaintextReader = (
-  root: string
-): ((relativePath: string) => Promise<Uint8Array<ArrayBuffer>>) => {
-  if (!isString(root)) {
-    throw new TypeError("'root' must be a path");
-  }
-
-  return async (relativePath: string): Promise<Uint8Array<ArrayBuffer>> => {
-    if (!isString(relativePath)) {
-      throw new TypeError("'relativePath' must be a string");
-    }
-
-    const absolutePath = join(root, relativePath);
-    const normalized = normalize(absolutePath);
-    if (!isPathInside(normalized, root)) {
-      throw new Error('Invalid relative path');
-    }
-    return fse.readFile(normalized);
-  };
-};
 
 export const copyIntoAttachmentsDirectory = ({
   sourceDir,
@@ -97,65 +76,6 @@ export const copyIntoAttachmentsDirectory = ({
       path: relativePath,
       size,
     };
-  };
-};
-
-export const createWriterForNew = (
-  root: string,
-  suffix?: string
-): ((bytes: Uint8Array<ArrayBuffer>) => Promise<string>) => {
-  if (!isString(root)) {
-    throw new TypeError("'root' must be a path");
-  }
-
-  return async (bytes: Uint8Array<ArrayBuffer>) => {
-    if (!isTypedArray(bytes)) {
-      throw new TypeError("'bytes' must be a typed array");
-    }
-
-    const name = createName(suffix);
-    const relativePath = getRelativePath(name);
-    return createWriterForExisting(root)({
-      data: bytes,
-      path: relativePath,
-    });
-  };
-};
-
-const createWriterForExisting = (
-  root: string
-): ((options: {
-  data?: Uint8Array<ArrayBuffer>;
-  path?: string;
-}) => Promise<string>) => {
-  if (!isString(root)) {
-    throw new TypeError("'root' must be a path");
-  }
-
-  return async ({
-    data: bytes,
-    path: relativePath,
-  }: {
-    data?: Uint8Array<ArrayBuffer>;
-    path?: string;
-  }): Promise<string> => {
-    if (!isString(relativePath)) {
-      throw new TypeError("'relativePath' must be a path");
-    }
-
-    if (!bytes) {
-      throw new TypeError("'data' must be a Uint8Array");
-    }
-
-    const absolutePath = join(root, relativePath);
-    const normalized = normalize(absolutePath);
-    if (!isPathInside(normalized, root)) {
-      throw new Error('Invalid relative path');
-    }
-
-    await fse.ensureFile(normalized);
-    await fse.writeFile(normalized, bytes);
-    return relativePath;
   };
 };
 

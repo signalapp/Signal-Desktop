@@ -87,7 +87,7 @@ import { missingCaseError } from '../../util/missingCaseError.std.ts';
 import type { HydratedBodyRangesType } from '../../types/BodyRange.std.ts';
 import type { LocalizerType, ThemeType } from '../../types/Util.std.ts';
 
-import type { PreferredBadgeSelectorType } from '../../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../../state/selectors/badges.std.ts';
 import type { ContactNameColorType } from '../../types/ContactNameColor.std.ts';
 import type { BubbleColorRenderData } from '../../types/ChatStyle.std.ts';
 import { getBubbleColorRenderDataBackground } from '../../util/getCustomColorStyle.std.ts';

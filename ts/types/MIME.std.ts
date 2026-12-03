@@ -28,6 +28,7 @@ export const IMAGE_PNG = stringToMIMEType('image/png');
 export const IMAGE_WEBP = stringToMIMEType('image/webp');
 export const IMAGE_ICO = stringToMIMEType('image/x-icon');
 export const IMAGE_BMP = stringToMIMEType('image/bmp');
+export const IMAGE_SVG = stringToMIMEType('image/svg+xml');
 export const VIDEO_MP4 = stringToMIMEType('video/mp4');
 /** @testexport */
 export const VIDEO_QUICKTIME = stringToMIMEType('video/quicktime');

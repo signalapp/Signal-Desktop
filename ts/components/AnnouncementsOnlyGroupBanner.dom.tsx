@@ -5,7 +5,7 @@ import { useState, type JSX } from 'react';
 import type { ShowConversationType } from '../state/ducks/conversations.preload.ts';
 import { I18n } from './I18n.dom.tsx';
 import type { LocalizerType, ThemeType } from '../types/Util.std.ts';
-import type { PreferredBadgeSelectorType } from '../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../state/selectors/badges.std.ts';
 import type { AdminMembershipType } from '../state/selectors/conversations.dom.ts';
 import type { ContactNameColorType } from '../types/ContactNameColor.std.ts';
 import { AnnouncementsOnlyGroupBannerAdminsDialog } from './AnnouncementsOnlyGroupBannerAdminsDialog.dom.tsx';

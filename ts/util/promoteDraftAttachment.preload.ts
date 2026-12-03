@@ -1,7 +1,6 @@
 // Copyright 2020 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { CURRENT_ATTACHMENT_VERSION } from '../../app/attachments.node.ts';
 import type {
   AttachmentDraftType,
   AttachmentType,
@@ -12,6 +11,7 @@ import {
   getAbsoluteDraftPath,
 } from './migrations.preload.ts';
 import { getExistingAttachmentDataForReuse } from './attachments/deduplicateAttachment.preload.ts';
+import { CURRENT_ATTACHMENT_VERSION } from './Attachment.std.ts';
 
 async function reuseOrCopy({
   plaintextHash,

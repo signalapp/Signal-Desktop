@@ -2,20 +2,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { Readable } from 'node:stream';
-import {
-  CURRENT_ATTACHMENT_VERSION,
-  readAndDecryptDataFromDisk,
-  writeNewAttachmentData as doWriteNewAttachmentData,
-  createDeleter,
-} from '../../app/attachments.node.ts';
-import {
-  generateKeys,
-  encryptAttachmentV2ToDisk,
-} from '../AttachmentCrypto.node.ts';
+import z from 'zod';
 import {
   createAbsolutePathGetter,
-  createPlaintextReader,
-  createWriterForNew,
   getUnusedFilename,
   saveAttachmentToDisk,
   copyIntoAttachmentsDirectory,
@@ -42,18 +31,20 @@ import { createLogger } from '../logging/log.std.ts';
 import { itemStorage } from '../textsecure/Storage.dom.ts';
 import {
   ATTACHMENTS_PATH,
-  STICKERS_PATH,
-  BADGES_PATH,
   DRAFT_PATH,
   TEMP_PATH,
-  AVATARS_PATH,
   DOWNLOADS_PATH,
-  MEGAPHONES_PATH,
 } from './basePaths.preload.ts';
+import { CURRENT_ATTACHMENT_VERSION } from './Attachment.std.ts';
 import { DataReader } from '../sql/Client.dom.ts';
 import { getExistingAttachmentDataForReuse } from './attachments/deduplicateAttachment.preload.ts';
 import { getPlaintextHashForInMemoryAttachment } from '../AttachmentCrypto.node.ts';
-import { getLocalAttachmentUrl } from './getLocalAttachmentUrl.std.ts';
+import {
+  AttachmentDisposition,
+  getLocalAttachmentUrl,
+} from './getLocalAttachmentUrl.std.ts';
+import { writeAttachment } from './writeAttachment.dom.ts';
+import { parseUnknown } from './schemas.std.ts';
 
 const logger = createLogger('migrations');
 
@@ -65,10 +56,9 @@ type EncryptedWriter = (
   data: Uint8Array<ArrayBuffer>
 ) => Promise<LocalAttachmentV2Type>;
 
-function createEncryptedReader(basePath: string): EncryptedReader {
-  const fallbackReader = createPlaintextReader(basePath);
-  const pathGetter = createAbsolutePathGetter(basePath);
-
+function createEncryptedReader(
+  disposition: AttachmentDisposition
+): EncryptedReader {
   return async (
     attachment: Partial<AddressableAttachmentType>
   ): Promise<Uint8Array<ArrayBuffer>> => {
@@ -81,39 +71,107 @@ function createEncryptedReader(basePath: string): EncryptedReader {
       throw new Error('Attachment was not downloaded yet');
     }
 
+    let url: URL;
     if (attachment.version !== 2) {
-      return fallbackReader(attachment.path);
+      url = new URL('attachment://v1/');
+    } else {
+      if (attachment.localKey == null || attachment.size == null) {
+        throw new Error('Failed to decrypt v2 attachment');
+      }
+
+      url = new URL('attachment://v2/');
+      url.searchParams.set('key', attachment.localKey);
+      url.searchParams.set('size', String(attachment.size));
     }
 
-    if (attachment.localKey == null || attachment.size == null) {
-      throw new Error('Failed to decrypt v2 attachment');
+    url.pathname = attachment.path;
+    url.searchParams.set('disposition', disposition);
+
+    const res = await fetch(url);
+    if (!res.ok) {
+      throw new Error(await res.text());
     }
 
-    const absolutePath = pathGetter(attachment.path);
-
-    return readAndDecryptDataFromDisk({
-      absolutePath,
-      keysBase64: attachment.localKey,
-      size: attachment.size,
-    });
+    return new Uint8Array(await res.arrayBuffer());
   };
 }
 
-function createEncryptedWriterForNew(basePath: string): EncryptedWriter {
-  const pathGetter = createAbsolutePathGetter(basePath);
-
-  return data =>
-    doWriteNewAttachmentData({
-      data,
-      getAbsoluteAttachmentPath: pathGetter,
+function createEncryptedWriterForNew(
+  disposition: AttachmentDisposition
+): EncryptedWriter {
+  return async data => {
+    const { keys, path, plaintextHash } = await writeAttachment({
+      disposition,
+      body: (async function* () {
+        yield data;
+      })(),
     });
+
+    return {
+      version: 2,
+      path,
+      localKey: Bytes.toBase64(keys),
+      plaintextHash,
+      size: data.byteLength,
+    };
+  };
 }
 
-export const readAttachmentData = createEncryptedReader(ATTACHMENTS_PATH);
+const PlaintextResponseSchema = z.object({
+  path: z.string(),
+});
+
+function createPlaintextWriterForNew(
+  disposition:
+    | AttachmentDisposition.PlaintextBadges
+    | AttachmentDisposition.PlaintextMegaphones
+    | AttachmentDisposition.PlaintextTemporary
+): (bytes: Uint8Array<ArrayBuffer>) => Promise<string> {
+  return async bytes => {
+    const url = new URL('attachment://v2/');
+    url.searchParams.set('disposition', disposition);
+    const res = await fetch(url, {
+      method: 'PUT',
+      body: bytes,
+    });
+
+    if (!res.ok) {
+      throw new Error(await res.text());
+    }
+
+    const { path } = parseUnknown(
+      PlaintextResponseSchema,
+      (await res.json()) as unknown
+    );
+    return path;
+  };
+}
+
+export const readAttachmentData = createEncryptedReader(
+  AttachmentDisposition.Attachment
+);
 export const getAbsoluteAttachmentPath =
   createAbsolutePathGetter(ATTACHMENTS_PATH);
 
-const __DANGEROUS__deleteAttachmentFile = createDeleter(ATTACHMENTS_PATH);
+const createDeleter = (
+  disposition: AttachmentDisposition
+): ((relativePath: string) => Promise<void>) => {
+  return async (relativePath: string): Promise<void> => {
+    const url = new URL('attachment://v2/');
+    url.pathname = relativePath;
+    url.searchParams.set('disposition', disposition);
+    const res = await fetch(url, {
+      method: 'DELETE',
+    });
+    if (!res.ok) {
+      throw new Error(await res.text());
+    }
+  };
+};
+
+const __DANGEROUS__deleteAttachmentFile = createDeleter(
+  AttachmentDisposition.Attachment
+);
 export const maybeDeleteAttachmentFile = async (
   relativePath: string
 ): Promise<{ wasDeleted: boolean }> => {
@@ -128,8 +186,9 @@ export const maybeDeleteAttachmentFile = async (
   return { wasDeleted: true };
 };
 
-export const writeNewAttachmentData =
-  createEncryptedWriterForNew(ATTACHMENTS_PATH);
+export const writeNewAttachmentData = createEncryptedWriterForNew(
+  AttachmentDisposition.Attachment
+);
 export async function doesAttachmentExist(
   relativePath: string
 ): Promise<boolean> {
@@ -138,36 +197,44 @@ export async function doesAttachmentExist(
   return response.ok;
 }
 
-export const writeNewStickerData = createEncryptedWriterForNew(STICKERS_PATH);
-export const deleteSticker = createDeleter(STICKERS_PATH);
-export const readStickerData = createEncryptedReader(STICKERS_PATH);
-
-export const getAbsoluteBadgeImageFilePath =
-  createAbsolutePathGetter(BADGES_PATH);
-export const writeNewBadgeImageFileData = createWriterForNew(
-  BADGES_PATH,
-  '.svg'
+export const writeNewStickerData = createEncryptedWriterForNew(
+  AttachmentDisposition.Sticker
+);
+export const deleteSticker = createDeleter(AttachmentDisposition.Sticker);
+export const readStickerData = createEncryptedReader(
+  AttachmentDisposition.Sticker
 );
 
-export const getAbsoluteMegaphoneImageFilePath =
-  createAbsolutePathGetter(MEGAPHONES_PATH);
-export const writeNewMegaphoneImageFileData =
-  createWriterForNew(MEGAPHONES_PATH);
+export const writeNewBadgeImageFileData = createPlaintextWriterForNew(
+  AttachmentDisposition.PlaintextBadges
+);
+
+export const writeNewMegaphoneImageFileData = createPlaintextWriterForNew(
+  AttachmentDisposition.PlaintextMegaphones
+);
 
 export const getAbsoluteTempPath = createAbsolutePathGetter(TEMP_PATH);
-const writeNewTempData = createEncryptedWriterForNew(TEMP_PATH);
-export const writeNewPlaintextTempData = createWriterForNew(TEMP_PATH);
-export const deleteTempFile = createDeleter(TEMP_PATH);
-export const readTempData = createEncryptedReader(TEMP_PATH);
+const writeNewTempData = createEncryptedWriterForNew(
+  AttachmentDisposition.Temporary
+);
+export const writeNewPlaintextTempData = createPlaintextWriterForNew(
+  AttachmentDisposition.PlaintextTemporary
+);
+export const deleteTempFile = createDeleter(AttachmentDisposition.Temporary);
+export const readTempData = createEncryptedReader(
+  AttachmentDisposition.Temporary
+);
 export const copyAttachmentIntoTempDirectory = copyIntoAttachmentsDirectory({
   sourceDir: ATTACHMENTS_PATH,
   targetDir: TEMP_PATH,
 });
 
 export const getAbsoluteDraftPath = createAbsolutePathGetter(DRAFT_PATH);
-export const writeNewDraftData = createEncryptedWriterForNew(DRAFT_PATH);
-export const deleteDraftFile = createDeleter(DRAFT_PATH);
-export const readDraftData = createEncryptedReader(DRAFT_PATH);
+export const writeNewDraftData = createEncryptedWriterForNew(
+  AttachmentDisposition.Draft
+);
+export const deleteDraftFile = createDeleter(AttachmentDisposition.Draft);
+export const readDraftData = createEncryptedReader(AttachmentDisposition.Draft);
 export const copyDraftIntoAttachmentDirectory = copyIntoAttachmentsDirectory({
   sourceDir: DRAFT_PATH,
   targetDir: ATTACHMENTS_PATH,
@@ -177,15 +244,9 @@ export async function writeNewDraftStream(
   stream: Readable,
   size: number
 ): Promise<LocalAttachmentV2Type> {
-  const keys = generateKeys();
-  const encrypted = await encryptAttachmentV2ToDisk({
-    getAbsoluteAttachmentPath: getAbsoluteDraftPath,
-    keys,
-    needIncrementalMac: false,
-    plaintext: {
-      stream,
-      size,
-    },
+  const encrypted = await writeAttachment({
+    disposition: AttachmentDisposition.Draft,
+    body: stream,
   });
 
   return {
@@ -193,17 +254,21 @@ export async function writeNewDraftStream(
     plaintextHash: encrypted.plaintextHash,
     path: encrypted.path,
     size,
-    localKey: Bytes.toBase64(keys),
+    localKey: Bytes.toBase64(encrypted.keys),
   };
 }
 
 export const getAbsoluteDownloadsPath =
   createAbsolutePathGetter(DOWNLOADS_PATH);
-export const deleteDownloadFile = createDeleter(DOWNLOADS_PATH);
+export const deleteDownloadFile = createDeleter(AttachmentDisposition.Download);
 
-export const readAvatarData = createEncryptedReader(AVATARS_PATH);
-export const writeNewAvatarData = createEncryptedWriterForNew(AVATARS_PATH);
-export const deleteAvatar = createDeleter(AVATARS_PATH);
+export const readAvatarData = createEncryptedReader(
+  AttachmentDisposition.AvatarData
+);
+export const writeNewAvatarData = createEncryptedWriterForNew(
+  AttachmentDisposition.AvatarData
+);
+export const deleteAvatar = createDeleter(AttachmentDisposition.AvatarData);
 
 export const processNewAttachment = (
   attachment: AttachmentType,

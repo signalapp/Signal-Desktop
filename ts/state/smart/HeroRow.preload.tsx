@@ -4,7 +4,7 @@ import { memo, useCallback, useMemo } from 'react';
 import { useSelector } from 'react-redux';
 import { PanelType } from '../../types/Panels.std.ts';
 import { ConversationHero } from '../../components/conversation/ConversationHero.dom.tsx';
-import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
+import { getPreferredBadgeSelector } from '../selectors/badges.std.ts';
 import { getIntl, getTheme } from '../selectors/user.std.ts';
 import { getHasStoriesSelector } from '../selectors/stories2.dom.ts';
 import { isSignalConversation } from '../../util/isReservedConversation.dom.ts';

@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 import { getBadgeImageFileLocalPath } from '../badges/getBadgeImageFileLocalPath.std.ts';
 import { BadgeImageTheme } from '../badges/BadgeImageTheme.std.ts';
-import type { PreferredBadgeSelectorType } from '../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../state/selectors/badges.std.ts';
 import type { LocalizerType } from '../types/Util.std.ts';
 import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
 import { tw } from '../axo/tw.dom.tsx';
