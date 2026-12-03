@@ -860,9 +860,7 @@ function handleRangeRequest({
     if (
       isImageTypeSupported(mime) ||
       isVideoTypePlayable(mime) ||
-      ((disposition === 'plaintextBadges' ||
-        disposition === 'plaintextMegaphones') &&
-        mime === IMAGE_SVG)
+      (disposition === 'plaintextBadges' && mime === IMAGE_SVG)
     ) {
       contentType = MIMETypeToString(mime);
     }
