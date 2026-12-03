@@ -13,7 +13,8 @@ import OS from '../ts/util/os/osMain.node.ts';
 let userData: string | undefined;
 // Use separate data directory for benchmarks & development
 if (process.env.SIGNAL_TEST_INFRA_TEST) {
-  // Test infra: only storagePath from NODE_CONFIG, not local config files
+  // Signal-Test-Infra-Private uses this
+  // Note: only storagePath from NODE_CONFIG, not local config files
   const { storagePath } = JSON.parse(config.util.getEnv('NODE_CONFIG')) as {
     storagePath?: string;
   };
