@@ -61,6 +61,25 @@ auditConfig:
     - GHSA-hfvx-25r5-qc3w # fabric (toSVG, disabled by patch)
     - GHSA-w22m-hvvm-xmwx # fabric (toSVG, disabled by patch)
     - GHSA-7g7r-gx96-252g # electron-builder > app-builder-lib
+    - GHSA-25mm-r35j-6hgm # tar (dev scenarios only)
+    - GHSA-mhqm-9wj8-w7r4 # tar (dev scenarios only)
+    - GHSA-jmj2-9c5q-vw73 # tar (dev scenarios only)
+    - GHSA-hqgx-p3r3-2cfg # tar (dev scenarios only)
+    - GHSA-gvrf-jx37-rjv5 # tar (dev scenarios only)
+    - GHSA-6wwr-g865-f46r # tar (dev scenarios only)
+    - GHSA-4pf9-5fpx-xmr6 # tar (dev scenarios only)
+    - GHSA-3wwj-8j6r-q339 # tar (dev scenarios only)
+    - GHSA-98v3-7xjr-fg83 # tar (dev scenarios only)
+    - GHSA-wpwg-r92p-fjjh # tar (dev scenarios only)
+    - GHSA-rgjp-p5j7-w36x # tar (dev scenarios only)
+    - GHSA-qv2w-fc3h-pm27 # tar (dev scenarios only)
+    - GHSA-mpg7-vg3p-wc3m # tar (dev scenarios only)
+    - GHSA-ffhw-4r4q-5cwv # tar (dev scenarios only)
+    - GHSA-7c32-79xj-j3jp # tar (dev scenarios only)
+    - GHSA-72fp-85cc-g945 # tar (dev scenarios only)
+    - GHSA-ph3c-p786-j4rp # tar (dev scenarios only)
+    - GHSA-xm6h-2993-3ch9 # tar (dev scenarios only)
+    - GHSA-9hmx-4f52-v64x # tar (dev scenarios only)
 
 overrides:
   '@electron/rebuild>node-gyp': '13.1.0'
@@ -99,6 +118,11 @@ overrides:
   minimatch@>=7.0.0 <11.0.1: ^11.0.1
   cross-spawn@>=7.0.0 <7.1.2: ^7.1.2
   react-router@>=7.0.0 <7.18.5: ^7.18.5
+  minimatch@>=11.0.0 <=11.0.6: ^11.0.7
+  minimatch@>=11.0.3 <=11.0.7: ^11.0.8
+  minimatch@>=7.4.0 <=11.0.7: ^11.0.8
+  terser@>=5.0.0 <5.51.3: ^5.51.3
+  ws@>=8.0.0 <8.23.0: ^8.23.0
 
 allowUnusedPatches: false
 patchedDependencies:
