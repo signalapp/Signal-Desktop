@@ -3,7 +3,7 @@
 import { memo } from 'react';
 import { useSelector } from 'react-redux';
 import { MessageSearchResult } from '../../components/conversationList/MessageSearchResult.dom.tsx';
-import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
+import { getPreferredBadgeSelector } from '../selectors/badges.std.ts';
 import { getIntl, getTheme } from '../selectors/user.std.ts';
 import { getMessageSearchResultSelector } from '../selectors/search.preload.ts';
 import { createLogger } from '../../logging/log.std.ts';

@@ -4,7 +4,7 @@ import { memo } from 'react';
 import { useSelector } from 'react-redux';
 import { PendingInvites } from '../../components/conversation/conversation-details/PendingInvites.dom.tsx';
 import { getIntl, getTheme } from '../selectors/user.std.ts';
-import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
+import { getPreferredBadgeSelector } from '../selectors/badges.std.ts';
 import {
   getConversationByIdSelector,
   getConversationByServiceIdSelector,

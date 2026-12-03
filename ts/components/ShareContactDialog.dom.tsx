@@ -23,7 +23,7 @@ import {
   getFullName,
 } from '../types/EmbeddedContact.std.ts';
 import type { LocalizerType, ThemeType } from '../types/Util.std.ts';
-import type { PreferredBadgeSelectorType } from '../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../state/selectors/badges.std.ts';
 import { format as formatPhoneNumber } from '../types/PhoneNumber.std.ts';
 import { combineNames } from '../util/combineNames.std.ts';
 import { filterAndSortConversations } from '../util/filterAndSortConversations.std.ts';

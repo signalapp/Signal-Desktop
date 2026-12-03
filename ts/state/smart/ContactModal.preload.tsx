@@ -6,7 +6,7 @@ import { useSelector } from 'react-redux';
 import { ContactModal } from '../../components/conversation/ContactModal.dom.tsx';
 import { getAreWeASubscriber, getItems } from '../selectors/items.dom.ts';
 import { getIntl, getTheme, getVersion } from '../selectors/user.std.ts';
-import { getBadgesSelector } from '../selectors/badges.preload.ts';
+import { getBadgesSelector } from '../selectors/badges.std.ts';
 import {
   getCachedConversationMemberColorsSelector,
   getConversationSelector,

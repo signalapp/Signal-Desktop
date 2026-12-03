@@ -5,7 +5,7 @@ import { useCallback } from 'react';
 import type { ReactNode } from 'react';
 
 import type { LocalizerType } from '../types/Util.std.ts';
-import type { PreferredBadgeSelectorType } from '../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../state/selectors/badges.std.ts';
 import type { ConversationType } from '../state/ducks/conversations.preload.ts';
 import type {
   StorySendStateType,

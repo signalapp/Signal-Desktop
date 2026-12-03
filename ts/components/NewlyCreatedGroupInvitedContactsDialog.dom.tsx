@@ -3,7 +3,7 @@
 import { useCallback, type ReactNode } from 'react';
 import type { LocalizerType, ThemeType } from '../types/Util.std.ts';
 import type { ConversationType } from '../state/ducks/conversations.preload.ts';
-import type { PreferredBadgeSelectorType } from '../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../state/selectors/badges.std.ts';
 import { I18n } from './I18n.dom.tsx';
 import { ContactName } from './conversation/ContactName.dom.tsx';
 import { Avatar, AvatarSize } from './Avatar.dom.tsx';

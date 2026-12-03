@@ -23,7 +23,7 @@ import {
 
 import type { Row } from '../ConversationList.dom.tsx';
 import type { ConversationType } from '../../state/ducks/conversations.preload.ts';
-import type { PreferredBadgeSelectorType } from '../../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../../state/selectors/badges.std.ts';
 import type { LocalizerType } from '../../types/I18N.std.ts';
 import type { ThemeType } from '../../types/Util.std.ts';
 import { isSignalConversation } from '../../util/isReservedConversation.dom.ts';

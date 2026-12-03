@@ -29,7 +29,7 @@ import { phoneNumberToCurrencyCode } from '../../services/donations.preload.ts';
 import {
   getPreferredBadgeSelector,
   getBadgesById,
-} from '../selectors/badges.preload.ts';
+} from '../selectors/badges.std.ts';
 import { parseBoostBadgeListFromServer } from '../../badges/parseBadgesFromServer.std.ts';
 import { createLogger } from '../../logging/log.std.ts';
 import { useBadgesActions } from '../ducks/badges.preload.ts';

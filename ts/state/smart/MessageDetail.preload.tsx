@@ -9,7 +9,7 @@ import { MessageDetail } from '../../components/conversation/MessageDetail.dom.t
 import { getContactNameColorSelector } from '../selectors/conversations.dom.ts';
 import { getIntl, getTheme, getPlatform } from '../selectors/user.std.ts';
 import { getMessageDetailsSelector } from '../selectors/message.preload.ts';
-import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
+import { getPreferredBadgeSelector } from '../selectors/badges.std.ts';
 import { renderAudioAttachment } from './renderAudioAttachment.preload.tsx';
 import { useComposerActions } from '../ducks/composer.preload.ts';
 import { useConversationsActions } from '../ducks/conversations.preload.ts';

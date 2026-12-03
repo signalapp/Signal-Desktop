@@ -10,7 +10,7 @@ import type {
   HydratedBodyRangesType,
 } from '../types/BodyRange.std.ts';
 import type { ThemeType } from '../types/Util.std.ts';
-import type { PreferredBadgeSelectorType } from '../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../state/selectors/badges.std.ts';
 import * as grapheme from '../util/grapheme.std.ts';
 import { FunEmojiPicker } from './fun/FunEmojiPicker.dom.tsx';
 import type { FunEmojiSelection } from './fun/panels/FunPanelEmojis.dom.tsx';

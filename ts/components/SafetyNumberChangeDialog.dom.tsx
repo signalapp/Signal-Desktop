@@ -6,7 +6,7 @@ import classNames from 'classnames';
 import { Avatar, AvatarSize } from './Avatar.dom.tsx';
 import { AxoContactName } from '../axo/AxoContactName.dom.tsx';
 import type { ConversationType } from '../state/ducks/conversations.preload.ts';
-import type { PreferredBadgeSelectorType } from '../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../state/selectors/badges.std.ts';
 import type { LocalizerType } from '../types/Util.std.ts';
 import type { ThemeType } from '../types/Util.std.ts';
 import { isInSystemContacts } from '../util/isInSystemContacts.std.ts';

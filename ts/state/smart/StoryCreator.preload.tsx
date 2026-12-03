@@ -29,7 +29,7 @@ import {
 } from '../selectors/user.std.ts';
 import { getAddStoryData } from '../selectors/stories.preload.ts';
 import { getLinkPreview } from '../selectors/linkPreviews.std.ts';
-import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
+import { getPreferredBadgeSelector } from '../selectors/badges.std.ts';
 import {
   getEmojiSkinToneDefault,
   getHasSetMyStoriesPrivacy,

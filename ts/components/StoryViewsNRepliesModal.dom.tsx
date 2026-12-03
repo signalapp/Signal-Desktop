@@ -16,7 +16,7 @@ import type { DraftBodyRanges } from '../types/BodyRange.std.ts';
 import type { LocalizerType } from '../types/Util.std.ts';
 import type { ConversationType } from '../state/ducks/conversations.preload.ts';
 import type { InputApi } from './CompositionInput.dom.tsx';
-import type { PreferredBadgeSelectorType } from '../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../state/selectors/badges.std.ts';
 import type { ReplyType, StorySendStateType } from '../types/Stories.std.ts';
 import { StoryViewTargetType } from '../types/Stories.std.ts';
 import { Avatar, AvatarSize } from './Avatar.dom.tsx';

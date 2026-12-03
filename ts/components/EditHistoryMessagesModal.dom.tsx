@@ -6,7 +6,7 @@ import lodash from 'lodash';
 import type { AttachmentType } from '../types/Attachment.std.ts';
 import type { LocalizerType } from '../types/Util.std.ts';
 import type { MessagePropsType } from '../state/selectors/message.preload.ts';
-import type { PreferredBadgeSelectorType } from '../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../state/selectors/badges.std.ts';
 import {
   Message,
   MessageInteractivity,

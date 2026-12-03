@@ -13,7 +13,7 @@ import {
   getOtherTabsUnreadCount,
 } from '../selectors/conversations.dom.ts';
 import { getIntl, getTheme } from '../selectors/user.std.ts';
-import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
+import { getPreferredBadgeSelector } from '../selectors/badges.std.ts';
 import {
   getHasStoryViewReceiptSetting,
   getNavTabsCollapsed,

@@ -19,7 +19,7 @@ import {
   getPlatform,
   getUserConversationId,
 } from '../selectors/user.std.ts';
-import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
+import { getPreferredBadgeSelector } from '../selectors/badges.std.ts';
 import {
   getSelectedStoryData,
   getStoryReplies,

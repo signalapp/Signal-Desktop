@@ -14,7 +14,7 @@ import {
   getAllConversationsForNotificationProfiles,
   getConversationSelector,
 } from '../selectors/conversations.dom.ts';
-import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
+import { getPreferredBadgeSelector } from '../selectors/badges.std.ts';
 import { useNotificationProfilesActions } from '../ducks/notificationProfiles.preload.ts';
 import {
   getActiveProfile,

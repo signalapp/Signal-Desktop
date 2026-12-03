@@ -16,7 +16,7 @@ import type { Props as AvatarProps } from '../Avatar.dom.tsx';
 import { Avatar } from '../Avatar.dom.tsx';
 import { useRestoreFocus } from '../../hooks/useRestoreFocus.dom.ts';
 import type { ConversationType } from '../../state/ducks/conversations.preload.ts';
-import type { PreferredBadgeSelectorType } from '../../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../../state/selectors/badges.std.ts';
 import { useEscapeHandling } from '../../hooks/useEscapeHandling.dom.ts';
 import type { ThemeType } from '../../types/Util.std.ts';
 import { strictAssert } from '../../util/assert.std.ts';

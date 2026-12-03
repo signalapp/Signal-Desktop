@@ -23,7 +23,7 @@ import {
   invertIdsByTitle,
 } from '../../util/groupMemberNameCollisions.std.ts';
 import { useGlobalModalActions } from '../ducks/globalModals.preload.ts';
-import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
+import { getPreferredBadgeSelector } from '../selectors/badges.std.ts';
 import { getIntl, getTheme, getVersion } from '../selectors/user.std.ts';
 import { getItems } from '../selectors/items.dom.ts';
 import { isFeaturedEnabledSelector } from '../../util/isFeatureEnabled.dom.ts';

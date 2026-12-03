@@ -4,7 +4,7 @@
 import * as sinon from 'sinon';
 import { assert } from 'chai';
 import { join } from 'node:path';
-import { createWriteStream, existsSync } from 'node:fs';
+import { createReadStream, createWriteStream, existsSync } from 'node:fs';
 import fsExtra from 'fs-extra';
 
 import * as Bytes from '../../Bytes.std.ts';
@@ -105,7 +105,9 @@ describe('AttachmentBackupManager/JobManager', function attachmentBackupManager(
     await DataWriter.ensureFilePermissions();
     await encryptAttachmentV2({
       plaintext: {
-        absolutePath: join(__dirname, '../../../fixtures/kitten-1-64-64.jpg'),
+        stream: createReadStream(
+          join(__dirname, '../../../fixtures/kitten-1-64-64.jpg')
+        ),
       },
       keys: Bytes.fromBase64(LOCAL_ENCRYPTION_KEYS),
       needIncrementalMac: false,
@@ -142,7 +144,7 @@ describe('AttachmentBackupManager/JobManager', function attachmentBackupManager(
       cdnKey: 'newKeyOnTransitTier',
       cdnNumber: TRANSIT_CDN_FOR_NEW_UPLOAD,
     });
-    const decryptAttachmentV2ToSink = sinon.stub();
+    const readAttachment = sinon.stub();
 
     const abortController = new AbortController();
     runJob = sandbox.stub().callsFake((job: AttachmentBackupJobType) => {
@@ -153,11 +155,10 @@ describe('AttachmentBackupManager/JobManager', function attachmentBackupManager(
           // @ts-expect-error incomplete stubbing
           backupsService,
           copyBackupMedia,
-          getAbsoluteAttachmentPath,
           doesAttachmentExist: async relativePath =>
             existsSync(getAbsoluteAttachmentPath(relativePath)),
           encryptAndUploadAttachment,
-          decryptAttachmentV2ToSink,
+          readAttachment,
         }
       );
     });

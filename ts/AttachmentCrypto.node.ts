@@ -1,8 +1,8 @@
 // Copyright 2020 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { createReadStream, createWriteStream } from 'node:fs';
-import { open, unlink, stat } from 'node:fs/promises';
+import { createWriteStream } from 'node:fs';
+import { open, unlink } from 'node:fs/promises';
 import type { FileHandle } from 'node:fs/promises';
 import {
   createCipheriv,
@@ -11,7 +11,12 @@ import {
   randomBytes,
 } from 'node:crypto';
 import type { Hash } from 'node:crypto';
-import { PassThrough, Transform, type Writable, Readable } from 'node:stream';
+import {
+  PassThrough,
+  Transform,
+  type Writable,
+  type Readable,
+} from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 
 import lodash from 'lodash';
@@ -96,10 +101,7 @@ export type DecryptedAttachmentV2 = {
   plaintextHash: string;
 };
 
-export type PlaintextSourceType =
-  | { data: Uint8Array<ArrayBuffer> }
-  | { stream: Readable; size?: number }
-  | { absolutePath: string };
+export type PlaintextSourceType = { stream: Readable; size?: number };
 
 type EncryptAttachmentV2OptionsType = Readonly<{
   _testOnlyDangerousIv?: Uint8Array<ArrayBuffer>;
@@ -175,23 +177,7 @@ export async function encryptAttachmentV2({
   let chunkSizeChoice: ChunkSizeChoice | undefined;
 
   try {
-    let source: Readable;
-    let size;
-    if ('data' in plaintext) {
-      const { data } = plaintext;
-      source = Readable.from([Buffer.from(data)]);
-      size = data.byteLength;
-    } else if ('stream' in plaintext) {
-      source = plaintext.stream;
-      size = plaintext.size;
-    } else {
-      const { absolutePath } = plaintext;
-      if (needIncrementalMac) {
-        const fileData = await stat(absolutePath);
-        size = fileData.size;
-      }
-      source = createReadStream(absolutePath);
-    }
+    const { stream: source, size } = plaintext;
 
     if (needIncrementalMac) {
       strictAssert(
@@ -322,46 +308,6 @@ export type DecryptAttachmentOptionsType = DecryptAttachmentToSinkOptionsType &
   Readonly<{
     getAbsoluteAttachmentPath: (relativePath: string) => string;
   }>;
-
-export async function decryptAttachmentV2(
-  options: DecryptAttachmentOptionsType
-): Promise<DecryptedAttachmentV2> {
-  const logId = `decryptAttachmentV2(${options.idForLogging})`;
-
-  // Create random output file
-  const relativeTargetPath = getRelativePath(createName());
-  const absoluteTargetPath =
-    options.getAbsoluteAttachmentPath(relativeTargetPath);
-
-  let writeFd;
-  try {
-    try {
-      await ensureFile(absoluteTargetPath);
-      writeFd = await open(absoluteTargetPath, 'w');
-    } catch (cause) {
-      throw new Error(`${logId}: Failed to create write path`, { cause });
-    }
-
-    const result = await decryptAttachmentV2ToSink(
-      options,
-      writeFd.createWriteStream()
-    );
-
-    return {
-      ...result,
-      path: relativeTargetPath,
-    };
-  } catch (error) {
-    log.error(
-      `${logId}: Failed to decrypt attachment to disk`,
-      Errors.toLogFormat(error)
-    );
-    await safeUnlink(absoluteTargetPath);
-    throw error;
-  } finally {
-    await writeFd?.close();
-  }
-}
 
 export async function decryptAttachmentV2ToSink(
   options: DecryptAttachmentToSinkOptionsType,

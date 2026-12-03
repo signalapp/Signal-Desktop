@@ -4,7 +4,7 @@
 import { type ReactNode, useState, type JSX } from 'react';
 import type { ConversationType } from '../../../state/ducks/conversations.preload.ts';
 import type { LocalizerType, ThemeType } from '../../../types/Util.std.ts';
-import type { PreferredBadgeSelectorType } from '../../../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../../../state/selectors/badges.std.ts';
 import type { AciString } from '../../../types/ServiceId.std.ts';
 import { Avatar, AvatarSize } from '../../Avatar.dom.tsx';
 import { isAccessControlEnabled } from '../../../groups/util.std.ts';

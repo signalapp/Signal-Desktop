@@ -3,7 +3,7 @@
 import type { ChangeEvent, JSX } from 'react';
 import { useCallback, useMemo, useState } from 'react';
 import type { ConversationType } from '../../state/ducks/conversations.preload.ts';
-import type { PreferredBadgeSelectorType } from '../../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../../state/selectors/badges.std.ts';
 import type { LocalizerType } from '../../types/I18N.std.ts';
 import type { ThemeType } from '../../types/Util.std.ts';
 import { filterAndSortConversations } from '../../util/filterAndSortConversations.std.ts';

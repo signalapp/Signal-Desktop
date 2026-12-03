@@ -12,7 +12,7 @@ import { assertDev } from '../util/assert.std.ts';
 import type { ParsedE164Type } from '../util/libphonenumberInstance.std.ts';
 import type { LocalizerType, ThemeType } from '../types/Util.std.ts';
 import { getNavSidebarWidthBreakpoint, WidthBreakpoint } from './_util.std.ts';
-import type { PreferredBadgeSelectorType } from '../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../state/selectors/badges.std.ts';
 import type { LookupConversationWithoutServiceIdActionsType } from '../util/lookupConversationWithoutServiceId.preload.ts';
 import type { ShowConversationType } from '../state/ducks/conversations.preload.ts';
 

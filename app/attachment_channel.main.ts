@@ -11,20 +11,23 @@ import { ipcMain, protocol } from 'electron';
 import { LRUCache } from 'lru-cache';
 import { randomBytes } from 'node:crypto';
 import { once } from 'node:events';
-import { createReadStream, rmSync } from 'node:fs';
-import { join, normalize } from 'node:path';
-import { PassThrough, type Writable } from 'node:stream';
+import { createReadStream, createWriteStream, rmSync } from 'node:fs';
+import { unlink } from 'node:fs/promises';
+import { dirname, join, normalize } from 'node:path';
+import { Readable, PassThrough, type Writable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import z from 'zod';
 import GrowingFile from 'growing-file';
 import lodash from 'lodash';
 import { pathExists } from 'fs-extra';
 import pMap from 'p-map';
-import { stat } from 'node:fs/promises';
+import { stat, mkdir } from 'node:fs/promises';
 
 import {
   type DecryptAttachmentToSinkOptionsType,
   decryptAttachmentV2ToSink,
+  encryptAttachmentV2ToDisk,
+  generateKeys,
   type IntegrityCheckType,
 } from '../ts/AttachmentCrypto.node.ts';
 import * as Bytes from '../ts/Bytes.std.ts';
@@ -34,6 +37,7 @@ import {
   APPLICATION_OCTET_STREAM,
   MIMETypeToString,
   stringToMIMEType,
+  IMAGE_SVG,
 } from '../ts/types/MIME.std.ts';
 import * as Errors from '../ts/types/errors.std.ts';
 import {
@@ -48,7 +52,7 @@ import { missingCaseError } from '../ts/util/missingCaseError.std.ts';
 import { safeParseInteger } from '../ts/util/numbers.std.ts';
 import { parseLoose } from '../ts/util/schemas.std.ts';
 import { sleep } from '../ts/util/sleep.std.ts';
-import { toWebStream } from '../ts/util/toWebStream.node.ts';
+import { getRelativePath, createName } from '../ts/util/attachmentPath.node.ts';
 import { createLogger } from '../ts/logging/log.std.ts';
 import {
   deleteAllAttachments,
@@ -63,6 +67,8 @@ import {
   getAllDraftAttachments,
   getAllStickers,
   getAvatarsPath,
+  getBadgesPath,
+  getMegaphonesPath,
   getDownloadsPath,
   getDraftPath,
   getAttachmentsPath,
@@ -276,6 +282,10 @@ const dispositionSchema = z.enum([
   'draft',
   'temporary',
   'sticker',
+
+  'plaintextBadges',
+  'plaintextMegaphones',
+  'plaintextTemporary',
 ]);
 
 type DeleteOrphanedAttachmentsOptionsType = Readonly<{
@@ -543,6 +553,8 @@ let tempDir: string | undefined;
 let draftDir: string | undefined;
 let downloadsDir: string | undefined;
 let avatarDataDir: string | undefined;
+let badgesDir: string | undefined;
+let megaphonesDir: string | undefined;
 
 export function initialize({
   configDir,
@@ -562,6 +574,8 @@ export function initialize({
   draftDir = getDraftPath(configDir);
   downloadsDir = getDownloadsPath(configDir);
   avatarDataDir = getAvatarsPath(configDir);
+  badgesDir = getBadgesPath(configDir);
+  megaphonesDir = getMegaphonesPath(configDir);
 
   ipcMain.handle(ERASE_TEMP_KEY, () => {
     strictAssert(tempDir != null, 'not initialized');
@@ -627,8 +641,11 @@ export async function handleAttachmentRequest(req: Request): Promise<Response> {
   strictAssert(draftDir != null, 'not initialized');
   strictAssert(stickersDir != null, 'not initialized');
   strictAssert(avatarDataDir != null, 'not initialized');
+  strictAssert(badgesDir != null, 'not initialized');
+  strictAssert(megaphonesDir != null, 'not initialized');
 
   let parentDir: string;
+  let isPlaintext = false;
   switch (disposition) {
     case 'attachment':
       parentDir = attachmentsDir;
@@ -648,8 +665,40 @@ export async function handleAttachmentRequest(req: Request): Promise<Response> {
     case 'avatarData':
       parentDir = avatarDataDir;
       break;
+    case 'plaintextTemporary':
+      isPlaintext = true;
+      parentDir = tempDir;
+      break;
+    case 'plaintextBadges':
+      isPlaintext = true;
+      parentDir = badgesDir;
+      break;
+    case 'plaintextMegaphones':
+      isPlaintext = true;
+      parentDir = megaphonesDir;
+      break;
     default:
       throw missingCaseError(disposition);
+  }
+
+  // Get attachment size to trim the padding or compute incremental mac on
+  // upload.
+  const sizeParam = url.searchParams.get('size');
+  let maybeSize: number | undefined;
+  if (sizeParam != null) {
+    const intValue = safeParseInteger(sizeParam);
+    if (intValue != null) {
+      maybeSize = intValue;
+    }
+  }
+
+  if (req.method === 'PUT') {
+    return handlePutRequest({
+      request: req,
+      size: maybeSize,
+      isPlaintext,
+      parentDir,
+    });
   }
 
   // Remove first slash
@@ -663,6 +712,17 @@ export async function handleAttachmentRequest(req: Request): Promise<Response> {
   if (req.method === 'HEAD') {
     const fileExists = await pathExists(path);
     return new Response(null, { status: fileExists ? 200 : 404 });
+  }
+
+  if (req.method === 'DELETE') {
+    try {
+      await unlink(path);
+    } catch (error) {
+      if (error.code !== 'ENOENT') {
+        throw error;
+      }
+    }
+    return new Response(null, { status: 204 });
   }
 
   // Some attachments have weak references (e.g. old copied quotes) and we
@@ -681,20 +741,10 @@ export async function handleAttachmentRequest(req: Request): Promise<Response> {
     }
   }
 
-  // Get attachment size to trim the padding
-  const sizeParam = url.searchParams.get('size');
-  let maybeSize: number | undefined;
-  if (sizeParam != null) {
-    const intValue = safeParseInteger(sizeParam);
-    if (intValue != null) {
-      maybeSize = intValue;
-    }
-  }
-
   let context: RangeFinderContextType;
 
-  // Legacy plaintext attachments
-  if (url.host === 'v1') {
+  // Plaintext attachments
+  if (url.host === 'v1' || isPlaintext) {
     context = {
       type: 'plaintext',
       path,
@@ -774,6 +824,8 @@ export async function handleAttachmentRequest(req: Request): Promise<Response> {
   try {
     return handleRangeRequest({
       request: req,
+      disposition,
+      isPlaintext,
       size: maybeSize,
       context,
     });
@@ -785,12 +837,16 @@ export async function handleAttachmentRequest(req: Request): Promise<Response> {
 
 type HandleRangeRequestOptionsType = Readonly<{
   request: Request;
+  disposition: z.infer<typeof dispositionSchema>;
+  isPlaintext: boolean;
   size: number | undefined;
   context: RangeFinderContextType;
 }>;
 
 function handleRangeRequest({
   request,
+  disposition,
+  isPlaintext,
   size,
   context,
 }: HandleRangeRequestOptionsType): Response {
@@ -801,7 +857,13 @@ function handleRangeRequest({
   let contentType = MIMETypeToString(APPLICATION_OCTET_STREAM);
   if (contentTypeParam) {
     const mime = stringToMIMEType(contentTypeParam);
-    if (isImageTypeSupported(mime) || isVideoTypePlayable(mime)) {
+    if (
+      isImageTypeSupported(mime) ||
+      isVideoTypePlayable(mime) ||
+      ((disposition === 'plaintextBadges' ||
+        disposition === 'plaintextMegaphones') &&
+        mime === IMAGE_SVG)
+    ) {
       contentType = MIMETypeToString(mime);
     }
   }
@@ -817,14 +879,14 @@ function handleRangeRequest({
 
   const create200Response = (): Response => {
     const plaintext = rangeFinder.get(0, context);
-    return new Response(toWebStream(plaintext), {
+    return new Response(Readable.toWeb(plaintext) as BodyInit, {
       status: 200,
       headers,
     });
   };
 
   const range = request.headers.get('range');
-  if (range == null) {
+  if (range == null || isPlaintext) {
     return create200Response();
   }
 
@@ -849,8 +911,110 @@ function handleRangeRequest({
   }
 
   const stream = rangeFinder.get(start, context);
-  return new Response(toWebStream(stream), {
+  return new Response(Readable.toWeb(stream) as BodyInit, {
     status: 206,
     headers,
   });
+}
+
+type HandlePutRequestOptionsType = Readonly<{
+  request: Request;
+  size: number | undefined;
+  parentDir: string;
+  isPlaintext: boolean;
+}>;
+
+async function handlePutRequest({
+  request,
+  size,
+  parentDir,
+  isPlaintext,
+}: HandlePutRequestOptionsType): Promise<Response> {
+  if (request.body == null) {
+    return new Response('Missing body', { status: 400 });
+  }
+
+  const url = new URL(request.url);
+
+  if (isPlaintext) {
+    const name = createName();
+    const path = getRelativePath(name);
+    const absolutePath = join(parentDir, path);
+
+    strictAssert(
+      isPathInside(absolutePath, parentDir),
+      'Must create an attachment in parent dir'
+    );
+
+    await mkdir(dirname(absolutePath), {
+      recursive: true,
+    });
+
+    try {
+      await pipeline(
+        Readable.from(request.body),
+        createWriteStream(absolutePath)
+      );
+    } catch (error) {
+      try {
+        await unlink(absolutePath);
+      } catch {
+        // Ignore
+      }
+      throw error;
+    }
+
+    return Response.json(
+      {
+        path,
+      },
+      {
+        status: 201,
+      }
+    );
+  }
+
+  // Get content-type
+  const needIncrementalMac = Boolean(
+    url.searchParams.get('needIncrementalMac')
+  );
+
+  const rawKeys = url.searchParams.get('keys');
+  const keys = rawKeys == null ? generateKeys() : Bytes.fromBase64(rawKeys);
+
+  const result = await encryptAttachmentV2ToDisk({
+    getAbsoluteAttachmentPath: relative => {
+      const absolutePath = join(parentDir, relative);
+      strictAssert(
+        isPathInside(absolutePath, parentDir),
+        'Must create an attachment in parent dir'
+      );
+      return absolutePath;
+    },
+    keys,
+    needIncrementalMac,
+    plaintext: {
+      stream: Readable.from(request.body),
+      size,
+    },
+  });
+
+  return Response.json(
+    {
+      keys: Bytes.toBase64(keys),
+      path: result.path,
+      chunkSize: result.chunkSize,
+      digest: Bytes.toBase64(result.digest),
+      incrementalMac:
+        result.incrementalMac == null
+          ? undefined
+          : Bytes.toBase64(result.incrementalMac),
+      iv: Bytes.toBase64(result.iv),
+      plaintextHash: result.plaintextHash,
+      ciphertextSize: result.ciphertextSize,
+    },
+    {
+      status: 201,
+    }
+  );
 }

@@ -4,7 +4,7 @@
 import { createSelector } from 'reselect';
 import type { StateType } from '../reducer.preload.ts';
 import type { MegaphonesStateType } from '../ducks/megaphones.dom.ts';
-import { getAbsoluteMegaphoneImageFilePath } from '../../util/migrations.preload.ts';
+import { IMAGE_SVG } from '../../types/MIME.std.ts';
 import {
   MegaphoneType,
   type RemoteMegaphoneDisplayType,
@@ -15,6 +15,10 @@ import {
   isTestMegaphone,
   TEST_MEGAPHONE_IMAGE,
 } from '../../util/getTestMegaphone.std.ts';
+import {
+  AttachmentDisposition,
+  getLocalAttachmentUrl,
+} from '../../util/getLocalAttachmentUrl.std.ts';
 
 function getMegaphonesState(state: Readonly<StateType>): MegaphonesStateType {
   return state.megaphones;
@@ -40,6 +44,14 @@ export const getVisibleMegaphonesForDisplay: StateSelector<
     body: megaphone.body,
     imagePath: isTestMegaphone(megaphone)
       ? TEST_MEGAPHONE_IMAGE
-      : getAbsoluteMegaphoneImageFilePath(megaphone.imagePath),
+      : getLocalAttachmentUrl(
+          {
+            path: megaphone.imagePath,
+            contentType: IMAGE_SVG,
+          },
+          {
+            disposition: AttachmentDisposition.PlaintextMegaphones,
+          }
+        ),
   }))
 );

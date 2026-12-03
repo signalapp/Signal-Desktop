@@ -16,7 +16,7 @@ import {
 } from '../selectors/user.std.ts';
 import { useEmojisActions as useEmojiActions } from '../ducks/emojis.dom.ts';
 import { useItemsActions } from '../ducks/items.preload.ts';
-import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
+import { getPreferredBadgeSelector } from '../selectors/badges.std.ts';
 import { useComposerActions } from '../ducks/composer.preload.ts';
 import { getTextFormattingEnabled } from '../selectors/items.dom.ts';
 import { getConversationSelector } from '../selectors/conversations.dom.ts';

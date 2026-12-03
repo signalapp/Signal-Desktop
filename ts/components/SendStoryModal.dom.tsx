@@ -10,7 +10,7 @@ import type { ConversationType } from '../state/ducks/conversations.preload.ts';
 import type { ConversationWithStoriesType } from '../state/selectors/conversations.dom.ts';
 import type { LocalizerType } from '../types/Util.std.ts';
 import { ThemeType } from '../types/Util.std.ts';
-import type { PreferredBadgeSelectorType } from '../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../state/selectors/badges.std.ts';
 import type { PropsType as StoriesSettingsModalPropsType } from './StoriesSettingsModal.dom.tsx';
 import {
   getI18nForMyStory,

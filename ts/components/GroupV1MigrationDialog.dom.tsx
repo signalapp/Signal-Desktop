@@ -3,7 +3,7 @@
 import { useCallback, useMemo, type ReactNode } from 'react';
 import type { LocalizerType, ThemeType } from '../types/Util.std.ts';
 import type { ConversationType } from '../state/ducks/conversations.preload.ts';
-import type { PreferredBadgeSelectorType } from '../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../state/selectors/badges.std.ts';
 import { Avatar, AvatarSize } from './Avatar.dom.tsx';
 import { UserText } from './UserText.dom.tsx';
 import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';

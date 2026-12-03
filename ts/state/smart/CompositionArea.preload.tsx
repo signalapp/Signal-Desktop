@@ -26,7 +26,7 @@ import {
   getErrorDialogAudioRecorderType,
   getRecordingState,
 } from '../selectors/audioRecorder.std.ts';
-import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
+import { getPreferredBadgeSelector } from '../selectors/badges.std.ts';
 import { getComposerStateForConversationIdSelector } from '../selectors/composer.preload.ts';
 import {
   getCachedConversationMemberColorsSelector,

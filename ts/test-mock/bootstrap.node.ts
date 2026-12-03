@@ -6,7 +6,7 @@ import fs from 'node:fs/promises';
 import crypto from 'node:crypto';
 import path, { join } from 'node:path';
 import os from 'node:os';
-import { PassThrough } from 'node:stream';
+import { Readable, PassThrough } from 'node:stream';
 import electronPath from 'electron';
 import createDebug from 'debug';
 import pTimeout from 'p-timeout';
@@ -939,7 +939,8 @@ export class Bootstrap {
       encryptAttachmentV2({
         keys,
         plaintext: {
-          data,
+          stream: Readable.from([data]),
+          size: data.byteLength,
         },
         needIncrementalMac: isVideoTypePlayable(contentType),
         sink: passthrough,

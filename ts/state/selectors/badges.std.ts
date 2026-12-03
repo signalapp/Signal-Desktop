@@ -7,8 +7,12 @@ import { createLogger } from '../../logging/log.std.ts';
 import type { StateType } from '../reducer.preload.ts';
 import type { BadgesStateType } from '../ducks/badges.preload.ts';
 import type { BadgeType } from '../../badges/types.std.ts';
+import { IMAGE_SVG } from '../../types/MIME.std.ts';
 import { getOwn } from '../../util/getOwn.std.ts';
-import { getAbsoluteBadgeImageFilePath } from '../../util/migrations.preload.ts';
+import {
+  getLocalAttachmentUrl,
+  AttachmentDisposition,
+} from '../../util/getLocalAttachmentUrl.std.ts';
 import type { ConversationType } from '../ducks/conversations.preload.ts';
 import type { StateSelector } from '../types.std.ts';
 
@@ -28,7 +32,15 @@ export const getBadgesById: StateSelector<Record<string, BadgeType>> =
           imageFile.localPath
             ? {
                 ...imageFile,
-                localPath: getAbsoluteBadgeImageFilePath(imageFile.localPath),
+                localPath: getLocalAttachmentUrl(
+                  {
+                    path: imageFile.localPath,
+                    contentType: IMAGE_SVG,
+                  },
+                  {
+                    disposition: AttachmentDisposition.PlaintextBadges,
+                  }
+                ),
               }
             : imageFile
         )

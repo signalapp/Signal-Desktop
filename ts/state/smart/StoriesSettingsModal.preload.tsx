@@ -13,7 +13,7 @@ import {
 import { getAllSignalConnections } from '../selectors/conversations-extra.dom.ts';
 import { getDistributionListsWithMembers } from '../selectors/storyDistributionLists.dom.ts';
 import { getIntl, getTheme } from '../selectors/user.std.ts';
-import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
+import { getPreferredBadgeSelector } from '../selectors/badges.std.ts';
 import { getHasStoryViewReceiptSetting } from '../selectors/items.dom.ts';
 import { useGlobalModalActions } from '../ducks/globalModals.preload.ts';
 import { useStoryDistributionListsActions } from '../ducks/storyDistributionLists.preload.ts';

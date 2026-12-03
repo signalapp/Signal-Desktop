@@ -7,7 +7,7 @@ import type { ReadonlyMessageAttributesType } from '../../model-types.std.ts';
 import { EditHistoryMessagesModal } from '../../components/EditHistoryMessagesModal.dom.tsx';
 import { getIntl, getPlatform } from '../selectors/user.std.ts';
 import { getMessagePropsSelector } from '../selectors/message.preload.ts';
-import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
+import { getPreferredBadgeSelector } from '../selectors/badges.std.ts';
 import { useConversationsActions } from '../ducks/conversations.preload.ts';
 import { useGlobalModalActions } from '../ducks/globalModals.preload.ts';
 import { useLightboxActions } from '../ducks/lightbox.preload.ts';

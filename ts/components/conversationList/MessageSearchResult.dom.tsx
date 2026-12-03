@@ -15,7 +15,7 @@ import type {
   ConversationType,
   ShowConversationType,
 } from '../../state/ducks/conversations.preload.ts';
-import type { PreferredBadgeSelectorType } from '../../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../../state/selectors/badges.std.ts';
 import { I18n } from '../I18n.dom.tsx';
 import {
   MessageTextRenderer,

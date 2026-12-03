@@ -10,7 +10,7 @@ import { SafetyNumberChangeDialog } from '../../components/SafetyNumberChangeDia
 import { SmartSafetyNumberViewer } from './SafetyNumberViewer.preload.tsx';
 import { getByDistributionListConversationsStoppingSend } from '../selectors/conversations-extra.dom.ts';
 import { getIntl, getTheme } from '../selectors/user.std.ts';
-import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
+import { getPreferredBadgeSelector } from '../selectors/badges.std.ts';
 import { useConversationsActions } from '../ducks/conversations.preload.ts';
 import { useGlobalModalActions } from '../ducks/globalModals.preload.ts';
 import { useStoryDistributionListsActions } from '../ducks/storyDistributionLists.preload.ts';

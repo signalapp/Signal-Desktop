@@ -11,7 +11,7 @@ import * as Errors from '../../types/errors.std.ts';
 import { getAllComposableConversations } from '../selectors/conversations.dom.ts';
 import { getIntl, getTheme, getRegionCode } from '../selectors/user.std.ts';
 import { getLinkPreview } from '../selectors/linkPreviews.std.ts';
-import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
+import { getPreferredBadgeSelector } from '../selectors/badges.std.ts';
 import { maybeForwardMessages } from '../../util/maybeForwardMessages.preload.ts';
 import { useHydrateDraftLinkPreview } from '../../hooks/useHydrateDraftLinkPreview.std.ts';
 import {

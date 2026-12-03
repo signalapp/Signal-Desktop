@@ -6,7 +6,7 @@ import { Avatar, AvatarSize } from './Avatar.dom.tsx';
 import type { AdminMembershipType } from '../state/selectors/conversations.dom.ts';
 import type { ContactNameColorType } from '../types/ContactNameColor.std.ts';
 import type { ShowConversationType } from '../state/ducks/conversations.preload.ts';
-import type { PreferredBadgeSelectorType } from '../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../state/selectors/badges.std.ts';
 import type { LocalizerType, ThemeType } from '../types/Util.std.ts';
 import type { BadgeType } from '../badges/types.std.ts';
 import { UserText } from './UserText.dom.tsx';

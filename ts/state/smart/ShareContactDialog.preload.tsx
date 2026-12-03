@@ -22,7 +22,7 @@ import {
 } from '../selectors/conversations.dom.ts';
 import { getIntl, getRegionCode, getTheme } from '../selectors/user.std.ts';
 import { getItems } from '../selectors/items.dom.ts';
-import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
+import { getPreferredBadgeSelector } from '../selectors/badges.std.ts';
 import { drop } from '../../util/drop.std.ts';
 import { getE164 } from '../../util/getE164.std.ts';
 

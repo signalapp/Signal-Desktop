@@ -857,3 +857,5 @@ export function shouldGenerateThumbnailForAttachmentType(
 ): boolean {
   return MESSAGE_ATTACHMENT_TYPES_NEEDING_THUMBNAILS.has(type);
 }
+
+export const CURRENT_ATTACHMENT_VERSION = 2;
