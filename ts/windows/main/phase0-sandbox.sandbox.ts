@@ -78,6 +78,9 @@ const IPC: IPCType = {
     return ipc.invoke('show-save-dialog', { defaultPath });
   },
   saveHeapSnapshot: () => ipc.invoke('save-heap-snapshot'),
+  prepareAttachmentClipboard: () => ipc.invoke('attachment-clipboard:prepare'),
+  writeAttachmentClipboardFiles: fileNames =>
+    ipc.invoke('attachment-clipboard:write-files', fileNames),
   showOpenFolderDialog: ({
     useMainWindow = false,
     title: dialogTitle,

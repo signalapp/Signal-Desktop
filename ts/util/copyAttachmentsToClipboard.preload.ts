@@ -1,7 +1,6 @@
 // Copyright 2026 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { ipcRenderer } from 'electron';
 import { basename } from 'node:path';
 import PQueue from 'p-queue';
 
@@ -37,7 +36,7 @@ async function copyImage(attachment: AttachmentType): Promise<void> {
   await navigator.clipboard.write([new ClipboardItem({ [IMAGE_PNG]: png })]);
   // After the write, so a failure leaves the previous clipboard's files intact.
   try {
-    await ipcRenderer.invoke('attachment-clipboard:prepare');
+    await window.IPC.prepareAttachmentClipboard();
   } catch (error) {
     // The image is already on the clipboard; only stale files remain.
     log.warn('copyImage: cleanup failed', Errors.toLogFormat(error));
@@ -48,9 +47,7 @@ async function copyFiles(
   attachments: ReadonlyArray<AttachmentType>,
   timestamp: number
 ): Promise<void> {
-  const clipboardDir: string = await ipcRenderer.invoke(
-    'attachment-clipboard:prepare'
-  );
+  const clipboardDir = await window.IPC.prepareAttachmentClipboard();
   try {
     const fileNames: Array<string> = [];
     for (const [index, attachment] of attachments.entries()) {
@@ -66,11 +63,11 @@ async function copyFiles(
       }
       fileNames.push(basename(fullPath));
     }
-    await ipcRenderer.invoke('attachment-clipboard:write-files', fileNames);
+    await window.IPC.writeAttachmentClipboardFiles(fileNames);
   } catch (error) {
     // Delete any plaintext already written before reporting the failure.
     try {
-      await ipcRenderer.invoke('attachment-clipboard:prepare');
+      await window.IPC.prepareAttachmentClipboard();
     } catch (cleanupError) {
       log.warn('copyFiles: cleanup failed', Errors.toLogFormat(cleanupError));
     }
