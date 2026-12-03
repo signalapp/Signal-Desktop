@@ -5,6 +5,7 @@ import { installEphemeralSetting } from '../util/preload.sandbox.ts';
 
 installEphemeralSetting('contentProtection');
 installEphemeralSetting('localeOverride');
+installEphemeralSetting('hourCyclePreference');
 installEphemeralSetting('spellCheck');
 installEphemeralSetting('systemTraySetting');
 installEphemeralSetting('themeSetting');
