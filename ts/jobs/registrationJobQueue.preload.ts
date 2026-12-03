@@ -35,6 +35,7 @@ import { PROFILE_KEY_LENGTH } from '../textsecure/AccountManager.preload.ts';
 import { assembleAccountAttributes } from '../util/assembleAccountAttributes.preload.ts';
 import { getSvrKey } from '../util/getRegistrationLockString.preload.ts';
 import { updateCapabilities } from '../util/updateCapabilities.preload.ts';
+import { backupsService } from '../services/backups/index.preload.ts';
 
 import type { Job } from './Job.std.ts';
 import type { ParsedJob } from './types.std.ts';
@@ -57,6 +58,7 @@ const MAX_ATTEMPTS = exponentialBackoffMaxAttempts(
 const registrationQueueJobEnum = z.enum([
   'MigrateSVR',
   'RotateProfileKey',
+  'SetBackupId',
   'StoreSVR',
   'UpdateAccountAttributes',
   'UpdateGroupsWithNewProfileKey',
@@ -82,6 +84,7 @@ export type RegistrationQueueJobState = {
       newProfileKeyBase64: string;
     }
   >;
+  [registrationQueueJobEnum.enum.SetBackupId]?: undefined;
   [registrationQueueJobEnum.enum.StoreSVR]?: Record<
     string,
     {
@@ -118,6 +121,13 @@ const rotateProfileKeyJobDataSchema = z.object({
 export type RotateProfileKeyJobData = z.infer<
   typeof rotateProfileKeyJobDataSchema
 >;
+
+const setBackupIdJobDataSchema = z.object({
+  type: z.literal(registrationQueueJobEnum.enum.SetBackupId),
+  id: z.string(),
+  reason: z.string(),
+});
+export type SetBackupIdJobData = z.infer<typeof setBackupIdJobDataSchema>;
 
 const storeSVRJobDataSchema = z.object({
   type: z.literal(registrationQueueJobEnum.enum.StoreSVR),
@@ -166,6 +176,7 @@ export type UploadProfileJobData = z.infer<typeof uploadProfileJobDataSchema>;
 export const registrationQueueJobDataSchema = z.discriminatedUnion('type', [
   migrateSVRJobDataSchema,
   rotateProfileKeyJobDataSchema,
+  setBackupIdJobDataSchema,
   storeSVRJobDataSchema,
   updateAccountAttributesSchema,
   updateGroupsWithNewProfileKeyJobDataSchema,
@@ -275,6 +286,10 @@ class RegistrationJobQueue extends JobQueue<RegistrationQueueJobData> {
           await rotateProfileKey(data, bundle);
           break;
         }
+        case go.SetBackupId: {
+          await setBackupId(data, bundle);
+          break;
+        }
         case go.StoreSVR: {
           await storeSVR(data, bundle);
           break;
@@ -379,6 +394,25 @@ async function migrateSVR(
   };
   await putJobState(type, newJobState);
   throw new Error(`${logId}: Failed to migrate, saved session for next try`);
+}
+
+async function setBackupId(
+  data: SetBackupIdJobData,
+  bundle: RegistrationQueueJobBundle
+): Promise<void> {
+  const { id, reason } = data;
+  const { log, timestamp } = bundle;
+  const type = registrationQueueJobEnum.enum.SetBackupId;
+  const logId = `${type}/${timestamp}/${id}`;
+
+  if (!window.ConversationController.areWePrimaryDevice()) {
+    log.info(`${logId}: We are not primary device; returning early`);
+    return;
+  }
+
+  log.info(`${logId}: Starting. reason='${reason}'`);
+  await backupsService.credentials.setBackupId();
+  log.info(`${logId}: Complete!`);
 }
 
 async function storeSVR(
