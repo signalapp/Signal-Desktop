@@ -200,7 +200,7 @@ async function lintMessages() {
       // oxlint-disable-next-line no-console
       console.error(
         styleText(['bold', 'cyan'], `${relativePath}${loc}`) +
-          `${report.message} ` +
+          ` ${report.message} ` +
           styleText('magenta', `(${styleText('underline', report.id)})`)
       );
       // oxlint-disable-next-line no-console
