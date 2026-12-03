@@ -89,19 +89,16 @@ export function QrScanner({
               'Unable to start preferred camera, falling back',
               toLogFormat(error)
             );
-            stream = await navigator.mediaDevices.getUserMedia({
-              audio: false,
-              video: videoConstraints,
-            });
           }
+        }
+        if (stream == null) {
+          stream = await navigator.mediaDevices.getUserMedia({
+            audio: false,
+            video: videoConstraints,
+          });
         }
       } catch (error) {
         log.error('Unable to start camera', toLogFormat(error));
-        return;
-      }
-
-      if (!stream) {
-        log.error('Unable to start camera');
         return;
       }
 
