@@ -10,6 +10,7 @@ import type {
   KeyboardEvent,
   MouseEvent,
   CSSProperties,
+  DragEvent,
 } from 'react';
 import {
   forwardRef,
@@ -79,6 +80,7 @@ import {
   isImageAttachment,
   isVideo,
 } from '../../util/Attachment.std.ts';
+import { getAttachmentDownloadUrl } from '../../util/getAttachmentDownloadUrl.std.ts';
 import type { EmbeddedContactForUIType } from '../../types/EmbeddedContact.std.ts';
 
 import { getIncrement } from '../../util/timer.std.ts';
@@ -1217,7 +1219,12 @@ export class Message extends PureComponent<Props, State> {
 
       if (attachments.length === 1 && isGIF(firstAttachment)) {
         return (
-          <div className={containerClassName}>
+          <div
+            className={containerClassName}
+            {...(isAttachmentNotAvailable
+              ? {}
+              : this.#getDragProps(firstAttachment))}
+          >
             {/* oxlint-disable-next-line react/jsx-pascal-case */}
             <GIF
               attachment={firstAttachment}
@@ -1249,9 +1256,14 @@ export class Message extends PureComponent<Props, State> {
 
       if (isSticker || isImage(attachments) || this.#isVideo(attachments)) {
         const bottomOverlay = !isSticker && !collapseMetadata;
+        const isMediaDraggable =
+          !isSticker && attachments.length === 1 && !isAttachmentNotAvailable;
 
         return (
-          <div className={containerClassName}>
+          <div
+            className={containerClassName}
+            {...(isMediaDraggable ? this.#getDragProps(firstAttachment) : {})}
+          >
             <ImageGrid
               attachments={attachments}
               direction={direction}
@@ -1332,115 +1344,120 @@ export class Message extends PureComponent<Props, State> {
     // Note: this has to be interactive for the case where text comes along with the
     // attachment. But we don't want the user to tab here unless that text exists.
     const tabIndex = text ? 0 : -1;
+    const dragProps = isAttachmentNotAvailable
+      ? {}
+      : this.#getDragProps(firstAttachment);
     return (
-      <button
-        className={classNames(
-          'module-message__simple-attachment',
-          withContentBelow
-            ? 'module-message__simple-attachment--with-content-below'
-            : null,
-          withContentAbove
-            ? 'module-message__simple-attachment--with-content-above'
-            : null
-        )}
-        type="button"
-        onClick={(event: MouseEvent) => {
-          event.stopPropagation();
-          event.preventDefault();
+      <div {...dragProps}>
+        <button
+          className={classNames(
+            'module-message__simple-attachment',
+            withContentBelow
+              ? 'module-message__simple-attachment--with-content-below'
+              : null,
+            withContentAbove
+              ? 'module-message__simple-attachment--with-content-above'
+              : null
+          )}
+          type="button"
+          onClick={(event: MouseEvent) => {
+            event.stopPropagation();
+            event.preventDefault();
 
-          this.#openGenericAttachment();
-        }}
-        onKeyDown={(event: KeyboardEvent) => {
-          if (event.key !== 'Enter' && event.key !== ' ') {
-            return;
+            this.#openGenericAttachment();
+          }}
+          onKeyDown={(event: KeyboardEvent) => {
+            if (event.key !== 'Enter' && event.key !== ' ') {
+              return;
+            }
+
+            event.stopPropagation();
+            event.preventDefault();
+
+            this.#openGenericAttachment();
+          }}
+          tabIndex={tabIndex}
+          aria-label={
+            isDownloading(firstAttachment)
+              ? i18n('icu:cancelDownload')
+              : i18n('icu:startDownload')
           }
-
-          event.stopPropagation();
-          event.preventDefault();
-
-          this.#openGenericAttachment();
-        }}
-        tabIndex={tabIndex}
-        aria-label={
-          isDownloading(firstAttachment)
-            ? i18n('icu:cancelDownload')
-            : i18n('icu:startDownload')
-        }
-      >
-        <AttachmentStatusIcon
-          key={id}
-          attachment={firstAttachment}
-          isIncoming={isIncoming}
         >
-          <FileThumbnail contentType={contentType} fileName={fileName} />
-        </AttachmentStatusIcon>
-        <div className="module-message__simple-attachment__text">
-          <div
-            className={classNames(
-              'module-message__simple-attachment__file-name',
-              direction === 'incoming' &&
-                'module-message__simple-attachment__file-name--incoming',
-              isAttachmentNotAvailable
-                ? 'module-message__simple-attachment__file-name--undownloadable'
-                : null
-            )}
+          <AttachmentStatusIcon
+            key={id}
+            attachment={firstAttachment}
+            isIncoming={isIncoming}
           >
-            {fileName}
-          </div>
-          <div className="module-message__simple-attachment__bottom-row">
-            {isAttachmentNotAvailable ? (
-              <div className="module-message__undownloadable-attachment-file">
-                <div className="module-message__undownloadable-attachment__icon-container--file">
-                  <div className="module-message__undownloadable-attachment__icon module-message__undownloadable-attachment__icon--file module-message__undownloadable-attachment__icon--small" />
+            <FileThumbnail contentType={contentType} fileName={fileName} />
+          </AttachmentStatusIcon>
+          <div className="module-message__simple-attachment__text">
+            <div
+              className={classNames(
+                'module-message__simple-attachment__file-name',
+                direction === 'incoming' &&
+                  'module-message__simple-attachment__file-name--incoming',
+                isAttachmentNotAvailable
+                  ? 'module-message__simple-attachment__file-name--undownloadable'
+                  : null
+              )}
+            >
+              {fileName}
+            </div>
+            <div className="module-message__simple-attachment__bottom-row">
+              {isAttachmentNotAvailable ? (
+                <div className="module-message__undownloadable-attachment-file">
+                  <div className="module-message__undownloadable-attachment__icon-container--file">
+                    <div className="module-message__undownloadable-attachment__icon module-message__undownloadable-attachment__icon--file module-message__undownloadable-attachment__icon--small" />
+                  </div>
+                  <div className="module-message__undownloadable-attachment-info--file">
+                    {i18n('icu:attachmentNotAvailable__file')}
+                  </div>
                 </div>
-                <div className="module-message__undownloadable-attachment-info--file">
-                  {i18n('icu:attachmentNotAvailable__file')}
+              ) : (
+                <div
+                  className={classNames(
+                    'module-message__simple-attachment__file-size',
+                    direction === 'incoming' &&
+                      'module-message__simple-attachment__file-size--incoming'
+                  )}
+                >
+                  {formatFileSize(size)}
                 </div>
-              </div>
-            ) : (
-              <div
-                className={classNames(
-                  'module-message__simple-attachment__file-size',
-                  direction === 'incoming' &&
-                    'module-message__simple-attachment__file-size--incoming'
-                )}
-              >
-                {formatFileSize(size)}
-              </div>
-            )}
-            {text || !willShowMetadata ? undefined : (
-              <div className="module-message__simple-attachment__metadata-container">
-                <MessageMetadata
-                  canRetryDeleteForEveryone={canRetryDeleteForEveryone}
-                  deletedForEveryone={false}
-                  direction={direction}
-                  expirationLength={expirationLength}
-                  expirationTimestamp={expirationTimestamp}
-                  hasText={false}
-                  i18n={i18n}
-                  id={id}
-                  isEditedMessage={false}
-                  isPinned={isPinned}
-                  isSMS={false}
-                  isInline={false}
-                  isOutlineOnlyBubble={false}
-                  isShowingImage={false}
-                  isSticker={false}
-                  onWidthMeasured={undefined}
-                  pushPanelForConversation={pushPanelForConversation}
-                  ref={this.#metadataRef}
-                  retryDeleteForEveryone={retryDeleteForEveryone}
-                  retryMessageSend={retryMessageSend}
-                  showEditHistoryModal={showEditHistoryModal}
-                  status={status}
-                  textPending={false}
-                  timestamp={timestamp}
-                />
-              </div>
-            )}
+              )}
+              {text || !willShowMetadata ? undefined : (
+                <div className="module-message__simple-attachment__metadata-container">
+                  <MessageMetadata
+                    canRetryDeleteForEveryone={canRetryDeleteForEveryone}
+                    deletedForEveryone={false}
+                    direction={direction}
+                    expirationLength={expirationLength}
+                    expirationTimestamp={expirationTimestamp}
+                    hasText={false}
+                    i18n={i18n}
+                    id={id}
+                    isEditedMessage={false}
+                    isPinned={isPinned}
+                    isSMS={false}
+                    isInline={false}
+                    isOutlineOnlyBubble={false}
+                    isShowingImage={false}
+                    isSticker={false}
+                    onWidthMeasured={undefined}
+                    pushPanelForConversation={pushPanelForConversation}
+                    ref={this.#metadataRef}
+                    retryDeleteForEveryone={retryDeleteForEveryone}
+                    retryMessageSend={retryMessageSend}
+                    showEditHistoryModal={showEditHistoryModal}
+                    status={status}
+                    textPending={false}
+                    timestamp={timestamp}
+                  />
+                </div>
+              )}
+            </div>
           </div>
-        </div>
-      </button>
+        </button>
+      </div>
     );
   }
 
@@ -3172,6 +3189,33 @@ export class Message extends PureComponent<Props, State> {
 
       showLightbox({ attachment, messageId: id });
     }
+  }
+
+  #getDragProps(attachment: AttachmentType): Readonly<{
+    draggable?: true;
+    onDragStart?: (event: DragEvent) => void;
+  }> {
+    const downloadUrl = getAttachmentDownloadUrl({
+      attachment,
+      timestamp: this.props.timestamp,
+      platform: window.platform,
+    });
+    if (downloadUrl == null) {
+      return {};
+    }
+    return {
+      draggable: true,
+      onDragStart: (event: DragEvent) => {
+        // clearData() removes the string data the browser adds (e.g. a link
+        // or image URL). It does not remove an image's file data, so a drag
+        // that starts on an <img> also offers the image bytes, which is the
+        // content being dragged; no URL or key is exported.
+        const { dataTransfer } = event;
+        dataTransfer.clearData();
+        dataTransfer.setData('DownloadURL', downloadUrl);
+        dataTransfer.effectAllowed = 'copy';
+      },
+    };
   }
 
   #openGenericAttachment() {
