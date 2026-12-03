@@ -33,7 +33,9 @@ export function SignalAccountKeysButton({
   const id = useId();
 
   const [authError, setAuthError] =
-    useState<Exclude<PromptOSAuthResultType, 'success' | 'unsupported'>>();
+    useState<
+      Exclude<PromptOSAuthResultType, 'success' | 'unsupported' | 'canceled'>
+    >();
   const [isAuthPending, setIsAuthPending] = useState<boolean>(false);
 
   const onClick = useCallback(async () => {
@@ -44,7 +46,7 @@ export function SignalAccountKeysButton({
       const result = await promptOSAuth('view-aep');
       if (result === 'success' || result === 'unsupported') {
         showAccountKeys();
-      } else {
+      } else if (result === 'error' || result === 'unauthorized') {
         setAuthError(result);
       }
     } catch (e) {

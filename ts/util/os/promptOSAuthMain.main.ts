@@ -22,6 +22,7 @@ export type PromptOSAuthReasonType =
   | 'view-aep';
 
 export type PromptOSAuthResultType =
+  | 'canceled'
   | 'error'
   | 'success'
   | 'unauthorized'
@@ -31,7 +32,8 @@ export type PromptOSAuthResultType =
  * Use an OS API to request the user to authenticate themselves as a security check
  * before viewing sensitive account credentials.
  * Return values: 'success' indicates successful authentication.
- * 'unauthorized' indicates authentication is possible, but failed or was canceled.
+ * 'canceled' indicates the user dismissed the prompt.
+ * 'unauthorized' indicates authentication is possible, but failed.
  * 'unsupported' indicates the OS is not supported. Authentication can be skipped
  * or user asked to use a fallback method (e.g. using the primary mobile device).
  */
@@ -64,7 +66,8 @@ async function promptOSAuthMacOS(
     await systemPreferences.promptTouchID(text);
     return 'success';
   } catch {
-    return 'unauthorized';
+    // Electron doesn't expose the reason, and macOS handles failed attempts itself
+    return 'canceled';
   }
 }
 
@@ -82,6 +85,9 @@ async function promptOSAuthWindows(
     const result = await requestVerificationWindowsUcv(text);
     if (result === 'verified') {
       return 'success';
+    }
+    if (result === 'canceled') {
+      return 'canceled';
     }
     return 'unauthorized';
   } catch (error) {
@@ -127,7 +133,8 @@ async function promptOSAuthLinux(
       if (code === 0) {
         resolve('success');
       } else if (code === 3) {
-        resolve('unauthorized');
+        // pkcheck exits with 3 when the user dismisses the dialog
+        resolve('canceled');
       } else {
         log.warn(`promptOSAuthLinux: Got code ${code} from call to pkcheck`);
         resolve('error');
