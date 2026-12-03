@@ -2,8 +2,10 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // @ts-check
 import assert from 'node:assert';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { join } from 'node:path';
+import { parseArgs, styleText } from 'node:util';
 import pMap from 'p-map';
 import prettier from 'prettier';
 import packageJson from '../package.json' with { type: 'json' };
@@ -12,6 +14,13 @@ import packageJson from '../package.json' with { type: 'json' };
 // acknowledgment files. In this case we'll skip rebuilding the acknowledgment files.
 // Enable this flag to throw an error.
 const REQUIRE_SIGNAL_LIB_FILES = Boolean(process.env.REQUIRE_SIGNAL_LIB_FILES);
+const IS_CI = process.env.CI != null;
+
+const { values: args } = parseArgs({
+  options: {
+    check: { type: 'boolean', default: false },
+  },
+});
 
 const { dependencies, devDependencies, optionalDependencies } = packageJson;
 
@@ -172,5 +181,31 @@ const output = await prettier.format(unformattedOutput, {
   ...prettierConfig,
   filepath: destinationPath,
 });
+
+if (args.check) {
+  // `pnpm install` rewrites the file, so compare with the committed one
+  const committed = execFileSync('git', ['show', 'HEAD:ACKNOWLEDGMENTS.md'], {
+    cwd: rootDir,
+    encoding: 'utf8',
+    maxBuffer: 64 * 1024 * 1024,
+  });
+  if (committed === output) {
+    process.exit(0);
+  }
+
+  if (IS_CI) {
+    console.log(
+      '::error file=ACKNOWLEDGMENTS.md::ACKNOWLEDGMENTS.md is out of date, run `pnpm build:acknowledgments` and commit it.'
+    );
+  } else {
+    console.log(
+      styleText(
+        'red',
+        `ACKNOWLEDGMENTS.md is out of date, run ${styleText('magenta', '`pnpm build:acknowledgments`')} and commit it.\n`
+      )
+    );
+  }
+  process.exit(1);
+}
 
 await fs.promises.writeFile(destinationPath, output);

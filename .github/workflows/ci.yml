@@ -259,9 +259,7 @@ jobs:
         uses: ./.github/actions/check
         with:
           status: Lint / Acknowledgments
-          run: |
-            pnpm run build:acknowledgments
-            git diff --exit-code
+          run: pnpm run build:acknowledgments --check
         env:
           REQUIRE_SIGNAL_LIB_FILES: 1
 
