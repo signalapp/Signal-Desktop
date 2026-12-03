@@ -77,6 +77,7 @@ type GroupV2MemberPrivilegeChangeType = {
 type GroupV2MemberRemoveChangeType = {
   type: 'member-remove';
   aci: AciString;
+  deleteData?: boolean;
 };
 
 type GroupV2PendingAddOneChangeType = {
@@ -128,6 +129,7 @@ export type GroupV2SummaryType = {
 };
 type GroupV2TerminatedChangeType = {
   type: 'terminated';
+  deleteData?: boolean;
 };
 
 export type GroupV2ChangeDetailType =

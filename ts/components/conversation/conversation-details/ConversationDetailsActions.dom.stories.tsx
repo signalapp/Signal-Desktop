@@ -8,19 +8,41 @@ import { action } from '@storybook/addon-actions';
 import type { Meta } from '@storybook/react';
 import type { Props } from './ConversationDetailsActions.dom.tsx';
 import { ConversationDetailsActions } from './ConversationDetailsActions.dom.tsx';
+import type { GroupV2Membership } from './ConversationDetailsMembershipList.dom.tsx';
+import { getDefaultConversation } from '../../../test-helpers/getDefaultConversation.std.ts';
 
 const { isBoolean } = lodash;
 
 const { i18n } = window.SignalContext;
+
+const createMemberships = (
+  numberOfMemberships = 10
+): Array<GroupV2Membership> => {
+  return Array.from(new Array(numberOfMemberships)).map(
+    (_, i): GroupV2Membership => ({
+      isAdmin: i % 4 === 0,
+      labelEmoji: undefined,
+      labelString: i % 3 === 0 ? `Task Wrangler ${i}` : undefined,
+      member: getDefaultConversation({
+        isMe: i === 2,
+      }),
+    })
+  );
+};
 
 export default {
   title:
     'Components/Conversation/ConversationDetails/ConversationDetailsActions',
 } satisfies Meta<Props>;
 
+const defaultMemberships = createMemberships();
+
 const createProps = (overrideProps: Partial<Props> = {}): Props => ({
   acceptConversation: action('acceptConversation'),
   blockConversation: action('blockConversation'),
+  canSuperRemoveGroup: isBoolean(overrideProps.canSuperRemoveGroup)
+    ? overrideProps.canSuperRemoveGroup
+    : true,
   canTerminateGroup: isBoolean(overrideProps.canTerminateGroup)
     ? overrideProps.canTerminateGroup
     : true,
@@ -37,11 +59,15 @@ const createProps = (overrideProps: Partial<Props> = {}): Props => ({
     : false,
   isBlocked: isBoolean(overrideProps.isBlocked),
   isGroup: true,
+  isGroupDataDeleted: isBoolean(overrideProps.isGroupDataDeleted)
+    ? overrideProps.isGroupDataDeleted
+    : false,
   isGroupTerminated: isBoolean(overrideProps.isGroupTerminated)
     ? overrideProps.isGroupTerminated
     : false,
   isReservedConversation: false,
   left: isBoolean(overrideProps.left) ? overrideProps.left : false,
+  memberships: defaultMemberships,
   onArchive: action('onArchive'),
   onDelete: action('onDelet'),
   onLeave: action('onLeave'),

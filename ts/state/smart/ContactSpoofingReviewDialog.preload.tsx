@@ -24,7 +24,9 @@ import {
 } from '../../util/groupMemberNameCollisions.std.ts';
 import { useGlobalModalActions } from '../ducks/globalModals.preload.ts';
 import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
-import { getIntl, getTheme } from '../selectors/user.std.ts';
+import { getIntl, getTheme, getVersion } from '../selectors/user.std.ts';
+import { getItems } from '../selectors/items.dom.ts';
+import { isFeaturedEnabledSelector } from '../../util/isFeatureEnabled.dom.ts';
 
 const { mapValues } = lodash;
 
@@ -52,6 +54,16 @@ export const SmartContactSpoofingReviewDialog = memo(
     const getPreferredBadge = useSelector(getPreferredBadgeSelector);
     const i18n = useSelector(getIntl);
     const theme = useSelector(getTheme);
+
+    const version = useSelector(getVersion);
+    const items = useSelector(getItems);
+    const isGroupSuperRemoveEnabled = isFeaturedEnabledSelector({
+      betaKey: 'desktop.groupSuperRemove.send.beta',
+      currentVersion: version,
+      remoteConfig: items.remoteConfig,
+      prodKey: 'desktop.groupSuperRemove.send.prod',
+    });
+
     const getConversationByServiceId = useSelector(
       getConversationByServiceIdSelector
     );
@@ -85,6 +97,7 @@ export const SmartContactSpoofingReviewDialog = memo(
       deleteConversation,
       getPreferredBadge,
       i18n,
+      isGroupSuperRemoveEnabled,
       removeMember,
       showContactModal,
       toggleSignalConnectionsModal,

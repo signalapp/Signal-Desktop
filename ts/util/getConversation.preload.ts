@@ -225,6 +225,7 @@ export function getConversation(model: ConversationModel): ConversationType {
     accessControlMemberLabel: attributes.accessControl?.memberLabel,
     announcementsOnly: Boolean(attributes.announcementsOnly),
     announcementsOnlyReady: canBeAnnouncementGroup(attributes),
+    deleteData: Boolean(attributes.deleteData),
     expireTimer: attributes.expireTimer,
     muteExpiresAt: attributes.muteExpiresAt,
     notifyForCallsIfMuted: attributes.notifyForCallsIfMuted,

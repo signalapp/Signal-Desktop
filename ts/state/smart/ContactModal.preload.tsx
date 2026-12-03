@@ -40,6 +40,12 @@ export const SmartContactModal = memo(function SmartContactModal() {
 
   const version = useSelector(getVersion);
   const items = useSelector(getItems);
+  const isGroupSuperRemoveEnabled = isFeaturedEnabledSelector({
+    betaKey: 'desktop.groupSuperRemove.send.beta',
+    currentVersion: version,
+    remoteConfig: items.remoteConfig,
+    prodKey: 'desktop.groupSuperRemove.send.prod',
+  });
   const isRemoteMuteSendEnabled = isFeaturedEnabledSelector({
     betaKey: 'desktop.remoteMute.send.beta',
     currentVersion: version,
@@ -149,6 +155,7 @@ export const SmartContactModal = memo(function SmartContactModal() {
       hideContactModal={hideContactModal}
       i18n={i18n}
       isAdmin={isAdmin}
+      isGroupSuperRemoveEnabled={isGroupSuperRemoveEnabled}
       isInFullScreenCall={isInFullScreenCall}
       isMember={isMember}
       isMuted={isMuted}

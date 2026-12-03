@@ -235,6 +235,7 @@ export type StorageAccessType = {
     attachmentBackfill?: true;
     replyPrivately?: true;
     usernameChangeSyncMessage?: true;
+    adminRemoveAndDelete?: true;
 
     // Note: Upon capability deprecation - change the value type to `never` and
     // remove it in `ts/background.ts`

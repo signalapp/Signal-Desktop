@@ -104,6 +104,7 @@ const createProps = (
     isGroup: true,
     isSignalConversation: false,
     isReservedConversation: false,
+    isGroupSuperRemoveEnabled: true,
     isTerminateGroupEnabled: true,
     leaveGroup: action('leaveGroup'),
     hasMedia: true,

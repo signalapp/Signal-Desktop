@@ -180,7 +180,10 @@ export type PropsType = {
   shouldShowLocalBackupExportWorkflow: boolean;
   renderLocalBackupExportWorkflow: () => JSX.Element;
   // TerminateGroupFailedModal
-  terminateGroupFailedModal: { conversationId: string } | null;
+  terminateGroupFailedModal: {
+    conversationId: string;
+    options?: { deleteData: boolean };
+  } | null;
   renderTerminateGroupFailedModal: () => JSX.Element | null;
   // GroupV2JoinDialog
   groupV2JoinDialogOpen: boolean;

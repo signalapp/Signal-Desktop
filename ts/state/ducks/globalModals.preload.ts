@@ -187,7 +187,10 @@ export type GlobalModalsStateType = ReadonlyDeep<{
   safetyNumberModalContactId?: string;
   stickerPackPreviewId?: string;
   tapToViewNotAvailableModalData: TapToViewNotAvailableModalData | null;
-  terminateGroupFailedModal: { conversationId: string } | null;
+  terminateGroupFailedModal: {
+    conversationId: string;
+    options?: { deleteData: boolean };
+  } | null;
   userNotFoundModalState?: UserNotFoundModalStateType;
 }>;
 
@@ -594,6 +597,7 @@ export type ShowTerminateGroupFailedModalActionType = ReadonlyDeep<{
   type: typeof SHOW_TERMINATE_GROUP_FAILED_MODAL;
   payload: {
     conversationId: string;
+    options?: { deleteData: boolean };
   };
 }>;
 
@@ -1466,12 +1470,14 @@ function hideLowDiskSpaceBackupImportModal(): HideLowDiskSpaceBackupImportModalA
 }
 
 function showTerminateGroupFailedModal(
-  conversationId: string
+  conversationId: string,
+  options?: { deleteData: boolean }
 ): ShowTerminateGroupFailedModalActionType {
   return {
     type: SHOW_TERMINATE_GROUP_FAILED_MODAL,
     payload: {
       conversationId,
+      options,
     },
   };
 }

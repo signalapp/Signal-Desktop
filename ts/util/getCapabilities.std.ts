@@ -15,6 +15,7 @@ export function getCapabilities({
     replyPrivately: true,
     spqr: true,
     usernameChangeSyncMessage: true,
+    adminRemoveAndDelete: true,
     optionalPhoneNumber,
     storage: hasPin,
   };

@@ -54,6 +54,7 @@ export default {
     isAdmin: false,
     isMember: true,
     isMuted: false,
+    isGroupSuperRemoveEnabled: true,
     isRemoteMuteVisible: false,
     isRemoveFromCallVisible: false,
     onOutgoingAudioCallInConversation: action(

@@ -80,6 +80,8 @@ export function ConversationDetailsHeader({
       hasNestedButton = true;
     } else if (canEdit) {
       subtitle = i18n('icu:ConversationDetailsHeader--add-group-description');
+    } else if (conversation.deleteData) {
+      subtitle = null;
     } else {
       subtitle = i18n('icu:ConversationDetailsHeader--members', {
         number: membersCount ?? 0,
@@ -280,7 +282,7 @@ export function ConversationDetailsHeader({
       {conversation.terminated && (
         <div
           className={tw(
-            'mb-3 px-2 py-[5px]',
+            'mb-3 px-2 py-1.25',
             'curved-xl bg-primary text-primary',
             'text-start type-body-small'
           )}
@@ -288,6 +290,19 @@ export function ConversationDetailsHeader({
           <AxoSymbol.InlineGlyph symbol="group-x" label={null} />
           <span className={tw('ms-1')}>
             {i18n('icu:ConversationDetails__GroupTerminatedBanner')}
+          </span>
+        </div>
+      )}
+      {!conversation.terminated && conversation.left && (
+        <div
+          className={tw(
+            'mb-3 px-2 py-1.25',
+            'curved-xl bg-primary text-primary',
+            'text-start type-body-small'
+          )}
+        >
+          <span className={tw('ms-1')}>
+            {i18n('icu:ConversationDetails__NoLongerMemberBanner')}
           </span>
         </div>
       )}

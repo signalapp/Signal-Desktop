@@ -1297,7 +1297,7 @@ export class BackupImportStream extends Writable {
   }
 
   async #fromGroup(group: Backups.Group): Promise<ConversationAttributesType> {
-    const { masterKey, snapshot } = group;
+    const { masterKey, snapshot, deletedTombstone } = group;
     strictAssert(masterKey != null, 'fromGroup: missing masterKey');
     strictAssert(snapshot != null, 'fromGroup: missing snapshot');
 
@@ -1458,6 +1458,7 @@ export class BackupImportStream extends Writable {
         : undefined,
       announcementsOnly: dropNull(announcementsOnly),
       terminated: dropNull(terminated),
+      deleteData: dropNull(deletedTombstone),
     };
 
     if (group.blocked) {
@@ -3428,7 +3429,8 @@ export class BackupImportStream extends Writable {
         });
       }
       if (update.groupMemberRemovedUpdate) {
-        const { removerAci, removedAci } = update.groupMemberRemovedUpdate;
+        const { removerAci, removedAci, deleteData } =
+          update.groupMemberRemovedUpdate;
         if (removerAci) {
           from = fromAciObject(Aci.fromUuidBytes(removerAci));
         }
@@ -3440,15 +3442,17 @@ export class BackupImportStream extends Writable {
         details.push({
           type: 'member-remove',
           aci: fromAciObject(Aci.fromUuidBytes(removedAci)),
+          deleteData: deleteData ? deleteData : undefined,
         });
       }
       if (update.groupTerminateChangeUpdate) {
-        const { updaterAci } = update.groupTerminateChangeUpdate;
+        const { updaterAci, deleteData } = update.groupTerminateChangeUpdate;
         if (updaterAci) {
           from = fromAciObject(Aci.fromUuidBytes(updaterAci));
         }
         details.push({
           type: 'terminated',
+          deleteData: deleteData ? deleteData : undefined,
         });
       }
       if (update.selfInvitedToGroupUpdate) {

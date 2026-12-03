@@ -524,6 +524,7 @@ export type ConversationAttributesType = {
   };
   announcementsOnly?: boolean;
   terminated?: boolean;
+  deleteData?: boolean;
   avatar?: ContactAvatarType | null;
   avatars?: ReadonlyArray<Readonly<AvatarDataType>>;
   description?: string;

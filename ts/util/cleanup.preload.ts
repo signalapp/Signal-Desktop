@@ -457,3 +457,71 @@ export const GROUP_CLEANUP_FIELDS: Partial<ConversationAttributesType> = {
 
   remoteAvatarUrl: undefined,
 };
+
+export const GROUP_SUPER_REMOVE_CLEANUP_FIELDS: Partial<ConversationAttributesType> =
+  {
+    draftChanged: undefined,
+    draftAttachments: undefined,
+    draftBodyRanges: undefined,
+    draftIsViewOnce: undefined,
+    draftTimestamp: undefined,
+
+    markedUnread: undefined,
+    messageCount: undefined,
+    messageCountBeforeMessageRequests: undefined,
+
+    quotedMessageId: undefined,
+
+    sentMessageCount: undefined,
+
+    unreadMentionsCount: undefined,
+
+    draft: undefined,
+    draftEditMessage: undefined,
+
+    addedBy: undefined,
+
+    color: undefined,
+    colorFromPrimary: undefined,
+    bubbleColorPreset: undefined,
+    customChatColorId: undefined,
+
+    wallpaperPhotoPointerBase64: undefined,
+    wallpaperPreset: undefined,
+    dimWallpaperInDarkMode: undefined,
+    autoBubbleColor: undefined,
+
+    hideStory: undefined,
+
+    pendingUniversalTimer: undefined,
+    pendingRemovedContactNotification: undefined,
+
+    storySendMode: undefined,
+    groupVerifiedNameHash: undefined,
+
+    members: undefined,
+
+    senderKeyInfo: undefined,
+
+    accessControl: undefined,
+    announcementsOnly: undefined,
+    avatar: undefined,
+    avatars: undefined,
+    description: undefined,
+    expireTimer: undefined,
+    expireTimerVersion: 1,
+    membersV2: undefined,
+    pendingMembersV2: undefined,
+    pendingAdminApprovalV2: undefined,
+    bannedMembersV2: undefined,
+    groupInviteLinkPassword: undefined,
+    previousGroupV1Id: undefined,
+    previousGroupV1Members: undefined,
+    acknowledgedGroupNameCollisions: undefined,
+
+    temporaryMemberCount: undefined,
+
+    unblurredAvatarPath: undefined,
+
+    remoteAvatarUrl: undefined,
+  };

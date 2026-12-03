@@ -2352,6 +2352,7 @@ const DEVICE_CAPABILITY_BY_KEY: Record<
   replyPrivately: 'replyPrivately',
   spqr: 'sparsePostQuantumRatchet',
   usernameChangeSyncMessage: 'usernameChangeSyncMessage',
+  adminRemoveAndDelete: 'adminRemoveAndDelete',
   optionalPhoneNumber: 'optionalPhoneNumber',
   storage: 'storage',
 };

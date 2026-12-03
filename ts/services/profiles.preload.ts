@@ -93,6 +93,7 @@ const OBSERVED_CAPABILITY_KEYS = Object.keys({
   attachmentBackfill: true,
   replyPrivately: true,
   usernameChangeSyncMessage: true,
+  adminRemoveAndDelete: true,
 } satisfies CapabilitiesType) as ReadonlyArray<keyof CapabilitiesType>;
 
 const PROFILE_FETCH_CONCURRENCY = 30;

@@ -571,8 +571,18 @@ export class ServerGroup extends Group {
     if (actions.terminateGroup !== null) {
       this.verifyAccess('terminated', authMember, AccessRequired.ADMINISTRATOR);
 
-      appliedActions.terminateGroup = {};
+      // clearMembership is request-only. must be cleared from action
+      // before signing and responding to the requester
+      appliedActions.terminateGroup = {
+        clearMembership: null,
+      };
+
       newState.terminated = true;
+      if (actions.terminateGroup.clearMembership) {
+        newState.members = [];
+        newState.membersPendingProfileKey = [];
+        newState.membersPendingAdminApproval = [];
+      }
     }
 
     if (actions.modifyDisappearingMessageTimer !== null) {
