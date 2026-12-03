@@ -804,16 +804,16 @@
     "messageformat": "{chatFolderName} ఫోల్డర్ జోడించబడింది"
   },
   "icu:Toast--LinkedDeviceAdded": {
-    "messageformat": "New device \"{name}\" successfully linked"
+    "messageformat": "కొత్త పరికరం \"{name}\" విజయవంతంగా లింక్ చేయబడింది"
   },
   "icu:Toast--LinkedDeviceRemoved": {
-    "messageformat": "\"{name}\" unlinked"
+    "messageformat": "\"{name}\" అన్‌లింక్ చేయబడింది"
   },
   "icu:Toast--LinkedDeviceNameUpdated": {
-    "messageformat": "Device name updated"
+    "messageformat": "పరికరం పేరు అప్‌డేట్ చేయబడింది"
   },
   "icu:Toast--LinkedDeviceSyncComplete": {
-    "messageformat": "Message sync complete"
+    "messageformat": "సందేశ సమకాలీకరణ పూర్తయింది"
   },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "మీరు ఫైళ్ళతో పాటుగా ఫోటోలు మరియు వీడియోలను ఎంపిక చేసుకోలేరు."
@@ -1039,6 +1039,9 @@
   },
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "వీడియో కాలింగ్ కోసం, మీరు మీ మీ Signal Desktop‌లో కెమెరానకి ప్రవేశ సౌలభ్యంను అనుమతించాలి."
+  },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Allow Signal Desktop to access your camera."
   },
   "icu:allowAccess": {
     "messageformat": "ప్రాప్యతను అనుమతించు"
@@ -2901,13 +2904,13 @@
     "messageformat": "మీకు ఇకపై మూల సందేశం లేకపోతే మీరు ఈ స్టిక్కర్ ప్యాక్‌ను తిరిగి ఇన్‌స్టాల్ చేయలేరు."
   },
   "icu:stickers--StickerManager--UninstallWarning--Title": {
-    "messageformat": "Remove Sticker Pack?"
+    "messageformat": "స్టిక్కర్ ప్యాక్‌ను తొలగించాలా?"
   },
   "icu:stickers--StickerManager--UninstallWarning--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "ఇది స్టిక్కర్ ప్యాక్‌ను తొలగిస్తుంది. ఒక లింక్ లేదా స్టిక్కర్ సందేశం లేకుండా మీరు దానిని మళ్ళీ జోడించలేరు."
   },
   "icu:stickers--StickerManager--UninstallWarning--Remove": {
-    "messageformat": "Remove"
+    "messageformat": "తొలగించండి"
   },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "అన్నీ"
@@ -2916,13 +2919,13 @@
     "messageformat": "నా స్టిక్కర్‌లు"
   },
   "icu:stickers--StickerManagerHidePackDialog--Title": {
-    "messageformat": "Hide Sticker Pack?"
+    "messageformat": "స్టిక్కర్ ప్యాక్ ను దాచాలా?"
   },
   "icu:stickers--StickerManagerHidePackDialog--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "ఇది స్టిక్కర్ ప్యాక్‌ను తొలగిస్తుంది. ఒక లింక్ లేదా స్టిక్కర్ సందేశం లేకుండా మీరు దానిని మళ్ళీ జోడించలేరు."
   },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "దాచు"
   },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "జోడించండి"
@@ -2931,7 +2934,7 @@
     "messageformat": "తొలగించండి"
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "దాచు"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "స్టిక్కర్ ప్యాక్ క్రమాన్ని మార్చడానికి లాగండి"
@@ -2991,19 +2994,19 @@
     "messageformat": "ఇష్టమైన జాబితా నుండి స్టిక్కర్ తొలగించబడింది"
   },
   "icu:stickers--Toast--StickerFavoritesHint": {
-    "messageformat": "Right click a sticker to add to Favorites"
+    "messageformat": "స్టిక్కర్ ను ఇష్టమైన వాటికి జోడించడానికి దానిపై రైట్ క్లిక్ చేయండి"
   },
   "icu:stickers--Toast--StickerFavoritesTooMany": {
     "messageformat": "{count, plural, one {మీరు ఇష్టమైన జాబితాకు {count,number} స్టిక్కర్ మాత్రమే జోడించగలరు} other {మీరు ఇష్టమైన జాబితాకు {count,number} స్టిక్కర్లు మాత్రమే జోడించగలరు}}"
   },
   "icu:stickers--Toast--StickerPackHidden": {
-    "messageformat": "Sticker pack hidden"
+    "messageformat": "స్టిక్కర్ ప్యాక్ దాచబడింది"
   },
   "icu:stickers--Toast--StickerPackHidden--Undo": {
-    "messageformat": "Undo"
+    "messageformat": "దిద్దుబాటు"
   },
   "icu:stickers--Toast--StickerPackUnhidden": {
-    "messageformat": "Sticker pack unhidden"
+    "messageformat": "స్టిక్కర్ ప్యాక్ మళ్ళీ కనిపించేలా చేయబడింది"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "ప్యాక్‌ను వీక్షించండి"
@@ -3229,18 +3232,6 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "స్టిక్కర్ జోడించండి"
-  },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "స్పంధించు"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "పంపండి"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "రద్దు చేయండి"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "స్టికర్"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "రద్దు"
@@ -3476,6 +3467,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "స్పాయిలర్"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Text formatting"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "జాబితా పైకి స్క్రోల్ చేయండి"
   },
@@ -3556,6 +3550,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "అన్ని"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Reactions"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "భద్రతా చిట్కాలు"
@@ -3992,9 +3989,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "చేయి దించండి"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "అమరికలు"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "కాల్ సెట్టింగ్లు"
   },
@@ -4024,6 +4018,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "పూర్తి స్క్రీన్ కాల్"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Call with {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "ప్రివ్యూను గరిష్ఠీకరించండి"
@@ -4099,9 +4096,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "పరికరాలు ఏవీ అందుబాటులో లేవు"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "అప్రమేయం"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "డిఫాల్ట్: {deviceName}"
@@ -4733,23 +4727,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "మరింత తెలుసుకోండి"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "అభివృద్ధి"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "కొత్త గుంపులు అంటే ఏమిటి?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "క్రొత్త సమూహానికి అప్‌గ్రేడ్ చేయండి"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "క్రొత్త గుంపులు ప్రస్తావనలు మరియు సమూహ నిర్వాహకులు వంటి లక్షణాలను కలిగి ఉంటాయి మరియు భవిష్యత్తులో మరిన్ని లక్షణాలకు మద్దతు ఇస్తాయి."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "అన్ని సందేశ చరిత్ర మరియు మీడియా అప్‌గ్రేడ్ చేయడానికి ముందు నుండి ఉంచబడ్డాయి."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "అన్ని సందేశ చరిత్ర మరియు మీడియా అప్‌గ్రేడ్ చేయడానికి ముందు నుండి ఉంచబడతాయి."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "ఈ గుంపులో మళ్లీ చేరడానికి మీరు ఆహ్వానాన్ని అంగీకరించాలి మరియు మీరు అంగీకరించే వరకు సమూహ సందేశాలను స్వీకరించరు."
@@ -4762,15 +4747,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {{count,number} సభ్యుడు మళ్ళీ ఈ గ్రూపులో చేరడానికి ఆహ్వానాన్ని అంగీకరించాలి మరియు వారు అంగీకరించే వరకు గ్రూపు సందేశాలను అందుకోరు.} other {{count,number} సభ్యులు మళ్ళీ ఈ గ్రూపులో చేరడానికి ఆహ్వానాన్ని అంగీకరించాలి మరియు వారు అంగీకరించే వరకు గ్రూపు సందేశాలను అందుకోరు.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "ఈ సభ్యులు క్రొత్త గ్రూపులలో చేరడానికి సామర్థ్యం లేదు మరియు గ్రూప్ నుండి తొలగించబడతారు:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "ఈ సభ్యుడు క్రొత్త గ్రూపులలో చేరడానికి సామర్థ్యం లేదు మరియు గ్రూప్ నుండి తొలగించబడతాడు:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {{count,number} సభ్యుడికి కొత్త గ్రూపులలో చేరే సామర్థ్యం లేదు మరియు గ్రూప్ నుండి తొలగించబడతాడు.} other {{count,number} సభ్యులకు కొత్త గ్రూపులలో చేరే సామర్థ్యం లేదు మరియు గ్రూప్ నుండి తొలగించబడతారు.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "ఈ సభ్యులు క్రొత్త గ్రూపులలో చేరడానికి సామర్థ్యం కలిగి ఉండలేదు మరియు గ్రూప్ నుండి తొలగించబడ్డారు:"
@@ -4880,6 +4856,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "సమకాలీకరణ పాజ్ చేయబడింది"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Syncing paused during call"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{totalSize} లో {currentSize} పునరుద్ధరించబడింది"
   },
@@ -4924,6 +4903,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "సమకాలీకరణను కొనసాగించడానికి “{resumeButtonText}” ను క్లిక్ చేయండి"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Syncing will resume after your call"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "కొనసాగించండి"
@@ -6287,7 +6269,7 @@
     "messageformat": "ఖాతా"
   },
   "icu:Preferences__button--linked-devices": {
-    "messageformat": "Linked Devices"
+    "messageformat": "పరికరాలు అనుసంధానించు"
   },
   "icu:Preferences__button--general": {
     "messageformat": "సాధారణం"
@@ -6359,184 +6341,196 @@
     "messageformat": "వ్యవస్థ"
   },
   "icu:LinkDevice--OSPrompt--Mac": {
-    "messageformat": "link a new device"
+    "messageformat": "కొత్త పరికరాన్ని లింక్ చేయండి"
   },
   "icu:LinkDevice--OSPrompt--Windows": {
-    "messageformat": "Verify your identity to link a new device."
+    "messageformat": "ఒక కొత్త పరికరాన్ని లింక్ చేయడానికి మీ గుర్తింపును ధృవీకరించండి."
   },
   "icu:LinkDevice--OSPrompt--description--Linux": {
-    "messageformat": "Link a device"
+    "messageformat": "ఒక పరికరాన్ని లింక్ చేయండి"
   },
   "icu:LinkDevice--OSPrompt--message--Linux": {
-    "messageformat": "Authentication is required to link a new device."
+    "messageformat": "ఒక కొత్త పరికరాన్ని లింక్ చేయడానికి ప్రామాణీకరణ అవసరం."
   },
   "icu:Preferences--LinkedDevices--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "పరికరాలు అనుసంధానించు"
   },
   "icu:Preferences--LinkedDevices--description": {
-    "messageformat": "Use Signal on another device. Your messages will sync to your linked devices. <learnMore>Learn more</learnMore>"
+    "messageformat": "వేరొక పరికరంలో Signal ను ఉపయోగించండి. మీ సందేశాలు మీ లింక్ చేయబడిన పరికరాలకు సమకాలీకరించబడతాయి. <learnMore>మరింత తెలుసుకోండి</learnMore>"
   },
   "icu:Preferences--LinkedDevices--button": {
-    "messageformat": "Link a new device"
+    "messageformat": "కొత్త పరికరాన్ని లింక్ చేయండి"
   },
   "icu:Preferences--LinkedDevices--DeviceList--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "పరికరాలు అనుసంధానించు"
   },
   "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
-    "messageformat": "Linked device"
+    "messageformat": "లింక్ చేయబడిన పరికరం"
   },
   "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
-    "messageformat": "Linked {date}"
+    "messageformat": "బంధించిన {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
-    "messageformat": "Last active {date}"
+    "messageformat": "చివరి క్రియాశీల {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
-    "messageformat": "Open menu"
+    "messageformat": "మెనూను తెరవండి"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
-    "messageformat": "Rename"
+    "messageformat": "పేరు మార్చండి"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
-    "messageformat": "Unlink"
+    "messageformat": "లింక్ తొలగించు"
   },
   "icu:Preferences--LinkedDevices--DeviceList--footer": {
-    "messageformat": "Messages and chat info are protected by end-to-end encryption on all devices"
+    "messageformat": "సందేశాలు మరియు చాట్ సమాచారం అన్ని పరికరాలలో ఎండ్-టు-ఎండ్ గుప్తీకరణ ద్వారా రక్షించబడతాయి"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
-    "messageformat": "Signal on a linked device"
+    "messageformat": "లింక్ చేయబడిన పరికరంలో Signal"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
-    "messageformat": "All messaging on linked devices is private"
+    "messageformat": "లింక్ చేసిన పరికరాలలో పంపే సందేశాలు అన్ని ప్రైవేట్‌గా ఉంటాయి"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
-    "messageformat": "Signal messages are synchronized with Signal on your desktop after it is linked."
+    "messageformat": "లింక్ చేయబడిన తర్వాత Signal సందేశాలు మీ డెస్క్ టాప్ లోని Signal తో సమకాలీకరించబడతాయి."
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
-    "messageformat": "On your other device, visit <linkToSignal>signal.org/download</linkToSignal> to install Signal"
+    "messageformat": "Signal ను ఇన్స్టాల్ చేసుకోవడానికి మీ పరికరంలో <linkToSignal>signal.org/download</linkToSignal> ను సందర్శించండి"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
-    "messageformat": "Edit device name"
+    "messageformat": "పరికరం పేరును సవరించండి"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t change device name"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Unable to change device name. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
-    "messageformat": "Unlink \"{name}\""
+    "messageformat": "\"{name}\" లింక్ తొలగించండి"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
-    "messageformat": "This device will no longer be able to send or receive messages if it is unlinked."
+    "messageformat": "ఈ పరికరాన్ని అన్ లింక్ చేస్తే ఇకపై దీని ద్వారా సందేశాలను పంపడం లేదా అందుకోవడం సాధ్యం కాదు."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
-    "messageformat": "Unlink"
+    "messageformat": "లింక్ తొలగించు"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t unlink device"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Unable to unlink device. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
-    "messageformat": "Scan QR code"
+    "messageformat": "QR కోడ్‌ను స్కాన్ చేయండి"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
-    "messageformat": "Scan the QR code displayed on the device to link"
+    "messageformat": "లింక్ చేయుట కొరకు పరికరంలో చూపించబడిన QR కోడ్ ని స్కాన్ చేయండి"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "పరికరాన్ని లింక్ చేయడం విఫలమైంది"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
-    "messageformat": "Make sure you are on the latest version of Signal, and scanning a QR code from within Signal and not another app."
+    "messageformat": "మీరు Signal యొక్క సరికొత్త వెర్షన్ ను ఉపయోగిస్తున్నారని, అలాగే వేరొక యాప్ ద్వారా కాకుండా సిగ్నల్ లోనే QR కోడ్ ను స్కాన్ చేస్తున్నారని నిర్ధారించుకోండి."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
-    "messageformat": "Retry"
+    "messageformat": "మళ్ళీ ప్రయత్నించు"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
-    "messageformat": "Finish linking"
+    "messageformat": "లింక్ చేయడాన్ని ముగించండి"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
-    "messageformat": "Transfer Message History"
+    "messageformat": "సందేశ చరిత్రను బదిలీ చేయండి"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
-    "messageformat": "Transfer your text messages and your last 45 days of media"
+    "messageformat": "మీ టెక్స్ట్ సందేశాలను మరియు మీ చివరి 45 రోజుల మీడియాను బదిలీ చేయండి"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
-    "messageformat": "Don't transfer"
+    "messageformat": "బదిలీ చేయవద్దు"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
-    "messageformat": "No old messages or media will be transferred to your linked device"
+    "messageformat": "మీ లింక్ చేయబడిన పరికరానికి ఎటువంటి పాత సందేశాలు లేదా మీడియా బదిలీ చేయబడదు"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
-    "messageformat": "Syncing messages..."
+    "messageformat": "సందేశాలు సమకాలీకరించబడుతున్నాయి."
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
-    "messageformat": "{percentage,number,percent} complete"
+    "messageformat": "{percentage,number,percent} పూర్తయింది"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Do not close Signal"
+    "messageformat": "Signal ను మూసివేయకండి"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
-    "messageformat": "Linking device"
+    "messageformat": "బంధించిన పరికరం"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
-    "messageformat": "Your device is being linked..."
+    "messageformat": "మీ పరికరం లింక్ చేయబడుతోంది..."
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "పరికరాన్ని లింక్ చేయడం విఫలమైంది"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
-    "messageformat": "Something went wrong! Please ensure that both devices are connected to the internet and try again."
+    "messageformat": "ఏదో తప్పు జరిగింది! రెండు పరికరాలూ ఇంటర్నెట్ కు కనెక్ట్ అయి ఉన్నాయని నిర్ధారించుకోండి మరియు మళ్ళీ ప్రయత్నించండి."
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "మద్దతును సంప్రదించండి"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "మరింత నేర్చుకోండి"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
-    "messageformat": "Retry"
+    "messageformat": "మళ్ళీ ప్రయత్నించు"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
-    "messageformat": "Not enough storage space"
+    "messageformat": "తగినంత నిల్వ స్థలం లేదు"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
-    "messageformat": "You don’t have enough free storage space on your device to transfer your messages. Free up some space and try again, or link your device without transferring your messages."
+    "messageformat": "మీ సందేశాలను బదిలీ చేయడానికి మీ పరికరంలో తగినంత ఖాళీ నిల్వ స్థలం మీకు లేదు. కొంత స్థలాన్ని ఖాళీ చేసి మళ్ళీ ప్రయత్నించండి, లేదా మీ సందేశాలను బదిలీ చేయకుండా మీ పరికరాన్ని లింక్ చేయండి."
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "సందేశ సమకాలీకరణ విఫలమైంది"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
-    "messageformat": "Your device was successfully linked, but your messages could not be transferred."
+    "messageformat": "మీ పరికరం విజయవంతంగా లింక్ చేయబడింది, కానీ మీ సందేశాలు బదిలీ చేయబడలేదు."
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "మద్దతును సంప్రదించండి"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "మరింత నేర్చుకోండి"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
-    "messageformat": "Continue"
+    "messageformat": "కొనసాగించండి"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "సందేశ సమకాలీకరణ విఫలమైంది"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
-    "messageformat": "Your messages couldn’t be transferred to your linked device. You can try re-linking and transferring again, or continue without transferring your message history."
+    "messageformat": "మీ సందేశాలను మీ లింక్ చేసిన పరికరానికి బదిలీ చేయడం సాధ్యపడలేదు. మీరు మళ్ళీ లింక్ చేయడం మరియు బదిలీ చేయడం ప్రయత్నించవచ్చు లేదా మీ సందేశ చరిత్రను బదిలీ చేయకుండా కొనసాగించవచ్చు."
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
-    "messageformat": "Continue without transferring"
+    "messageformat": "బదిలీ చేయకుండానే కొనసాగించండి"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
-    "messageformat": "Retry"
+    "messageformat": "మళ్ళీ ప్రయత్నించు"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
-    "messageformat": "Include a debug log?"
+    "messageformat": "ఒక డీబగ్ లాగ్ ను జత చేయాలా?"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
-    "messageformat": "Including your debug log helps us diagnose and fix the issue, and does not contain identifying information. This is optional."
+    "messageformat": "సమస్యను గుర్తించడానికి మరియు పరిష్కరించడానికి డీబగ్ లాగ్‌లు మాకు సహాయపడతాయి, మరియు గుర్తించే సమాచారం కలిగి ఉండవు. ఇది ఐచ్ఛికం."
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
-    "messageformat": "Include debug log"
+    "messageformat": "డీబగ్ లాగ్‌ను చేర్చండి"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
-    "messageformat": "View"
+    "messageformat": "వీక్షణ"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
-    "messageformat": "No thanks"
+    "messageformat": "వద్దు ధన్యవాదాలు"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "మద్దతును సంప్రదించండి"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -8444,7 +8438,7 @@
     "messageformat": "అటాచ్మెంట్ దిగుమతి"
   },
   "icu:StoryDetailsModal__more-actions": {
-    "messageformat": "More actions"
+    "messageformat": "మరిన్ని చర్యలు"
   },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "మీ కథలను ఎవరు వీక్షించారనేది చూడటానికి రిసిప్ట్‌లను వీక్షించండి ప్రారంభించండి. మీ మొబైల్ పరికరంలో Signal యాప్‌ను తెరవండి, సెట్టింగ్స్ > కథలకు వెళ్ళండి."
@@ -8601,9 +8595,6 @@
   },
   "icu:Quote__story-unavailable": {
     "messageformat": "ఇక ఏమాత్రం లభ్యం కాదు"
-  },
-  "icu:ContextMenu--button": {
-    "messageformat": "సందర్భ మెనూ"
   },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "యూజర్‌నేమ్"
@@ -9079,6 +9070,21 @@
   },
   "icu:address-v2": {
     "messageformat": "చిరునామా"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Unknown group"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Original message and group not found"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Reply privately"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "This person is on a version of Signal that does not support direct replies"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Reply directly"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "కొత్తది ఏమిటి"

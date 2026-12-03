@@ -804,16 +804,16 @@
     "messageformat": "Додадена е папката {chatFolderName}"
   },
   "icu:Toast--LinkedDeviceAdded": {
-    "messageformat": "New device \"{name}\" successfully linked"
+    "messageformat": "Новиот уред „{name}“ е поврзан успешно"
   },
   "icu:Toast--LinkedDeviceRemoved": {
-    "messageformat": "\"{name}\" unlinked"
+    "messageformat": "Прекинато е поврзувањето со уредот „{name}“"
   },
   "icu:Toast--LinkedDeviceNameUpdated": {
-    "messageformat": "Device name updated"
+    "messageformat": "Името на уредот е ажурирано"
   },
   "icu:Toast--LinkedDeviceSyncComplete": {
-    "messageformat": "Message sync complete"
+    "messageformat": "Синхронизацијата на пораките е завршена"
   },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "Не можете да изберете слики и видеа заедно со датотеки."
@@ -1039,6 +1039,9 @@
   },
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "За видео јавување морате да му дозволите на Signal Desktop пристап до Вашиот микрофон"
+  },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Allow Signal Desktop to access your camera."
   },
   "icu:allowAccess": {
     "messageformat": "Дозволи пристап"
@@ -2901,13 +2904,13 @@
     "messageformat": "Можно е да не можете да го инсталирате овој пакет со стикери доколу ја немате оригиналната порака."
   },
   "icu:stickers--StickerManager--UninstallWarning--Title": {
-    "messageformat": "Remove Sticker Pack?"
+    "messageformat": "Да се отстрани пакетот налепници?"
   },
   "icu:stickers--StickerManager--UninstallWarning--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "Со ова ќе се отстрани пакетот со налепници. Нема да можете да го додадете пак без линк или порака со налепница."
   },
   "icu:stickers--StickerManager--UninstallWarning--Remove": {
-    "messageformat": "Remove"
+    "messageformat": "Отстрани"
   },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "Сите"
@@ -2916,13 +2919,13 @@
     "messageformat": "Мои налепници"
   },
   "icu:stickers--StickerManagerHidePackDialog--Title": {
-    "messageformat": "Hide Sticker Pack?"
+    "messageformat": "Да се скрие пакетот налепници?"
   },
   "icu:stickers--StickerManagerHidePackDialog--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "Со ова ќе се отстрани пакетот со налепници. Нема да можете да го додадете пак без линк или порака со налепница."
   },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "Сокриј"
   },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "Додај"
@@ -2931,7 +2934,7 @@
     "messageformat": "Отстрани"
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "Сокриј"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Повлечете за да го смените редоследот на пакетите со налепници"
@@ -2991,19 +2994,19 @@
     "messageformat": "Налепницата е отстранета од Омилени"
   },
   "icu:stickers--Toast--StickerFavoritesHint": {
-    "messageformat": "Right click a sticker to add to Favorites"
+    "messageformat": "Кликнете со десното копче на налепницата за да ја додадете во Омилени"
   },
   "icu:stickers--Toast--StickerFavoritesTooMany": {
     "messageformat": "{count, plural, one {Можете да додадете само {count,number} налепница во Омилени} other {Можете да додадете само {count,number} налепници во Омилени}}"
   },
   "icu:stickers--Toast--StickerPackHidden": {
-    "messageformat": "Sticker pack hidden"
+    "messageformat": "Пакетот со налепници е скриен"
   },
   "icu:stickers--Toast--StickerPackHidden--Undo": {
-    "messageformat": "Undo"
+    "messageformat": "Врати"
   },
   "icu:stickers--Toast--StickerPackUnhidden": {
-    "messageformat": "Sticker pack unhidden"
+    "messageformat": "Пакетот налепници повеќе не е скриен"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "Видете го пакетот"
@@ -3229,18 +3232,6 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Додај стикер"
-  },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "Одговори"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "Испрати"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "Откажи"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "Стикер"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Откажи"
@@ -3476,6 +3467,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "Заматен текст"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Text formatting"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Оди до врвот на листата"
   },
@@ -3556,6 +3550,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "Сите"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Reactions"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Совети за безбедност"
@@ -3992,9 +3989,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "Спуштете ја раката"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "Поставувања"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "Поставувања за повици"
   },
@@ -4024,6 +4018,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "Повик на цел екран"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Call with {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Зголемете го прегледот"
@@ -4099,9 +4096,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "Нема достапни уреди"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "Стандардно"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "Стандардно: {deviceName}"
@@ -4733,23 +4727,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "Дознајте повеќе"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "Надградба"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "Што се „Нови групи“?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "Наградба кон „Нови групи“"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "Нови групи доаѓаат со опции како @спомнувања и администратори на групи. Исто така ќе поддржуваат повеќе опции во иднина."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "Цела историја на пораки и медиумски датотеки од пред надградбата беа зачувани."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "Цела историја на пораки и медиумска датотеки од пред надградбата ќе бидат зачувани."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "Ќе треба да прифатите покана за да и се приклучите на оваа група повторно. Нема да добивате пораки од групата додека не прифатите."
@@ -4762,15 +4747,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {{count,number} член ќе треба да ја прифати поканата за повторно да се приклучи на оваа група и нема да прима групни пораки додека не прифати.} other {{count,number} членови ќе треба да ја прифатат поканата за повторно да се приклучат на оваа група и нема да примаат групни пораки додека не прифатат.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "Овие членови не се во можност да се приклучат на „Нови групи“ и ќе бидат отстранети од групата:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "Овој член не е во можност да се приклучи на „Нови групи“ и ќе биде отстранет од групата:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {{count,number} член не е во можност да се приклучи на „Нови групи“ и ќе биде отстранет од групата.} other {{count,number} членови не се во можност да се приклучат на „Нови групи“ и ќе бидат отстранети од групата.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "Овие членови не се во можност да се приклучат на „Нови групи“ и беа отстранети од групата:"
@@ -4880,6 +4856,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "Синхронизацијата е паузирана"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Syncing paused during call"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "Вратени {currentSize} од {totalSize}"
   },
@@ -4924,6 +4903,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "Кликнете на „{resumeButtonText}“ за да продолжите со синхронизирање"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Syncing will resume after your call"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Продолжи"
@@ -6287,7 +6269,7 @@
     "messageformat": "Сметка"
   },
   "icu:Preferences__button--linked-devices": {
-    "messageformat": "Linked Devices"
+    "messageformat": "Поврзани уреди"
   },
   "icu:Preferences__button--general": {
     "messageformat": "Општо"
@@ -6359,184 +6341,196 @@
     "messageformat": "Систем"
   },
   "icu:LinkDevice--OSPrompt--Mac": {
-    "messageformat": "link a new device"
+    "messageformat": "Поврзете нов уред"
   },
   "icu:LinkDevice--OSPrompt--Windows": {
-    "messageformat": "Verify your identity to link a new device."
+    "messageformat": "Потврдете го вашиот идентитет за да поврзете нов уред."
   },
   "icu:LinkDevice--OSPrompt--description--Linux": {
-    "messageformat": "Link a device"
+    "messageformat": "Поврзете уред"
   },
   "icu:LinkDevice--OSPrompt--message--Linux": {
-    "messageformat": "Authentication is required to link a new device."
+    "messageformat": "Потребна е автентикација за да се поврзе нов уред."
   },
   "icu:Preferences--LinkedDevices--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "Поврзани уреди"
   },
   "icu:Preferences--LinkedDevices--description": {
-    "messageformat": "Use Signal on another device. Your messages will sync to your linked devices. <learnMore>Learn more</learnMore>"
+    "messageformat": "Користете Signal на друг уред. Вашите пораки ќе се синхронизираат на поврзаните уреди. <learnMore>Дознајте повеќе</learnMore>"
   },
   "icu:Preferences--LinkedDevices--button": {
-    "messageformat": "Link a new device"
+    "messageformat": "Поврзете нов уред"
   },
   "icu:Preferences--LinkedDevices--DeviceList--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "Поврзани уреди"
   },
   "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
-    "messageformat": "Linked device"
+    "messageformat": "Поврзан уред"
   },
   "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
-    "messageformat": "Linked {date}"
+    "messageformat": "Поврзан {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
-    "messageformat": "Last active {date}"
+    "messageformat": "Последен пат активен: {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
-    "messageformat": "Open menu"
+    "messageformat": "Отворете мени"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
-    "messageformat": "Rename"
+    "messageformat": "Сменете име"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
-    "messageformat": "Unlink"
+    "messageformat": "Неповрзан"
   },
   "icu:Preferences--LinkedDevices--DeviceList--footer": {
-    "messageformat": "Messages and chat info are protected by end-to-end encryption on all devices"
+    "messageformat": "Пораките и информациите за разговорите се заштитени со целосно шифрирање на сите уреди"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
-    "messageformat": "Signal on a linked device"
+    "messageformat": "Signal на поврзан уред"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
-    "messageformat": "All messaging on linked devices is private"
+    "messageformat": "Допишувањето на поврзаните уреди е приватно"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
-    "messageformat": "Signal messages are synchronized with Signal on your desktop after it is linked."
+    "messageformat": "Signal пораките се синхрoнизираат со Signal на вашиот десктоп уред откако ќе се поврзе."
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
-    "messageformat": "On your other device, visit <linkToSignal>signal.org/download</linkToSignal> to install Signal"
+    "messageformat": "Посетете ја страницата <linkToSignal>signal.org/download </linkToSignal>од вашиот друг уред за да инсталирате Signal"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
-    "messageformat": "Edit device name"
+    "messageformat": "Изменете го името на уредот"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t change device name"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Unable to change device name. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
-    "messageformat": "Unlink \"{name}\""
+    "messageformat": "Прекинете го поврзувањето со „{name}“"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
-    "messageformat": "This device will no longer be able to send or receive messages if it is unlinked."
+    "messageformat": "Повеќе нема да може да се испраќаат или примаат пораки од овој уред ако се отстрани поврзувањето."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
-    "messageformat": "Unlink"
+    "messageformat": "Неповрзан"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t unlink device"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Unable to unlink device. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
-    "messageformat": "Scan QR code"
+    "messageformat": "Скенирајте го QR кодот"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
-    "messageformat": "Scan the QR code displayed on the device to link"
+    "messageformat": "Скенирајте го QR кодот прикажан на уредот за да се поврзете"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "Неуспешно поврзување на уредот"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
-    "messageformat": "Make sure you are on the latest version of Signal, and scanning a QR code from within Signal and not another app."
+    "messageformat": "Проверете дали ја користите последната верзија на Signal и дали го скенирате QR кодот од Signal, а не од друга апликација."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
-    "messageformat": "Retry"
+    "messageformat": "Обидете се повторно"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
-    "messageformat": "Finish linking"
+    "messageformat": "Довршете го поврзувањето"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
-    "messageformat": "Transfer Message History"
+    "messageformat": "Пренесете ја историјата на пораки"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
-    "messageformat": "Transfer your text messages and your last 45 days of media"
+    "messageformat": "Префрлете ги вашите текстуални пораки, како и медиумските датотеки од последните 45 дена"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
-    "messageformat": "Don't transfer"
+    "messageformat": "Не префрлајте"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
-    "messageformat": "No old messages or media will be transferred to your linked device"
+    "messageformat": "Старите пораки и медиумските датотеки нема да се пренесат на вашиот поврзан уред"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
-    "messageformat": "Syncing messages..."
+    "messageformat": "Пораките се синхронизираат..."
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
-    "messageformat": "{percentage,number,percent} complete"
+    "messageformat": "{percentage,number,percent} завршено"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Do not close Signal"
+    "messageformat": "Не го затворајте Signal"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
-    "messageformat": "Linking device"
+    "messageformat": "Поврзување на уред"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
-    "messageformat": "Your device is being linked..."
+    "messageformat": "Вашиот уред се поврзува..."
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "Неуспешно поврзување на уредот"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
-    "messageformat": "Something went wrong! Please ensure that both devices are connected to the internet and try again."
+    "messageformat": "Нешто не е во ред! Проверете дали двата уреда се поврзани на интернет и обидете се повторно."
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "Контактирајте го тимот за корисничка поддршка"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "Дознајте повеќе"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
-    "messageformat": "Retry"
+    "messageformat": "Обидете се повторно"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
-    "messageformat": "Not enough storage space"
+    "messageformat": "Нема доволно простор за складирање"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
-    "messageformat": "You don’t have enough free storage space on your device to transfer your messages. Free up some space and try again, or link your device without transferring your messages."
+    "messageformat": "Немате доволно слободен простор за складирање на вашиот уред за да ги пренесете вашите пораки. Ослободете простор и обидете се повторно или поврзете го вашиот уред без да ги пренесете пораките."
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "Синхронизацијата на пораките е неуспешна"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
-    "messageformat": "Your device was successfully linked, but your messages could not be transferred."
+    "messageformat": "Вашиот уред беше успешно поврзан, но вашите пораки не можеа да се пренесат."
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "Контактирајте го тимот за корисничка поддршка"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "Дознајте повеќе"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
-    "messageformat": "Continue"
+    "messageformat": "Продолжи"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "Синхронизацијата на пораките е неуспешна"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
-    "messageformat": "Your messages couldn’t be transferred to your linked device. You can try re-linking and transferring again, or continue without transferring your message history."
+    "messageformat": "Вашите пораки не можеа да се пренесат на вашиот поврзан уред. Можете да се обидете повторно да поврзете и пренесете или да продолжите без пренос на вашата историја на пораки."
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
-    "messageformat": "Continue without transferring"
+    "messageformat": "Продолжете без пренос"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
-    "messageformat": "Retry"
+    "messageformat": "Обидете се повторно"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
-    "messageformat": "Include a debug log?"
+    "messageformat": "Сакате да се вклучи запис за отстранување грешки?"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
-    "messageformat": "Including your debug log helps us diagnose and fix the issue, and does not contain identifying information. This is optional."
+    "messageformat": "Вклучувањето на вашиот запис за отстранување грешки ни помага при дијагностицирање и отстранување на грешката и записите не содржат лични податоци. Ова дејство е незадолжително."
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
-    "messageformat": "Include debug log"
+    "messageformat": "Вклучи запис за отстранување грешки"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
-    "messageformat": "View"
+    "messageformat": "Преглед"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
-    "messageformat": "No thanks"
+    "messageformat": "Не, благодарам"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "Контактирајте го тимот за корисничка поддршка"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal-најава"
@@ -8444,7 +8438,7 @@
     "messageformat": "Преземи прилог"
   },
   "icu:StoryDetailsModal__more-actions": {
-    "messageformat": "More actions"
+    "messageformat": "Повеќе дејствија"
   },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "Овозможете потврди за прочитани пораки за да видите кој ви ги гледал приказните. Отворете ја апликацијата Signal на вашиот мобилен уред и одете до Поставувања > Приказни."
@@ -8601,9 +8595,6 @@
   },
   "icu:Quote__story-unavailable": {
     "messageformat": "Повеќе не е достапна"
-  },
-  "icu:ContextMenu--button": {
-    "messageformat": "Контекстуално мени"
   },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "Корисничко име"
@@ -9079,6 +9070,21 @@
   },
   "icu:address-v2": {
     "messageformat": "Адреса"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Unknown group"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Original message and group not found"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Reply privately"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "This person is on a version of Signal that does not support direct replies"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Reply directly"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Што е ново"

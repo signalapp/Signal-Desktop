@@ -804,16 +804,16 @@
     "messageformat": "Mape {chatFolderName} pievienota"
   },
   "icu:Toast--LinkedDeviceAdded": {
-    "messageformat": "New device \"{name}\" successfully linked"
+    "messageformat": "Veiksmīgi savienota jauna ierīce \"{name}\""
   },
   "icu:Toast--LinkedDeviceRemoved": {
-    "messageformat": "\"{name}\" unlinked"
+    "messageformat": "Ierīce \"{name}\" ir atsaistīta"
   },
   "icu:Toast--LinkedDeviceNameUpdated": {
-    "messageformat": "Device name updated"
+    "messageformat": "Ierīces nosaukums atjaunināts"
   },
   "icu:Toast--LinkedDeviceSyncComplete": {
-    "messageformat": "Message sync complete"
+    "messageformat": "Ziņu sinhronizēšana pabeigta"
   },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "Jūs nevarat kopā ar failiem atlasīt attēlus un video."
@@ -1039,6 +1039,9 @@
   },
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "Lai veiktu video zvanu, jums ir jāļauj lietotnes Signal Desktop versijai piekļūt kamerai."
+  },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Allow Signal Desktop to access your camera."
   },
   "icu:allowAccess": {
     "messageformat": "Atļaut piekļuvi"
@@ -2901,13 +2904,13 @@
     "messageformat": "Iespējams, nevarēsiet atkārtoti instalēt šo uzlīmju komplektu, ja jums vairs nebūs avota ziņojuma."
   },
   "icu:stickers--StickerManager--UninstallWarning--Title": {
-    "messageformat": "Remove Sticker Pack?"
+    "messageformat": "Vai noņemt uzlīmju komplektu?"
   },
   "icu:stickers--StickerManager--UninstallWarning--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "Ar šo darbību uzlīmju komplekts tiks noņemts. Jūs nevarēsiet to pievienot atkārtoti bez saites vai ziņas par uzlīmi."
   },
   "icu:stickers--StickerManager--UninstallWarning--Remove": {
-    "messageformat": "Remove"
+    "messageformat": "Noņemt"
   },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "Visas"
@@ -2916,13 +2919,13 @@
     "messageformat": "Manas uzlīmes"
   },
   "icu:stickers--StickerManagerHidePackDialog--Title": {
-    "messageformat": "Hide Sticker Pack?"
+    "messageformat": "Vai paslēpt uzlīmju komplektu?"
   },
   "icu:stickers--StickerManagerHidePackDialog--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "Ar šo darbību uzlīmju komplekts tiks noņemts. Jūs nevarēsiet to pievienot atkārtoti bez saites vai ziņas par uzlīmi."
   },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "Slēpt"
   },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "Pievienot"
@@ -2931,7 +2934,7 @@
     "messageformat": "Noņemt"
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "Slēpt"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Velc, lai pārkārtotu uzlīmju komplektu"
@@ -2991,19 +2994,19 @@
     "messageformat": "Uzlīme noņemta no izlases"
   },
   "icu:stickers--Toast--StickerFavoritesHint": {
-    "messageformat": "Right click a sticker to add to Favorites"
+    "messageformat": "Klikšķiniet uz uzlīmes ar peles labo pogu, lai to pievienotu izlasei"
   },
   "icu:stickers--Toast--StickerFavoritesTooMany": {
     "messageformat": "{count, plural, zero {Izlasei varat pievienot tikai {count,number} uzlīmes} one {Izlasei varat pievienot tikai {count,number} uzlīmi} other {Izlasei varat pievienot tikai {count,number} uzlīmes}}"
   },
   "icu:stickers--Toast--StickerPackHidden": {
-    "messageformat": "Sticker pack hidden"
+    "messageformat": "Uzlīmju komplekts ir paslēpts"
   },
   "icu:stickers--Toast--StickerPackHidden--Undo": {
-    "messageformat": "Undo"
+    "messageformat": "Atsaukt"
   },
   "icu:stickers--Toast--StickerPackUnhidden": {
-    "messageformat": "Sticker pack unhidden"
+    "messageformat": "Uzlīmju komplekts atkal ir redzams"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "Skatīt komplektu"
@@ -3229,18 +3232,6 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Pievienot uzlīmi"
-  },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "Atbildēt"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "Sūtīt"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "Atcelt"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "Uzlīme"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Atcelt"
@@ -3476,6 +3467,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "Spoileris"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Text formatting"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Ritināt uz saraksta sākumu"
   },
@@ -3556,6 +3550,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "Visi"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Reactions"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Padomi par drošību"
@@ -3992,9 +3989,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "Nolaist roku"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "Iestatījumi"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "Zvanu iestatījumi"
   },
@@ -4024,6 +4018,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "Zvans pilnekrāna režīmā"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Call with {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Maksimizēt priekšskatījumu"
@@ -4099,9 +4096,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "Nav pieejama neviena ierīce"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "Noklusējuma"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "Noklusējums: {deviceName}"
@@ -4733,23 +4727,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "Uzzināt vairāk"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "Paaugstināt versiju"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "Kas ir \"Jaunās grupas\""
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "Pārveidot par jauno grupu"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "Jaunajām grupām ir funkcijas kā @pieminēšana un grupu administratori, un nākotnē atbalstīs papildus funkcijas."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "Visa ziņu vēsure un faili pirms atjaunināšanas tika paturēti."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "Visa ziņu vēsture un multivide tiks saglabāta kā bija pirms pārveidošanas."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "Jums būs jāpieņem uzaicinājums vēlreiz pievienoties šai grupai un nesaņemsiet šīs grupas ziņas, kamēr uzaicinājumu nepieņemsiet."
@@ -4762,15 +4747,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, zero {{count,number} dalībniekiem ir atkārtoti jāapstiprina uzaicinājums pievienoties šai grupai. Kamēr tas nebūs apstiprināts, dalībnieks nesaņems šīs grupas ziņas.} one {{count,number} dalībniekam ir atkārtoti jāapstiprina uzaicinājums pievienoties šai grupai. Kamēr tas nebūs apstiprināts, dalībnieks nesaņems šīs grupas ziņas.} other {{count,number} dalībniekiem ir atkārtoti jāapstiprina uzaicinājums pievienoties šai grupai. Kamēr tas nebūs pieņemts, dalībnieks nesaņems šīs grupas ziņas.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "Šie dalībnieki nevar pievienoties jaunām grupām un tiks noņemti no šīs grupas:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "Šis dalībnieks nevar pievienoties jaunām grupām un tiks noņemts no šīs grupas:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, zero {{count,number} dalībnieki nevar pievienoties jaunām grupām un tiks noņemti no šīs grupas.} one {{count,number} dalībnieks nevar pievienoties jaunām grupām un tiks noņemts no šīs grupas.} other {{count,number} dalībnieki nevar pievienoties jaunām grupām un tiks noņemti no šīs grupas.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "Šie dalībnieki nevarēja pievienoties jaunām grupām un tika noņemti no šīs grupas:"
@@ -4880,6 +4856,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "Sinhronizācija apturēta"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Syncing paused during call"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "Atjaunots: {currentSize} no {totalSize}"
   },
@@ -4924,6 +4903,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "Noklikšķiniet uz “{resumeButtonText}”, lai turpinātu sinhronizāciju"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Syncing will resume after your call"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Atsākt"
@@ -6287,7 +6269,7 @@
     "messageformat": "Konts"
   },
   "icu:Preferences__button--linked-devices": {
-    "messageformat": "Linked Devices"
+    "messageformat": "Saistītās ierīces"
   },
   "icu:Preferences__button--general": {
     "messageformat": "Vispārīgi"
@@ -6359,184 +6341,196 @@
     "messageformat": "Sistēma"
   },
   "icu:LinkDevice--OSPrompt--Mac": {
-    "messageformat": "link a new device"
+    "messageformat": "Piesaistīt jaunu ierīci"
   },
   "icu:LinkDevice--OSPrompt--Windows": {
-    "messageformat": "Verify your identity to link a new device."
+    "messageformat": "Lai piesaistītu jaunu ierīci, apstipriniet savu identitāti."
   },
   "icu:LinkDevice--OSPrompt--description--Linux": {
-    "messageformat": "Link a device"
+    "messageformat": "Piesaistīt ierīci"
   },
   "icu:LinkDevice--OSPrompt--message--Linux": {
-    "messageformat": "Authentication is required to link a new device."
+    "messageformat": "Lai piesaistītu jaunu ierīci, ir jāveic autentifikācija."
   },
   "icu:Preferences--LinkedDevices--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "Piesaistās ierīces"
   },
   "icu:Preferences--LinkedDevices--description": {
-    "messageformat": "Use Signal on another device. Your messages will sync to your linked devices. <learnMore>Learn more</learnMore>"
+    "messageformat": "Izmantojiet Signal citā ierīcē. Ziņas tiks sinhronizētas jūsu saistītajās ierīcēs. <learnMore>Uzzināt vairāk</learnMore>"
   },
   "icu:Preferences--LinkedDevices--button": {
-    "messageformat": "Link a new device"
+    "messageformat": "Piesaistīt jaunu ierīci"
   },
   "icu:Preferences--LinkedDevices--DeviceList--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "Piesaistās ierīces"
   },
   "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
-    "messageformat": "Linked device"
+    "messageformat": "Saistīta ierīce"
   },
   "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
-    "messageformat": "Linked {date}"
+    "messageformat": "Savienots {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
-    "messageformat": "Last active {date}"
+    "messageformat": "Pēdējo reizi aktīvs {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
-    "messageformat": "Open menu"
+    "messageformat": "Atvērt izvēlni"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
-    "messageformat": "Rename"
+    "messageformat": "Pārdēvēt"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
-    "messageformat": "Unlink"
+    "messageformat": "Atsaistīt"
   },
   "icu:Preferences--LinkedDevices--DeviceList--footer": {
-    "messageformat": "Messages and chat info are protected by end-to-end encryption on all devices"
+    "messageformat": "Ziņas un sarunu informāciju aizsargā pilnīga šifrēšana visās ierīcēs"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
-    "messageformat": "Signal on a linked device"
+    "messageformat": "Signal saistītajā ierīcē"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
-    "messageformat": "All messaging on linked devices is private"
+    "messageformat": "Visas ziņas saistītajās ierīcēs ir privātas"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
-    "messageformat": "Signal messages are synchronized with Signal on your desktop after it is linked."
+    "messageformat": "Signal ziņas tiek sinhronizētas ar Signal jūsu datorā, kad ar to ir izveidots savienojums."
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
-    "messageformat": "On your other device, visit <linkToSignal>signal.org/download</linkToSignal> to install Signal"
+    "messageformat": "Lai instalētu Signal, dodieties uz <linkToSignal>signal.org/download</linkToSignal> jūsu otrā ierīcē"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
-    "messageformat": "Edit device name"
+    "messageformat": "Rediģēt ierīces nosaukumu"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t change device name"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Unable to change device name. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
-    "messageformat": "Unlink \"{name}\""
+    "messageformat": "Vai atsaistīt \"{name}\"?"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
-    "messageformat": "This device will no longer be able to send or receive messages if it is unlinked."
+    "messageformat": "Ja šī ierīce tiks atsaistīta, ar to vairs nevarēs nosūtīt vai saņemt ziņas."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
-    "messageformat": "Unlink"
+    "messageformat": "Atsaistīt"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t unlink device"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Unable to unlink device. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
-    "messageformat": "Scan QR code"
+    "messageformat": "Skenēt kvadrātkodu"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
-    "messageformat": "Scan the QR code displayed on the device to link"
+    "messageformat": "Lai piesaistītu citu ierīci, noskenējiet kvadrātkodu, ko tā rāda."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "Neizdevās piesaistīt ierīci"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
-    "messageformat": "Make sure you are on the latest version of Signal, and scanning a QR code from within Signal and not another app."
+    "messageformat": "Pārliecinieties, ka: 1. izmantojat jaunāko lietotnes Signal versiju un 2. skenējat QR kodu tieši Signal, nevis citā lietotnē."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
-    "messageformat": "Retry"
+    "messageformat": "Mēģināt vēlreiz"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
-    "messageformat": "Finish linking"
+    "messageformat": "Savienojuma izveides pabeigšana"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
-    "messageformat": "Transfer Message History"
+    "messageformat": "Pārsūtīt ziņu vēsturi"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
-    "messageformat": "Transfer your text messages and your last 45 days of media"
+    "messageformat": "Pārsūtiet visas teksta ziņas un pēdējo 45 dienu multividi"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
-    "messageformat": "Don't transfer"
+    "messageformat": "Nepārsūtīt"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
-    "messageformat": "No old messages or media will be transferred to your linked device"
+    "messageformat": "Vecās ziņas un multivide netiks pārsūtīta uz saistīto ierīci"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
-    "messageformat": "Syncing messages..."
+    "messageformat": "Notiek ziņu sinhronizēšana..."
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
-    "messageformat": "{percentage,number,percent} complete"
+    "messageformat": "{percentage,number,percent} pabeigti"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Do not close Signal"
+    "messageformat": "Neaizveriet Signal lietotni"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
-    "messageformat": "Linking device"
+    "messageformat": "Piesaista ierīci"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
-    "messageformat": "Your device is being linked..."
+    "messageformat": "Jūsu ierīce tiek piesaistīta..."
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "Neizdevās piesaistīt ierīci"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
-    "messageformat": "Something went wrong! Please ensure that both devices are connected to the internet and try again."
+    "messageformat": "Kaut kas nogāja greizi! Lūdzu, pārliecinieties, ka abām ierīcēm ir interneta savienojums, un mēģiniet vēlreiz."
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "Sazināties ar atbalstu"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "Uzzināt vairāk"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
-    "messageformat": "Retry"
+    "messageformat": "Mēģināt vēlreiz"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
-    "messageformat": "Not enough storage space"
+    "messageformat": "Trūkst krātuves vietas"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
-    "messageformat": "You don’t have enough free storage space on your device to transfer your messages. Free up some space and try again, or link your device without transferring your messages."
+    "messageformat": "Jūsu ierīcē trūkst brīvas vietas, lai pārsūtītu ziņas. Atbrīvojiet vietu un mēģiniet vēlreiz vai piesaistiet ierīci bez ziņu pārsūtīšanas."
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "Ziņu sinhronizēšana neizdevās"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
-    "messageformat": "Your device was successfully linked, but your messages could not be transferred."
+    "messageformat": "Ierīce tika sekmīgi saistīta, taču jūsu ziņas pārsūtīt neizdevās."
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "Sazināties ar atbalstu"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "Uzzināt vairāk"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
-    "messageformat": "Continue"
+    "messageformat": "Turpināt"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "Ziņu sinhronizēšana neizdevās"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
-    "messageformat": "Your messages couldn’t be transferred to your linked device. You can try re-linking and transferring again, or continue without transferring your message history."
+    "messageformat": "Neizdevās pārsūtīt ziņas uz saistīto ierīci. Varat mēģināt saistīt un pārsūtīt vēlreiz vai turpināt, nepārsūtot ziņu vēsturi."
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
-    "messageformat": "Continue without transferring"
+    "messageformat": "Turpināt bez pārsūtīšanas"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
-    "messageformat": "Retry"
+    "messageformat": "Mēģināt vēlreiz"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
-    "messageformat": "Include a debug log?"
+    "messageformat": "Vai iekļaut atkļūdošanas žurnālu?"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
-    "messageformat": "Including your debug log helps us diagnose and fix the issue, and does not contain identifying information. This is optional."
+    "messageformat": "Atkļūdošanas žurnāla pievienošana palīdz mums diagnosticēt un novērst problēmu. Tas nesatur identificējošu informāciju. Šī darbība nav obligāta."
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
-    "messageformat": "Include debug log"
+    "messageformat": "Pievienojiet atkļūdošanas žurnālu"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
-    "messageformat": "View"
+    "messageformat": "Skatīt"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
-    "messageformat": "No thanks"
+    "messageformat": "Nē, paldies"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "Sazināties ar atbalstu"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -8444,7 +8438,7 @@
     "messageformat": "Lejupielādēt pielikumu"
   },
   "icu:StoryDetailsModal__more-actions": {
-    "messageformat": "More actions"
+    "messageformat": "Citas darbības"
   },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "Iespējojiet skatīšanas apliecinājumus, lai uzzinātu, kuri lietotāji ir redzējuši jūsu stāstus. Mobilajā ierīcē atveriet lietotni Signal un pārejiet uz sadaļu Iestatījumi > Stāsti."
@@ -8601,9 +8595,6 @@
   },
   "icu:Quote__story-unavailable": {
     "messageformat": "Vairs nav pieejams"
-  },
-  "icu:ContextMenu--button": {
-    "messageformat": "Kontekstizvēlne"
   },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "Lietotājvārds"
@@ -9079,6 +9070,21 @@
   },
   "icu:address-v2": {
     "messageformat": "Adrese"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Unknown group"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Original message and group not found"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Reply privately"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "This person is on a version of Signal that does not support direct replies"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Reply directly"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Jaunumi"

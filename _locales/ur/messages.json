@@ -804,16 +804,16 @@
     "messageformat": "{chatFolderName} فولڈر شامل کیا گیا"
   },
   "icu:Toast--LinkedDeviceAdded": {
-    "messageformat": "New device \"{name}\" successfully linked"
+    "messageformat": "نئی ڈیوائس \"{name}\" کامیابی سے لنک ہو گئی ہے"
   },
   "icu:Toast--LinkedDeviceRemoved": {
-    "messageformat": "\"{name}\" unlinked"
+    "messageformat": "\"{name}\" کو غیر مربوط کیا گیا"
   },
   "icu:Toast--LinkedDeviceNameUpdated": {
-    "messageformat": "Device name updated"
+    "messageformat": "ڈیوائس کا نام اپ ڈیٹ ہو گیا"
   },
   "icu:Toast--LinkedDeviceSyncComplete": {
-    "messageformat": "Message sync complete"
+    "messageformat": "میسج سنک کا عمل مکمل ہو گیا ہے"
   },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "آپ فائلز کے ساتھ تصاویر اور ویڈیوز منتخب نہیں کر سکتے۔"
@@ -1039,6 +1039,9 @@
   },
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "ویڈیو کالنگ کے لیئے ، آپ کو لازمی طور پر Signal Desktop کو اپنے کیمرے تک رسائی حاصل کرنے دیں۔"
+  },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Allow Signal Desktop to access your camera."
   },
   "icu:allowAccess": {
     "messageformat": "رسائی کی اجازت دیں"
@@ -2901,13 +2904,13 @@
     "messageformat": "اگر آپ کے پاس پیغام کا ذریعہ نہیں ہے تو آپ اس اسٹیکر پیک کو دوبارہ انسٹال نہیں کرسکتے ہیں۔"
   },
   "icu:stickers--StickerManager--UninstallWarning--Title": {
-    "messageformat": "Remove Sticker Pack?"
+    "messageformat": "اسٹیکر پیک ہٹائیں؟"
   },
   "icu:stickers--StickerManager--UninstallWarning--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "یہ اسٹیکر پیک ہٹا دے گا۔ آپ اسے کسی لنک یا اسٹیکر میسج کے بغیر دوبارہ شامل نہیں کر سکتے۔"
   },
   "icu:stickers--StickerManager--UninstallWarning--Remove": {
-    "messageformat": "Remove"
+    "messageformat": "ہٹا دیں"
   },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "تمام"
@@ -2916,13 +2919,13 @@
     "messageformat": "میرے اسٹیکرز"
   },
   "icu:stickers--StickerManagerHidePackDialog--Title": {
-    "messageformat": "Hide Sticker Pack?"
+    "messageformat": "اسٹیکر کا پیک چھپائیں؟"
   },
   "icu:stickers--StickerManagerHidePackDialog--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "یہ اسٹیکر پیک ہٹا دے گا۔ آپ اسے کسی لنک یا اسٹیکر میسج کے بغیر دوبارہ شامل نہیں کر سکتے۔"
   },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "پوشیدہ کریں"
   },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "شامل کریں"
@@ -2931,7 +2934,7 @@
     "messageformat": "ہٹا دیں"
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "پوشیدہ کریں"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "اسٹیکر پیک کو دوبارہ ترتیب دینے کے لیے ڈریگ کریں"
@@ -2991,19 +2994,19 @@
     "messageformat": "پسندیدہ میں سے اسٹیکر ہٹا دیا گیا"
   },
   "icu:stickers--Toast--StickerFavoritesHint": {
-    "messageformat": "Right click a sticker to add to Favorites"
+    "messageformat": "اسٹیکر کو پسندیدہ میں شامل کرنے کے لیے اس پر دائیں جانب کلک کریں"
   },
   "icu:stickers--Toast--StickerFavoritesTooMany": {
     "messageformat": "{count, plural, one {آپ پسندیدہ میں صرف {count,number} اسٹیکر شامل کر سکتے ہیں} other {آپ پسندیدہ میں صرف {count,number} اسٹیکرز شامل کر سکتے ہیں}}"
   },
   "icu:stickers--Toast--StickerPackHidden": {
-    "messageformat": "Sticker pack hidden"
+    "messageformat": "اسٹیکر پیک چھپا دیا گیا ہے"
   },
   "icu:stickers--Toast--StickerPackHidden--Undo": {
-    "messageformat": "Undo"
+    "messageformat": "کالعدم کریں"
   },
   "icu:stickers--Toast--StickerPackUnhidden": {
-    "messageformat": "Sticker pack unhidden"
+    "messageformat": "اسٹیکر پیک غیر مخفی کر دیا گیا ہے"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "پیک دیکھیں"
@@ -3229,18 +3232,6 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "اسٹیکر شامل کریں"
-  },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "جواب دیں"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "بھیجیں"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "منسوخ کریں"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "اسٹیکر"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "منسوخ کریں"
@@ -3476,6 +3467,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "سپائلر"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Text formatting"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "فہرست کے اوپر سکرول کریں"
   },
@@ -3556,6 +3550,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "تمام"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Reactions"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "حفاظتی تجاویز"
@@ -3992,9 +3989,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "ہاتھ نیچے کریں"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "ترتیبات"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "کال کی ترتیبات"
   },
@@ -4024,6 +4018,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "فل سکرین کال"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Call with {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "پری ویو کو بڑا کریں"
@@ -4099,9 +4096,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "کوئی آلہ دستیاب نہیں ہے"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "پہلے سے طے شدہ"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "ڈیفالٹ: {deviceName}"
@@ -4733,23 +4727,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "مزید سیکھیں"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "اپ گریڈ"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "نئے گروپس کیا ہیں؟"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "نئے گروپ میں اپ گریڈ کریں"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "نئے گروپس میں @ ذکر اور گروپ منتظمین کی طرح کی خصوصیات ہیں ، اور آئندہ وہ مزید خصوصیات کی حمایت کریں گی۔"
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "اپ ڈیٹ کرنے سے پہلے ہی پیغام کی تمام تاریخ اور میڈیا کو رکھا گیا ہے۔"
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "اپ گریڈ کرنے سے پہلے ہی پیغام کی تمام تاریخ اور میڈیا کو رکھا جائے گا۔"
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "آپ کو دوبارہ اس گروپ میں شامل ہونے کے لئے دعوت نامہ قبول کرنے کی ضرورت ہوگی ، اور جب تک آپ قبول نہ کریں گروپ پیغامات موصول نہیں ہوں گے۔"
@@ -4762,15 +4747,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {{count,number} ممبر کو دوبارہ اس گروپ میں شامل ہونے کے لیے ایک دعوت نامہ قبول کرنا ہو گا، اور اسے قبول نہ کرنے تک اسے گروپ کے میسجز موصول نہیں ہوں گے۔} other {{count,number} ممبرز کو دوبارہ اس گروپ میں شامل ہونے کے لیے ایک دعوت نامہ قبول کرنے کی ضرورت ہو گی، اور اسے قبول نہ کرنے تک انہیں گروپ کے میسجز موصول نہیں ہوں گے۔}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "یہ ممبر نئے گروپس میں شامل ہونے کے اہل نہیں ہیں ، اور انہیں گروپ سے نکال دیا جائے گا:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "یہ ممبر نئے گروپس میں شامل ہونے کے اہل نہیں ہے ، اور اسے گروپ سے نکال دیا جائے گا:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {{count,number} ممبر نئے گروپس میں شامل ہونے کا اہل نہیں ہے، اور اسے گروپ سے نکال دیا جائے گا۔} other {{count,number} ممبرز نئے گروپس میں شامل ہونے کے اہل نہیں ہیں، اور انہیں گروپ سے نکال دیا جائے گا۔}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "یہ ممبران نئے گروپس میں شامل ہونے کے قابل نہیں تھے ، اور انہیں گروپ سے نکال دیا گیا تھا:"
@@ -4880,6 +4856,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "سنکنگ روک دی گئی"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Syncing paused during call"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{totalSize} میں {currentSize} بحال ہو گیا"
   },
@@ -4924,6 +4903,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "سنکنگ جاری رکھنے کے لیے “{resumeButtonText}” پر کلک کریں"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Syncing will resume after your call"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "جاری رکھیں"
@@ -6287,7 +6269,7 @@
     "messageformat": "اکاؤنٹ"
   },
   "icu:Preferences__button--linked-devices": {
-    "messageformat": "Linked Devices"
+    "messageformat": "ڈیوائس منسلک ہو چکی"
   },
   "icu:Preferences__button--general": {
     "messageformat": "عام"
@@ -6359,184 +6341,196 @@
     "messageformat": "نظام"
   },
   "icu:LinkDevice--OSPrompt--Mac": {
-    "messageformat": "link a new device"
+    "messageformat": "ایک نئی ڈیوائس لنک کریں"
   },
   "icu:LinkDevice--OSPrompt--Windows": {
-    "messageformat": "Verify your identity to link a new device."
+    "messageformat": "نئی ڈیوائس لنک کرنے کے لیے اپنی شناخت کی تصدیق کریں۔"
   },
   "icu:LinkDevice--OSPrompt--description--Linux": {
-    "messageformat": "Link a device"
+    "messageformat": "ایک ڈیوائس لنک کریں"
   },
   "icu:LinkDevice--OSPrompt--message--Linux": {
-    "messageformat": "Authentication is required to link a new device."
+    "messageformat": "نئی ڈیوائس لنک کرنے کے لیے توثیق ضروری ہے۔"
   },
   "icu:Preferences--LinkedDevices--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "منسلک مشینیں"
   },
   "icu:Preferences--LinkedDevices--description": {
-    "messageformat": "Use Signal on another device. Your messages will sync to your linked devices. <learnMore>Learn more</learnMore>"
+    "messageformat": "کسی دوسری ڈیوائس پر Signal استعمال کریں۔ آپ کے میسجز آپ کی لنک کردہ ڈیوائسز کے ساتھ ہم وقت ساز ہو جائیں گے۔ <learnMore>مزید جانیں</learnMore>"
   },
   "icu:Preferences--LinkedDevices--button": {
-    "messageformat": "Link a new device"
+    "messageformat": "ایک نئی ڈیوائس لنک کریں"
   },
   "icu:Preferences--LinkedDevices--DeviceList--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "منسلک مشینیں"
   },
   "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
-    "messageformat": "Linked device"
+    "messageformat": "لنک کردہ ڈیوائس"
   },
   "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
-    "messageformat": "Linked {date}"
+    "messageformat": "منسلک {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
-    "messageformat": "Last active {date}"
+    "messageformat": "آخری فعال {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
-    "messageformat": "Open menu"
+    "messageformat": "مینو کھولیں"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
-    "messageformat": "Rename"
+    "messageformat": "نام تبدیل کریں"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
-    "messageformat": "Unlink"
+    "messageformat": "غیر منسلک"
   },
   "icu:Preferences--LinkedDevices--DeviceList--footer": {
-    "messageformat": "Messages and chat info are protected by end-to-end encryption on all devices"
+    "messageformat": "تمام ڈیوائسز پر میسجز اور چیٹس کی معلومات اینڈ ٹو اینڈ انکرپشن کے ذریعے محفوظ شدہ ہیں"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
-    "messageformat": "Signal on a linked device"
+    "messageformat": "لنک کردہ ڈیوائس پر Signal"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
-    "messageformat": "All messaging on linked devices is private"
+    "messageformat": "لنک کردہ ڈیوائسز پر تمام میسجنگ نجی ہے"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
-    "messageformat": "Signal messages are synchronized with Signal on your desktop after it is linked."
+    "messageformat": "لنک ہونے کے بعد Signal کے میسجز آپ کے ڈیسک ٹاپ پر موجود Signal کے ساتھ ہم وقت ساز ہو جاتے ہیں۔"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
-    "messageformat": "On your other device, visit <linkToSignal>signal.org/download</linkToSignal> to install Signal"
+    "messageformat": "اپنی دوسری ڈیوائس پر، Signal انسٹال کرنے کے لیے <linkToSignal>signal.org/download</linkToSignal> ملاحظہ کریں"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
-    "messageformat": "Edit device name"
+    "messageformat": "ڈیوائس کے نام میں ترمیم کریں"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t change device name"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Unable to change device name. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
-    "messageformat": "Unlink \"{name}\""
+    "messageformat": "\"{name}\" کو ان لنک کریں"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
-    "messageformat": "This device will no longer be able to send or receive messages if it is unlinked."
+    "messageformat": "یہ ڈیوائس اگر غیر منسلک ہے تو یہ مزید پیغامات بھیجنے اور وصول کرنے کے قابل نہیں۔"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
-    "messageformat": "Unlink"
+    "messageformat": "غیر منسلک"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t unlink device"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Unable to unlink device. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
-    "messageformat": "Scan QR code"
+    "messageformat": "QR کوڈ سکین کریں"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
-    "messageformat": "Scan the QR code displayed on the device to link"
+    "messageformat": "لنک آپ ڈیوائس پر ڈسپلیڈ کر رہے ہیں QR کوڈ سکین کریں"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "مشین لنک کرنے میں ناکامی"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
-    "messageformat": "Make sure you are on the latest version of Signal, and scanning a QR code from within Signal and not another app."
+    "messageformat": "یقینی بنائیں کہ آپ Signal کا تازہ ترین ورژن استعمال کر رہے ہیں اور QR کوڈ کو کسی دوسری ایپ کے بجائے خود Signal کے اندر سے اسکین کر رہے ہیں۔"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
-    "messageformat": "Retry"
+    "messageformat": "دوبارہ کوشش کریں"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
-    "messageformat": "Finish linking"
+    "messageformat": "منسلک ہونا ختم کریں"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
-    "messageformat": "Transfer Message History"
+    "messageformat": "میسج ہسٹری ٹرانسفر کریں"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
-    "messageformat": "Transfer your text messages and your last 45 days of media"
+    "messageformat": "اپنے ٹیکسٹ میسجز اور اپنے پچھلے 45 دنوں کے میڈیا کو ٹرانسفر کریں"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
-    "messageformat": "Don't transfer"
+    "messageformat": "ٹرانسفر نہیں کریں"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
-    "messageformat": "No old messages or media will be transferred to your linked device"
+    "messageformat": "آپ کی لنک کردہ ڈیوائس پر پرانے میسجز یا میڈیا ٹرانسفر نہیں کیا جائے گا"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
-    "messageformat": "Syncing messages..."
+    "messageformat": "میسجز ہم وقت ساز کیے جا رہے ہیں..."
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
-    "messageformat": "{percentage,number,percent} complete"
+    "messageformat": "{percentage,number,percent} مکمل ہو گیا ہے"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Do not close Signal"
+    "messageformat": "Signal کو بند مت کریں"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
-    "messageformat": "Linking device"
+    "messageformat": "ڈیوائس منسلک ہورہی ہے"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
-    "messageformat": "Your device is being linked..."
+    "messageformat": "آپ کی ڈیوائس لنک کی جا رہی ہے..."
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "مشین لنک کرنے میں ناکامی"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
-    "messageformat": "Something went wrong! Please ensure that both devices are connected to the internet and try again."
+    "messageformat": "کچھ غلط ہو گیا! براہ کرم یقینی بنائیں کہ دونوں ڈیوائسز انٹرنیٹ سے منسلک ہوں اور پھر دوبارہ کوشش کریں۔"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "سپورٹ سے رابطہ کریں"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "مزید جانیں"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
-    "messageformat": "Retry"
+    "messageformat": "دوبارہ کوشش کریں"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
-    "messageformat": "Not enough storage space"
+    "messageformat": "اسٹوریج کے لیے جگہ ناکافی ہے"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
-    "messageformat": "You don’t have enough free storage space on your device to transfer your messages. Free up some space and try again, or link your device without transferring your messages."
+    "messageformat": "آپ کے پاس اپنے میسجز کو اپنی ڈیوائس میں ٹرانسفر کرنے کے لیے مطلوبہ خالی اسٹوریج موجود نہیں ہے۔ کچھ جگہ خالی کریں اور دوبارہ کوشش کریں، یا اپنے میسجز کو ٹرانسفر کیے بغیر اپنی ڈیوائس کو لنک کریں۔"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "میسج سنک ناکام ہو گئی"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
-    "messageformat": "Your device was successfully linked, but your messages could not be transferred."
+    "messageformat": "آپ کی ڈیوائس کامیابی سے لنک ہو گئی تھی، لیکن آپ کے میسجز ٹرانسفر نہیں ہو سکے۔"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "سپورٹ سے رابطہ کریں"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "مزید جانیں"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
-    "messageformat": "Continue"
+    "messageformat": "جاری رکھیں"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "میسج سنک ناکام ہو گئی"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
-    "messageformat": "Your messages couldn’t be transferred to your linked device. You can try re-linking and transferring again, or continue without transferring your message history."
+    "messageformat": "آپ کے میسجز آپ کی لنک کردہ ڈیوائس پر ٹرانسفر نہیں کیے جا سکے۔ آپ ری لنک کرنے اور دوبارہ ٹرانسفر کرنے کی کوشش کر سکتے ہیں، یا اپنی میسج ہسٹری کو ٹرانسفر کیے بغیر جاری رکھ سکتے ہیں۔"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
-    "messageformat": "Continue without transferring"
+    "messageformat": "منتقلی کے بغیر جاری رکھیں"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
-    "messageformat": "Retry"
+    "messageformat": "دوبارہ کوشش کریں"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
-    "messageformat": "Include a debug log?"
+    "messageformat": "ڈی بگ لاگ شامل کریں؟"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
-    "messageformat": "Including your debug log helps us diagnose and fix the issue, and does not contain identifying information. This is optional."
+    "messageformat": "آپ کے ڈی بگ لاگ شامل کرنے سے ہمیں مسئلے کی نشاندہی اور اسے حل کرنے میں مدد ملتی ہے اور اس میں شناخت ظاہر کرنے والی معلومات شامل نہیں ہوتیں۔ یہ اختیاری ہے۔"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
-    "messageformat": "Include debug log"
+    "messageformat": "ڈیبگ لاگ شامل کریں"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
-    "messageformat": "View"
+    "messageformat": "ویو"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
-    "messageformat": "No thanks"
+    "messageformat": "نہیں شکریہ"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "سپورٹ سے رابطہ کریں"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -8444,7 +8438,7 @@
     "messageformat": "منسلک مواد ڈاؤن لوڈ کریں"
   },
   "icu:StoryDetailsModal__more-actions": {
-    "messageformat": "More actions"
+    "messageformat": "مزید افعال"
   },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "میسج پڑھنے کا ثبوت فعال کریں تاکہ دیکھ سکیں کس نے آپ کی سٹوریز دیکھی ہیں۔ اپنی موبائل ڈیوائس پر Signal ایپ کھولیں اور سیٹنگز > سٹوریز پر نیویگیٹ کریں۔"
@@ -8601,9 +8595,6 @@
   },
   "icu:Quote__story-unavailable": {
     "messageformat": "مزید دستیاب نہیں"
-  },
-  "icu:ContextMenu--button": {
-    "messageformat": "سیاق و سباق کا مینو"
   },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "یوزر نیم"
@@ -9079,6 +9070,21 @@
   },
   "icu:address-v2": {
     "messageformat": "ایڈریس"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Unknown group"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Original message and group not found"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Reply privately"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "This person is on a version of Signal that does not support direct replies"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Reply directly"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "نیا کیا ہے"

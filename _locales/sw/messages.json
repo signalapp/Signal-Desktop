@@ -804,16 +804,16 @@
     "messageformat": "Folda ya {chatFolderName} imeongezwa"
   },
   "icu:Toast--LinkedDeviceAdded": {
-    "messageformat": "New device \"{name}\" successfully linked"
+    "messageformat": "Kifaa kipya \"{name}\" kimeunganishwa"
   },
   "icu:Toast--LinkedDeviceRemoved": {
-    "messageformat": "\"{name}\" unlinked"
+    "messageformat": "\"{name}\" imetenganishwa"
   },
   "icu:Toast--LinkedDeviceNameUpdated": {
-    "messageformat": "Device name updated"
+    "messageformat": "Jina la kifaa limesasishwa"
   },
   "icu:Toast--LinkedDeviceSyncComplete": {
-    "messageformat": "Message sync complete"
+    "messageformat": "Usawazishaji wa ujumbe umekamilika"
   },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "Huwezi kuchagua picha na video pamoja na faili."
@@ -1039,6 +1039,9 @@
   },
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "Ili uweze kupiga simu za video, sharti uiruhusu Signal Desktop ifikie kamera yako."
+  },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Allow Signal Desktop to access your camera."
   },
   "icu:allowAccess": {
     "messageformat": "Ruhusu Ufikiaji"
@@ -2901,13 +2904,13 @@
     "messageformat": "Unaweza shindwa kusimika upya pakiti hii ya vibandiko kama tena hauna chanzo cha ujumbe."
   },
   "icu:stickers--StickerManager--UninstallWarning--Title": {
-    "messageformat": "Remove Sticker Pack?"
+    "messageformat": "Ondoa pakiti ya vibandiko?"
   },
   "icu:stickers--StickerManager--UninstallWarning--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "Hii itaondoa pakiti ya vibandiko. Huwezi kuiweka tena bila kutumia kiungo au kibandiko cha ujumbe."
   },
   "icu:stickers--StickerManager--UninstallWarning--Remove": {
-    "messageformat": "Remove"
+    "messageformat": "Ondoa"
   },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "Zote"
@@ -2916,13 +2919,13 @@
     "messageformat": "Vibandiko Vyangu"
   },
   "icu:stickers--StickerManagerHidePackDialog--Title": {
-    "messageformat": "Hide Sticker Pack?"
+    "messageformat": "Ungependa kuficha pakiti ya vibandiko?"
   },
   "icu:stickers--StickerManagerHidePackDialog--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "Hii itaondoa pakiti ya vibandiko. Huwezi kuiweka tena bila kutumia kiungo au kibandiko cha ujumbe."
   },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "Ficha"
   },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "Ongeza"
@@ -2931,7 +2934,7 @@
     "messageformat": "Ondoa"
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "Ficha"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Buruta kisha upange tena pakiti ya vibandiko"
@@ -2991,19 +2994,19 @@
     "messageformat": "Umeondoa kibandiko kwenye Favorites"
   },
   "icu:stickers--Toast--StickerFavoritesHint": {
-    "messageformat": "Right click a sticker to add to Favorites"
+    "messageformat": "Bofya kibandiko kwenye kitufe cha kulia ili uongeze kwenye Vipendwa"
   },
   "icu:stickers--Toast--StickerFavoritesTooMany": {
     "messageformat": "{count, plural, one {Unaweza kuweka kibandiko {count,number} tu kwenye Vipendwa} other {Unaweza kuweka vibandiko {count,number} tu kwenye Vipendwa}}"
   },
   "icu:stickers--Toast--StickerPackHidden": {
-    "messageformat": "Sticker pack hidden"
+    "messageformat": "Pakiti ya vibandiko imefichwa"
   },
   "icu:stickers--Toast--StickerPackHidden--Undo": {
-    "messageformat": "Undo"
+    "messageformat": "Ondoa"
   },
   "icu:stickers--Toast--StickerPackUnhidden": {
-    "messageformat": "Sticker pack unhidden"
+    "messageformat": "Umefichua pakiti ya vibandiko"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "Tazama Kifurushi"
@@ -3229,18 +3232,6 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Ongeza kibandiko"
-  },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "Jibu"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "Tuma"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "Ghairi"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "Kibandiko"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Ghairi"
@@ -3476,6 +3467,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "Muundo fiche"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Text formatting"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Biringiza hadi kwneye mwanzo wa orodha"
   },
@@ -3556,6 +3550,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "Zote"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Reactions"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Vidokezo vya Usalama"
@@ -3992,9 +3989,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "Shusha Mkono"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "Mipangilio"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "Mpangilio wa kupiga simu"
   },
@@ -4024,6 +4018,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "Mazungumzo ya simu ya skrini nzima"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Call with {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Panua onyesho"
@@ -4099,9 +4096,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "Hakuna vifaa vinavyopatikana"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "Chaguo msingi"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "Chaguomsingi: {deviceName}"
@@ -4733,23 +4727,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "Jifunze Zaidi"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "Boresha"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "Vikundi Vipya ni Nini?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "Boresha kiwe Kikundi Kipya"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "Vikundi Vipya vina vipengele kama vile @kutajwa na kuteua wasimamizi wa vikundi, na vitatumia vipengele zaidi katika siku zijazo."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "Historia yote ya ujumbe na media zimehifadhiwa kutoka kabla ya usasishaji."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "Historia yote ya ujumbe na media zitahifadhiwa kutoka kabla ya usasishaji."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "Utahitaji kukubali mwaliko ili ujiunge na kikundi hiki tena, na hutapokea ujumbe wa kikundi hadi ukubali."
@@ -4762,15 +4747,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {Mwanachama {count,number} atahitaji kukubali mwaliko wa kujiunga kwenye kikundi hiki tena, na hatapokea ujumbe hadi akubali.} other {Wanachama {count,number} watahitaji kukubali mialiko ya kujiunga kwenye kikundi hiki tena, na hawatapokea ujumbe hadi wakubali.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "Wanachama hawa hawana uwezo wa kujiunga na Vikundi Vipya, kwa hivyo wataondolewa kwenye kikundi:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "Mwanachama huyu hana uwezo wa kujiunga na Vikundi Vipya, kwa hivyo ataondolewa kwenye kikundi:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {Mwanachama {count,number} ameshindwa kujiunga na Vikundi Vipya, na ataondolewa kwenye kikundi.} other {Wanachama {count,number} wameshindwa kujiunga na Vikundi Vipya, na wataondolewa kwenye kikundi.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "Wanachama hawa hawakuweza kujiunga na Vikundi vipya, kwa hivyo waliondolewa kwenye kikundi:"
@@ -4880,6 +4856,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "Usawazishaji umesitishwa"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Syncing paused during call"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{currentSize} ya {totalSize} zimerejeshwa"
   },
@@ -4924,6 +4903,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "Bofya “{resumeButtonText}” kuendelea kusawazisha"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Syncing will resume after your call"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Endelea"
@@ -6287,7 +6269,7 @@
     "messageformat": "Akaunti"
   },
   "icu:Preferences__button--linked-devices": {
-    "messageformat": "Linked Devices"
+    "messageformat": "Vifaa Vilivyounganishwa"
   },
   "icu:Preferences__button--general": {
     "messageformat": "Jumla"
@@ -6359,184 +6341,196 @@
     "messageformat": "Mfumo"
   },
   "icu:LinkDevice--OSPrompt--Mac": {
-    "messageformat": "link a new device"
+    "messageformat": "Unganisha kifaa kipya"
   },
   "icu:LinkDevice--OSPrompt--Windows": {
-    "messageformat": "Verify your identity to link a new device."
+    "messageformat": "Thibitisha utambulisho wako ili uunganishe kifaa kipya."
   },
   "icu:LinkDevice--OSPrompt--description--Linux": {
-    "messageformat": "Link a device"
+    "messageformat": "Unganisha kifaa"
   },
   "icu:LinkDevice--OSPrompt--message--Linux": {
-    "messageformat": "Authentication is required to link a new device."
+    "messageformat": "Uthibitishaji unahitajika ili kuunganisha kifaa kipya."
   },
   "icu:Preferences--LinkedDevices--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "Vifaa vilivyounganishwa"
   },
   "icu:Preferences--LinkedDevices--description": {
-    "messageformat": "Use Signal on another device. Your messages will sync to your linked devices. <learnMore>Learn more</learnMore>"
+    "messageformat": "Tumia Signal kwenye kifaa kingine. Jumbe zako zitasawazishwa kwenye vifaa vyako vilivyounganishwa. <learnMore>Pata maelezo zaidi</learnMore>"
   },
   "icu:Preferences--LinkedDevices--button": {
-    "messageformat": "Link a new device"
+    "messageformat": "Unganisha kifaa kipya"
   },
   "icu:Preferences--LinkedDevices--DeviceList--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "Vifaa vilivyounganishwa"
   },
   "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
-    "messageformat": "Linked device"
+    "messageformat": "Vifaa vilivyounganishwa"
   },
   "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
-    "messageformat": "Linked {date}"
+    "messageformat": "Kimeunganishwa {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
-    "messageformat": "Last active {date}"
+    "messageformat": "Mwisho hai {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
-    "messageformat": "Open menu"
+    "messageformat": "Fungua menyu"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
-    "messageformat": "Rename"
+    "messageformat": "Badilisha jina"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
-    "messageformat": "Unlink"
+    "messageformat": "Ondoa unganisho"
   },
   "icu:Preferences--LinkedDevices--DeviceList--footer": {
-    "messageformat": "Messages and chat info are protected by end-to-end encryption on all devices"
+    "messageformat": "Taarifa za jumbe na gumzo zinalindwa na usimbaji fiche kwenye vifaa vyote"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
-    "messageformat": "Signal on a linked device"
+    "messageformat": "Signal kwenye kifaa kilichounganishwa"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
-    "messageformat": "All messaging on linked devices is private"
+    "messageformat": "Utumaji ujumbe wa vifaa vilivyounganishwa ni wa faragha"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
-    "messageformat": "Signal messages are synchronized with Signal on your desktop after it is linked."
+    "messageformat": "Ujumbe wa Signal utasawazishwa na Signal kwenye kompyuta yako baada ya kuunganisha vifaa hivyo."
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
-    "messageformat": "On your other device, visit <linkToSignal>signal.org/download</linkToSignal> to install Signal"
+    "messageformat": "Kwenye kifaa chako kingine, tembelea <linkToSignal>signal.org/download</linkToSignal> ili kusakinisha Signal."
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
-    "messageformat": "Edit device name"
+    "messageformat": "Hariri jina la kifaa"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t change device name"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Unable to change device name. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
-    "messageformat": "Unlink \"{name}\""
+    "messageformat": "Tenganisha \"{name}\"?"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
-    "messageformat": "This device will no longer be able to send or receive messages if it is unlinked."
+    "messageformat": "Kifaa hiki hakitaweza tena kutuma au kupokea ujumbe kikitenganishwa."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
-    "messageformat": "Unlink"
+    "messageformat": "Ondoa unganisho"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t unlink device"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Unable to unlink device. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
-    "messageformat": "Scan QR code"
+    "messageformat": "Skani code ya QR"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
-    "messageformat": "Scan the QR code displayed on the device to link"
+    "messageformat": "Skani Msimbo wa QR ulioonyeshwa kwenye kifaa ili kuunganisha"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "Uunganishaji Kifaa Umefeli"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
-    "messageformat": "Make sure you are on the latest version of Signal, and scanning a QR code from within Signal and not another app."
+    "messageformat": "Hakikisha unatumia toleo jipya zaidi la Signal na unachanganua msimbo wa QR kupitia programu ya Signal, si programu nyingine."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
-    "messageformat": "Retry"
+    "messageformat": "Jaribu Upya"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
-    "messageformat": "Finish linking"
+    "messageformat": "Maliza kuunganisha"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
-    "messageformat": "Transfer Message History"
+    "messageformat": "Hamisha historia ya jumbe"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
-    "messageformat": "Transfer your text messages and your last 45 days of media"
+    "messageformat": "Hamisha ujumbe wako wa maandishi na video na picha za siku 45 zilizopita"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
-    "messageformat": "Don't transfer"
+    "messageformat": "Usihamishe"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
-    "messageformat": "No old messages or media will be transferred to your linked device"
+    "messageformat": "Hakuna jumbe za zamani au picha na video zitahamishiwa kwenye kifaa chako kilichounganishwa"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
-    "messageformat": "Syncing messages..."
+    "messageformat": "Inasawazisha ujumbe..."
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
-    "messageformat": "{percentage,number,percent} complete"
+    "messageformat": "Imekamilika kwa {percentage,number,percent}"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Do not close Signal"
+    "messageformat": "Usifunge Signal"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
-    "messageformat": "Linking device"
+    "messageformat": "Kifaa kinaunganishwa"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
-    "messageformat": "Your device is being linked..."
+    "messageformat": "Kifaa chako kinaunganishwa..."
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "Uunganishaji Kifaa Umefeli"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
-    "messageformat": "Something went wrong! Please ensure that both devices are connected to the internet and try again."
+    "messageformat": "Kuna hitilafu fulani imetokea! Hakikisha vifaa vyote viwili vimeunganishwa kwenye intaneti, kisha ujaribu tena."
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "Wasiliana Msaada"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "Jifunze zaidi"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
-    "messageformat": "Retry"
+    "messageformat": "Jaribu Upya"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
-    "messageformat": "Not enough storage space"
+    "messageformat": "Hakuna nafasi ya kutosha"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
-    "messageformat": "You don’t have enough free storage space on your device to transfer your messages. Free up some space and try again, or link your device without transferring your messages."
+    "messageformat": "Huna nafasi ya hifadhi ya kutosha kwenye kifaa chako ya kukuwezesha kuhamisha jumbe zako. Futa baadhi ya maudhui kisha ujaribu tena au uunganishe kifaa chako bila kuhamisha jumbe zako."
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "Usawazishaji wa ujumbe umeshindikana"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
-    "messageformat": "Your device was successfully linked, but your messages could not be transferred."
+    "messageformat": "Kifaa chako kimeunganishwa, lakini jumbe zako hazikuweza kuhamishwa."
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "Wasiliana Msaada"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "Jifunze zaidi"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
-    "messageformat": "Continue"
+    "messageformat": "Endelea"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "Usawazishaji wa ujumbe umeshindikana"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
-    "messageformat": "Your messages couldn’t be transferred to your linked device. You can try re-linking and transferring again, or continue without transferring your message history."
+    "messageformat": "Jumbe zako zimeshindwa kuhamishiwa kwenye kifaa chako kilichounganishwa. Unaweza kujaribu kuunganisha na kuhamisha tena au ukaendelea bila kuhamisha historia ya jumbe zako."
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
-    "messageformat": "Continue without transferring"
+    "messageformat": "Endelea bila kuhamisha"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
-    "messageformat": "Retry"
+    "messageformat": "Jaribu Upya"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
-    "messageformat": "Include a debug log?"
+    "messageformat": "Ungependa kujumuisha faili la rekebisho?"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
-    "messageformat": "Including your debug log helps us diagnose and fix the issue, and does not contain identifying information. This is optional."
+    "messageformat": "Kujumuisha faili la rekebisho kutatusaidia kutambua na kurekebisha tatizo. Haina taarifa zinazoweza kukutambulisha. Hii ni hiari."
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
-    "messageformat": "Include debug log"
+    "messageformat": "Jumuisha faili ya rekebisho"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
-    "messageformat": "View"
+    "messageformat": "Tazama"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
-    "messageformat": "No thanks"
+    "messageformat": "Hapana nashukuru"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "Wasiliana Msaada"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -8444,7 +8438,7 @@
     "messageformat": "Pakua Kiambatisho"
   },
   "icu:StoryDetailsModal__more-actions": {
-    "messageformat": "More actions"
+    "messageformat": "Vitendo zaidi"
   },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "Wezesha read receipts kuona nani ametazama stori zako. Fungua programu ya Signal kwenye kifaa chako cha mkononi nenda kwenye Mipangilio > Stori."
@@ -8601,9 +8595,6 @@
   },
   "icu:Quote__story-unavailable": {
     "messageformat": "Haipatikani tena"
-  },
-  "icu:ContextMenu--button": {
-    "messageformat": "Menu ya Muktadha"
   },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "Jina la mtumiaji"
@@ -9079,6 +9070,21 @@
   },
   "icu:address-v2": {
     "messageformat": "Anwani"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Unknown group"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Original message and group not found"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Reply privately"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "This person is on a version of Signal that does not support direct replies"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Reply directly"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Kuna Lipi Jipya?"

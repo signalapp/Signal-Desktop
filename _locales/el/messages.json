@@ -804,16 +804,16 @@
     "messageformat": "Προστέθηκε ο φάκελος {chatFolderName}"
   },
   "icu:Toast--LinkedDeviceAdded": {
-    "messageformat": "New device \"{name}\" successfully linked"
+    "messageformat": "Η νέα συσκευή \"{name}\" συνδέθηκε με επιτυχία"
   },
   "icu:Toast--LinkedDeviceRemoved": {
-    "messageformat": "\"{name}\" unlinked"
+    "messageformat": "Η συσκευή \"{name}\" αποσυνδέθηκε"
   },
   "icu:Toast--LinkedDeviceNameUpdated": {
-    "messageformat": "Device name updated"
+    "messageformat": "Το όνομα της συσκευής ενημερώθηκε"
   },
   "icu:Toast--LinkedDeviceSyncComplete": {
-    "messageformat": "Message sync complete"
+    "messageformat": "Ο συγχρονισμός μηνυμάτων ολοκληρώθηκε"
   },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "Δεν μπορείς να επιλέξεις φωτογραφίες και βίντεο μαζί με αρχεία."
@@ -1039,6 +1039,9 @@
   },
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "Για βιντεοκλήσεις, θα πρέπει να δώσεις στο Signal Desktop πρόσβαση στην κάμερα."
+  },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Allow Signal Desktop to access your camera."
   },
   "icu:allowAccess": {
     "messageformat": "Να δοθεί πρόσβαση"
@@ -2901,13 +2904,13 @@
     "messageformat": "Ίσως να μη μπορέσεις να επανεγκαταστήσεις αυτό το πακέτο αυτοκολλήτων αν δεν έχεις πια το αρχικό μήνυμα."
   },
   "icu:stickers--StickerManager--UninstallWarning--Title": {
-    "messageformat": "Remove Sticker Pack?"
+    "messageformat": "Αφαίρεση πακέτου αυτοκόλλητων;"
   },
   "icu:stickers--StickerManager--UninstallWarning--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "Αυτό θα καταργήσει αυτό το πακέτο αυτοκόλλητων. Δεν μπορείς να τα προσθέσεις ξανά χωρίς σύνδεσμο ή μήνυμα με αυτοκόλλητο."
   },
   "icu:stickers--StickerManager--UninstallWarning--Remove": {
-    "messageformat": "Remove"
+    "messageformat": "Αφαίρεση"
   },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "Όλα"
@@ -2916,13 +2919,13 @@
     "messageformat": "Τα αυτοκόλλητά μου"
   },
   "icu:stickers--StickerManagerHidePackDialog--Title": {
-    "messageformat": "Hide Sticker Pack?"
+    "messageformat": "Απόκρυψη πακέτου αυτοκόλλητων;"
   },
   "icu:stickers--StickerManagerHidePackDialog--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "Αυτό θα καταργήσει το πακέτο αυτοκόλλητων. Δεν μπορείς να τα προσθέσεις ξανά χωρίς σύνδεσμο ή μήνυμα με αυτοκόλλητο."
   },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "Απόκρυψη"
   },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "Προσθήκη"
@@ -2931,7 +2934,7 @@
     "messageformat": "Αφαίρεση"
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "Απόκρυψη"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Σύρε για αναδιάταξη του πακέτου αυτοκόλλητων"
@@ -2991,19 +2994,19 @@
     "messageformat": "Το αυτοκόλλητο αφαιρέθηκε από τα Αγαπημένα"
   },
   "icu:stickers--Toast--StickerFavoritesHint": {
-    "messageformat": "Right click a sticker to add to Favorites"
+    "messageformat": "Κάνε διπλό κλικ σε ένα αυτοκόλλητο για προσθήκη στα Αγαπημένα"
   },
   "icu:stickers--Toast--StickerFavoritesTooMany": {
     "messageformat": "{count, plural, one {Μπορείς να προσθέσεις μόνο {count,number} αυτοκόλλητο στα Αγαπημένα} other {Μπορείς να προσθέσεις μόνο {count,number} αυτοκόλλητα στα Αγαπημένα}}"
   },
   "icu:stickers--Toast--StickerPackHidden": {
-    "messageformat": "Sticker pack hidden"
+    "messageformat": "Κρυμμένο πακέτο αυτοκόλλητων"
   },
   "icu:stickers--Toast--StickerPackHidden--Undo": {
-    "messageformat": "Undo"
+    "messageformat": "Αναίρεση"
   },
   "icu:stickers--Toast--StickerPackUnhidden": {
-    "messageformat": "Sticker pack unhidden"
+    "messageformat": "Πακέτο αυτοκόλλητων μη κρυφό"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "Προβολή πακέτου"
@@ -3229,18 +3232,6 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Προσθήκη αυτοκολλήτου"
-  },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "Απάντηση"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "Αποστολή"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "Ακύρωση"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "Αυτοκόλλητο"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Ακύρωση"
@@ -3476,6 +3467,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "Θόλωμα"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Text formatting"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Μετακίνηση στη κορυφή της λίστας"
   },
@@ -3556,6 +3550,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "Όλα"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Reactions"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Συμβουλές ασφαλείας"
@@ -3992,9 +3989,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "Κατέβασε το χέρι σου"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "Ρυθμίσεις"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "Ρυθμίσεις κλήσεων"
   },
@@ -4024,6 +4018,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "Κλήση σε πλήρη οθόνη"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Call with {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Μεγιστοποίηση προεπισκόπησης"
@@ -4099,9 +4096,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "Δεν υπάρχουν διαθέσιμες συσκευές"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "Προκαθορισμένη"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "Προεπιλογή: {deviceName}"
@@ -4733,23 +4727,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "Μάθε περισσότερα"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "Αναβάθμιση"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "Τι είναι οι Ομάδες νέου τύπου;"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "Αναβάθμιση σε Ομάδα νέου τύπου"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "Οι ομάδες νέου τύπου έχουν δυνατότητες όπως οι @αναφορές και οι διαχειριστές ομάδας, και θα αποκτήσουν παραπάνω δυνατότητες στο μέλλον."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "Όλο το ιστορικό της συζήτησης και τα πολυμέσα διατηρήθηκαν ως είχαν πριν την αναβάθμιση."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "Όλο το ιστορικό των μηνυμάτων και τα πολυμέσα θα διατηρηθούν ως έχουν πριν την αναβάθμιση."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "Θα χρειαστεί να αποδεχτείς πάλι μια πρόσκληση για να μπεις στην ομάδα, και δεν θα λαμβάνεις μηνύματα της ομάδας μέχρι να αποδεχτείς."
@@ -4762,15 +4747,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {{count,number} μέλος θα πρέπει να αποδεχτεί την πρόσκληση να ξαναμπεί στην ομάδα, και δεν θα λαμβάνει τα μηνύματα της ομάδας μέχρι να αποδεχτεί.} other {{count,number} μέλη θα πρέπει να αποδεχτούν την πρόσκληση να ξαναμπούν στην ομάδα, και δεν θα λαμβάνουν τα μηνύματα της ομάδας μέχρι να αποδεχτούν.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "Αυτά τα μέλη δεν μπορούν να μπουν σε Νέες Ομάδες και θα αφαιρεθούν από την ομάδα:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "Αυτό το μέλος δεν μπορεί να μπει σε Νέες Ομάδες και θα αφαιρεθεί από την ομάδα:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {{count,number} μέλος δεν μπορεί να μπει σε Νέες Ομάδες και θα αφαιρεθεί από την ομάδα.} other {{count,number} μέλη δεν μπορούν να μπουν σε Νέες Ομάδες και θα αφαιρεθούν από την ομάδα.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "Αυτά τα μέλη δεν μπορούν να μπουν σε Νέες Ομάδες και αφαιρέθηκαν από την ομάδα:"
@@ -4880,6 +4856,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "Ο συγχρονισμός τέθηκε σε παύση"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Syncing paused during call"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "Έγινε επαναφορά {currentSize} από {totalSize}"
   },
@@ -4924,6 +4903,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "Κάνε κλικ στο στοιχείο “{resumeButtonText}” για να συνεχίσεις τον συγχρονισμό"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Syncing will resume after your call"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Συνέχεια"
@@ -6287,7 +6269,7 @@
     "messageformat": "Λογαριασμός"
   },
   "icu:Preferences__button--linked-devices": {
-    "messageformat": "Linked Devices"
+    "messageformat": "Συνδεμένες συσκευές"
   },
   "icu:Preferences__button--general": {
     "messageformat": "Γενικά"
@@ -6359,184 +6341,196 @@
     "messageformat": "Σύστημα"
   },
   "icu:LinkDevice--OSPrompt--Mac": {
-    "messageformat": "link a new device"
+    "messageformat": "Σύνδεση νέας συσκευής"
   },
   "icu:LinkDevice--OSPrompt--Windows": {
-    "messageformat": "Verify your identity to link a new device."
+    "messageformat": "Επαλήθευσε την ταυτότητά σου για σύνδεση σε νέα συσκευή."
   },
   "icu:LinkDevice--OSPrompt--description--Linux": {
-    "messageformat": "Link a device"
+    "messageformat": "Σύνδεσε μία συσκευή"
   },
   "icu:LinkDevice--OSPrompt--message--Linux": {
-    "messageformat": "Authentication is required to link a new device."
+    "messageformat": "Απαιτείται έλεγχος ταυτότητας για σύνδεση σε νέα συσκευή."
   },
   "icu:Preferences--LinkedDevices--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "Συνδεδεμένες συσκευές"
   },
   "icu:Preferences--LinkedDevices--description": {
-    "messageformat": "Use Signal on another device. Your messages will sync to your linked devices. <learnMore>Learn more</learnMore>"
+    "messageformat": "Χρησιμοποίησε το Signal σε άλλη συσκευή. Τα μηνύματά σου θα συγχρονιστούν στις συνδεδεμένες συσκευές σου. <learnMore>Μάθε περισσότερα</learnMore>"
   },
   "icu:Preferences--LinkedDevices--button": {
-    "messageformat": "Link a new device"
+    "messageformat": "Σύνδεση νέας συσκευής"
   },
   "icu:Preferences--LinkedDevices--DeviceList--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "Συνδεδεμένες συσκευές"
   },
   "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
-    "messageformat": "Linked device"
+    "messageformat": "Συνδεδεμένη συσκευή"
   },
   "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
-    "messageformat": "Linked {date}"
+    "messageformat": "Συνδέθηκε {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
-    "messageformat": "Last active {date}"
+    "messageformat": "Τελευταία ενεργός/ή {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
-    "messageformat": "Open menu"
+    "messageformat": "Άνοιγμα μενού"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
-    "messageformat": "Rename"
+    "messageformat": "Μετονομασία"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
-    "messageformat": "Unlink"
+    "messageformat": "Αποσύνδεση"
   },
   "icu:Preferences--LinkedDevices--DeviceList--footer": {
-    "messageformat": "Messages and chat info are protected by end-to-end encryption on all devices"
+    "messageformat": "Τα μηνύματα και οι πληροφορίες συνομιλίας προστατεύονται με κρυπτογράφηση από άκρο σε άκρο σε όλες τις συσκευές"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
-    "messageformat": "Signal on a linked device"
+    "messageformat": "Signal σε μία συνδεδεμένη συσκευή"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
-    "messageformat": "All messaging on linked devices is private"
+    "messageformat": "Όλα τα μηνύματα στις συνδεδεμένες συσκευές είναι ιδιωτικά"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
-    "messageformat": "Signal messages are synchronized with Signal on your desktop after it is linked."
+    "messageformat": "Τα μηνύματα Signal συγχρονίζονται με το Signal στον υπολογιστή σου, αφού αυτός συνδεθεί."
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
-    "messageformat": "On your other device, visit <linkToSignal>signal.org/download</linkToSignal> to install Signal"
+    "messageformat": "Στην άλλη συσκευή σου, επισκέψου το <linkToSignal>signal.org/download</linkToSignal> για να εγκαταστήσεις το Signal"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
-    "messageformat": "Edit device name"
+    "messageformat": "Επεξεργασία ονόματος συσκευής"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t change device name"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Unable to change device name. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
-    "messageformat": "Unlink \"{name}\""
+    "messageformat": "Αποσύνδεση συσκευής \"{name}\""
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
-    "messageformat": "This device will no longer be able to send or receive messages if it is unlinked."
+    "messageformat": "Αυτή η συσκευή δεν θα μπορεί πλέον να στέλνει ή να λαμβάνει μηνύματα αν είναι αποσυνδεδεμένη."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
-    "messageformat": "Unlink"
+    "messageformat": "Αποσύνδεση"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t unlink device"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Unable to unlink device. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
-    "messageformat": "Scan QR code"
+    "messageformat": "Σκανάρισμα κωδικού QR"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
-    "messageformat": "Scan the QR code displayed on the device to link"
+    "messageformat": "Σκάναρε τον κωδικό QR που εμφανίζεται στη συσκευή για να γίνει η σύνδεση"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "Αποτυχία σύνδεσης συσκευής"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
-    "messageformat": "Make sure you are on the latest version of Signal, and scanning a QR code from within Signal and not another app."
+    "messageformat": "Βεβαιώσου ότι χρησιμοποιείς την πιο πρόσφατη έκδοση του Signal και ότι σαρώνεις τον κωδικό QR από το ίδιο το Signal και όχι από κάποια άλλη εφαρμογή."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
-    "messageformat": "Retry"
+    "messageformat": "Επανάληψη"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
-    "messageformat": "Finish linking"
+    "messageformat": "Ολοκλήρωση σύνδεσης"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
-    "messageformat": "Transfer Message History"
+    "messageformat": "Μεταφορά ιστορικού μηνυμάτων"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
-    "messageformat": "Transfer your text messages and your last 45 days of media"
+    "messageformat": "Μετάφερε τα μηνύματα κειμένου σου και τα πολυμέσα των τελευταίων 45 ημερών"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
-    "messageformat": "Don't transfer"
+    "messageformat": "Να μη γίνει μεταφορά"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
-    "messageformat": "No old messages or media will be transferred to your linked device"
+    "messageformat": "Δεν θα μεταφερθούν παλιά μηνύματα ή πολυμέσα στη συνδεδεμένη συσκευή σου"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
-    "messageformat": "Syncing messages..."
+    "messageformat": "Συγχρονισμός μηνυμάτων..."
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
-    "messageformat": "{percentage,number,percent} complete"
+    "messageformat": "{percentage,number,percent} ολοκληρωμένο"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Do not close Signal"
+    "messageformat": "Μην κλείσεις το Signal"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
-    "messageformat": "Linking device"
+    "messageformat": "Σύνδεση συσκευής"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
-    "messageformat": "Your device is being linked..."
+    "messageformat": "Η συσκευή σου συνδέεται..."
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "Αποτυχία σύνδεσης συσκευής"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
-    "messageformat": "Something went wrong! Please ensure that both devices are connected to the internet and try again."
+    "messageformat": "Κάτι πήγε στραβά! Βεβαιώσου ότι και οι δύο συσκευές είναι συνδεδεμένες στο διαδίκτυο και δοκίμασε ξανά."
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "Επικοινωνία με την υποστήριξη"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "Μάθε περισσότερα"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
-    "messageformat": "Retry"
+    "messageformat": "Επανάληψη"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
-    "messageformat": "Not enough storage space"
+    "messageformat": "Δεν υπάρχει αρκετός χώρος αποθήκευσης"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
-    "messageformat": "You don’t have enough free storage space on your device to transfer your messages. Free up some space and try again, or link your device without transferring your messages."
+    "messageformat": "Δεν έχεις αρκετό ελεύθερο χώρο αποθήκευσης στη συσκευή σου για να μεταφέρεις τα μηνύματά σου. Απελευθέρωσε λίγο χώρο και δοκίμασε ξανά ή σύνδεσε τη συσκευή σου χωρίς να μεταφέρεις τα μηνύματά σου."
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "Ο συγχρονισμός μηνυμάτων απέτυχε"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
-    "messageformat": "Your device was successfully linked, but your messages could not be transferred."
+    "messageformat": "Η συσκευή σου συνδέθηκε με επιτυχία, αλλά δεν ήταν δυνατή η μεταφορά των μηνυμάτων σου."
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "Επικοινωνία με την υποστήριξη"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "Μάθε περισσότερα"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
-    "messageformat": "Continue"
+    "messageformat": "Συνέχεια"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "Ο συγχρονισμός μηνυμάτων απέτυχε"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
-    "messageformat": "Your messages couldn’t be transferred to your linked device. You can try re-linking and transferring again, or continue without transferring your message history."
+    "messageformat": "Δεν ήταν δυνατή η μεταφορά μηνυμάτων σου στη συνδεδεμένη συσκευή. Μπορείς να δοκιμάσεις να επανασυνδεθείς και να μεταφέρεις ξανά ή να συνεχίσεις χωρίς να μεταφέρεις το ιστορικό μηνυμάτων σου."
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
-    "messageformat": "Continue without transferring"
+    "messageformat": "Συνέχεια χωρίς μεταφορά"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
-    "messageformat": "Retry"
+    "messageformat": "Επανάληψη"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
-    "messageformat": "Include a debug log?"
+    "messageformat": "Να συμπεριληφθεί αρχείο καταγραφής εντοπισμού σφαλμάτων;"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
-    "messageformat": "Including your debug log helps us diagnose and fix the issue, and does not contain identifying information. This is optional."
+    "messageformat": "Η συμπερίληψη των αρχείων καταγραφής αποσφαλμάτωσης μας βοηθά να διαγνώσουμε και να διορθώσουμε το πρόβλημα και δεν περιλαμβάνουν πληροφορίες ταυτοποίησης. Αυτή η ενέργεια είναι προαιρετική."
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
-    "messageformat": "Include debug log"
+    "messageformat": "Συμπερίλαβε αρχείο καταγραφής εντοπισμού σφαλμάτων"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
-    "messageformat": "View"
+    "messageformat": "Προβολή"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
-    "messageformat": "No thanks"
+    "messageformat": "Όχι, ευχαριστώ"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "Επικοινωνία με την υποστήριξη"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -8444,7 +8438,7 @@
     "messageformat": "Λήψη συνημμένου"
   },
   "icu:StoryDetailsModal__more-actions": {
-    "messageformat": "More actions"
+    "messageformat": "Περισσότερες ενέργειες"
   },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "Ενεργοποίησε το αποδεικτικό ανάγνωσης για να βλέπεις ποια άτομα βλέπουν τις ιστορίες σου. Άνοιξε το Signal στο κινητό σου και πήγαινε στις Ρυθμίσεις > Ιστορίες."
@@ -8601,9 +8595,6 @@
   },
   "icu:Quote__story-unavailable": {
     "messageformat": "Δεν είναι πλέον διαθέσιμη"
-  },
-  "icu:ContextMenu--button": {
-    "messageformat": "Μενού περιβάλλοντος"
   },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "Όνομα χρήστη"
@@ -9079,6 +9070,21 @@
   },
   "icu:address-v2": {
     "messageformat": "Διεύθυνση"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Unknown group"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Original message and group not found"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Reply privately"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "This person is on a version of Signal that does not support direct replies"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Reply directly"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Νέες δυνατότητες"

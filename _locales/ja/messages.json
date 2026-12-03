@@ -804,16 +804,16 @@
     "messageformat": "「{chatFolderName}」のフォルダが追加されました"
   },
   "icu:Toast--LinkedDeviceAdded": {
-    "messageformat": "New device \"{name}\" successfully linked"
+    "messageformat": "新しい端末「{name}」がリンクしました"
   },
   "icu:Toast--LinkedDeviceRemoved": {
-    "messageformat": "\"{name}\" unlinked"
+    "messageformat": "「{name}」のリンクを解除しました"
   },
   "icu:Toast--LinkedDeviceNameUpdated": {
-    "messageformat": "Device name updated"
+    "messageformat": "端末名がアップデートされました"
   },
   "icu:Toast--LinkedDeviceSyncComplete": {
-    "messageformat": "Message sync complete"
+    "messageformat": "メッセージの同期が完了しました"
   },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "写真や動画をファイルと一緒に選択することはできません。"
@@ -1039,6 +1039,9 @@
   },
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "ビデオ通話を始めるために、Signal Desktopにカメラへのアクセスを許可してください。"
+  },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Allow Signal Desktop to access your camera."
   },
   "icu:allowAccess": {
     "messageformat": "アクセスを許可"
@@ -2901,13 +2904,13 @@
     "messageformat": "元のメッセージがない場合は、このステッカーパックを再インストールできないかもしれません。"
   },
   "icu:stickers--StickerManager--UninstallWarning--Title": {
-    "messageformat": "Remove Sticker Pack?"
+    "messageformat": "ステッカーパックを削除しますか？"
   },
   "icu:stickers--StickerManager--UninstallWarning--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "このステッカーパックは削除されます。リンクまたはステッカーメッセージがないと、再度追加することはできません。"
   },
   "icu:stickers--StickerManager--UninstallWarning--Remove": {
-    "messageformat": "Remove"
+    "messageformat": "削除"
   },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "すべて"
@@ -2916,13 +2919,13 @@
     "messageformat": "マイステッカー"
   },
   "icu:stickers--StickerManagerHidePackDialog--Title": {
-    "messageformat": "Hide Sticker Pack?"
+    "messageformat": "ステッカーパックを非表示にしますか？"
   },
   "icu:stickers--StickerManagerHidePackDialog--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "このステッカーパックは削除されます。リンクまたはステッカーメッセージがないと、再度追加することはできません。"
   },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "閉じる"
   },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "追加"
@@ -2931,7 +2934,7 @@
     "messageformat": "削除"
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "閉じる"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "ドラッグしてステッカーパックを並べ替える"
@@ -2991,19 +2994,19 @@
     "messageformat": "お気に入りからステッカーを削除しました"
   },
   "icu:stickers--Toast--StickerFavoritesHint": {
-    "messageformat": "Right click a sticker to add to Favorites"
+    "messageformat": "ステッカーを右クリックしてお気に入りに追加"
   },
   "icu:stickers--Toast--StickerFavoritesTooMany": {
     "messageformat": "{count, plural, other {お気に入りに追加できるステッカーは{count,number}個までです}}"
   },
   "icu:stickers--Toast--StickerPackHidden": {
-    "messageformat": "Sticker pack hidden"
+    "messageformat": "ステッカーパックが非表示になりました"
   },
   "icu:stickers--Toast--StickerPackHidden--Undo": {
-    "messageformat": "Undo"
+    "messageformat": "元に戻す"
   },
   "icu:stickers--Toast--StickerPackUnhidden": {
-    "messageformat": "Sticker pack unhidden"
+    "messageformat": "ステッカーパックの非表示を解除しました"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "パック内容を表示する"
@@ -3229,18 +3232,6 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "ステッカーを追加"
-  },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "返信"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "送信"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "キャンセル"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "ステッカー"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "キャンセル"
@@ -3476,6 +3467,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "スポイラー"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Text formatting"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "リストの上端までスクロール"
   },
@@ -3556,6 +3550,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "すべて"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Reactions"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "安全な使い方のヒント"
@@ -3992,9 +3989,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "手を降ろす"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "設定"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "通話設定"
   },
@@ -4024,6 +4018,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "フルスクリーン"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Call with {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "プレビューを最大化する"
@@ -4089,7 +4086,7 @@
     "messageformat": "通話に参加する前に表示されるのは、電話の連絡先、グループに参加しているユーザー、1対1でチャットしたユーザーの名前だけです。通話に参加すると、全員の名前と写真が表示されます。"
   },
   "icu:callingDeviceSelection__label--video": {
-    "messageformat": "動画"
+    "messageformat": "カメラ"
   },
   "icu:callingDeviceSelection__label--audio-input": {
     "messageformat": "マイク"
@@ -4099,9 +4096,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "デバイスがありません"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "既定"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "デフォルト：{deviceName}"
@@ -4733,23 +4727,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "詳しく見る"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "アップグレードする"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "「新グループ」とは？"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "新しいグループにアップグレード"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "新しいグループには、@メンションやグループ管理者機能などがあります。将来、新しい機能も追加されます。"
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "すべてのメッセージ履歴とメディアは、アップグレード前から維持されています。"
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "すべてのメッセージ履歴とメディアは、アップグレード後も維持されます。"
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "あなたがグループへの招待を受け入れるまで、グループメッセージは受信できません:"
@@ -4762,15 +4747,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, other {{count,number}人のメンバーは、このグループにもう一度参加するためには招待を承認する必要があります。承認するまでグループメッセージは受信できません。}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "以下のメンバーは新しいグループに参加できないため、グループから削除されます:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "このメンバーには新グループに参加する機能（バージョン）がないため、グループから削除されました:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, other {{count,number}人のメンバーは新しいグループに参加できないため、グループから削除されます。}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "これらのメンバーは 新グループ に参加できないため、グループから削除されました:"
@@ -4880,6 +4856,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "同期を一時停止しています"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Syncing paused during call"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{totalSize}のうち {currentSize}が復元されました"
   },
@@ -4924,6 +4903,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "同期を続けるには「{resumeButtonText}」をクリックしてください"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Syncing will resume after your call"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "再開する"
@@ -6287,7 +6269,7 @@
     "messageformat": "アカウント"
   },
   "icu:Preferences__button--linked-devices": {
-    "messageformat": "Linked Devices"
+    "messageformat": "リンク済み端末"
   },
   "icu:Preferences__button--general": {
     "messageformat": "一般"
@@ -6359,184 +6341,196 @@
     "messageformat": "システム"
   },
   "icu:LinkDevice--OSPrompt--Mac": {
-    "messageformat": "link a new device"
+    "messageformat": "新しい端末をリンク"
   },
   "icu:LinkDevice--OSPrompt--Windows": {
-    "messageformat": "Verify your identity to link a new device."
+    "messageformat": "新しい端末をリンクするには本人確認をしてください。"
   },
   "icu:LinkDevice--OSPrompt--description--Linux": {
-    "messageformat": "Link a device"
+    "messageformat": "端末をリンクする"
   },
   "icu:LinkDevice--OSPrompt--message--Linux": {
-    "messageformat": "Authentication is required to link a new device."
+    "messageformat": "新しい端末をリンクするには認証が必要です。"
   },
   "icu:Preferences--LinkedDevices--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "リンク済み端末"
   },
   "icu:Preferences--LinkedDevices--description": {
-    "messageformat": "Use Signal on another device. Your messages will sync to your linked devices. <learnMore>Learn more</learnMore>"
+    "messageformat": "他の端末でSignalを使用します。メッセージはリンク済み端末で同期されます。<learnMore>詳しく見る</learnMore>"
   },
   "icu:Preferences--LinkedDevices--button": {
-    "messageformat": "Link a new device"
+    "messageformat": "新しい端末をリンク"
   },
   "icu:Preferences--LinkedDevices--DeviceList--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "リンク済み端末"
   },
   "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
-    "messageformat": "Linked device"
+    "messageformat": "リンク済み端末"
   },
   "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
-    "messageformat": "Linked {date}"
+    "messageformat": "リンク: {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
-    "messageformat": "Last active {date}"
+    "messageformat": "最終利用: {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
-    "messageformat": "Open menu"
+    "messageformat": "メニューを開く"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
-    "messageformat": "Rename"
+    "messageformat": "名前を変更する"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
-    "messageformat": "Unlink"
+    "messageformat": "リンクを解除"
   },
   "icu:Preferences--LinkedDevices--DeviceList--footer": {
-    "messageformat": "Messages and chat info are protected by end-to-end encryption on all devices"
+    "messageformat": "メッセージ情報とチャット情報は、すべての端末でエンドツーエンドの暗号化で保護されています"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
-    "messageformat": "Signal on a linked device"
+    "messageformat": "リンク済み端末のSignal"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
-    "messageformat": "All messaging on linked devices is private"
+    "messageformat": "リンク済み端末上のすべてのメッセージはプライバシーが保護されています"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
-    "messageformat": "Signal messages are synchronized with Signal on your desktop after it is linked."
+    "messageformat": "リンクさせると、Signalメッセージはデスクトップ版のSignalと同期します。"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
-    "messageformat": "On your other device, visit <linkToSignal>signal.org/download</linkToSignal> to install Signal"
+    "messageformat": "もう一方の端末で<linkToSignal>signal.org/download</linkToSignal>にアクセスし、Signalをインストールしてください"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
-    "messageformat": "Edit device name"
+    "messageformat": "端末名を編集"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t change device name"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Unable to change device name. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
-    "messageformat": "Unlink \"{name}\""
+    "messageformat": "「{name}」とのリンクを解除"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
-    "messageformat": "This device will no longer be able to send or receive messages if it is unlinked."
+    "messageformat": "リンクを解除すると、この端末はメッセージの送受信ができなくなります。"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
-    "messageformat": "Unlink"
+    "messageformat": "リンクを解除"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t unlink device"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Unable to unlink device. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
-    "messageformat": "Scan QR code"
+    "messageformat": "QRコードをスキャン"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
-    "messageformat": "Scan the QR code displayed on the device to link"
+    "messageformat": "リンクする端末に表示されているQRコードをスキャンしてください"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "端末のリンクに失敗しました"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
-    "messageformat": "Make sure you are on the latest version of Signal, and scanning a QR code from within Signal and not another app."
+    "messageformat": "Signalが最新バージョンであることを確認し、他のアプリではなくSignalアプリ内のQRコードをスキャンしてください。"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
-    "messageformat": "Retry"
+    "messageformat": "再試行"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
-    "messageformat": "Finish linking"
+    "messageformat": "リンクを完了します"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
-    "messageformat": "Transfer Message History"
+    "messageformat": "メッセージ履歴を移行する"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
-    "messageformat": "Transfer your text messages and your last 45 days of media"
+    "messageformat": "テキストメッセージと過去45日間のメディアを移行する"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
-    "messageformat": "Don't transfer"
+    "messageformat": "移行しない"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
-    "messageformat": "No old messages or media will be transferred to your linked device"
+    "messageformat": "過去のメッセージとメディアをリンク済み端末に移行しません"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
-    "messageformat": "Syncing messages..."
+    "messageformat": "メッセージを同期中…"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
-    "messageformat": "{percentage,number,percent} complete"
+    "messageformat": "{percentage,number,percent} 完了"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Do not close Signal"
+    "messageformat": "Signalを閉じないでください"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
-    "messageformat": "Linking device"
+    "messageformat": "端末をリンクしています"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
-    "messageformat": "Your device is being linked..."
+    "messageformat": "端末をリンクしています…"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "端末のリンクに失敗しました"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
-    "messageformat": "Something went wrong! Please ensure that both devices are connected to the internet and try again."
+    "messageformat": "エラーが発生しました！両方の端末がインターネットに接続されていることを確認して、もう一度お試しください。"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "サポートに問い合わせる"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "さらに詳しく"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
-    "messageformat": "Retry"
+    "messageformat": "再試行"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
-    "messageformat": "Not enough storage space"
+    "messageformat": "ストレージ容量が不足しています"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
-    "messageformat": "You don’t have enough free storage space on your device to transfer your messages. Free up some space and try again, or link your device without transferring your messages."
+    "messageformat": "メッセージを移行するための端末のストレージ容量が不足しています。空き容量を増やしてからもう一度試すか、メッセージを移行せずに端末をリンクしてください。"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "メッセージの同期ができませんでした"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
-    "messageformat": "Your device was successfully linked, but your messages could not be transferred."
+    "messageformat": "端末は正常にリンクされましたが、メッセージを移行できませんでした。"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "サポートに問い合わせる"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "さらに詳しく"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
-    "messageformat": "Continue"
+    "messageformat": "続ける"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "メッセージの同期ができませんでした"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
-    "messageformat": "Your messages couldn’t be transferred to your linked device. You can try re-linking and transferring again, or continue without transferring your message history."
+    "messageformat": "メッセージをリンク済み端末に移行できませんでした。もう一度リンクして移行を試すか、メッセージ履歴を移行せずに続行することができます。"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
-    "messageformat": "Continue without transferring"
+    "messageformat": "転送せずに続ける"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
-    "messageformat": "Retry"
+    "messageformat": "再試行"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
-    "messageformat": "Include a debug log?"
+    "messageformat": "デバックログを添付しますか？"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
-    "messageformat": "Including your debug log helps us diagnose and fix the issue, and does not contain identifying information. This is optional."
+    "messageformat": "デバッグログを添付すると、問題の診断と修正に役立てられます。個人を特定する情報は含まれません。これは任意です。"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
-    "messageformat": "Include debug log"
+    "messageformat": "デバッグログを添付する"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
-    "messageformat": "View"
+    "messageformat": "表示"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
-    "messageformat": "No thanks"
+    "messageformat": "今はしない"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "サポートに問い合わせる"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Loginキー"
@@ -8444,7 +8438,7 @@
     "messageformat": "添付ファイルをダウンロード"
   },
   "icu:StoryDetailsModal__more-actions": {
-    "messageformat": "More actions"
+    "messageformat": "その他"
   },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "閲覧済を有効にすると、誰があなたのストーリーを閲覧したかわかります。モバイル端末でSignalアプリを開き、設定 > ストーリーの順に移動します。"
@@ -8601,9 +8595,6 @@
   },
   "icu:Quote__story-unavailable": {
     "messageformat": "削除済み"
-  },
-  "icu:ContextMenu--button": {
-    "messageformat": "コンテキストメニュー"
   },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "ユーザーネーム"
@@ -9079,6 +9070,21 @@
   },
   "icu:address-v2": {
     "messageformat": "住所"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Unknown group"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Original message and group not found"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Reply privately"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "This person is on a version of Signal that does not support direct replies"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Reply directly"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "更新情報"

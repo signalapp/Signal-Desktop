@@ -804,16 +804,16 @@
     "messageformat": "{chatFolderName} vouer bygevoeg"
   },
   "icu:Toast--LinkedDeviceAdded": {
-    "messageformat": "New device \"{name}\" successfully linked"
+    "messageformat": "Nuwe toestel \"{name}\" suksesvol gekoppel"
   },
   "icu:Toast--LinkedDeviceRemoved": {
-    "messageformat": "\"{name}\" unlinked"
+    "messageformat": "\"{name}\" is ontkoppel"
   },
   "icu:Toast--LinkedDeviceNameUpdated": {
-    "messageformat": "Device name updated"
+    "messageformat": "Naam van toestel opgedateer"
   },
   "icu:Toast--LinkedDeviceSyncComplete": {
-    "messageformat": "Message sync complete"
+    "messageformat": "Boodskapsinchronisering voltooi"
   },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "Jy kan nie foto's en video's saam met lêers selekteer nie."
@@ -1039,6 +1039,9 @@
   },
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "Om video-oproepe te maak, moet jy vir Signal Desktop toegang tot jou mikrofoon gee."
+  },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Allow Signal Desktop to access your camera."
   },
   "icu:allowAccess": {
     "messageformat": "Gee toegang"
@@ -2901,13 +2904,13 @@
     "messageformat": "Jy mag dalk nie in staat wees om hierdie plakkerpakket weer te installeer as jy nie meer die bronboodskap het nie."
   },
   "icu:stickers--StickerManager--UninstallWarning--Title": {
-    "messageformat": "Remove Sticker Pack?"
+    "messageformat": "Verwyder plakkerpakket?"
   },
   "icu:stickers--StickerManager--UninstallWarning--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "Dít sal die plakkerpakket verwyder. Jy kan dit nie weer byvoeg sonder 'n skakel of 'n plakkerboodskap nie."
   },
   "icu:stickers--StickerManager--UninstallWarning--Remove": {
-    "messageformat": "Remove"
+    "messageformat": "Verwyder"
   },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "Almal"
@@ -2916,13 +2919,13 @@
     "messageformat": "My plakkers"
   },
   "icu:stickers--StickerManagerHidePackDialog--Title": {
-    "messageformat": "Hide Sticker Pack?"
+    "messageformat": "Versteek plakkerpakket?"
   },
   "icu:stickers--StickerManagerHidePackDialog--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "Dít sal die plakkerpakket verwyder. Jy kan dit nie weer byvoeg sonder 'n skakel of 'n plakkerboodskap nie."
   },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "Versteek"
   },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "Voeg toe"
@@ -2931,7 +2934,7 @@
     "messageformat": "Verwyder"
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "Versteek"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Sleep om plakkerpakket te herrangskik"
@@ -2991,19 +2994,19 @@
     "messageformat": "Plakker uit Gunstelinge verwyder"
   },
   "icu:stickers--Toast--StickerFavoritesHint": {
-    "messageformat": "Right click a sticker to add to Favorites"
+    "messageformat": "Regsklik op 'n plakker om dit by Gunstelinge by te voeg"
   },
   "icu:stickers--Toast--StickerFavoritesTooMany": {
     "messageformat": "{count, plural, one {Jy kan slegs {count,number} plakker by Gunstelinge byvoeg} other {Jy kan slegs {count,number} plakkers by Gunstelinge byvoeg}}"
   },
   "icu:stickers--Toast--StickerPackHidden": {
-    "messageformat": "Sticker pack hidden"
+    "messageformat": "Plakkerpakket versteek"
   },
   "icu:stickers--Toast--StickerPackHidden--Undo": {
-    "messageformat": "Undo"
+    "messageformat": "Ontdoen"
   },
   "icu:stickers--Toast--StickerPackUnhidden": {
-    "messageformat": "Sticker pack unhidden"
+    "messageformat": "Plakkerpakket sigbaar"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "Besigtig pakket"
@@ -3229,18 +3232,6 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Voeg ’n plakker toe"
-  },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "Antwoord"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "Stuur"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "Kanselleer"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "Plakker"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Kanselleer"
@@ -3476,6 +3467,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "Vervaag"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Text formatting"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Rol na die bokant van die lys"
   },
@@ -3556,6 +3550,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "Alle"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Reactions"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Veiligheidswenke"
@@ -3992,9 +3989,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "Laat sak hand"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "Instellings"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "Oproepinstellings"
   },
@@ -4024,6 +4018,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "Volskermoproep"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Call with {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Maksimaliseer voorskou"
@@ -4099,9 +4096,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "Geen toestelle beskikbaar nie"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "Verstek"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "Verstek: {deviceName}"
@@ -4733,23 +4727,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "Vind meer uit"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "Gradeer op"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "Wat is Nuwe Groepe?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "Gradeer op na Nuwe Groep"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "Nuwe groepe het funksies soos @vermeldings en groepadmin, en sal in die toekoms nog funksies ondersteun."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "Alle boodskapgeskiedenis en media van voor die opgradering is behou."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "Alle boodskapgeskiedenis en media van voor die opgradering sal behou word."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "Jy moet weer ’n uitnodiging om by die groep aan te sluit, aanvaar en sal tot dan geen groepboodskappe ontvang nie:"
@@ -4762,15 +4747,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {{count,number} lid sal ’n uitnodiging moet aanvaar om weer by hierdie groep aan te sluit en sal nie groepboodskappe ontvang totdat hulle aanvaar nie.} other {{count,number} lede sal ’n uitnodiging moet aanvaar om weer by hierdie groep aan te sluit en sal geen groepboodskappe ontvang totdat hulle aanvaar het nie.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "Hierdie lede kan nie by Nuwe Groepe aansluit nie en sal van die volgende groep verwyder word:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "Hierdie lid kan nie by Nuwe Groepe aansluit nie en sal van die volgende groep verwyder word:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {{count,number} lid kan nie by Nuwe Groepe aansluit nie en sal van die groep verwyder word.} other {{count,number} lede kan nie by Nuwe Groepe aansluit nie en sal van die groep verwyder word.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "Hierdie lede kon nie by Nuwe Groepe aansluit nie en is van die volgende groep verwyder:"
@@ -4880,6 +4856,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "Sinchronisering onderbreek"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Syncing paused during call"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{currentSize} van {totalSize} is herstel"
   },
@@ -4924,6 +4903,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "Klik op “{resumeButtonText}” om voort te gaan met sinchronisering"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Syncing will resume after your call"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Hervat"
@@ -6287,7 +6269,7 @@
     "messageformat": "Rekening"
   },
   "icu:Preferences__button--linked-devices": {
-    "messageformat": "Linked Devices"
+    "messageformat": "Gekoppelde toestelle"
   },
   "icu:Preferences__button--general": {
     "messageformat": "Algemeen"
@@ -6359,184 +6341,196 @@
     "messageformat": "Stelsel"
   },
   "icu:LinkDevice--OSPrompt--Mac": {
-    "messageformat": "link a new device"
+    "messageformat": "Koppel 'n nuwe toestel"
   },
   "icu:LinkDevice--OSPrompt--Windows": {
-    "messageformat": "Verify your identity to link a new device."
+    "messageformat": "Verifieer jou identiteit om 'n nuwe toestel te koppel."
   },
   "icu:LinkDevice--OSPrompt--description--Linux": {
-    "messageformat": "Link a device"
+    "messageformat": "Koppel 'n toestel"
   },
   "icu:LinkDevice--OSPrompt--message--Linux": {
-    "messageformat": "Authentication is required to link a new device."
+    "messageformat": "Bevestiging word vereis om 'n nuwe toestel te koppel."
   },
   "icu:Preferences--LinkedDevices--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "Gekoppelde toestelle"
   },
   "icu:Preferences--LinkedDevices--description": {
-    "messageformat": "Use Signal on another device. Your messages will sync to your linked devices. <learnMore>Learn more</learnMore>"
+    "messageformat": "Gebruik Signal op 'n ander toestel. Jou boodskappe sal met jou gekoppelde toestelle gesinchroniseer word. <learnMore>Vind meer uit</learnMore>"
   },
   "icu:Preferences--LinkedDevices--button": {
-    "messageformat": "Link a new device"
+    "messageformat": "Koppel 'n nuwe toestel"
   },
   "icu:Preferences--LinkedDevices--DeviceList--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "Gekoppelde toestelle"
   },
   "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
-    "messageformat": "Linked device"
+    "messageformat": "Gekoppelde toestel"
   },
   "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
-    "messageformat": "Linked {date}"
+    "messageformat": "{date} gekoppel"
   },
   "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
-    "messageformat": "Last active {date}"
+    "messageformat": "Laaste aktief {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
-    "messageformat": "Open menu"
+    "messageformat": "Maak kieslys oop"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
-    "messageformat": "Rename"
+    "messageformat": "Hernoem"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
-    "messageformat": "Unlink"
+    "messageformat": "Ontkoppel"
   },
   "icu:Preferences--LinkedDevices--DeviceList--footer": {
-    "messageformat": "Messages and chat info are protected by end-to-end encryption on all devices"
+    "messageformat": "Boodskappe en kletsinligting word deur end-tot-end-enkriptering op alle toestelle beskerm"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
-    "messageformat": "Signal on a linked device"
+    "messageformat": "Signal op 'n gekoppelde toestel"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
-    "messageformat": "All messaging on linked devices is private"
+    "messageformat": "Alle boodskappe op gekoppelde toestelle is privaat"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
-    "messageformat": "Signal messages are synchronized with Signal on your desktop after it is linked."
+    "messageformat": "Signal-boodskappe word met Signal op jou rekenaar gesinchroniseer nadat dit gekoppel is."
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
-    "messageformat": "On your other device, visit <linkToSignal>signal.org/download</linkToSignal> to install Signal"
+    "messageformat": "Op jou ander toestel, besoek <linkToSignal>signal.org/download</linkToSignal> om Signal te installeer"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
-    "messageformat": "Edit device name"
+    "messageformat": "Wysig naam van toestel"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t change device name"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Unable to change device name. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
-    "messageformat": "Unlink \"{name}\""
+    "messageformat": "Ontkoppel \"{name}\""
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
-    "messageformat": "This device will no longer be able to send or receive messages if it is unlinked."
+    "messageformat": "Hierdie toestel sal nie meer boodskappe kan stuur of ontvang as dit ontkoppel word nie."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
-    "messageformat": "Unlink"
+    "messageformat": "Ontkoppel"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t unlink device"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Unable to unlink device. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
-    "messageformat": "Scan QR code"
+    "messageformat": "Skandeer QR-kode"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
-    "messageformat": "Scan the QR code displayed on the device to link"
+    "messageformat": "Skandeer die QR-kode wat vertoon word op die toestel om te koppel"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "Kon nie toestel koppel nie"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
-    "messageformat": "Make sure you are on the latest version of Signal, and scanning a QR code from within Signal and not another app."
+    "messageformat": "Maak seker dat jy die jongste weergawe van Signal gebruik, en skandeer 'n QR-kode van binne Signal en nie uit 'n ander toepassing nie."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
-    "messageformat": "Retry"
+    "messageformat": "Probeer weer"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
-    "messageformat": "Finish linking"
+    "messageformat": "Voltooi koppeling"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
-    "messageformat": "Transfer Message History"
+    "messageformat": "Dra boodskapgeskiedenis oor"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
-    "messageformat": "Transfer your text messages and your last 45 days of media"
+    "messageformat": "Dra jou teksboodskappe en jou laaste 45 dae se media oor"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
-    "messageformat": "Don't transfer"
+    "messageformat": "Moenie oordra nie"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
-    "messageformat": "No old messages or media will be transferred to your linked device"
+    "messageformat": "Geen ou boodskappe of media sal na jou gekoppelde toestel oorgedra word nie"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
-    "messageformat": "Syncing messages..."
+    "messageformat": "Besig om boodskappe te sinchroniseer…"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
-    "messageformat": "{percentage,number,percent} complete"
+    "messageformat": "{percentage,number,percent} voltooi"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Do not close Signal"
+    "messageformat": "Moenie Signal toemaak nie"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
-    "messageformat": "Linking device"
+    "messageformat": "Besig om toestel te koppel"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
-    "messageformat": "Your device is being linked..."
+    "messageformat": "Jou toestel is besig om gekoppel te word…"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "Kon nie toestel koppel nie"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
-    "messageformat": "Something went wrong! Please ensure that both devices are connected to the internet and try again."
+    "messageformat": "Iets het verkeerd geloop! Maak asseblief seker dat albei toestelle aan die internet verbind is en probeer weer."
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "Kontak Steundiens"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "Vind meer uit"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
-    "messageformat": "Retry"
+    "messageformat": "Probeer weer"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
-    "messageformat": "Not enough storage space"
+    "messageformat": "Nie genoeg stoorruimte nie"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
-    "messageformat": "You don’t have enough free storage space on your device to transfer your messages. Free up some space and try again, or link your device without transferring your messages."
+    "messageformat": "Jy het nie genoeg beskikbare stoorruimte op jou toestel om jou boodskappe oor te dra nie. Stel stoorruimte beskikbaar en probeer weer, of koppel jou toestel sonder om jou boodskappe oor te dra."
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "Boodskapsinchronisering het misluk"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
-    "messageformat": "Your device was successfully linked, but your messages could not be transferred."
+    "messageformat": "Jou toestel is suksesvol gekoppel, maar jou boodskappe kon nie oorgedra word nie."
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "Kontak Steundiens"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "Vind meer uit"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
-    "messageformat": "Continue"
+    "messageformat": "Gaan voort"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "Boodskapsinchronisering het misluk"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
-    "messageformat": "Your messages couldn’t be transferred to your linked device. You can try re-linking and transferring again, or continue without transferring your message history."
+    "messageformat": "Jou boodskappe kon nie na jou gekoppelde toestel oorgedra word nie. Jy kan probeer om dit weer te koppel en jou boodskappe oor te dra, of jy kan voortgaan sonder om jou boodskapgeskiedenis oor te dra."
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
-    "messageformat": "Continue without transferring"
+    "messageformat": "Gaan voort sonder om oor te dra"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
-    "messageformat": "Retry"
+    "messageformat": "Probeer weer"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
-    "messageformat": "Include a debug log?"
+    "messageformat": "Moet 'n ontfout-log ingesluit word?"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
-    "messageformat": "Including your debug log helps us diagnose and fix the issue, and does not contain identifying information. This is optional."
+    "messageformat": "Deur die ontfout-log in te sluit, help dit ons om die probleem te diagnoseer en reg te stel, en dit bevat nie identifiserende inligting nie. Dit is opsioneel."
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
-    "messageformat": "Include debug log"
+    "messageformat": "Sluit ontfout-log in"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
-    "messageformat": "View"
+    "messageformat": "Bekyk"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
-    "messageformat": "No thanks"
+    "messageformat": "Nee dankie"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "Kontak Steundiens"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -8444,7 +8438,7 @@
     "messageformat": "Laai aanhegsel af"
   },
   "icu:StoryDetailsModal__more-actions": {
-    "messageformat": "More actions"
+    "messageformat": "Meer aksies"
   },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "Aktiveer kykbewyse om te sien wie na jou stories gekyk het. Maak die Signal-toepassing op jou mobiele toestel oop en gaan na Instellings > Stories."
@@ -8601,9 +8595,6 @@
   },
   "icu:Quote__story-unavailable": {
     "messageformat": "Nie meer beskikbaar nie"
-  },
-  "icu:ContextMenu--button": {
-    "messageformat": "Kontekskieslys"
   },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "Gebruikersnaam"
@@ -9079,6 +9070,21 @@
   },
   "icu:address-v2": {
     "messageformat": "Adres"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Unknown group"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Original message and group not found"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Reply privately"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "This person is on a version of Signal that does not support direct replies"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Reply directly"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Wat is nuut"

@@ -1544,7 +1544,7 @@
   },
   "icu:AboutContactModal__TitleWithoutNickname__Tooltip": {
     "messageformat": "“{title}” is the profile name this person set for themselves in Signal.",
-    "description": "Tooltip for the non-nickname title of a conversation."
+    "description": "(Deleted 2026/12/03) Tooltip for the non-nickname title of a conversation."
   },
   "icu:AboutContactModal__verified": {
     "messageformat": "Verified",
@@ -4290,22 +4290,6 @@
     "messageformat": "Add a Sticker",
     "description": "Sticker Picker > Trigger Button > Accessibility label"
   },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "Reply",
-    "description": "(Deleted 2026/10/28) When replying to a message and previewing a sticker to send, this is the label for the preview view."
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "Send",
-    "description": "(Deleted 2026/10/28) When replying to a message and previewing a sticker to send, this is the accessibility label for the Send button. Sticker Picker > Preview sticker > Send button > Accessibility label"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "Cancel",
-    "description": "(Deleted 2026/10/28) When replying to a message and previewing a sticker to send, this is the accessibility label for the Cancel button. Sticker Picker > Preview sticker > Cancel button > Accessibility label"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "Sticker",
-    "description": "(Deleted 2026/10/28) When replying to a message and previewing a sticker to send, this is the accessibility label for the sticker preview image."
-  },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Cancel",
     "description": "Appears on the cancel button in confirmation dialogs."
@@ -5310,10 +5294,6 @@
     "messageformat": "Lower Hand",
     "description": "Menu item to lower your previously raised hand during a call."
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "Settings",
-    "description": "(Deleted 2026/10/28) Title for device selection settings"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "Call Settings",
     "description": "Title for device selection settings"
@@ -5457,10 +5437,6 @@
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "No devices available",
     "description": "Message for when there are no available devices to select for input/output audio or video"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "Default",
-    "description": "(Deleted 2026/10/28) Shown when the device is the default device"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "Default: {deviceName}",
@@ -6302,17 +6278,9 @@
     "messageformat": "Learn More",
     "description": "Shown on a bubble below a 'group was migrated' timeline notification, or as button on Migrate dialog"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "Upgrade",
-    "description": "(Deleted 2026/10/28) Shown on Migrate dialog to kick off the process"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "What are New Groups?",
     "description": "Shown on Learn More popup after GV1 migration"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "Upgrade to New Group",
-    "description": "(Deleted 2026/10/28) Shown on Migration popup after choosing to migrate group"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "New Groups have features like @mentions and group admins, and will support more features in the future.",
@@ -6321,10 +6289,6 @@
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "All message history and media has been kept from before the upgrade.",
     "description": "Shown on Learn More popup after GV1 migration"
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "All message history and media will be kept from before the upgrade.",
-    "description": "(Deleted 2026/10/28) Shown on Migration popup before GV1 migration"
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "You will need to accept an invite to join this group again, and will not receive group messages until you accept.",
@@ -6341,18 +6305,6 @@
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {# member} other {# members}} will need to accept an invite to join this group again, and will not receive group messages until they accept.",
     "description": "Shown on Learn More popup after or Migration popup before GV1 migration"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "These members are not capable of joining New Groups, and will be removed from the group:",
-    "description": "(Deleted 2026/10/28) Shown on Learn More popup after or Migration popup before GV1 migration"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "This member is not capable of joining New Groups, and will be removed from the group:",
-    "description": "(Deleted 2026/10/28) Shown on Learn More popup after or Migration popup before GV1 migration"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {# member is} other {# members are}} not capable of joining New Groups, and will be removed from the group.",
-    "description": "(Deleted 2026/10/28) Shown on Learn More popup after or Migration popup before GV1 migration"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "These members were not capable of joining New Groups, and were removed from the group:",
@@ -8630,7 +8582,7 @@
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
     "messageformat": "{percentage, number, percent} complete",
-    "description": "Label shown beneath animated progress bar showing progress"
+    "description": "(Deleted 2026/12/03) Label shown beneath animated progress bar showing progress"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
     "messageformat": "Do not close Signal",
@@ -11482,10 +11434,6 @@
     "messageformat": "No longer available",
     "description": "Label for when a story is not found"
   },
-  "icu:ContextMenu--button": {
-    "messageformat": "Context menu",
-    "description": "(Deleted 2026/10/28) Default aria-label for the context menu buttons"
-  },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "Username",
     "description": "Accessibility label for the nickname portion of the username editor"
@@ -12128,7 +12076,7 @@
   },
   "icu:MessageContextMenu__reply-privately": {
     "messageformat": "Reply privately",
-    "description": "Shown on the drop-down menu for a message in a group, opens a 1:1 chat with the message's author with a reply to the message"
+    "description": "(Deleted 2026/12/03) Shown on the drop-down menu for a message in a group, opens a 1:1 chat with the message's author with a reply to the message"
   },
   "icu:Toast--PrivateReplyNotSupported": {
     "messageformat": "This person is on a version of Signal that does not support direct replies",
