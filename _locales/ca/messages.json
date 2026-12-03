@@ -804,16 +804,16 @@
     "messageformat": "Carpeta \"{chatFolderName}\" afegida"
   },
   "icu:Toast--LinkedDeviceAdded": {
-    "messageformat": "New device \"{name}\" successfully linked"
+    "messageformat": "S'ha enllaçat un nou dispositiu: \"{name}\""
   },
   "icu:Toast--LinkedDeviceRemoved": {
-    "messageformat": "\"{name}\" unlinked"
+    "messageformat": "\"{name}\" desenllaçat"
   },
   "icu:Toast--LinkedDeviceNameUpdated": {
-    "messageformat": "Device name updated"
+    "messageformat": "Nom del dispositiu actualitzat"
   },
   "icu:Toast--LinkedDeviceSyncComplete": {
-    "messageformat": "Message sync complete"
+    "messageformat": "S'ha completat la sincronització de missatges"
   },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "No pots seleccionar fotos i vídeos juntament amb arxius."
@@ -1039,6 +1039,9 @@
   },
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "Per a fer trucades de vídeo, heu de permetre que el Signal Desktop accedeixi a la càmera."
+  },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Allow Signal Desktop to access your camera."
   },
   "icu:allowAccess": {
     "messageformat": "Permet l'accés"
@@ -2901,13 +2904,13 @@
     "messageformat": "Potser no podreu reinstal·lar aquest paquet d'adhesius si ja no teniu el missatge original."
   },
   "icu:stickers--StickerManager--UninstallWarning--Title": {
-    "messageformat": "Remove Sticker Pack?"
+    "messageformat": "Eliminar el paquet de stickers?"
   },
   "icu:stickers--StickerManager--UninstallWarning--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "Això eliminarà el paquet de stickers. No el podràs tornar a afegir sense un enllaç o un missatge de sticker."
   },
   "icu:stickers--StickerManager--UninstallWarning--Remove": {
-    "messageformat": "Remove"
+    "messageformat": "Eliminar"
   },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "Tot"
@@ -2916,13 +2919,13 @@
     "messageformat": "Els meus stickers"
   },
   "icu:stickers--StickerManagerHidePackDialog--Title": {
-    "messageformat": "Hide Sticker Pack?"
+    "messageformat": "Ocultar paquet d'stickers?"
   },
   "icu:stickers--StickerManagerHidePackDialog--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "Això eliminarà el paquet de stickers. No el podràs tornar a afegir sense un enllaç o un missatge de sticker."
   },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "Amaga"
   },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "Afegeix"
@@ -2931,7 +2934,7 @@
     "messageformat": "Eliminar"
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "Amaga"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Arrossega per reordenar el paquet d'stickers"
@@ -2991,19 +2994,19 @@
     "messageformat": "Sticker eliminat de Favorits"
   },
   "icu:stickers--Toast--StickerFavoritesHint": {
-    "messageformat": "Right click a sticker to add to Favorites"
+    "messageformat": "Fes clic dret sobre un sticker per afegir-lo a Favorits"
   },
   "icu:stickers--Toast--StickerFavoritesTooMany": {
     "messageformat": "{count, plural, one {Només pots afegir {count,number} sticker a Favorits} other {Només pots afegir {count,number} stickers a Favorits}}"
   },
   "icu:stickers--Toast--StickerPackHidden": {
-    "messageformat": "Sticker pack hidden"
+    "messageformat": "Paquet d'stickers ocult"
   },
   "icu:stickers--Toast--StickerPackHidden--Undo": {
-    "messageformat": "Undo"
+    "messageformat": "Desfés"
   },
   "icu:stickers--Toast--StickerPackUnhidden": {
-    "messageformat": "Sticker pack unhidden"
+    "messageformat": "Paquet de stickers visible"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "Veure paquet"
@@ -3229,18 +3232,6 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Afegiu-hi un adhesiu"
-  },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "Respon"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "Envia"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "Cancel·la"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "Adhesiu"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Cancel·la"
@@ -3476,6 +3467,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "Spoiler"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Text formatting"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Ves al capdamunt de la llista"
   },
@@ -3556,6 +3550,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "Tot"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Reactions"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Consells de seguretat"
@@ -3992,9 +3989,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "Baixar la mà"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "Configuració"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "Configuració de les trucades"
   },
@@ -4024,6 +4018,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "Trucada a pantalla completa"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Call with {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Maximitzar vista prèvia"
@@ -4099,9 +4096,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "No hi ha dispositius disponibles."
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "Per defecte"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "Per defecte: {deviceName}"
@@ -4733,23 +4727,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "Més informació"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "Actualitza"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "Què són els grups nous?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "Actualitza a grup nou"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "Els grups nous tenen funcions com ara @mencions i administradors de grups, i admetran més funcions en el futur."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "S'han conservat tot l'historial de missatges i el contingut anteriors a l'actualització."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "Es conservaran tot l'historial i tot el contingut d'abans de l'actualització."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "Caldrà que accepteu una invitació per a tornar-vos a afegir al grup i no en rebreu missatges fins que no ho feu."
@@ -4762,15 +4747,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {{count,number} membre haurà d'acceptar una invitació per tornar a afegir-se a aquest grup i no en rebrà missatges fins que no l'accepti.} other {{count,number} membres hauran d'acceptar una invitació per a tornar a afegir-se a aquest grup i no en rebran missatges fins que no l'acceptin}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "Aquests membres no són capaços d'afegir-se als grups nous i han estat esborrats del grup:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "Aquest membre no és capaç d'afegir-se als grups nous i serà esborrat del grup."
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {{count,number} membre no s'ha pogut afegir als grups nous i serà esborrat del grup.} other {{count,number} membres no són capaços d'afegir-se als grups nous i han estat esborrats del grup.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "Aquests membres no eren capaços d'afegir-se als grups nous i han estat esborrats del grup:"
@@ -4880,6 +4856,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "Sincronització pausada"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Syncing paused during call"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{currentSize} de {totalSize} restaurat"
   },
@@ -4924,6 +4903,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "Fes clic a “{resumeButtonText}” per continuar sincronitzant"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Syncing will resume after your call"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Reprendre"
@@ -6287,7 +6269,7 @@
     "messageformat": "Compte"
   },
   "icu:Preferences__button--linked-devices": {
-    "messageformat": "Linked Devices"
+    "messageformat": "Dispositius enllaçats"
   },
   "icu:Preferences__button--general": {
     "messageformat": "General"
@@ -6359,184 +6341,196 @@
     "messageformat": "Sistema"
   },
   "icu:LinkDevice--OSPrompt--Mac": {
-    "messageformat": "link a new device"
+    "messageformat": "Vincular un nou dispositiu"
   },
   "icu:LinkDevice--OSPrompt--Windows": {
-    "messageformat": "Verify your identity to link a new device."
+    "messageformat": "Verifica la teva identitat per enllaçar un nou dispositiu."
   },
   "icu:LinkDevice--OSPrompt--description--Linux": {
-    "messageformat": "Link a device"
+    "messageformat": "Enllaçar un dispositiu"
   },
   "icu:LinkDevice--OSPrompt--message--Linux": {
-    "messageformat": "Authentication is required to link a new device."
+    "messageformat": "Autenticació necessària per enllaçar un nou dispositiu."
   },
   "icu:Preferences--LinkedDevices--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "Dispositius enllaçats"
   },
   "icu:Preferences--LinkedDevices--description": {
-    "messageformat": "Use Signal on another device. Your messages will sync to your linked devices. <learnMore>Learn more</learnMore>"
+    "messageformat": "Fes servir un altre dispositiu. Els teus missatges se sincronitzaran a tots els teus dispositius connectats. <learnMore>Més&nbsp;informació</learnMore>"
   },
   "icu:Preferences--LinkedDevices--button": {
-    "messageformat": "Link a new device"
+    "messageformat": "Vincular un nou dispositiu"
   },
   "icu:Preferences--LinkedDevices--DeviceList--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "Dispositius enllaçats"
   },
   "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
-    "messageformat": "Linked device"
+    "messageformat": "Dispositius enllaçats"
   },
   "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
-    "messageformat": "Linked {date}"
+    "messageformat": "Enllaçat: {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
-    "messageformat": "Last active {date}"
+    "messageformat": "Darrera activitat: {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
-    "messageformat": "Open menu"
+    "messageformat": "Obrir menú"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
-    "messageformat": "Rename"
+    "messageformat": "Canviar el nom"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
-    "messageformat": "Unlink"
+    "messageformat": "Desenllaça"
   },
   "icu:Preferences--LinkedDevices--DeviceList--footer": {
-    "messageformat": "Messages and chat info are protected by end-to-end encryption on all devices"
+    "messageformat": "Els missatges i la informació del xat estan protegits mitjançant una codificació d'extrem a extrem a tots els dispositius"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
-    "messageformat": "Signal on a linked device"
+    "messageformat": "Signal a un dispositiu vinculat"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
-    "messageformat": "All messaging on linked devices is private"
+    "messageformat": "Tots els missatges dels dispositius connectats són privats"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
-    "messageformat": "Signal messages are synchronized with Signal on your desktop after it is linked."
+    "messageformat": "Els missatges de Signal se sincronitzaran amb l'app al teu ordinador un cop l'hagis enllaçat."
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
-    "messageformat": "On your other device, visit <linkToSignal>signal.org/download</linkToSignal> to install Signal"
+    "messageformat": "A l'altre dispositiu, ves a <linkToSignal>signal.org/download</linkToSignal> per instal·lar Signal"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
-    "messageformat": "Edit device name"
+    "messageformat": "Editar el nom del dispositiu"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t change device name"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Unable to change device name. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
-    "messageformat": "Unlink \"{name}\""
+    "messageformat": "Desenllaçar \"{name}\""
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
-    "messageformat": "This device will no longer be able to send or receive messages if it is unlinked."
+    "messageformat": "Aquest dispositiu no podrà enviar ni rebre missatges si no està enllaçat."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
-    "messageformat": "Unlink"
+    "messageformat": "Desenllaça"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t unlink device"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Unable to unlink device. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
-    "messageformat": "Scan QR code"
+    "messageformat": "Escaneja el codi QR"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
-    "messageformat": "Scan the QR code displayed on the device to link"
+    "messageformat": "Escaneja el codi QR que es mostra al dispositiu a enllaçar"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "No s'ha pogut enllaçar el dispositiu"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
-    "messageformat": "Make sure you are on the latest version of Signal, and scanning a QR code from within Signal and not another app."
+    "messageformat": "Assegura't de tenir la versió més recent de Signal, i d'estar escanejat el codi QR des de Signal i no des d'una altra app."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
-    "messageformat": "Retry"
+    "messageformat": "Torna a provar-ho"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
-    "messageformat": "Finish linking"
+    "messageformat": "Acaba l'enllaçament"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
-    "messageformat": "Transfer Message History"
+    "messageformat": "Transferir l'historial de missatges"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
-    "messageformat": "Transfer your text messages and your last 45 days of media"
+    "messageformat": "Transfereix tots els missatges de text i els últims 45 dies d'arxius multimèdia"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
-    "messageformat": "Don't transfer"
+    "messageformat": "No transferir"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
-    "messageformat": "No old messages or media will be transferred to your linked device"
+    "messageformat": "No es transferiran missatges ni arxius antics al teu dispositiu vinculat"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
-    "messageformat": "Syncing messages..."
+    "messageformat": "Sincronitzant missatges…"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
-    "messageformat": "{percentage,number,percent} complete"
+    "messageformat": "{percentage,number,percent} completat"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Do not close Signal"
+    "messageformat": "No tanquis Signal"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
-    "messageformat": "Linking device"
+    "messageformat": "S'enllaça el dispositiu"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
-    "messageformat": "Your device is being linked..."
+    "messageformat": "S'està enllaçant el teu dispositiu…"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "No s'ha pogut enllaçar el dispositiu"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
-    "messageformat": "Something went wrong! Please ensure that both devices are connected to the internet and try again."
+    "messageformat": "Alguna cosa ha anat malament! Assegura't de que tots dos dispositius estiguin connectats a internet i torna-ho a provar."
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "Contacta amb el servei d'assistència"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "Més informació"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
-    "messageformat": "Retry"
+    "messageformat": "Torna a provar-ho"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
-    "messageformat": "Not enough storage space"
+    "messageformat": "No hi ha prou espai d'emmagatzematge"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
-    "messageformat": "You don’t have enough free storage space on your device to transfer your messages. Free up some space and try again, or link your device without transferring your messages."
+    "messageformat": "No tens prou espai d'emmagatzematge lliure al dispositiu per transferir els teus missatges. Alliberar una mica d'espai i torna-ho a provar, o enllaça el dispositiu sense transferir els teus missatges."
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "La sincronització de missatges ha fallat"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
-    "messageformat": "Your device was successfully linked, but your messages could not be transferred."
+    "messageformat": "El dispositiu s'ha enllaçat amb èxit, però els teus missatges no s'han pogut transferir."
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "Contacta amb el servei d'assistència"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "Més informació"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
-    "messageformat": "Continue"
+    "messageformat": "Continua"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "La sincronització de missatges ha fallat"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
-    "messageformat": "Your messages couldn’t be transferred to your linked device. You can try re-linking and transferring again, or continue without transferring your message history."
+    "messageformat": "Els teus missatges no s'han pogut transferir als teus dispositius connectats. Pots o intentar tornar a enllaçar el teu dispositiu i repetir la transferència, o continuar sense transferir el teu historial de missatges."
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
-    "messageformat": "Continue without transferring"
+    "messageformat": "Continuar sense transferir"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
-    "messageformat": "Retry"
+    "messageformat": "Torna a provar-ho"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
-    "messageformat": "Include a debug log?"
+    "messageformat": "Incloure-hi un registre de depuració?"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
-    "messageformat": "Including your debug log helps us diagnose and fix the issue, and does not contain identifying information. This is optional."
+    "messageformat": "Incloure els teus registres de depuració ens ajuda a diagnosticar i solucionar el problema i no contenen informació que pugui identificar-te. És opcional."
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
-    "messageformat": "Include debug log"
+    "messageformat": "Inclou-hi el registre de depuració."
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
-    "messageformat": "View"
+    "messageformat": "Mostra"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
-    "messageformat": "No thanks"
+    "messageformat": "No, gràcies."
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "Contacta amb el servei d'assistència"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -8444,7 +8438,7 @@
     "messageformat": "Baixa l'adjunt"
   },
   "icu:StoryDetailsModal__more-actions": {
-    "messageformat": "More actions"
+    "messageformat": "Més accions"
   },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "Activa les confirmacions de visualització per veure qui ha vist les teves històries. Obre l'app de Signal al teu dispositiu mòbil i ves a Ajustos > Històries."
@@ -8601,9 +8595,6 @@
   },
   "icu:Quote__story-unavailable": {
     "messageformat": "Ja no està disponible"
-  },
-  "icu:ContextMenu--button": {
-    "messageformat": "Menú de context"
   },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "Àlies"
@@ -9079,6 +9070,21 @@
   },
   "icu:address-v2": {
     "messageformat": "Adreça"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Unknown group"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Original message and group not found"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Reply privately"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "This person is on a version of Signal that does not support direct replies"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Reply directly"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Què hi ha de nou"

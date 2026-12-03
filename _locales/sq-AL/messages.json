@@ -804,16 +804,16 @@
     "messageformat": "Dosja {chatFolderName} u shtua"
   },
   "icu:Toast--LinkedDeviceAdded": {
-    "messageformat": "New device \"{name}\" successfully linked"
+    "messageformat": "Pajisja e re \"{name}\" u lidh me sukses"
   },
   "icu:Toast--LinkedDeviceRemoved": {
-    "messageformat": "\"{name}\" unlinked"
+    "messageformat": "\"{name}\" u shkëput"
   },
   "icu:Toast--LinkedDeviceNameUpdated": {
-    "messageformat": "Device name updated"
+    "messageformat": "Emri i pajisjes u përditësua"
   },
   "icu:Toast--LinkedDeviceSyncComplete": {
-    "messageformat": "Message sync complete"
+    "messageformat": "Sinkronizimi i mesazheve përfundoi"
   },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "Nuk mund të zgjedhësh foto dhe video bashkë me skedarë."
@@ -1039,6 +1039,9 @@
   },
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "Për thirrje video, duhet të lejoni Signal-in për Desktop të përdorë kamerën tuaj."
+  },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Allow Signal Desktop to access your camera."
   },
   "icu:allowAccess": {
     "messageformat": "Lejoje Përdorimin"
@@ -2901,13 +2904,13 @@
     "messageformat": "Nëse s’e keni më mesazhin burim, mund të mos jeni në gjendje të riinstaloni këtë paketë ngjitësish."
   },
   "icu:stickers--StickerManager--UninstallWarning--Title": {
-    "messageformat": "Remove Sticker Pack?"
+    "messageformat": "Të hiqet paketa e ngjitëseve?"
   },
   "icu:stickers--StickerManager--UninstallWarning--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "Kjo do të heqë paketën e ngjitëseve. Nuk mund ta shtosh sërish pa një lidhje ose mesazh me ngjitëse."
   },
   "icu:stickers--StickerManager--UninstallWarning--Remove": {
-    "messageformat": "Remove"
+    "messageformat": "Fshije"
   },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "Të gjitha"
@@ -2916,13 +2919,13 @@
     "messageformat": "Ngjitëset e mia"
   },
   "icu:stickers--StickerManagerHidePackDialog--Title": {
-    "messageformat": "Hide Sticker Pack?"
+    "messageformat": "Të fshihet paketa e ngjitëseve?"
   },
   "icu:stickers--StickerManagerHidePackDialog--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "Kjo do të heqë paketën e ngjitëseve. Nuk mund ta shtosh sërish pa një lidhje ose mesazh me ngjitëse."
   },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "Fshihe"
   },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "Shtoje"
@@ -2931,7 +2934,7 @@
     "messageformat": "Fshije"
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "Fshihe"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Tërhiq për të riorganizuar paketën e ngjitëseve"
@@ -2991,19 +2994,19 @@
     "messageformat": "Ngjitësja u hoq nga \"Të preferuarat\""
   },
   "icu:stickers--Toast--StickerFavoritesHint": {
-    "messageformat": "Right click a sticker to add to Favorites"
+    "messageformat": "Kliko me të djathtën mbi një ngjitëse për ta shtuar tek të preferuarat"
   },
   "icu:stickers--Toast--StickerFavoritesTooMany": {
     "messageformat": "{count, plural, one {Mund të shtosh vetëm {count,number} ngjitëse tek \"Të preferuarat\"} other {Mund të shtosh vetëm {count,number} ngjitëse tek \"Të preferuarat\"}}"
   },
   "icu:stickers--Toast--StickerPackHidden": {
-    "messageformat": "Sticker pack hidden"
+    "messageformat": "Paketa e ngjitëseve është e fshehur"
   },
   "icu:stickers--Toast--StickerPackHidden--Undo": {
-    "messageformat": "Undo"
+    "messageformat": "Zhbëje"
   },
   "icu:stickers--Toast--StickerPackUnhidden": {
-    "messageformat": "Sticker pack unhidden"
+    "messageformat": "Paketa e ngjitëseve u bë përsëri e dukshme"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "Shiko paketën"
@@ -3229,18 +3232,6 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Shtoni një ngjitës"
-  },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "Përgjigju"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "Dërgo"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "Anulo"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "Ngjitës"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Anulo"
@@ -3476,6 +3467,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "Fsheh"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Text formatting"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Rrëshqitni drejt kryes së listës"
   },
@@ -3556,6 +3550,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "Krejt"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Reactions"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Këshilla sigurie"
@@ -3992,9 +3989,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "Ul dorën"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "Parametrat"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "Parametrat e thirrjes"
   },
@@ -4024,6 +4018,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "Thirrje sa krejt ekrani"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Call with {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Maksimizo shfaqjen paraprake"
@@ -4099,9 +4096,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "S’ka pajisje"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "Parazgjedhje"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "Parazgjedhje: {deviceName}"
@@ -4733,23 +4727,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "Mëso më tepër"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "Përmirësojeni"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "Ç’janë Grupet e Reja?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "Përmirësoje si Grup të Ri"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "Grupet e Reja kanë veçori të tilla si @përmendje dhe përgjegjës grupi, dhe në të ardhmen do të mbulojnë më tepër veçori."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "Krejt historiku i mesazheve dhe mediat janë mbajtur prej kohës para përmirësimit."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "Krejt historiku i mesazheve dhe mediat do të mbahen prej kohës para përmirësimit."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "Do t’ju duhet të pranoni një ftesë, ta të ribëheni pjesë e këtij grupi, dhe s’do të merrni mesazhe grupi, pa e pranuar."
@@ -4762,15 +4747,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {{count,number} anëtari do t'i duhet të pranojë ftesën për t'ju bashkuar sërish këtij grupi dhe nuk do të marrë mesazhe në grup derisa të pranojnë atë.} other {{count,number} anëtarëve do t'u duhet të pranojnë ftesën për t'ju bashkuar sërish këtij grupi dhe nuk do të marrë mesazhe në grup derisa të pranojnë atë.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "Këta anëtarë s’mund të bëhen pjesë e Grupeve të reja dhe do të hiqen prej grupit:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "Ky anëtar s’mund të bëhet pjesë e Grupeve të reja, dhe do të hiqet prej grupit:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {{count,number} anëtar nuk është në gjendje t'u bashkohet Grupeve të Reja dhe do të hiqet nga grupi.} other {{count,number} anëtarë nuk janë në gjendje t'u bashkohen Grupeve të Reja dhe do të hiqen nga grupi.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "Këta anëtarë s’mund të bëheshin pjesë e Grupeve të reja dhe u hoqën nga grupi:"
@@ -4880,6 +4856,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "Sinkronizimi u ndërpre"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Syncing paused during call"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{currentSize} nga {totalSize} u rikthyen"
   },
@@ -4924,6 +4903,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "Kliko \"{resumeButtonText} \" për të vazhduar sinkronizimin"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Syncing will resume after your call"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Rifillo"
@@ -6287,7 +6269,7 @@
     "messageformat": "Llogari"
   },
   "icu:Preferences__button--linked-devices": {
-    "messageformat": "Linked Devices"
+    "messageformat": "Pajisje të Lidhura"
   },
   "icu:Preferences__button--general": {
     "messageformat": "Të përgjithshme"
@@ -6359,184 +6341,196 @@
     "messageformat": "Sistem"
   },
   "icu:LinkDevice--OSPrompt--Mac": {
-    "messageformat": "link a new device"
+    "messageformat": "Lidh një pajisje të re"
   },
   "icu:LinkDevice--OSPrompt--Windows": {
-    "messageformat": "Verify your identity to link a new device."
+    "messageformat": "Verifiko identitetin për të lidhur pajisjen e re."
   },
   "icu:LinkDevice--OSPrompt--description--Linux": {
-    "messageformat": "Link a device"
+    "messageformat": "Lidh një pajisje"
   },
   "icu:LinkDevice--OSPrompt--message--Linux": {
-    "messageformat": "Authentication is required to link a new device."
+    "messageformat": "Për të lidhur pajisje të re, kërkohet vërtetimi i identitetit."
   },
   "icu:Preferences--LinkedDevices--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "Pajisje të lidhura"
   },
   "icu:Preferences--LinkedDevices--description": {
-    "messageformat": "Use Signal on another device. Your messages will sync to your linked devices. <learnMore>Learn more</learnMore>"
+    "messageformat": "Përdor Signal në një pajisje tjetër. Mesazhet do të sinkronizohen me pajisjet e lidhura. <learnMore>Mëso më shumë</learnMore>"
   },
   "icu:Preferences--LinkedDevices--button": {
-    "messageformat": "Link a new device"
+    "messageformat": "Lidh një pajisje të re"
   },
   "icu:Preferences--LinkedDevices--DeviceList--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "Pajisje të lidhura"
   },
   "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
-    "messageformat": "Linked device"
+    "messageformat": "Pajisje e lidhur"
   },
   "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
-    "messageformat": "Linked {date}"
+    "messageformat": "U lidh {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
-    "messageformat": "Last active {date}"
+    "messageformat": "Aktiv së fundi {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
-    "messageformat": "Open menu"
+    "messageformat": "Hap menunë"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
-    "messageformat": "Rename"
+    "messageformat": "Riemërto"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
-    "messageformat": "Unlink"
+    "messageformat": "Shkëpute"
   },
   "icu:Preferences--LinkedDevices--DeviceList--footer": {
-    "messageformat": "Messages and chat info are protected by end-to-end encryption on all devices"
+    "messageformat": "Mesazhet dhe informacionet e bisedës mbrohen nga kodimi skaji më skaj në të gjitha pajisjet"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
-    "messageformat": "Signal on a linked device"
+    "messageformat": "Signal në një pajisje të lidhur"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
-    "messageformat": "All messaging on linked devices is private"
+    "messageformat": "Të gjitha mesazhet në pajisjet e lidhura janë private"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
-    "messageformat": "Signal messages are synchronized with Signal on your desktop after it is linked."
+    "messageformat": "Mesazhet e Signal sinkronizohen me aplikacionin Signal në kompjuter pasi pajisja të jetë lidhur."
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
-    "messageformat": "On your other device, visit <linkToSignal>signal.org/download</linkToSignal> to install Signal"
+    "messageformat": "Në pajisjen tjetër, vizito <linkToSignal>signal.org/download</linkToSignal> për të instaluar Signal"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
-    "messageformat": "Edit device name"
+    "messageformat": "Përpuno emrin e pajisjes"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t change device name"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Unable to change device name. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
-    "messageformat": "Unlink \"{name}\""
+    "messageformat": "Shkëput \"{name}\""
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
-    "messageformat": "This device will no longer be able to send or receive messages if it is unlinked."
+    "messageformat": "Nëse shkëputet, kjo pajisje nuk do të mund të dërgojë ose të marrë më mesazhe."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
-    "messageformat": "Unlink"
+    "messageformat": "Shkëpute"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t unlink device"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Unable to unlink device. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
-    "messageformat": "Scan QR code"
+    "messageformat": "Skanoni kodin QR"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
-    "messageformat": "Scan the QR code displayed on the device to link"
+    "messageformat": "Skanoni kodin QR të shfaqur te pajisja që do lidhur"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "Lidhja e Pajisjes Dështoi"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
-    "messageformat": "Make sure you are on the latest version of Signal, and scanning a QR code from within Signal and not another app."
+    "messageformat": "Sigurohu që po përdor versionin më të fundit të Signal dhe që po skanon kodin QR përmes aplikacionit Signal, jo përmes një aplikacioni tjetër."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
-    "messageformat": "Retry"
+    "messageformat": "Riprovo"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
-    "messageformat": "Finish linking"
+    "messageformat": "Përfundo lidhjen"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
-    "messageformat": "Transfer Message History"
+    "messageformat": "Transfero historikun e mesazheve"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
-    "messageformat": "Transfer your text messages and your last 45 days of media"
+    "messageformat": "Transfero të gjitha mesazhet me tekst dhe median e 45 ditëve të fundit"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
-    "messageformat": "Don't transfer"
+    "messageformat": "Mos transfero"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
-    "messageformat": "No old messages or media will be transferred to your linked device"
+    "messageformat": "Asnjë mesazh apo media e vjetër nuk do të transferohet në pajisjen e lidhur"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
-    "messageformat": "Syncing messages..."
+    "messageformat": "Po sinkronizohen mesazhet..."
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
-    "messageformat": "{percentage,number,percent} complete"
+    "messageformat": "{percentage,number,percent} plotësuar"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Do not close Signal"
+    "messageformat": "Mos e mbyll Signal"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
-    "messageformat": "Linking device"
+    "messageformat": "Lidhje pajisjeje"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
-    "messageformat": "Your device is being linked..."
+    "messageformat": "Pajisja po lidhet..."
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "Lidhja e Pajisjes Dështoi"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
-    "messageformat": "Something went wrong! Please ensure that both devices are connected to the internet and try again."
+    "messageformat": "Diçka shkoi keq! Sigurohu që të dyja pajisjet të jenë të lidhura me internetin dhe provo përsëri."
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "Kontakto ndihmën"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "Mëso më shumë"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
-    "messageformat": "Retry"
+    "messageformat": "Riprovo"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
-    "messageformat": "Not enough storage space"
+    "messageformat": "Nuk ka hapësirë të mjaftueshme ruajtjeje"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
-    "messageformat": "You don’t have enough free storage space on your device to transfer your messages. Free up some space and try again, or link your device without transferring your messages."
+    "messageformat": "Nuk ke hapësirë të mjaftueshme ruajtëse në pajisje për të transferuar mesazhet. Liro pak hapësirë dhe provo përsëri, ose lidh pajisjen pa transferuar mesazhet."
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "Sinkronizimi i mesazheve dështoi"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
-    "messageformat": "Your device was successfully linked, but your messages could not be transferred."
+    "messageformat": "Pajisja u lidh me sukses, por mesazhet nuk mund të transferoheshin."
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "Kontakto ndihmën"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "Mëso më shumë"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
-    "messageformat": "Continue"
+    "messageformat": "Vazhdo"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "Sinkronizimi i mesazheve dështoi"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
-    "messageformat": "Your messages couldn’t be transferred to your linked device. You can try re-linking and transferring again, or continue without transferring your message history."
+    "messageformat": "Mesazhet nuk mund të transferoheshin në pajisjen e lidhur. Mund të provosh ta rilidhësh dhe transferosh përsëri, ose vazhdo pa transferuar historikun e mesazheve."
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
-    "messageformat": "Continue without transferring"
+    "messageformat": "Vazhdo pa transferuar"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
-    "messageformat": "Retry"
+    "messageformat": "Riprovo"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
-    "messageformat": "Include a debug log?"
+    "messageformat": "Të përfshij një regjistër diagnostikimi?"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
-    "messageformat": "Including your debug log helps us diagnose and fix the issue, and does not contain identifying information. This is optional."
+    "messageformat": "Përfshirja e regjistrave të diagnostikimit na ndihmon të diagnostikojmë dhe të zgjidhim problemin dhe nuk përmban informacion identifikues. Kjo nuk është e detyrueshme."
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
-    "messageformat": "Include debug log"
+    "messageformat": "Përfshij regjistër diagnostikimi"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
-    "messageformat": "View"
+    "messageformat": "Shih"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
-    "messageformat": "No thanks"
+    "messageformat": "Jo, faleminderit"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "Kontakto ndihmën"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -8444,7 +8438,7 @@
     "messageformat": "Shkarko Bashkëngjitjen"
   },
   "icu:StoryDetailsModal__more-actions": {
-    "messageformat": "More actions"
+    "messageformat": "Më tepër veprime"
   },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "Aktivizo leximin e mesazheve për të parë se kush i ka parë postimet e tua të përkohshme. Hap aplikacionin e Signal në celularin tënd dhe shko te Parametrat > Postimet e përkohshme."
@@ -8601,9 +8595,6 @@
   },
   "icu:Quote__story-unavailable": {
     "messageformat": "S’mund të kihet më"
-  },
-  "icu:ContextMenu--button": {
-    "messageformat": "Menyja e kontekstit"
   },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "Emri i përdoruesit"
@@ -9079,6 +9070,21 @@
   },
   "icu:address-v2": {
     "messageformat": "Adresë"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Unknown group"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Original message and group not found"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Reply privately"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "This person is on a version of Signal that does not support direct replies"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Reply directly"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Ç’ka të Re"

@@ -804,16 +804,16 @@
     "messageformat": "مجلد {chatFolderName} مُضَاف"
   },
   "icu:Toast--LinkedDeviceAdded": {
-    "messageformat": "New device \"{name}\" successfully linked"
+    "messageformat": "تمَّ ربط الجهاز الجديد \"{name}ّ\" بنجاح"
   },
   "icu:Toast--LinkedDeviceRemoved": {
-    "messageformat": "\"{name}\" unlinked"
+    "messageformat": "تمَّ فصل الارتباط بـ \"{name}\""
   },
   "icu:Toast--LinkedDeviceNameUpdated": {
-    "messageformat": "Device name updated"
+    "messageformat": "تمَّ تحديث اسم الجهاز"
   },
   "icu:Toast--LinkedDeviceSyncComplete": {
-    "messageformat": "Message sync complete"
+    "messageformat": "اكتملت مزامنة الرسالة"
   },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "لا يُمكنك تحديد الصور ومقاطع الفيديو مع الملفات."
@@ -1039,6 +1039,9 @@
   },
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "للقيام بمكالمات الفيديو، يجب السماح لسيجنال Desktop بالوصول إلى الكاميرا."
+  },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Allow Signal Desktop to access your camera."
   },
   "icu:allowAccess": {
     "messageformat": "منح الصلاحية"
@@ -2901,13 +2904,13 @@
     "messageformat": "قد يتعذَّر عليك إعادة تثبيت هذه المجموعة من المُلصَقات إذا لم تعد لديك الرسالة الأصلية."
   },
   "icu:stickers--StickerManager--UninstallWarning--Title": {
-    "messageformat": "Remove Sticker Pack?"
+    "messageformat": "هل ترغبُ بإزالة حزمة المُلصَقات؟"
   },
   "icu:stickers--StickerManager--UninstallWarning--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "سيؤدي هذا إلى إزالة حزمة المُلصَقات. لا يمكنك إضافتها من جديد دون رابط أو رسالة مُلصَق."
   },
   "icu:stickers--StickerManager--UninstallWarning--Remove": {
-    "messageformat": "Remove"
+    "messageformat": "إزالة"
   },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "الجميع"
@@ -2916,13 +2919,13 @@
     "messageformat": "مُلصَقاتي"
   },
   "icu:stickers--StickerManagerHidePackDialog--Title": {
-    "messageformat": "Hide Sticker Pack?"
+    "messageformat": "هل ترغبُ بإخفاء حزمة المُلصَقات؟"
   },
   "icu:stickers--StickerManagerHidePackDialog--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "سيؤدي هذا إلى إزالة حزمة المُلصَقات. لا يمكنك إضافتها من جديد دون رابط أو رسالة مُلصَق."
   },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "إخفاء"
   },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "إضافة"
@@ -2931,7 +2934,7 @@
     "messageformat": "إزالة"
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "إخفاء"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "اسحب لإعادة ترتيب حزمة المُلصَقات"
@@ -2991,19 +2994,19 @@
     "messageformat": "تمَّت إزالة المُلصَق من المفضلة"
   },
   "icu:stickers--Toast--StickerFavoritesHint": {
-    "messageformat": "Right click a sticker to add to Favorites"
+    "messageformat": "انقر بزرّ الفأرة الأيمن على المُلصَق لإضافته إلى مفضلاتك"
   },
   "icu:stickers--Toast--StickerFavoritesTooMany": {
     "messageformat": "{count, plural, zero {لا يمكنك سوى إضافة {count,number} مُلصَقات إلى المفضلة} one {لا يمكنك سوى إضافة {count,number} مُلصَق إلى المفضلة} two {لا يمكنك سوى إضافة {count,number} مُلصَقين إلى المفضلة} few {لا يمكنك سوى إضافة {count,number} مُلصَقات إلى المفضلة} many {لا يمكنك سوى إضافة {count,number} مُلصَقًا إلى المفضلة} other {لا يمكنك سوى إضافة {count,number} مُلصَق إلى المفضلة}}"
   },
   "icu:stickers--Toast--StickerPackHidden": {
-    "messageformat": "Sticker pack hidden"
+    "messageformat": "تمَّ إخفاء حزمة المُلصَقات"
   },
   "icu:stickers--Toast--StickerPackHidden--Undo": {
-    "messageformat": "Undo"
+    "messageformat": "تراجُع"
   },
   "icu:stickers--Toast--StickerPackUnhidden": {
-    "messageformat": "Sticker pack unhidden"
+    "messageformat": "تمَّ إلغاء إخفاء حزمة المُلصَقات"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "عرض الحزمة"
@@ -3229,18 +3232,6 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "إضافة مُلصَق"
-  },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "الرد"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "إرسال"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "إلغاء"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "مُلصَق"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "إلغاء"
@@ -3476,6 +3467,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "تنسيق سبويلر"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Text formatting"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "الانتقال إلى أعلى القائمة"
   },
@@ -3556,6 +3550,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "الجميع"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Reactions"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "نصائح السلامة"
@@ -3992,9 +3989,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "خفض اليد"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "الإعدادات"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "إعدادات المكالمات"
   },
@@ -4024,6 +4018,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "تكبير المكالمة"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Call with {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "تكبير المعاينة"
@@ -4099,9 +4096,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "لا تتوفَّر أجهزة"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "افتراضي"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "الجهاز الافتراضي: {deviceName}"
@@ -4733,23 +4727,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "اعرف المزيد"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "الترقية"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "ما هي المجموعات الجديدة؟"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "الترقية إلى مجموعة جديدة"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "تحوي المجموعات الجديدة ميزات مثل الإشارة بتاغ ‎@mentions‎ والمُشرِفين على المجموعة، كما ستدعم مستقبلًا المزيد من الميزات."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "تمَّ الاحتفاظ بكل سجلات الرسائل والوسائط قبل الترقية."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "سيتمُّ حفظ كل سجلات الرسائل والوسائط قبل الترقية."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "ستحتاج إلى قبول دعوة الانضمام إلى هذه المجموعة مرّة أخرى، ولن تصلك أي رسائل من المجموعة إلى حين موافقتك على الانضمام إليها."
@@ -4762,15 +4747,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, zero {يحتاج {count,number} عضو قبول دعوة الانضمام إلى هذه المجموعة مرّة أخرى، ولن تصلهم أي رسائل من المجموعة إلى حين موافقتهم على الانضمام إليها.} one {يحتاج {count,number} عضو قبول دعوة الانضمام إلى هذه المجموعة مرّة أخرى، ولن تصله أي رسائل من المجموعة إلى حين موافقته على الانضمام إليها.} two {يحتاج {count,number} عضوان قبول دعوة الانضمام إلى هذه المجموعة مرّة أخرى، ولن تصلهما أي رسائل من المجموعة إلى حين موافقتهما على الانضمام إليها.} few {يحتاج {count,number} أعضاء قبول دعوة الانضمام إلى هذه المجموعة مرّة أخرى، ولن تصلهم أي رسائل من المجموعة إلى حين موافقتهم على الانضمام إليها.} many {يحتاج {count,number} عضوًا قبول دعوة الانضمام إلى هذه المجموعة مرّة أخرى، ولن تصلهم أي رسائل من المجموعة إلى حين موافقتهم على الانضمام إليها.} other {يحتاج {count,number} عضو قبول دعوة الانضمام إلى هذه المجموعة مرّة أخرى، ولن تصلهم أي رسائل من المجموعة إلى حين موافقتهم على الانضمام إليها.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "لم يتمكن هؤﻻء اﻷعضاء من الانضمام إلى المجموعات الجديدة، لذا سَتتمُّ إزالتهم من المجموعة:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "لم يتمكن هذا العضو من الانضمام إلى المجموعات الجديدة، لذا سَتتمُّ إزالته من المجموعة:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, zero {{count,number} عضو غير قادر على الانضمام إلى المجموعات الجديدة، وستتم إزالتهم من المجموعة.} one {{count,number} عضو غير قادر على الانضمام إلى المجموعات الجديدة، لذا سَتتم إزالته من المجموعة.} two {{count,number} عضوان غير قادران على الانضمام إلى المجموعات الجديدة، لذا سَتتم إزالتها من المجموعة.} few {{count,number} أعضاء غير قادرين على الانضمام إلى المجموعات الجديدة، لذا سَتتم إزالتهم من المجموعة.} many {{count,number} عضو غير قادرين على الانضمام إلى المجموعات الجديدة، لذا سَتتم إزالتهم من المجموعة.} other {{count,number} عضو غير قادر على الانضمام إلى المجموعات الجديدة، لذا سَتتم إزالتهم من المجموعة.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "لم يتمكن هؤﻻء اﻷعضاء من الانضمام إلى المجموعات الجديدة، لذلك تمَّت إزالتهم من المجموعة:"
@@ -4880,6 +4856,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "تمَّ إيقاف المزامنة مؤقتًا."
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Syncing paused during call"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "تمَّت استعادة {currentSize} من أصل {totalSize}."
   },
@@ -4924,6 +4903,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "انقر على \"{resumeButtonText}\" لمواصلة المزامنة."
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Syncing will resume after your call"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "استئناف"
@@ -6287,7 +6269,7 @@
     "messageformat": "الحِساب"
   },
   "icu:Preferences__button--linked-devices": {
-    "messageformat": "Linked Devices"
+    "messageformat": "الأجهزة المُرتبِطة"
   },
   "icu:Preferences__button--general": {
     "messageformat": "عام"
@@ -6359,184 +6341,196 @@
     "messageformat": "تبعًا للنظام"
   },
   "icu:LinkDevice--OSPrompt--Mac": {
-    "messageformat": "link a new device"
+    "messageformat": "ربط جهاز جديد"
   },
   "icu:LinkDevice--OSPrompt--Windows": {
-    "messageformat": "Verify your identity to link a new device."
+    "messageformat": "تحقّق من هويتك لربط جهاز جديد."
   },
   "icu:LinkDevice--OSPrompt--description--Linux": {
-    "messageformat": "Link a device"
+    "messageformat": "ربط جهاز"
   },
   "icu:LinkDevice--OSPrompt--message--Linux": {
-    "messageformat": "Authentication is required to link a new device."
+    "messageformat": "المصادقة مطلوبة لربط جهاز جديد."
   },
   "icu:Preferences--LinkedDevices--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "الأجهزة المُرتبِطة"
   },
   "icu:Preferences--LinkedDevices--description": {
-    "messageformat": "Use Signal on another device. Your messages will sync to your linked devices. <learnMore>Learn more</learnMore>"
+    "messageformat": "استخدِم سيجنال على جهازٍ آخر. ستتمُّ مُزامنة رسائلك مع أجهزتك المُرتبِطة. <learnMore>اعرف المزيد</learnMore>"
   },
   "icu:Preferences--LinkedDevices--button": {
-    "messageformat": "Link a new device"
+    "messageformat": "ربط جهاز جديد"
   },
   "icu:Preferences--LinkedDevices--DeviceList--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "الأجهزة المُرتبِطة"
   },
   "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
-    "messageformat": "Linked device"
+    "messageformat": "جهاز مُرتبِط"
   },
   "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
-    "messageformat": "Linked {date}"
+    "messageformat": "مرتبط {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
-    "messageformat": "Last active {date}"
+    "messageformat": "آخر نشاط كان في {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
-    "messageformat": "Open menu"
+    "messageformat": "فتح القائمة"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
-    "messageformat": "Rename"
+    "messageformat": "إعادة التسمية"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
-    "messageformat": "Unlink"
+    "messageformat": "إلغاء الارتباط"
   },
   "icu:Preferences--LinkedDevices--DeviceList--footer": {
-    "messageformat": "Messages and chat info are protected by end-to-end encryption on all devices"
+    "messageformat": "معلومات الرسائل والدردشات محمية من خلال التشفير من طرف لِطرف على جميع الأجهزة."
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
-    "messageformat": "Signal on a linked device"
+    "messageformat": "سيجنال على جهاز مُرتبِط"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
-    "messageformat": "All messaging on linked devices is private"
+    "messageformat": "تتّسم جميع المراسلات في الأجهزة المُرتبِطة بالخصوصية."
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
-    "messageformat": "Signal messages are synchronized with Signal on your desktop after it is linked."
+    "messageformat": "تتم مُزامنة رسائل تطبيق سيجنال مع تطبيق سيجنال على حاسوبك بعد ربطه."
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
-    "messageformat": "On your other device, visit <linkToSignal>signal.org/download</linkToSignal> to install Signal"
+    "messageformat": "على جهازك الآخر، قُم بزيارة <linkToSignal>signal.org/download</linkToSignal> لتثبيت تطبيق سيجنال."
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
-    "messageformat": "Edit device name"
+    "messageformat": "تعديل اسم الجهاز"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t change device name"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Unable to change device name. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
-    "messageformat": "Unlink \"{name}\""
+    "messageformat": "فصل الارتباط بـ \"{name}\""
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
-    "messageformat": "This device will no longer be able to send or receive messages if it is unlinked."
+    "messageformat": "لن يتمكن هذا الجهاز من إرسال أو استلام الرسائل إذا تمَّ إلغاء ارتباطه."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
-    "messageformat": "Unlink"
+    "messageformat": "إلغاء الارتباط"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t unlink device"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Unable to unlink device. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
-    "messageformat": "Scan QR code"
+    "messageformat": "امسح ضوئيًا كود الـ QR"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
-    "messageformat": "Scan the QR code displayed on the device to link"
+    "messageformat": "مسح كود الـ QR الظاهر على الجهاز لربطه."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "فشل ربط الجهاز"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
-    "messageformat": "Make sure you are on the latest version of Signal, and scanning a QR code from within Signal and not another app."
+    "messageformat": "تأكَّد من استخدام أحدث إصدار من سيجنال، ومن مسح كود الـ QR من داخل سيجنال وليس من تطبيق آخر."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
-    "messageformat": "Retry"
+    "messageformat": "إعادة المُحاولة"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
-    "messageformat": "Finish linking"
+    "messageformat": "إنهاء الارتباط"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
-    "messageformat": "Transfer Message History"
+    "messageformat": "نقل سجل الرسائل"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
-    "messageformat": "Transfer your text messages and your last 45 days of media"
+    "messageformat": "انقل رسائلك النصية وآخر 45 يومًا من الوسائط."
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
-    "messageformat": "Don't transfer"
+    "messageformat": "عدم نقل سِجل الرسائل"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
-    "messageformat": "No old messages or media will be transferred to your linked device"
+    "messageformat": "لن يتم نقل أي رسائل قديمة أو وسائط لِجهازك المُرتبط."
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
-    "messageformat": "Syncing messages..."
+    "messageformat": "جارٍ مزامنة الرسائل…"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
-    "messageformat": "{percentage,number,percent} complete"
+    "messageformat": "{percentage,number,percent} اكتملَ"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Do not close Signal"
+    "messageformat": "لا تُغلِق تطبيق سيجنال"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
-    "messageformat": "Linking device"
+    "messageformat": "ربط الجهاز"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
-    "messageformat": "Your device is being linked..."
+    "messageformat": "جارٍ ربط جهازك…"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "فشل ربط الجهاز"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
-    "messageformat": "Something went wrong! Please ensure that both devices are connected to the internet and try again."
+    "messageformat": "حدث خطأ ما! يرجى التأكُّد من اتّصال كلا الجهازين بالإنترنت، والمحاولة مُجددًا مرّة أخرى."
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "الاتصال بالدعم"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "اعرف المزيد"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
-    "messageformat": "Retry"
+    "messageformat": "إعادة المُحاولة"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
-    "messageformat": "Not enough storage space"
+    "messageformat": "لا توجد مساحة تخزين كافية."
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
-    "messageformat": "You don’t have enough free storage space on your device to transfer your messages. Free up some space and try again, or link your device without transferring your messages."
+    "messageformat": "ليس لديك مساحة خالية كافية على جهازك لنقل رسائلك. حرِّر بعض المساحة وحاوِل من جديد، أو اربط جهازك دون نقل رسائلك."
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "فشلت مزامنة الرسالة"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
-    "messageformat": "Your device was successfully linked, but your messages could not be transferred."
+    "messageformat": "تمَّ ربط جهازك بنجاح، لكن تعذَّر نقل رسائلك."
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "الاتصال بالدعم"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "اعرف المزيد"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
-    "messageformat": "Continue"
+    "messageformat": "متابعة"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "فشلت مزامنة الرسالة"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
-    "messageformat": "Your messages couldn’t be transferred to your linked device. You can try re-linking and transferring again, or continue without transferring your message history."
+    "messageformat": "تعذَّر نقل رسائلك إلى جهازك المُرتبِط. يُمكنك محاولة الربط والنقل مُجدَّدًا، أو المواصلة دون نقل سِجل رسائلك."
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
-    "messageformat": "Continue without transferring"
+    "messageformat": "المواصلة دون النقل"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
-    "messageformat": "Retry"
+    "messageformat": "إعادة المُحاولة"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
-    "messageformat": "Include a debug log?"
+    "messageformat": "هل ترغبُ بتضمين سجل الأخطاء؟"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
-    "messageformat": "Including your debug log helps us diagnose and fix the issue, and does not contain identifying information. This is optional."
+    "messageformat": "يساعدنا إرفاق سجلات الأخطاء في تشخيص المشكلة وإصلاحها، ولا تحتوي هذه السجلات على أي معلومات تُعرِّف بهويتك. هذا الإجراء اختياري."
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
-    "messageformat": "Include debug log"
+    "messageformat": "تضمين سجل الأخطاء"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
-    "messageformat": "View"
+    "messageformat": "عرض"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
-    "messageformat": "No thanks"
+    "messageformat": "لا، شكرًا"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "الاتصال بالدعم"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -8444,7 +8438,7 @@
     "messageformat": "تنزيل الملف المُرفَق"
   },
   "icu:StoryDetailsModal__more-actions": {
-    "messageformat": "More actions"
+    "messageformat": "إجراءات أخرى"
   },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "فعِّل ميزة \"إيصالات القراءة\" لرؤية من شاهد قِصصك. افتح تطبيق سيجنال في جهاز الهاتف المحمول ثم انتقل إلى \"الإعدادات\" > \"القصص\"."
@@ -8601,9 +8595,6 @@
   },
   "icu:Quote__story-unavailable": {
     "messageformat": "لم تعد متاحة"
-  },
-  "icu:ContextMenu--button": {
-    "messageformat": "قائمة السياق"
   },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "اسم المُستخدِم"
@@ -9079,6 +9070,21 @@
   },
   "icu:address-v2": {
     "messageformat": "العنوان"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Unknown group"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Original message and group not found"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Reply privately"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "This person is on a version of Signal that does not support direct replies"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Reply directly"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "ما هو جديد"

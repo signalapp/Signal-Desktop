@@ -804,16 +804,16 @@
     "messageformat": "{chatFolderName} ഫോൾഡർ ചേർത്തു"
   },
   "icu:Toast--LinkedDeviceAdded": {
-    "messageformat": "New device \"{name}\" successfully linked"
+    "messageformat": "\"{name}\" എന്ന പുതിയ ഉപകരണം വിജയകരമായി ലിങ്ക് ചെയ്തു"
   },
   "icu:Toast--LinkedDeviceRemoved": {
-    "messageformat": "\"{name}\" unlinked"
+    "messageformat": "\"{name}\" അൺലിങ്ക് ചെയ്‌തു"
   },
   "icu:Toast--LinkedDeviceNameUpdated": {
-    "messageformat": "Device name updated"
+    "messageformat": "ഉപകരണത്തിൻ്റെ പേര് അപ്ഡേറ്റ് ചെയ്തു"
   },
   "icu:Toast--LinkedDeviceSyncComplete": {
-    "messageformat": "Message sync complete"
+    "messageformat": "സന്ദേശ സമന്വയിപ്പിക്കൽ പൂർത്തിയായി"
   },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "നിങ്ങൾക്ക് ഫയലുകൾക്കൊപ്പം ഫോട്ടോകളും വീഡിയോകളും തിരഞ്ഞെടുക്കാനാകില്ല."
@@ -1039,6 +1039,9 @@
   },
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "വീഡിയോ കോളിംഗിനായി, നിങ്ങളുടെ ക്യാമറ ആക്സസ് ചെയ്യുന്നതിന് Signal Desktop-നെ നിങ്ങൾ അനുവദിക്കണം."
+  },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Allow Signal Desktop to access your camera."
   },
   "icu:allowAccess": {
     "messageformat": "ആക്സസ് അനുവദിക്കുക"
@@ -2901,13 +2904,13 @@
     "messageformat": "നിങ്ങൾക്ക് ഇനി ഉറവിട സന്ദേശം ഇല്ലെങ്കിൽ നിങ്ങൾക്ക് ഈ സ്റ്റിക്കർ പായ്ക്ക് വീണ്ടും ഇൻസ്റ്റാൾ ചെയ്യാൻ കഴിഞ്ഞേക്കില്ല."
   },
   "icu:stickers--StickerManager--UninstallWarning--Title": {
-    "messageformat": "Remove Sticker Pack?"
+    "messageformat": "സ്റ്റിക്കർ പായ്ക്ക് നീക്കംചെയ്യണോ?"
   },
   "icu:stickers--StickerManager--UninstallWarning--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "ഇത് സ്റ്റിക്കർ പായ്ക്ക് നീക്കംചെയ്യും. ഒരു ലിങ്കോ സ്റ്റിക്കർ സന്ദേശമോ ഇല്ലാതെ നിങ്ങൾക്കിത് വീണ്ടും ചേർക്കാൻ കഴിയില്ല."
   },
   "icu:stickers--StickerManager--UninstallWarning--Remove": {
-    "messageformat": "Remove"
+    "messageformat": "നീക്കം ചെയ്യുക"
   },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "എല്ലാം"
@@ -2916,13 +2919,13 @@
     "messageformat": "എന്റെ സ്റ്റിക്കറുകൾ"
   },
   "icu:stickers--StickerManagerHidePackDialog--Title": {
-    "messageformat": "Hide Sticker Pack?"
+    "messageformat": "സ്റ്റിക്കർ പായ്ക്ക് മറയ്ക്കണോ?"
   },
   "icu:stickers--StickerManagerHidePackDialog--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "ഇത് സ്റ്റിക്കർ പായ്ക്ക് നീക്കംചെയ്യും. ഒരു ലിങ്കോ സ്റ്റിക്കർ സന്ദേശമോ ഇല്ലാതെ നിങ്ങൾക്കിത് വീണ്ടും ചേർക്കാൻ കഴിയില്ല."
   },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "മറയ്ക്കുക"
   },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "ചേർക്കുക"
@@ -2931,7 +2934,7 @@
     "messageformat": "നീക്കം ചെയ്യുക"
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "മറയ്ക്കുക"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "സ്റ്റിക്കർ പായ്ക്കിന്റെ ക്രമം മാറ്റാൻ ഡ്രാഗ് ചെയ്യുക"
@@ -2991,19 +2994,19 @@
     "messageformat": "പ്രിയപ്പെട്ടവയിൽ നിന്ന് സ്റ്റിക്കർ നീക്കംചെയ്‌തു"
   },
   "icu:stickers--Toast--StickerFavoritesHint": {
-    "messageformat": "Right click a sticker to add to Favorites"
+    "messageformat": "പ്രിയപ്പെട്ടവയിലേക്ക് ചേർക്കാൻ ഒരു സ്റ്റിക്കറിൽ റൈറ്റ് ക്ലിക്ക് ചെയ്യുക"
   },
   "icu:stickers--Toast--StickerFavoritesTooMany": {
     "messageformat": "{count, plural, one {നിങ്ങൾക്ക് പ്രിയപ്പെട്ടവയിലേക്ക് {count,number} സ്റ്റിക്കർ മാത്രമേ ചേർക്കാനാകൂ} other {നിങ്ങൾക്ക് പ്രിയപ്പെട്ടവയിലേക്ക് {count,number} സ്റ്റിക്കറുകൾ മാത്രമേ ചേർക്കാനാകൂ}}"
   },
   "icu:stickers--Toast--StickerPackHidden": {
-    "messageformat": "Sticker pack hidden"
+    "messageformat": "സ്റ്റിക്കർ പായ്ക്ക് മറച്ചു"
   },
   "icu:stickers--Toast--StickerPackHidden--Undo": {
-    "messageformat": "Undo"
+    "messageformat": "പഴയപടിയാക്കുക"
   },
   "icu:stickers--Toast--StickerPackUnhidden": {
-    "messageformat": "Sticker pack unhidden"
+    "messageformat": "സ്റ്റിക്കർ പായ്ക്ക് മറച്ചത് റദ്ദാക്കി"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "പായ്ക്ക് കാണുക"
@@ -3229,18 +3232,6 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "സ്റ്റിക്കർ ചേർക്കുക"
-  },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "മറുപടി"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "അയയ്‌ക്കുക"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "റദ്ദാക്കുക"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "സ്റ്റിക്കർ"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "റദ്ദാക്കുക"
@@ -3476,6 +3467,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "സ്പോയിലർ"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Text formatting"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "പട്ടികയുടെ മുകളിലേക്ക് സ്ക്രോൾ ചെയ്യുക"
   },
@@ -3556,6 +3550,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "എല്ലാം"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Reactions"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "സുരക്ഷാ നുറുങ്ങുകൾ"
@@ -3992,9 +3989,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "കൈ താഴ്ത്തുക"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "ക്രമീകരണങ്ങൾ"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "കോൾ ക്രമീകരണങ്ങൾ"
   },
@@ -4024,6 +4018,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "ഫുൾസ്ക്രീൻ കോൾ"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Call with {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "പ്രിവ്യൂ വലുതാക്കുക"
@@ -4099,9 +4096,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "ഉപകരണങ്ങളൊന്നും ലഭ്യമല്ല"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "സ്ഥിരസ്ഥിതി"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "ഡിഫോൾട്ട്: {deviceName}"
@@ -4733,23 +4727,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "കൂടുതലറിയുക"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "അപ്‌ഗ്രേഡ് ചെയ്യുക"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "പുതിയ ഗ്രൂപ്പുകൾ എന്താണ്?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "പുതിയ ഗ്രൂപ്പിലേക്ക് അപ്‌ഗ്രേഡുചെയ്യുക"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "പുതിയ ഗ്രൂപ്പുകൾക്ക് @പരാമർശങ്ങൾ, ഗ്രൂപ്പ് അഡ്മിനുകൾ എന്നിവ പോലുള്ള സവിശേഷതകളുണ്ട്, മാത്രമല്ല ഭാവിയിൽ കൂടുതൽ സവിശേഷതകളെ പിന്തുണയ്ക്കുകയും ചെയ്യും."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "എല്ലാ സന്ദേശ ചരിത്രവും മീഡിയയും നവീകരിക്കുന്നതിന് മുമ്പായി സൂക്ഷിച്ചിരിക്കുന്നു."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "എല്ലാ സന്ദേശ ചരിത്രവും മീഡിയയും നവീകരിക്കുന്നതിന് മുമ്പായി സൂക്ഷിച്ച് വയ്ക്കും."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "ഈ ഗ്രൂപ്പിൽ വീണ്ടും ചേരുന്നതിനുള്ള ഒരു ക്ഷണം നിങ്ങൾ സ്വീകരിക്കേണ്ടതുണ്ട്, നിങ്ങൾ സ്വീകരിക്കുന്നതുവരെ ഗ്രൂപ്പ് സന്ദേശങ്ങൾ ലഭിക്കില്ല."
@@ -4762,15 +4747,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {{count,number} എന്ന അംഗത്തിന് ഈ ഗ്രൂപ്പിൽ വീണ്ടും ചേരുന്നതിനുള്ള ക്ഷണം സ്വീകരിക്കേണ്ടതുണ്ട്, അവർ അംഗീകരിക്കുന്നതുവരെ ഗ്രൂപ്പ് സന്ദേശങ്ങൾ ലഭിക്കില്ല.} other {{count,number} അംഗങ്ങൾക്ക് ഈ ഗ്രൂപ്പിൽ വീണ്ടും ചേരുന്നതിനുള്ള ക്ഷണം സ്വീകരിക്കേണ്ടതുണ്ട്, അവർ അംഗീകരിക്കുന്നതുവരെ ഗ്രൂപ്പ് സന്ദേശങ്ങൾ ലഭിക്കില്ല.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "ഈ അംഗങ്ങൾക്ക് പുതിയ ഗ്രൂപ്പുകളിൽ‌ ചേരാൻ‌ കഴിയില്ല, മാത്രമല്ല ഈ ഗ്രൂപ്പിൽ‌ നിന്നും നീക്കം ചെയ്യുകയും ചെയ്യും:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "ഈ അംഗത്തിന് പുതിയ ഗ്രൂപ്പുകളിൽ‌ ചേരാൻ‌ കഴിയില്ല, മാത്രമല്ല ഗ്രൂപ്പിൽ‌ നിന്നും നീക്കം ചെയ്യുകയും ചെയ്യും:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {{count,number} എന്ന അംഗത്തിന് പുതിയ ഗ്രൂപ്പുകളിൽ ചേരാൻ കഴിയില്ല, മാത്രമല്ല ഈ ഗ്രൂപ്പിൽ‌ നിന്നും നീക്കം ചെയ്യുകയും ചെയ്യും.} other {{count,number} അംഗങ്ങൾക്ക് പുതിയ ഗ്രൂപ്പുകളിൽ ചേരാൻ കഴിയില്ല, മാത്രമല്ല ഈ ഗ്രൂപ്പിൽ നിന്നും നീക്കംചെയ്യുകയും ചെയ്യും.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "ഈ അംഗങ്ങൾക്ക് പുതിയ ഗ്രൂപ്പുകളിൽ ചേരാൻ കഴിവില്ല, അവരെ ഗ്രൂപ്പിൽ നിന്ന് നീക്കം ചെയ്തു:"
@@ -4880,6 +4856,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "സമന്വയം താൽക്കാലികമായി നിർത്തി"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Syncing paused during call"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{totalSize} -ൽ {currentSize} പുനഃസ്ഥാപിച്ചു"
   },
@@ -4924,6 +4903,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "സമന്വയം തുടരാൻ “{resumeButtonText}” ക്ലിക്ക് ചെയ്യുക"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Syncing will resume after your call"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "പുനരാരംഭിക്കുക"
@@ -6287,7 +6269,7 @@
     "messageformat": "അക്കൗണ്ട്"
   },
   "icu:Preferences__button--linked-devices": {
-    "messageformat": "Linked Devices"
+    "messageformat": "ലിങ്ക് ചെയ്തിട്ടുള്ള ഡിവൈസുകൾ"
   },
   "icu:Preferences__button--general": {
     "messageformat": "പൊതുവായ"
@@ -6359,184 +6341,196 @@
     "messageformat": "സിസ്റ്റം"
   },
   "icu:LinkDevice--OSPrompt--Mac": {
-    "messageformat": "link a new device"
+    "messageformat": "ഒരു പുതിയ ഉപകരണം ലിങ്ക് ചെയ്യുക"
   },
   "icu:LinkDevice--OSPrompt--Windows": {
-    "messageformat": "Verify your identity to link a new device."
+    "messageformat": "ഒരു പുതിയ ഉപകരണം ലിങ്ക് ചെയ്യാൻ നിങ്ങളുടെ ഐഡന്റിറ്റി പരിശോധിച്ചുറപ്പിക്കുക."
   },
   "icu:LinkDevice--OSPrompt--description--Linux": {
-    "messageformat": "Link a device"
+    "messageformat": "ഒരു ഉപകരണം ലിങ്ക് ചെയ്യുക"
   },
   "icu:LinkDevice--OSPrompt--message--Linux": {
-    "messageformat": "Authentication is required to link a new device."
+    "messageformat": "ഒരു പുതിയ ഉപകരണം ലിങ്ക് ചെയ്യാൻ ഒതന്റിക്കേഷൻ ആവശ്യമാണ്."
   },
   "icu:Preferences--LinkedDevices--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "ലിങ്ക് ചെയ്‌ത ഉപകരണങ്ങൾ"
   },
   "icu:Preferences--LinkedDevices--description": {
-    "messageformat": "Use Signal on another device. Your messages will sync to your linked devices. <learnMore>Learn more</learnMore>"
+    "messageformat": "മറ്റൊരു ഉപകരണത്തിൽ Signal ഉപയോഗിക്കുക. നിങ്ങളുടെ സന്ദേശങ്ങൾ ലിങ്ക് ചെയ്‌ത ഉപകരണങ്ങളുമായി സമന്വയിപ്പിക്കും. <learnMore>കൂടുതലറിയുക</learnMore>"
   },
   "icu:Preferences--LinkedDevices--button": {
-    "messageformat": "Link a new device"
+    "messageformat": "ഒരു പുതിയ ഉപകരണം ലിങ്ക് ചെയ്യുക"
   },
   "icu:Preferences--LinkedDevices--DeviceList--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "ലിങ്ക് ചെയ്‌ത ഉപകരണങ്ങൾ"
   },
   "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
-    "messageformat": "Linked device"
+    "messageformat": "ലിങ്ക് ചെയ്‌ത ഉപകരണം"
   },
   "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
-    "messageformat": "Linked {date}"
+    "messageformat": "ലിങ്ക് ചെയ്ത {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
-    "messageformat": "Last active {date}"
+    "messageformat": "അവസാനം സജീവമായ {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
-    "messageformat": "Open menu"
+    "messageformat": "മെനു തുറക്കുക"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
-    "messageformat": "Rename"
+    "messageformat": "പേര് മാറ്റുക"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
-    "messageformat": "Unlink"
+    "messageformat": "അൺലിങ്ക് ചെയ്യുക"
   },
   "icu:Preferences--LinkedDevices--DeviceList--footer": {
-    "messageformat": "Messages and chat info are protected by end-to-end encryption on all devices"
+    "messageformat": "എല്ലാ ഉപകരണങ്ങളിലും എൻഡ്-ടു-എൻഡ് എൻക്രിപ്ഷൻ മുഖേന സന്ദേശങ്ങളും ചാറ്റ് വിവരങ്ങളും പരിരക്ഷിച്ചിരിക്കുന്നു"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
-    "messageformat": "Signal on a linked device"
+    "messageformat": "ലിങ്ക് ചെയ്‌ത ഉപകരണത്തിലെ Signal"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
-    "messageformat": "All messaging on linked devices is private"
+    "messageformat": "ലിങ്ക് ചെയ്‌ത ഉപകരണങ്ങളിലെ എല്ലാ സന്ദേശമയയ്‌ക്കലും സ്വകാര്യമാണ്"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
-    "messageformat": "Signal messages are synchronized with Signal on your desktop after it is linked."
+    "messageformat": "Signal ഡെസ്ക്ടോപ്പ് ലിങ്ക് ചെയ്‌ത ശേഷം, Signal സന്ദേശങ്ങൾ അതിലേക്ക് സമന്വയിപ്പിക്കുക."
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
-    "messageformat": "On your other device, visit <linkToSignal>signal.org/download</linkToSignal> to install Signal"
+    "messageformat": "Signal ഇൻസ്റ്റാൾ ചെയ്യുന്നതിന് നിങ്ങളുടെ മറ്റേ ഉപകരണത്തിൽ <linkToSignal>signal.org/download</linkToSignal> സന്ദർശിക്കുക"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
-    "messageformat": "Edit device name"
+    "messageformat": "ഉപകരണത്തിൻ്റെ പേര് എഡിറ്റ് ചെയ്യുക"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t change device name"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Unable to change device name. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
-    "messageformat": "Unlink \"{name}\""
+    "messageformat": "\"{name}\" അൺലിങ്ക് ചെയ്യുക"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
-    "messageformat": "This device will no longer be able to send or receive messages if it is unlinked."
+    "messageformat": "ഈ ഉപകരണം അൺലിങ്ക് ചെയ്‌താൽ, ഇതിന് ഇനി സന്ദേശങ്ങൾ അയയ്ക്കാനോ സ്വീകരിക്കാനോ കഴിയില്ല."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
-    "messageformat": "Unlink"
+    "messageformat": "അൺലിങ്ക് ചെയ്യുക"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t unlink device"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Unable to unlink device. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
-    "messageformat": "Scan QR code"
+    "messageformat": "QR കോഡ് സ്‌കാൻ ചെയ്യുക"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
-    "messageformat": "Scan the QR code displayed on the device to link"
+    "messageformat": "ലിങ്ക് ചെയ്യാൻ ഉപകരണത്തിൽ പ്രദർശിപ്പിച്ചിരിക്കുന്ന QR കോഡ് സ്‌കാൻ ചെയ്യുക"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "ഉപകരണം ലിങ്ക് ചെയ്യുന്നത് പരാജയപ്പെട്ടിരിക്കുന്നു"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
-    "messageformat": "Make sure you are on the latest version of Signal, and scanning a QR code from within Signal and not another app."
+    "messageformat": "നിങ്ങൾ Signal-ന്റെ ഏറ്റവും പുതിയ പതിപ്പാണ് ഉപയോഗിക്കുന്നതെന്നും മറ്റൊരു ആപ്പിൽ നിന്നല്ലാതെ Signal-നുള്ളിൽ നിന്ന് തന്നെയാണ് QR കോഡ് സ്കാൻ ചെയ്യുന്നതെന്നും ഉറപ്പാക്കുക."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
-    "messageformat": "Retry"
+    "messageformat": "വീണ്ടും ശ്രമിക്കുക"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
-    "messageformat": "Finish linking"
+    "messageformat": "ലിങ്ക് ചെയ്യുന്നത് പൂർത്തിയാക്കുക"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
-    "messageformat": "Transfer Message History"
+    "messageformat": "സന്ദേശ ചരിത്രം കൈമാറുക"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
-    "messageformat": "Transfer your text messages and your last 45 days of media"
+    "messageformat": "നിങ്ങളുടെ വാചക സന്ദേശങ്ങളും കഴിഞ്ഞ 45 ദിവസത്തെ മീഡിയയും കൈമാറുക"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
-    "messageformat": "Don't transfer"
+    "messageformat": "കൈമാറരുത്"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
-    "messageformat": "No old messages or media will be transferred to your linked device"
+    "messageformat": "നിങ്ങളുടെ ലിങ്ക് ചെയ്‌ത ഉപകരണത്തിലേക്ക് പഴയ സന്ദേശങ്ങളോ മീഡിയയോ കൈമാറില്ല"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
-    "messageformat": "Syncing messages..."
+    "messageformat": "സന്ദേശങ്ങൾ സമന്വയിപ്പിക്കുന്നു..."
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
-    "messageformat": "{percentage,number,percent} complete"
+    "messageformat": "{percentage,number,percent} പൂർത്തിയായി"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Do not close Signal"
+    "messageformat": "Signal അടയ്ക്കരുത്"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
-    "messageformat": "Linking device"
+    "messageformat": "ഉപകരണം ലിങ്ക് ചെയ്യുന്നു"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
-    "messageformat": "Your device is being linked..."
+    "messageformat": "നിങ്ങളുടെ ഉപകരണം ലിങ്ക് ചെയ്യുകയാണ്..."
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "ഉപകരണം ലിങ്ക് ചെയ്യുന്നത് പരാജയപ്പെട്ടിരിക്കുന്നു"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
-    "messageformat": "Something went wrong! Please ensure that both devices are connected to the internet and try again."
+    "messageformat": "എന്തോ കുഴപ്പം സംഭവിച്ചു! രണ്ട് ഉപകരണങ്ങളും ഇന്റർനെറ്റിലേക്ക് കണക്‌റ്റ് ചെയ്‌തിട്ടുണ്ടെന്ന് ഉറപ്പുവരുത്തി വീണ്ടും ശ്രമിക്കുക."
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "പിന്തുണയുമായി ബന്ധപ്പെടുക"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "കൂടുതൽ അറിയുക"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
-    "messageformat": "Retry"
+    "messageformat": "വീണ്ടും ശ്രമിക്കുക"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
-    "messageformat": "Not enough storage space"
+    "messageformat": "ആവശ്യത്തിന് സംഭരണ ഇടമില്ല"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
-    "messageformat": "You don’t have enough free storage space on your device to transfer your messages. Free up some space and try again, or link your device without transferring your messages."
+    "messageformat": "നിങ്ങളുടെ സന്ദേശങ്ങൾ കൈമാറാൻ ആവശ്യമായ സൗജന്യ സംഭരണ ഇടം നിങ്ങളുടെ ഉപകരണത്തിൽ ഇല്ല. കുറച്ച് ഇടം ഒഴിവാക്കി വീണ്ടും ശ്രമിക്കുക, അല്ലെങ്കിൽ സന്ദേശങ്ങൾ കൈമാറാതെ തന്നെ നിങ്ങളുടെ ഉപകരണം ലിങ്ക് ചെയ്യുക."
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "സന്ദേശ സമന്വയം പരാജയപ്പെട്ടു"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
-    "messageformat": "Your device was successfully linked, but your messages could not be transferred."
+    "messageformat": "നിങ്ങളുടെ ഉപകരണം വിജയകരമായി ലിങ്ക് ചെയ്‌തു, പക്ഷേ നിങ്ങളുടെ സന്ദേശങ്ങൾ കൈമാറാൻ കഴിഞ്ഞില്ല."
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "പിന്തുണയുമായി ബന്ധപ്പെടുക"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "കൂടുതൽ അറിയുക"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
-    "messageformat": "Continue"
+    "messageformat": "തുടരുക"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "സന്ദേശ സമന്വയം പരാജയപ്പെട്ടു"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
-    "messageformat": "Your messages couldn’t be transferred to your linked device. You can try re-linking and transferring again, or continue without transferring your message history."
+    "messageformat": "നിങ്ങളുടെ ലിങ്ക് ചെയ്‌ത ഉപകരണത്തിലേക്ക് സന്ദേശങ്ങൾ കൈമാറാൻ കഴിഞ്ഞില്ല. നിങ്ങൾക്ക് വീണ്ടും ലിങ്ക് ചെയ്‌ത് വീണ്ടും കൈമാറാൻ ശ്രമിക്കാം, അല്ലെങ്കിൽ നിങ്ങളുടെ സന്ദേശ ചരിത്രം കൈമാറാതെ തുടരുക."
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
-    "messageformat": "Continue without transferring"
+    "messageformat": "കൈമാറാതെ തുടരുക"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
-    "messageformat": "Retry"
+    "messageformat": "വീണ്ടും ശ്രമിക്കുക"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
-    "messageformat": "Include a debug log?"
+    "messageformat": "ഒരു ഡീബഗ് ലോഗ് ഉൾപ്പെടുത്തണോ?"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
-    "messageformat": "Including your debug log helps us diagnose and fix the issue, and does not contain identifying information. This is optional."
+    "messageformat": "നിങ്ങളുടെ ഡീബഗ് ലോഗ് ഉൾപ്പെടുത്തുന്നത് പ്രശ്നം കണ്ടെത്താനും പരിഹരിക്കാനും ഞങ്ങളെ സഹായിക്കുന്നു, കൂടാതെ ഇതിൽ വ്യക്തിഗത തിരിച്ചറിയൽ വിവരങ്ങളൊന്നും അടങ്ങിയിട്ടില്ല. ഇത് ഓപ്ഷണൽ ആണ്."
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
-    "messageformat": "Include debug log"
+    "messageformat": "ഡീബഗ് ലോഗ് ഉൾപ്പെടുത്തുക"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
-    "messageformat": "View"
+    "messageformat": "കാണുക"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
-    "messageformat": "No thanks"
+    "messageformat": "വേണ്ട"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "പിന്തുണയുമായി ബന്ധപ്പെടുക"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -8444,7 +8438,7 @@
     "messageformat": "അറ്റാച്ച്‌മെന്റ് ഡൗൺലോഡ് ചെയ്യുക"
   },
   "icu:StoryDetailsModal__more-actions": {
-    "messageformat": "More actions"
+    "messageformat": "കൂടുതൽ പ്രവർത്തനങ്ങൾ"
   },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "നിങ്ങളുടെ സ്റ്റോറികൾ ആരൊക്കെയാണ് കണ്ടതെന്ന് കാണാൻ, കണ്ടതിനുള്ള സ്ഥിരീകരണം പ്രവർത്തനസജ്ജമാക്കുക. നിങ്ങളുടെ മൊബൈലിൽ Signal ആപ്പ് തുറന്ന് ക്രമീകരണങ്ങൾ > സ്റ്റോറികൾ എന്നതിലേക്ക് നാവിഗേറ്റ് ചെയ്യുക."
@@ -8601,9 +8595,6 @@
   },
   "icu:Quote__story-unavailable": {
     "messageformat": "ഇനി ലഭ്യമല്ല"
-  },
-  "icu:ContextMenu--button": {
-    "messageformat": "കോൺടെക്‌സ്റ്റ് മെനു"
   },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "ഉപയോക്തൃനാമം"
@@ -9079,6 +9070,21 @@
   },
   "icu:address-v2": {
     "messageformat": "മേൽവിലാസം"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Unknown group"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Original message and group not found"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Reply privately"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "This person is on a version of Signal that does not support direct replies"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Reply directly"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "പുതിയതായി എന്തുണ്ട്"

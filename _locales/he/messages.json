@@ -804,16 +804,16 @@
     "messageformat": "תיקיה נוספה: {chatFolderName}"
   },
   "icu:Toast--LinkedDeviceAdded": {
-    "messageformat": "New device \"{name}\" successfully linked"
+    "messageformat": "מכשיר חדש ״{name}״ קושר בהצלחה"
   },
   "icu:Toast--LinkedDeviceRemoved": {
-    "messageformat": "\"{name}\" unlinked"
+    "messageformat": "בוטל הקישור של ״{name}״"
   },
   "icu:Toast--LinkedDeviceNameUpdated": {
-    "messageformat": "Device name updated"
+    "messageformat": "שם מכשיר עודכן"
   },
   "icu:Toast--LinkedDeviceSyncComplete": {
-    "messageformat": "Message sync complete"
+    "messageformat": "סנכרון הודעות הושלם"
   },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "אי אפשר לבחור תמונות וסרטונים יחד עם קבצים."
@@ -1039,6 +1039,9 @@
   },
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "לצורך התקשרות וידאו, אתה חייב להתיר אל Signal Desktop להשיג גישה אל המצלמה שלך."
+  },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Allow Signal Desktop to access your camera."
   },
   "icu:allowAccess": {
     "messageformat": "התר גישה"
@@ -2901,13 +2904,13 @@
     "messageformat": "ייתכן שלא תוכל להתקין מחדש חבילת מדבקות זו אם אין לך עוד את הודעת המקור."
   },
   "icu:stickers--StickerManager--UninstallWarning--Title": {
-    "messageformat": "Remove Sticker Pack?"
+    "messageformat": "להסיר חבילת סטיקרים?"
   },
   "icu:stickers--StickerManager--UninstallWarning--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "זה יסיר את חבילת הסטיקרים. לא תהיה לך אפשרות להוסיף אותה שוב בלי לינק או הודעת סטיקר."
   },
   "icu:stickers--StickerManager--UninstallWarning--Remove": {
-    "messageformat": "Remove"
+    "messageformat": "הסרה"
   },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "הכל"
@@ -2916,13 +2919,13 @@
     "messageformat": "הסטיקרים שלי"
   },
   "icu:stickers--StickerManagerHidePackDialog--Title": {
-    "messageformat": "Hide Sticker Pack?"
+    "messageformat": "להסתיר חבילת סטיקרים?"
   },
   "icu:stickers--StickerManagerHidePackDialog--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "זה יסיר את חבילת הסטיקרים. לא תהיה לך אפשרות להוסיף אותה שוב בלי לינק או הודעת סטיקר."
   },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "הסתר"
   },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "הוסף"
@@ -2931,7 +2934,7 @@
     "messageformat": "הסרה"
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "הסתר"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "יש לגרור כדי לסדר מחדש חבילת סטיקרים"
@@ -2991,19 +2994,19 @@
     "messageformat": "הסטיקר הוסר מהמועדפים"
   },
   "icu:stickers--Toast--StickerFavoritesHint": {
-    "messageformat": "Right click a sticker to add to Favorites"
+    "messageformat": "קליק ימני על סטיקר יוסיף אותו למועדפים"
   },
   "icu:stickers--Toast--StickerFavoritesTooMany": {
     "messageformat": "{count, plural, one {אפשר להוסיף רק סטיקר {count,number} למועדפים} two {אפשר להוסיף רק {count,number} סטיקרים למועדפים} many {אפשר להוסיף רק {count,number} סטיקרים למועדפים} other {אפשר להוסיף רק {count,number} סטיקרים למועדפים}}"
   },
   "icu:stickers--Toast--StickerPackHidden": {
-    "messageformat": "Sticker pack hidden"
+    "messageformat": "חבילת סטיקרים מוסתרת"
   },
   "icu:stickers--Toast--StickerPackHidden--Undo": {
-    "messageformat": "Undo"
+    "messageformat": "בטל עשייה"
   },
   "icu:stickers--Toast--StickerPackUnhidden": {
-    "messageformat": "Sticker pack unhidden"
+    "messageformat": "בוטלה הסתרת חבילת סטיקרים"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "הצגת חבילה"
@@ -3229,18 +3232,6 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "הוסף מדבקה"
-  },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "השב"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "שליחה"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "ביטול"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "מדבקה"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "ביטול"
@@ -3476,6 +3467,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "ספוילר"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Text formatting"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "גלול אל ראש הרשימה"
   },
@@ -3556,6 +3550,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "הכל"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Reactions"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "טיפים לבטיחות"
@@ -3992,9 +3989,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "הורדת יד"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "הגדרות"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "הגדרות שיחה"
   },
@@ -4024,6 +4018,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "עורר שיחה במצב מלא"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Call with {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "הגדלת תצוגה מקדימה"
@@ -4099,9 +4096,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "אין מכשירים זמינים"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "ברירת מחדל"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "ברירת מחדל: {deviceName}"
@@ -4733,23 +4727,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "למידע נוסף"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "שדרג"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "מהן קבוצות חדשות?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "שדרג אל קבוצה חדשה"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "לקבוצות חדשות יש מאפיינים כמו @אזכורים ומנהלני קבוצה, ויתמכו במאפיינים נוספים בעתיד."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "כל היסטורית ההודעות וכל המדיה נשמרו מלפני השדרוג."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "כל היסטורית ההודעות והמדיה יישמרו מלפני השדרוג."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "תצטרך לאשר הזמנה כדי להצטרף אל קבוצה זו שוב, ולא תקבל הודעות קבוצה עד שתאשר:"
@@ -4762,15 +4747,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {חבר או חברה {count,number} יצטרכו לקבל הזמנה כדי להצטרף מחדש לקבוצה זו, והם לא יקבלו הודעות מהקבוצה עד שיאשרו אותה.} two {{count,number} חברים יצטרכו לקבל הזמנה כדי להצטרף מחדש לקבוצה זו, והם לא יקבלו הודעות מהקבוצה עד שיאשרו אותה.} many {{count,number} חברים יצטרכו לקבל הזמנה כדי להצטרף מחדש לקבוצה זו, והם לא יקבלו הודעות מהקבוצה עד שיאשרו אותה.} other {{count,number} חברים יצטרכו לקבל הזמנה כדי להצטרף מחדש לקבוצה זו, והם לא יקבלו הודעות מהקבוצה עד שיאשרו אותה.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "חברי קבוצה אלו אינם מסוגלים להצטרף אל קבוצות חדשות, והם יוסרו מהקבוצה:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "חבר/ת קבוצה זה/זו אינם מסוגלים להצטרף אל קבוצות חדשות, והם יוסרו מהקבוצה:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {לחבר או חברה {count,number} אין אפשרות להצטרף לקבוצות חדשות, והוא או היא יוסרו מהקבוצה.} two {{count,number} חברים לא יכולים להצטרף לקבוצות חדשות, והם יוסרו מהקבוצה.} many {{count,number} חברים לא יכולים להצטרף לקבוצות חדשות, והם יוסרו מהקבוצה.} other {{count,number} חברים לא יכולים להצטרף לקבוצות חדשות, והם יוסרו מהקבוצה.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "חברי קבוצה אלו לא היו מסוגלים להצטרף אל קבוצות חדשות, והם הוסרו מהקבוצה:"
@@ -4880,6 +4856,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "הסנכרון הושהה"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Syncing paused during call"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{currentSize} מתוך {totalSize} שוחזרו"
   },
@@ -4924,6 +4903,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "יש ללחוץ על ״{resumeButtonText}״ כדי להמשיך בסנכרון"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Syncing will resume after your call"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "חידוש"
@@ -6287,7 +6269,7 @@
     "messageformat": "חשבון"
   },
   "icu:Preferences__button--linked-devices": {
-    "messageformat": "Linked Devices"
+    "messageformat": "מכשירים מקושרים"
   },
   "icu:Preferences__button--general": {
     "messageformat": "כללי"
@@ -6359,184 +6341,196 @@
     "messageformat": "מערכת"
   },
   "icu:LinkDevice--OSPrompt--Mac": {
-    "messageformat": "link a new device"
+    "messageformat": "קישור מכשיר חדש"
   },
   "icu:LinkDevice--OSPrompt--Windows": {
-    "messageformat": "Verify your identity to link a new device."
+    "messageformat": "יש לאמת את הזהות שלך כדי לקשר מכשיר חדש."
   },
   "icu:LinkDevice--OSPrompt--description--Linux": {
-    "messageformat": "Link a device"
+    "messageformat": "קישור מכשיר"
   },
   "icu:LinkDevice--OSPrompt--message--Linux": {
-    "messageformat": "Authentication is required to link a new device."
+    "messageformat": "נדרש אימות כדי לקשר מכשיר חדש."
   },
   "icu:Preferences--LinkedDevices--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "מכשירים מקושרים"
   },
   "icu:Preferences--LinkedDevices--description": {
-    "messageformat": "Use Signal on another device. Your messages will sync to your linked devices. <learnMore>Learn more</learnMore>"
+    "messageformat": "אפשר להשתמש ב–Signal במכשיר אחר. ההודעות שלך יסונכרנו עם המכשירים המקושרים שלך. <learnMore>למידע נוסף</learnMore>"
   },
   "icu:Preferences--LinkedDevices--button": {
-    "messageformat": "Link a new device"
+    "messageformat": "קישור מכשיר חדש"
   },
   "icu:Preferences--LinkedDevices--DeviceList--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "מכשירים מקושרים"
   },
   "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
-    "messageformat": "Linked device"
+    "messageformat": "מכשיר מקושר"
   },
   "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
-    "messageformat": "Linked {date}"
+    "messageformat": "קושר {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
-    "messageformat": "Last active {date}"
+    "messageformat": "פעיל בפעם האחרונה {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
-    "messageformat": "Open menu"
+    "messageformat": "פתיחת תפריט"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
-    "messageformat": "Rename"
+    "messageformat": "שינוי שם"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
-    "messageformat": "Unlink"
+    "messageformat": "בטל קישור"
   },
   "icu:Preferences--LinkedDevices--DeviceList--footer": {
-    "messageformat": "Messages and chat info are protected by end-to-end encryption on all devices"
+    "messageformat": "הודעות ופרטי צ׳אט מוגנים באמצעות הצפנה מקצה לקצה בכל המכשירים"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
-    "messageformat": "Signal on a linked device"
+    "messageformat": "Signal במכשיר מקושר"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
-    "messageformat": "All messaging on linked devices is private"
+    "messageformat": "כל התכתבות במכשירים המקושרים היא פרטית"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
-    "messageformat": "Signal messages are synchronized with Signal on your desktop after it is linked."
+    "messageformat": "הודעות Signal יסונכרנו עם Signal בשולחן העבודה שלך אחרי שהוא יקושר."
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
-    "messageformat": "On your other device, visit <linkToSignal>signal.org/download</linkToSignal> to install Signal"
+    "messageformat": "במכשיר האחר שלך, יש לבקר בכתובת <linkToSignal>signal.org/download</linkToSignal> כדי להתקין את Signal"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
-    "messageformat": "Edit device name"
+    "messageformat": "עריכת שם מכשיר"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t change device name"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Unable to change device name. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
-    "messageformat": "Unlink \"{name}\""
+    "messageformat": "לבטל את הקישור של \"{name}\"?"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
-    "messageformat": "This device will no longer be able to send or receive messages if it is unlinked."
+    "messageformat": "מכשיר זה לא יוכל יותר לשלוח או לקבל הודעות אם הוא בלתי מקושר."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
-    "messageformat": "Unlink"
+    "messageformat": "בטל קישור"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t unlink device"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Unable to unlink device. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
-    "messageformat": "Scan QR code"
+    "messageformat": "סריקת קוד QR"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
-    "messageformat": "Scan the QR code displayed on the device to link"
+    "messageformat": "סרוק את קוד ה־QR המוצג במכשיר כדי לקשר"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "קישור מכשיר נכשל"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
-    "messageformat": "Make sure you are on the latest version of Signal, and scanning a QR code from within Signal and not another app."
+    "messageformat": "חשוב לוודא שיש לך את הגרסה האחרונה של Signal ושסריקת קוד ה–QR מתבצעת מתוך Signal ולא מתוך אפליקציה אחרת."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
-    "messageformat": "Retry"
+    "messageformat": "נסה שוב"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
-    "messageformat": "Finish linking"
+    "messageformat": "סיים לקשר"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
-    "messageformat": "Transfer Message History"
+    "messageformat": "העברת היסטוריית הודעות"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
-    "messageformat": "Transfer your text messages and your last 45 days of media"
+    "messageformat": "העברת כל הודעות הטקסט שלך, והעברת המדיה מ–45 הימים האחרונים"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
-    "messageformat": "Don't transfer"
+    "messageformat": "לא להעביר"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
-    "messageformat": "No old messages or media will be transferred to your linked device"
+    "messageformat": "לא יועברו הודעות או מדיה ישנות למכשיר המקושר שלך"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
-    "messageformat": "Syncing messages..."
+    "messageformat": "מסנכרנים הודעות…"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
-    "messageformat": "{percentage,number,percent} complete"
+    "messageformat": "{percentage,number,percent} הושלמו"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Do not close Signal"
+    "messageformat": "אין לסגור את Signal"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
-    "messageformat": "Linking device"
+    "messageformat": "מקשר מכשיר"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
-    "messageformat": "Your device is being linked..."
+    "messageformat": "מקשרים את המכשיר שלך…"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "קישור מכשיר נכשל"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
-    "messageformat": "Something went wrong! Please ensure that both devices are connected to the internet and try again."
+    "messageformat": "משהו השתבש! יש לוודא ששני המכשירים מחוברים לאינטרנט ולנסות שוב."
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "יצירת קשר עם התמיכה"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "למידע נוסף"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
-    "messageformat": "Retry"
+    "messageformat": "נסה שוב"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
-    "messageformat": "Not enough storage space"
+    "messageformat": "אין מספיק מקום אחסון"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
-    "messageformat": "You don’t have enough free storage space on your device to transfer your messages. Free up some space and try again, or link your device without transferring your messages."
+    "messageformat": "אין לך מספיק שטח אחסון פנוי במכשיר כדי להעביר את ההודעות שלך. כדאי לפנות קצת מקום ולנסות שוב, או לקשר את המכשיר שלך בלי להעביר את ההודעות שלך."
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "סנכרון הודעות נכשל"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
-    "messageformat": "Your device was successfully linked, but your messages could not be transferred."
+    "messageformat": "המכשיר שלך קושר בהצלחה, אבל לא ניתן היה להעביר את ההודעות שלך."
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "יצירת קשר עם התמיכה"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "למידע נוסף"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
-    "messageformat": "Continue"
+    "messageformat": "המשך"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "סנכרון הודעות נכשל"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
-    "messageformat": "Your messages couldn’t be transferred to your linked device. You can try re-linking and transferring again, or continue without transferring your message history."
+    "messageformat": "לא ניתן היה להעביר את ההודעות שלך למכשיר המקושר שלך. אפשר לנסות לקשר מחדש ולהעביר שוב, או להמשיך בלי להעביר את היסטוריית ההודעות שלך."
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
-    "messageformat": "Continue without transferring"
+    "messageformat": "להמשיך בלי להעביר"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
-    "messageformat": "Retry"
+    "messageformat": "נסה שוב"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
-    "messageformat": "Include a debug log?"
+    "messageformat": "לכלול יומן ניפוי באגים?"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
-    "messageformat": "Including your debug log helps us diagnose and fix the issue, and does not contain identifying information. This is optional."
+    "messageformat": "צירוף יומן ניפוי הבאגים שלך עוזר לנו לאבחן ולתקן את הבעיה ולא מכיל מידע מזהה. זו פעולה אופציונלית — לא חייבים."
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
-    "messageformat": "Include debug log"
+    "messageformat": "כלול יומן ניפוי תקלים"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
-    "messageformat": "View"
+    "messageformat": "צפיה"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
-    "messageformat": "No thanks"
+    "messageformat": "לא תודה"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "יצירת קשר עם התמיכה"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -8444,7 +8438,7 @@
     "messageformat": "הורד צרופה"
   },
   "icu:StoryDetailsModal__more-actions": {
-    "messageformat": "More actions"
+    "messageformat": "פעולות נוספות"
   },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "אפשר להפעיל אישורי צפייה כדי לראות מי צפה בסטוריז שלך. יש לפתוח את אפליקציית Signal בנייד ולנווט להגדרות ← סטוריז."
@@ -8601,9 +8595,6 @@
   },
   "icu:Quote__story-unavailable": {
     "messageformat": "לא זמין יותר"
-  },
-  "icu:ContextMenu--button": {
-    "messageformat": "תפריט קונטקסט"
   },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "שם משתמש"
@@ -9079,6 +9070,21 @@
   },
   "icu:address-v2": {
     "messageformat": "כתובת"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Unknown group"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Original message and group not found"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Reply privately"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "This person is on a version of Signal that does not support direct replies"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Reply directly"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "מה חדש"

@@ -804,16 +804,16 @@
     "messageformat": "{chatFolderName} ဖိုင်တွဲကို ထည့်ထားသည်"
   },
   "icu:Toast--LinkedDeviceAdded": {
-    "messageformat": "New device \"{name}\" successfully linked"
+    "messageformat": "စက်အသစ် \"{name}\" ကို အောင်မြင်စွာ ချိတ်ဆက်ပြီးပါပြီ"
   },
   "icu:Toast--LinkedDeviceRemoved": {
-    "messageformat": "\"{name}\" unlinked"
+    "messageformat": "\"{name}\" ချိတ်ဆက်မှုကို ဖြုတ်ထားသည်"
   },
   "icu:Toast--LinkedDeviceNameUpdated": {
-    "messageformat": "Device name updated"
+    "messageformat": "စက်အမည်ကို အပ်ဒိတ်လုပ်ထားသည်"
   },
   "icu:Toast--LinkedDeviceSyncComplete": {
-    "messageformat": "Message sync complete"
+    "messageformat": "မက်ဆေ့ချ်များကို တူအောင်ညှိခြင်း ပြီးစီးပါပြီ"
   },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "ဖိုင်များနှင့်အတူ ဓာတ်ပုံများနှင့် ဗီဒီယိုများကို ရွေး၍ မရနိုင်ပါ။"
@@ -1039,6 +1039,9 @@
   },
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "ဗီဒီယိုခေါ်ဆိုမှုအတွက် Signal Desktop အား သင့်ကင်မရာ ဝင်ရောက် သုံးစွဲခွင့်ပြုရပါမည်။"
+  },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Allow Signal Desktop to access your camera."
   },
   "icu:allowAccess": {
     "messageformat": "ဝင်ရောက် သုံးစွဲခွင့်ပြုရန်"
@@ -2901,13 +2904,13 @@
     "messageformat": "သင့်တွင် မူရင်းမက်ဆေ့ချ် မရှိတော့ပါက ဤစတစ်ကာတွဲကို ပြန်ထည့်သွင်းနိုင်မည် မဟုတ်ပါ။"
   },
   "icu:stickers--StickerManager--UninstallWarning--Title": {
-    "messageformat": "Remove Sticker Pack?"
+    "messageformat": "စတစ်ကာတွဲကို ဖယ်ရှားမည်လား။"
   },
   "icu:stickers--StickerManager--UninstallWarning--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "ဤလုပ်ဆောင်ချက်သည် စတစ်ကာတွဲကို ဖယ်ရှားမည်ဖြစ်သည်။ လင့်ခ် သို့မဟုတ် စတစ်ကာမက်ဆေ့ချ် မရှိပါက ၎င်းကို ထပ်မံထည့်သွင်း၍ မရပါ။"
   },
   "icu:stickers--StickerManager--UninstallWarning--Remove": {
-    "messageformat": "Remove"
+    "messageformat": "ဖယ်ရှားရန်"
   },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "အားလုံး"
@@ -2916,13 +2919,13 @@
     "messageformat": "ကျွန်ုပ်၏ စတစ်ကာ"
   },
   "icu:stickers--StickerManagerHidePackDialog--Title": {
-    "messageformat": "Hide Sticker Pack?"
+    "messageformat": "စတစ်ကာတွဲကို ဖျောက်ထားမည်လား။"
   },
   "icu:stickers--StickerManagerHidePackDialog--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "ဤလုပ်ဆောင်ချက်သည် စတစ်ကာတွဲကို ဖယ်ရှားမည်ဖြစ်သည်။ လင့်ခ် သို့မဟုတ် စတစ်ကာမက်ဆေ့ချ် မရှိပါက ၎င်းကို ထပ်မံထည့်သွင်း၍ မရပါ။"
   },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "ဝှက်ရန်"
   },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "ထည့်သွင်းမည်"
@@ -2931,7 +2934,7 @@
     "messageformat": "ဖယ်ရှားရန်"
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "ဝှက်ရန်"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "စတစ်ကာတွဲကို ပြန်စီရန် ဖိဆွဲပြီးရွှေ့ပါ"
@@ -2991,19 +2994,19 @@
     "messageformat": "အကြိုက်ဆုံးများထဲမှ စတစ်ကာကို ဖယ်ရှားပြီးပါပြီ"
   },
   "icu:stickers--Toast--StickerFavoritesHint": {
-    "messageformat": "Right click a sticker to add to Favorites"
+    "messageformat": "စတစ်ကာတစ်ခုကို ညာကလစ်နှိပ်ပြီး အကြိုက်ဆုံးများထဲသို့ ထည့်ပါ"
   },
   "icu:stickers--Toast--StickerFavoritesTooMany": {
     "messageformat": "{count, plural, other {အကြိုက်ဆုံးများထဲသို့ စတစ်ကာ {count,number} ခုသာ ထည့်နိုင်ပါသည်}}"
   },
   "icu:stickers--Toast--StickerPackHidden": {
-    "messageformat": "Sticker pack hidden"
+    "messageformat": "စတစ်ကာတွဲကို ဖျောက်ထားသည်"
   },
   "icu:stickers--Toast--StickerPackHidden--Undo": {
-    "messageformat": "Undo"
+    "messageformat": "လုပ်ဆောင်ချက် ဖျက်သိမ်းရန်"
   },
   "icu:stickers--Toast--StickerPackUnhidden": {
-    "messageformat": "Sticker pack unhidden"
+    "messageformat": "စတစ်ကာတွဲကို ဝှက်ထားခြင်းမှ ပြန်ဖော်လိုက်ပါပြီ"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "စတစ်ကာတွဲကို ကြည့်ရှုရန်"
@@ -3229,18 +3232,6 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "စတစ်ကာ ပေါင်းထည့်ရန်"
-  },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "စာပြန်မည်"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "ပေးပို့ရန်"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "မလုပ်တော့ပါ"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "စတစ်ကာ"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "မလုပ်တော့ပါ"
@@ -3476,6 +3467,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "စာကို ဝါးထားရန်"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Text formatting"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "စာရင်းထိပ်ဆုံးသို့ ဆွဲရန်"
   },
@@ -3556,6 +3550,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "အားလုံး"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Reactions"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "ဘေးကင်းရေး အကြံပြုချက်များ"
@@ -3992,9 +3989,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "လက်ပြန်ချမည်"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "အပြင်အဆင်များ"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "ဖုန်းခေါ်ဆိုမှု ဆက်တင်"
   },
@@ -4024,6 +4018,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "ကောလ်ကို စခရင်အပြည့် လုပ်ရန်"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Call with {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "ကြိုတင်ကြည့်ရှုမှုကို အများဆုံးချဲ့ရန်"
@@ -4099,9 +4096,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "ရရှိနိုင်သော စက်များ မရှိပါ"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "မူလ"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "မူလသတ်မှတ်ချက်- {deviceName}"
@@ -4733,23 +4727,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "ပိုမိုလေ့လာရန်"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "Upgrade"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "အဖွဲ့သစ်ဆိုတာ ဘာပါလဲ?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "အဖွဲ့သစ်သို့ အဆင့်မြှင့်မယ်"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "အဖွဲ့အသစ်များတွင် @မန်းရှင်းများ နှင့် အဖွဲ့ စီမံသူများ ကဲ့သို့သော အင်္ဂါရပ်အသစ်များပါဝင်ပါသည်။ နောင်တွင်လည်း ပို၍ များပြားသော အင်္ဂါရပ်များကို ထောက်ပံ့လိမ့်မည်။"
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "မက်ဆေ့ရာဇဝင် နှင့် မီဒီယာများအားလုံးကို အဆင့်မမြှင့်ခင် သိမ်းဆည်းထားပါမည်။"
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "မက်ဆေ့ရာဇဝင် နှင့် မီဒီယာများသည် အဆင့်မမြှင့်ခင် သိမ်းဆည်းထားပါမည်။"
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "၎င်းအဖွဲ့သို့ ဝင်ရောက်ရန် သင်မှ ဖိတ်ခေါ်ချက်ကို လက်ခံရပါမည်။ လက်ခံသည်အထိ အဖွဲ့၏ မက်ဆေ့ချ်များကို မရရှိနိုင်ပါ။"
@@ -4762,15 +4747,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, other {အဖွဲ့ဝင် {count,number} ဦးသည် ဤအုပ်စုထဲသို့ ပြန်ဝင်ရန် ဖိတ်ကြားချက်ကိုလက်ခံရန်လိုပြီး လက်မခံမချင်း အဖွဲ့လိုက် မက်ဆေ့ခ်ျများကို ရရှိမည် မဟုတ်ပါ။}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "၎င်းမန်ဘာများသည် အဖွဲ့အသစ်များတွင် ပါဝင်၍မရနိုင်သောကြောင့် အဖွဲ့မှ ဖယ်ရှားသွားပါမည် -"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "ဤမန်ဘာသည် အဖွဲ့အသစ်များတွင် ပါဝင်၍မရနိုင်သောကြောင့် အဖွဲ့မှ ဖယ်ရှားသွားပါမည် -"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, other {အဖွဲ့ဝင် {count,number} ဦးသည် အဖွဲ့အသစ်များတွင် ပါဝင်၍မရနိုင်သောကြောင့် အဖွဲ့မှ ဖယ်ရှားသွားပါမည်။}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "၎င်းမန်ဘာများသည် အဖွဲ့သစ်များတွင် ပါဝင်၍မရနိုင်သောကြောင့် အဖွဲ့မှ ဖယ်ရှားခဲ့ပါသည် -"
@@ -4880,6 +4856,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "တူအောင်ညှိခြင်းကို ရပ်ထားသည်"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Syncing paused during call"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{totalSize} မှ {currentSize} ကို ပြန်လည်ရယူခဲ့သည်"
   },
@@ -4924,6 +4903,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "တူအောင်ညှိခြင်းကို ဆက်လက်လုပ်ဆောင်ရန် “{resumeButtonText}” ကိုနှိပ်ပါ"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Syncing will resume after your call"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "ပြန်ဆက်လုပ်မည်"
@@ -6287,7 +6269,7 @@
     "messageformat": "အကောင့်"
   },
   "icu:Preferences__button--linked-devices": {
-    "messageformat": "Linked Devices"
+    "messageformat": "ချိတ်ဆက်ထားသော ဖုန်းများ"
   },
   "icu:Preferences__button--general": {
     "messageformat": "အ​ထွေထွေ"
@@ -6359,184 +6341,196 @@
     "messageformat": "စနစ်"
   },
   "icu:LinkDevice--OSPrompt--Mac": {
-    "messageformat": "link a new device"
+    "messageformat": "စက်အသစ်တစ်ခုကို ချိတ်ဆက်ရန်"
   },
   "icu:LinkDevice--OSPrompt--Windows": {
-    "messageformat": "Verify your identity to link a new device."
+    "messageformat": "စက်အသစ်တစ်ခုကို ချိတ်ဆက်ရန် သင့်အထောက်အထားကို အတည်ပြုပါ။"
   },
   "icu:LinkDevice--OSPrompt--description--Linux": {
-    "messageformat": "Link a device"
+    "messageformat": "ချိတ်ဆက်ထားသော စက်များ"
   },
   "icu:LinkDevice--OSPrompt--message--Linux": {
-    "messageformat": "Authentication is required to link a new device."
+    "messageformat": "စက်အသစ်တစ်ခုကို ချိတ်ဆက်ရန် စစ်မှန်ကြောင်း အထောက်အထားပြရန် လိုအပ်သည်။"
   },
   "icu:Preferences--LinkedDevices--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "ချိတ်ဆက်ထားသော စက်ပစ္စည်းများ"
   },
   "icu:Preferences--LinkedDevices--description": {
-    "messageformat": "Use Signal on another device. Your messages will sync to your linked devices. <learnMore>Learn more</learnMore>"
+    "messageformat": "အခြားစက်တစ်ခုတွင် Signal ကို အသုံးပြုပါ။ သင့်မက်ဆေ့ချ်များသည် သင်ချိတ်ထားသော စက်များနှင့် ထပ်တူညီအောင် ချိန်ညှိထားပါမည်။ <learnMore>ပိုမိုလေ့လာရန်</learnMore>"
   },
   "icu:Preferences--LinkedDevices--button": {
-    "messageformat": "Link a new device"
+    "messageformat": "စက်အသစ်တစ်ခုကို ချိတ်ဆက်ရန်"
   },
   "icu:Preferences--LinkedDevices--DeviceList--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "ချိတ်ဆက်ထားသော စက်ပစ္စည်းများ"
   },
   "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
-    "messageformat": "Linked device"
+    "messageformat": "ချိတ်ဆက်ထားသော စက်များ"
   },
   "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
-    "messageformat": "Linked {date}"
+    "messageformat": "{date} ချိတ်ဆက်သည်"
   },
   "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
-    "messageformat": "Last active {date}"
+    "messageformat": "{date} ကသုံးနေသည်"
   },
   "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
-    "messageformat": "Open menu"
+    "messageformat": "မီနူးကို ဖွင့်ရန်"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
-    "messageformat": "Rename"
+    "messageformat": "အမည်ပြောင်းရန်"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
-    "messageformat": "Unlink"
+    "messageformat": "ချိတ်ဆက်မှုကို ဖြုတ်ပါ"
   },
   "icu:Preferences--LinkedDevices--DeviceList--footer": {
-    "messageformat": "Messages and chat info are protected by end-to-end encryption on all devices"
+    "messageformat": "စက်အားလုံးရှိ မက်ဆေ့ချ်များနှင့် ချက်(တ်)အချက်အလက်ကို ဟိုဘက်သည်ဘက် ကုဒ်ပြောင်းဝှက်ခြင်းဖြင့် ကာကွယ်ထားသည်"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
-    "messageformat": "Signal on a linked device"
+    "messageformat": "ချိတ်ဆက်ထားသော စက်ပေါ်ရှိ Signal"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
-    "messageformat": "All messaging on linked devices is private"
+    "messageformat": "ချိတ်ထားသည့် စက်များတွင် မက်ဆေ့ချ်ဆက်သွယ်မှုအားလုံးမှာ သီးသန့်ဖြစ်ပါသည်"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
-    "messageformat": "Signal messages are synchronized with Signal on your desktop after it is linked."
+    "messageformat": "Signal ကို ချိတ်ဆက်ပြီးနောက် သင့်မက်ဆေ့ချ်များသည် သင့် Desktop ပေါ်ရှိ Signal နှင့် တူညီအောင်ညှိထားပေးပါသည်။"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
-    "messageformat": "On your other device, visit <linkToSignal>signal.org/download</linkToSignal> to install Signal"
+    "messageformat": "သင့်အခြားစက်ပေါ်တွင် Signal ကို ထည့်သွင်းရန် <linkToSignal>signal.org/download</linkToSignal> သို့ ဝင်ရောက်ကြည့်ရှုပါ"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
-    "messageformat": "Edit device name"
+    "messageformat": "စက်အမည်ကို ပြင်ဆင်ရန်"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t change device name"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Unable to change device name. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
-    "messageformat": "Unlink \"{name}\""
+    "messageformat": "\"{name}\" ချိတ်ဆက်မှုကို ဖြုတ်မည်"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
-    "messageformat": "This device will no longer be able to send or receive messages if it is unlinked."
+    "messageformat": "ချိတ်ဆက်မှု ဖြုတ်လိုက်ပါက ဤစက်သည် မက်ဆေ့ချ်များကို ပေးပို့ခြင်း သို့မဟုတ် လက်ခံခြင်း ပြုလုပ်နိုင်တော့မည် မဟုတ်ပါ။"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
-    "messageformat": "Unlink"
+    "messageformat": "ချိတ်ဆက်မှုကို ဖြုတ်ပါ"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t unlink device"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Unable to unlink device. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
-    "messageformat": "Scan QR code"
+    "messageformat": "QR ကုဒ်ကို စကင်န်ဖတ်မည်"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
-    "messageformat": "Scan the QR code displayed on the device to link"
+    "messageformat": "ချိတ်ဆက်မည့် ဖုန်းတွင်ဖော်ပြထားသည့် QR ကုဒ်ကို စကင်န်လုပ်ပါ"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "စက်ချိတ်ဆက်မှု မအောင်မြင်ပါ"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
-    "messageformat": "Make sure you are on the latest version of Signal, and scanning a QR code from within Signal and not another app."
+    "messageformat": "Signal ၏ နောက်ဆုံးဗားရှင်းကို အသုံးပြုနေကြောင်း သေချာစေပြီး အခြားအက်ပ်တစ်ခုမှ မဟုတ်ဘဲ Signal အတွင်းမှ QR ကုဒ်ကို စကင်န်ဖတ်ပါ။"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
-    "messageformat": "Retry"
+    "messageformat": "ထပ်ကြိုးစားရန်"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
-    "messageformat": "Finish linking"
+    "messageformat": "ချိတ်ဆက်မှု အပြီးသတ်ရန်"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
-    "messageformat": "Transfer Message History"
+    "messageformat": "မက်ဆေ့ချ်မှတ်တမ်းကို လွှဲပြောင်းရန်"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
-    "messageformat": "Transfer your text messages and your last 45 days of media"
+    "messageformat": "သင်၏ စာသားမက်ဆေ့ချ်များနှင့် သင်၏ နောက်ဆုံး မီဒီယာ 45 ရက်ကို လွှဲပြောင်းရန်"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
-    "messageformat": "Don't transfer"
+    "messageformat": "မလွှဲပြောင်းပါ"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
-    "messageformat": "No old messages or media will be transferred to your linked device"
+    "messageformat": "မက်ဆေ့ချ်ဟောင်း သို့မဟုတ် မီဒီယာဟောင်းကို သင် ချိတ်ထားသည့် စက်များသို့ လွှဲပြောင်းမည်မဟုတ်ပါ"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
-    "messageformat": "Syncing messages..."
+    "messageformat": "မက်ဆေ့ချ်များကို တူအောင်ညှိနေသည်..."
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
-    "messageformat": "{percentage,number,percent} complete"
+    "messageformat": "`{percentage,number,percent} ပြီးစီးပါပြီ"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Do not close Signal"
+    "messageformat": "Signal ကို မပိတ်ပါနှင့်"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
-    "messageformat": "Linking device"
+    "messageformat": "ချိတ်ဆက်နေသည့် စက်"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
-    "messageformat": "Your device is being linked..."
+    "messageformat": "သင့်စက်ကို ချိတ်ဆက်နေသည်..."
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "စက်ချိတ်ဆက်မှု မအောင်မြင်ပါ"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
-    "messageformat": "Something went wrong! Please ensure that both devices are connected to the internet and try again."
+    "messageformat": "တစ်ခုခုမှားယွင်းနေသည်။ စက်နှစ်ခုလုံး အင်တာနက်ချိတ်ဆက်ထားကြောင်း သေချာစေပြီး ထပ်မံကြိုးစားကြည့်ပါ။"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "ပံ့ပိုးရေးသို့ ဆက်သွယ်ရန်"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "ပိုမိုသိရှိရန်"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
-    "messageformat": "Retry"
+    "messageformat": "ထပ်ကြိုးစားပါ"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
-    "messageformat": "Not enough storage space"
+    "messageformat": "သိုလှောင်ရန်နေရာ မလုံလောက်ပါ"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
-    "messageformat": "You don’t have enough free storage space on your device to transfer your messages. Free up some space and try again, or link your device without transferring your messages."
+    "messageformat": "မက်ဆေ့ချ်များကို လွှဲပြောင်းရန်အတွက် သင့်စက်တွင် ထားသိုရန်နေရာ အလုံအလောက်မရှိပါ။ နေရာလွတ်အနည်းငယ်ထားပေးပြီး ထပ်စမ်းကြည့်ပါ သို့မဟုတ် သင့်မက်ဆေ့ချ်များကို မလွှဲပြောင်းဘဲ သင့်စက်ကို ချိတ်ဆက်ပါ။"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "မက်ဆေ့ချ်တူအောင်ညှိခြင်း မအောင်မြင်ပါ"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
-    "messageformat": "Your device was successfully linked, but your messages could not be transferred."
+    "messageformat": "သင့်စက်ကို အောင်မြင်စွာ ချိတ်ဆက်ထားသော်လည်း သင့်မက်ဆေ့ချ်များကို လွှဲပြောင်း၍မရပါ။"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "ပံ့ပိုးရေးသို့ ဆက်သွယ်ရန်"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "ပိုမိုသိရှိရန်"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
-    "messageformat": "Continue"
+    "messageformat": "ဆက်လုပ်ရန်"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "မက်ဆေ့ချ်တူအောင်ညှိခြင်း မအောင်မြင်ပါ"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
-    "messageformat": "Your messages couldn’t be transferred to your linked device. You can try re-linking and transferring again, or continue without transferring your message history."
+    "messageformat": "သင့်မက်ဆေ့ချ်ကို ချိတ်ထားသည့်စက်သို့ လွှဲပြောင်း၍မရပါ။ လင့်ခ်ပြန်ချိတ်ပြီး ထပ်မံလွှဲပြောင်းရန် ကြိုးစားနိုင်သည် သို့မဟုတ် မက်ဆေ့ချ်မှတ်တမ်းကို မလွှဲပြောင်းဘဲ ဆက်လက်လုပ်ဆောင်နိုင်သည်။"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
-    "messageformat": "Continue without transferring"
+    "messageformat": "မလွှဲပြောင်းဘဲ ဆက်လက်လုပ်ဆောင်မည်"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
-    "messageformat": "Retry"
+    "messageformat": "ထပ်ကြိုးစားပါ"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
-    "messageformat": "Include a debug log?"
+    "messageformat": "ပြစ်ချက်မှတ်တမ်း ထည့်သွင်းမည်လား။"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
-    "messageformat": "Including your debug log helps us diagnose and fix the issue, and does not contain identifying information. This is optional."
+    "messageformat": "သင့် ပြစ်ချက်မှတ်တမ်းကို ထည့်ပေးခြင်းဖြင့် ပြဿနာကို ရှာဖွေဖော်ထုတ်ပြီး ဖြေရှင်းနိုင်ရန် ကျွန်ုပ်တို့ကို အကူအညီပေးပြီး မည်သူဖြစ်ကြောင်း ခွဲခြားနိုင်သည့် အချက်အလက်များ မပါရှိပါ။ ၎င်းကို ဆန္ဒရှိမှသာ လုပ်ဆောင်နိုင်ပါသည်။"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
-    "messageformat": "Include debug log"
+    "messageformat": "ပြစ်ချက်မှတ်တမ်း ပါဝင်ပါသည်"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
-    "messageformat": "View"
+    "messageformat": "ကြည့်ရန်"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
-    "messageformat": "No thanks"
+    "messageformat": "မလုပ်လိုပါ"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "ပံ့ပိုးရေးသို့ ဆက်သွယ်ရန်"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -8444,7 +8438,7 @@
     "messageformat": "ပူးတွဲဖိုင်ကို ဒေါင်းလုဒ် လုပ်ရန်"
   },
   "icu:StoryDetailsModal__more-actions": {
-    "messageformat": "More actions"
+    "messageformat": "နောက်ထပ် လုပ်ဆောင်မှုများ"
   },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "သင့်စတိုရီများအား ကြည့်ရှုခဲ့သူများကို ကြည့်ရန် ကြည့်ရှုမှုပြီးကြောင်းညွှန်ပြမှု သင့်မိုဘိုင်းစက်တွင် Signal အက်ပ်ကို ဖွင့်ပြီး ဆက်တင် > စတိုရီသို့ သွားပါ။"
@@ -8601,9 +8595,6 @@
   },
   "icu:Quote__story-unavailable": {
     "messageformat": "နောက်ထပ် မရရှိနိုင်တော့ပါ"
-  },
-  "icu:ContextMenu--button": {
-    "messageformat": "အကြောင်းအရာ မီနူး"
   },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "သုံးစွဲသူအမည်"
@@ -9079,6 +9070,21 @@
   },
   "icu:address-v2": {
     "messageformat": "လိပ်စာ"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Unknown group"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Original message and group not found"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Reply privately"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "This person is on a version of Signal that does not support direct replies"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Reply directly"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "အသစ်များ"

@@ -804,16 +804,16 @@
     "messageformat": "Folder {chatFolderName} dodany"
   },
   "icu:Toast--LinkedDeviceAdded": {
-    "messageformat": "New device \"{name}\" successfully linked"
+    "messageformat": "Pomyślnie połączono nowe urządzenie „{name}”"
   },
   "icu:Toast--LinkedDeviceRemoved": {
-    "messageformat": "\"{name}\" unlinked"
+    "messageformat": "Urządzenie „{name}” odłączone"
   },
   "icu:Toast--LinkedDeviceNameUpdated": {
-    "messageformat": "Device name updated"
+    "messageformat": "Nazwa urządzenia zmieniona"
   },
   "icu:Toast--LinkedDeviceSyncComplete": {
-    "messageformat": "Message sync complete"
+    "messageformat": "Synchronizacja wiadomości zakończona"
   },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "Razem z plikami nie można załączać zdjęć ani filmów."
@@ -1039,6 +1039,9 @@
   },
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "Aby wykonywać połączenia wideo, zezwól aplikacji Signal Desktop na dostęp do aparatu."
+  },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Allow Signal Desktop to access your camera."
   },
   "icu:allowAccess": {
     "messageformat": "Zezwól"
@@ -2901,13 +2904,13 @@
     "messageformat": "Ponowna instalacja tego pakietu naklejek może być niemożliwa, jeśli nie masz już wiadomości, w której otrzymano daną naklejkę."
   },
   "icu:stickers--StickerManager--UninstallWarning--Title": {
-    "messageformat": "Remove Sticker Pack?"
+    "messageformat": "Usunąć pakiet naklejek?"
   },
   "icu:stickers--StickerManager--UninstallWarning--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "Spowoduje to usunięcie tego pakietu naklejek. Aby dodać go ponownie, potrzebny będzie link lub wiadomość z naklejką."
   },
   "icu:stickers--StickerManager--UninstallWarning--Remove": {
-    "messageformat": "Remove"
+    "messageformat": "Usuń"
   },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "Wszystkie"
@@ -2916,13 +2919,13 @@
     "messageformat": "Moje naklejki"
   },
   "icu:stickers--StickerManagerHidePackDialog--Title": {
-    "messageformat": "Hide Sticker Pack?"
+    "messageformat": "Ukryć pakiet naklejek?"
   },
   "icu:stickers--StickerManagerHidePackDialog--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "Spowoduje to usunięcie tego pakietu naklejek. Aby dodać go ponownie, potrzebny będzie link lub wiadomość z naklejką."
   },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "Ukryj"
   },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "Dodaj"
@@ -2931,7 +2934,7 @@
     "messageformat": "Usuń"
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "Ukryj"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Przeciągnij pakiet naklejek, aby zmienić jego miejsce"
@@ -2991,19 +2994,19 @@
     "messageformat": "Naklejka usunięta z Ulubionych"
   },
   "icu:stickers--Toast--StickerFavoritesHint": {
-    "messageformat": "Right click a sticker to add to Favorites"
+    "messageformat": "Kliknij naklejkę prawym przyciskiem myszy, aby dodać ją do Ulubionych"
   },
   "icu:stickers--Toast--StickerFavoritesTooMany": {
     "messageformat": "{count, plural, one {Do Ulubionych możesz dodać maksymalnie {count,number} naklejkę} few {Do Ulubionych możesz dodać maksymalnie {count,number} naklejki} many {Do Ulubionych możesz dodać maksymalnie {count,number} naklejek} other {Do Ulubionych możesz dodać maksymalnie {count,number} naklejek}}"
   },
   "icu:stickers--Toast--StickerPackHidden": {
-    "messageformat": "Sticker pack hidden"
+    "messageformat": "Pakiet naklejek ukryty"
   },
   "icu:stickers--Toast--StickerPackHidden--Undo": {
-    "messageformat": "Undo"
+    "messageformat": "Cofnij"
   },
   "icu:stickers--Toast--StickerPackUnhidden": {
-    "messageformat": "Sticker pack unhidden"
+    "messageformat": "Pakiet naklejek odkryty"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "Wyświetl pakiet"
@@ -3229,18 +3232,6 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Dodaj naklejkę"
-  },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "Odpowiedz"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "Wyślij"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "Anuluj"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "Naklejka"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Anuluj"
@@ -3476,6 +3467,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "Spoiler"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Text formatting"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Przewiń na początek listy"
   },
@@ -3556,6 +3550,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "Wszystkie"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Reactions"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Wskazówki dotyczące bezpieczeństwa"
@@ -3992,9 +3989,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "Opuść rękę"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "Ustawienia"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "Ustawienia połączeń"
   },
@@ -4024,6 +4018,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "Pełny ekran"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Call with {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Powiększ podgląd"
@@ -4099,9 +4096,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "Brak dostępnych urządzeń"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "Domyślnie"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "Urządzenie domyślne: {deviceName}"
@@ -4733,23 +4727,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "Dowiedz się więcej"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "Zaktualizuj"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "Co to są nowe grupy?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "Zaktualizuj do nowej grupy"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "W nowych grupach można korzystać z takich funkcji jak @wzmianki i administracja. W przyszłości opcji będzie jeszcze więcej."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "Cała historia wiadomości i wszystkie multimedia sprzed aktualizacji zostały zachowane."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "Cała historia wiadomości i wszystkie multimedia sprzed aktualizacji zostaną zachowane."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "Musisz ponownie zaakceptować zaproszenie do grupy. Dopóki tego nie zrobisz, nie będziesz otrzymywać wiadomości wysyłanych w tej grupie."
@@ -4762,15 +4747,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {Aby ponownie dołączyć do grupy, {count,number} osoba będzie musiała zaakceptować zaproszenie. Dopóki tego nie zrobi, nie otrzyma w grupie żadnych wiadomości.} few {Aby ponownie dołączyć do grupy, {count,number} osoby będą musiały zaakceptować zaproszenie. Dopóki tego nie zrobią, nie otrzymają w grupie żadnych wiadomości.} many {Aby ponownie dołączyć do grupy, {count,number} osób będzie musiało zaakceptować zaproszenie. Dopóki tego nie zrobią, nie otrzymają w grupie żadnych wiadomości.} other {Aby ponownie dołączyć do grupy, {count,number} osoby będzie musiało zaakceptować zaproszenie. Dopóki tego nie zrobi, nie otrzyma w grupie żadnych wiadomości.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "Te osoby nie mogą dołączać do nowych grup, dlatego zostaną usunięte:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "Ta osoba nie może dołączać do nowych grup, dlatego zostanie usunięta:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {{count,number} osoba nie może dołączyć do nowej grupy, więc zostanie z niej usunięta.} few {{count,number} osoby nie mogą dołączyć do nowej grupy, więc zostaną z niej usunięte.} many {{count,number} osób nie może dołączyć do nowej grupy, więc zostaną one z niej usunięte.} other {{count,number} osoby nie może dołączyć do nowej grupy, więc zostanie z niej usunięte.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "Te osoby nie mogą dołączać do nowych grup, dlatego zostały usunięte:"
@@ -4880,6 +4856,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "Synchronizowanie wstrzymane"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Syncing paused during call"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "Przywrócono {currentSize} z {totalSize}"
   },
@@ -4924,6 +4903,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "Kliknij „{resumeButtonText}”, aby kontynuować synchronizowanie"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Syncing will resume after your call"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Wznów"
@@ -6287,7 +6269,7 @@
     "messageformat": "Konto"
   },
   "icu:Preferences__button--linked-devices": {
-    "messageformat": "Linked Devices"
+    "messageformat": "Połączone urządzenia"
   },
   "icu:Preferences__button--general": {
     "messageformat": "Ogólne"
@@ -6359,184 +6341,196 @@
     "messageformat": "System"
   },
   "icu:LinkDevice--OSPrompt--Mac": {
-    "messageformat": "link a new device"
+    "messageformat": "Połącz nowe urządzenie"
   },
   "icu:LinkDevice--OSPrompt--Windows": {
-    "messageformat": "Verify your identity to link a new device."
+    "messageformat": "Aby połączyć nowe urządzenie, zweryfikuj swoją tożsamość."
   },
   "icu:LinkDevice--OSPrompt--description--Linux": {
-    "messageformat": "Link a device"
+    "messageformat": "Połącz urządzenie"
   },
   "icu:LinkDevice--OSPrompt--message--Linux": {
-    "messageformat": "Authentication is required to link a new device."
+    "messageformat": "Do połączenia nowego urządzenia wymagane jest uwierzytelnienie."
   },
   "icu:Preferences--LinkedDevices--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "Połączone urządzenia"
   },
   "icu:Preferences--LinkedDevices--description": {
-    "messageformat": "Use Signal on another device. Your messages will sync to your linked devices. <learnMore>Learn more</learnMore>"
+    "messageformat": "Użyj aplikacji Signal na innym urządzeniu. Twoje wiadomości zostaną zsynchronizowane z połączonymi urządzeniami. <learnMore>Dowiedz się więcej</learnMore>"
   },
   "icu:Preferences--LinkedDevices--button": {
-    "messageformat": "Link a new device"
+    "messageformat": "Połącz nowe urządzenie"
   },
   "icu:Preferences--LinkedDevices--DeviceList--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "Połączone urządzenia"
   },
   "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
-    "messageformat": "Linked device"
+    "messageformat": "Połączone urządzenie"
   },
   "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
-    "messageformat": "Linked {date}"
+    "messageformat": "Połączono {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
-    "messageformat": "Last active {date}"
+    "messageformat": "Ostatnia aktywność {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
-    "messageformat": "Open menu"
+    "messageformat": "Otwórz menu"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
-    "messageformat": "Rename"
+    "messageformat": "Zmień nazwę"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
-    "messageformat": "Unlink"
+    "messageformat": "Odłącz"
   },
   "icu:Preferences--LinkedDevices--DeviceList--footer": {
-    "messageformat": "Messages and chat info are protected by end-to-end encryption on all devices"
+    "messageformat": "Wiadomości i informacje o czacie są szyfrowane metodą end-to-end na wszystkich urządzeniach"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
-    "messageformat": "Signal on a linked device"
+    "messageformat": "Signal na połączonym urządzeniu"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
-    "messageformat": "All messaging on linked devices is private"
+    "messageformat": "Wszystkie wiadomości na połączonych urządzeniach są prywatne."
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
-    "messageformat": "Signal messages are synchronized with Signal on your desktop after it is linked."
+    "messageformat": "Po połączeniu urządzeń wiadomości będą synchronizowane z aplikacją Signal na Twoim komputerze."
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
-    "messageformat": "On your other device, visit <linkToSignal>signal.org/download</linkToSignal> to install Signal"
+    "messageformat": "Wejdź na <linkToSignal>signal.org/download</linkToSignal> na drugim urządzeniu i zainstaluj aplikację Signal"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
-    "messageformat": "Edit device name"
+    "messageformat": "Edytuj nazwę urządzenia"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t change device name"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Unable to change device name. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
-    "messageformat": "Unlink \"{name}\""
+    "messageformat": "Odłączyć urządzenie „{name}”?"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
-    "messageformat": "This device will no longer be able to send or receive messages if it is unlinked."
+    "messageformat": "Jeśli odłączysz to urządzenie, nie będzie ono mogło wysyłać ani otrzymywać wiadomości."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
-    "messageformat": "Unlink"
+    "messageformat": "Odłącz"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t unlink device"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Unable to unlink device. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
-    "messageformat": "Scan QR code"
+    "messageformat": "Zeskanuj kod QR"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
-    "messageformat": "Scan the QR code displayed on the device to link"
+    "messageformat": "Zeskanuj kod QR wyświetlany na urządzeniu, które chcesz połączyć"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "Nie udało się połączyć urządzenia"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
-    "messageformat": "Make sure you are on the latest version of Signal, and scanning a QR code from within Signal and not another app."
+    "messageformat": "Upewnij się, że korzystasz z najnowszej wersji aplikacji Signal i skanujesz kod QR bezpośrednio w niej, a nie w innej aplikacji."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
-    "messageformat": "Retry"
+    "messageformat": "Spróbuj ponownie"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
-    "messageformat": "Finish linking"
+    "messageformat": "Dokończ łączenie"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
-    "messageformat": "Transfer Message History"
+    "messageformat": "Przenieś historię wiadomości"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
-    "messageformat": "Transfer your text messages and your last 45 days of media"
+    "messageformat": "Przenieś swoje wiadomości, w tym multimedia z ostatnich 45 dni"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
-    "messageformat": "Don't transfer"
+    "messageformat": "Nie synchronizuj"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
-    "messageformat": "No old messages or media will be transferred to your linked device"
+    "messageformat": "Na połączone urządzenie nie zostaną przeniesione żadne stare wiadomości ani multimedia."
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
-    "messageformat": "Syncing messages..."
+    "messageformat": "Synchronizowanie wiadomości…"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
-    "messageformat": "{percentage,number,percent} complete"
+    "messageformat": "Ukończono {percentage,number,percent}"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Do not close Signal"
+    "messageformat": "Nie zamykaj aplikacji Signal"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
-    "messageformat": "Linking device"
+    "messageformat": "Łączenie urządzenia"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
-    "messageformat": "Your device is being linked..."
+    "messageformat": "Trwa łączenie Twojego urządzenia…"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "Nie udało się połączyć urządzenia"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
-    "messageformat": "Something went wrong! Please ensure that both devices are connected to the internet and try again."
+    "messageformat": "Coś poszło nie tak. Upewnij się, że oba urządzenia są połączone z internetem, i spróbuj ponownie."
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "Skontaktuj się z pomocą techniczną"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "Dowiedz się więcej"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
-    "messageformat": "Retry"
+    "messageformat": "Spróbuj ponownie"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
-    "messageformat": "Not enough storage space"
+    "messageformat": "Za mało miejsca na urządzeniu"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
-    "messageformat": "You don’t have enough free storage space on your device to transfer your messages. Free up some space and try again, or link your device without transferring your messages."
+    "messageformat": "Nie masz wystarczającej ilości miejsca na urządzeniu, aby zsynchronizować wiadomości. Zwolnij trochę miejsca i spróbuj ponownie albo połącz urządzenie bez przenoszenia wiadomości."
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "Nie udało się zsynchronizować wiadomości"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
-    "messageformat": "Your device was successfully linked, but your messages could not be transferred."
+    "messageformat": "Urządzenie zostało połączone, ale nie udało się przenieść wiadomości."
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "Skontaktuj się z pomocą techniczną"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "Dowiedz się więcej"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
-    "messageformat": "Continue"
+    "messageformat": "Kontynuuj"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "Nie udało się zsynchronizować wiadomości"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
-    "messageformat": "Your messages couldn’t be transferred to your linked device. You can try re-linking and transferring again, or continue without transferring your message history."
+    "messageformat": "Na połączone urządzenie nie udało się przenieść wiadomości. Możesz spróbować ponownie połączyć urządzenie i zsynchronizować historię wiadomości lub kontynuować bez synchronizacji."
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
-    "messageformat": "Continue without transferring"
+    "messageformat": "Kontynuuj bez przenoszenia"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
-    "messageformat": "Retry"
+    "messageformat": "Spróbuj ponownie"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
-    "messageformat": "Include a debug log?"
+    "messageformat": "Załączyć dziennik debugowania?"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
-    "messageformat": "Including your debug log helps us diagnose and fix the issue, and does not contain identifying information. This is optional."
+    "messageformat": "W tym dziennik debugowania, który ułatwia nam namierzenie i naprawę błędu. Nie zawiera on danych umożliwiających identyfikację. Ta czynność jest opcjonalna."
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
-    "messageformat": "Include debug log"
+    "messageformat": "Załącz dzienniki debugowania"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
-    "messageformat": "View"
+    "messageformat": "Pokaż"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
-    "messageformat": "No thanks"
+    "messageformat": "Odrzuć"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "Skontaktuj się z pomocą techniczną"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -8444,7 +8438,7 @@
     "messageformat": "Pobierz załącznik"
   },
   "icu:StoryDetailsModal__more-actions": {
-    "messageformat": "More actions"
+    "messageformat": "Więcej działań"
   },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "Włącz informacje o wyświetleniach i sprawdzaj, kto wyświetla Twoje relacje. Otwórz aplikację Signal na urządzeniu mobilnym i przejdź do sekcji Ustawienia > Relacje."
@@ -8601,9 +8595,6 @@
   },
   "icu:Quote__story-unavailable": {
     "messageformat": "Relacja nie jest już dostępna"
-  },
-  "icu:ContextMenu--button": {
-    "messageformat": "Menu kontekstowe"
   },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "Nazwa użytkownika"
@@ -9079,6 +9070,21 @@
   },
   "icu:address-v2": {
     "messageformat": "Adres"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Unknown group"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Original message and group not found"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Reply privately"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "This person is on a version of Signal that does not support direct replies"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Reply directly"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Co nowego"

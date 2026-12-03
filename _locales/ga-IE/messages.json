@@ -804,16 +804,16 @@
     "messageformat": "Fillteán {chatFolderName} curtha leis"
   },
   "icu:Toast--LinkedDeviceAdded": {
-    "messageformat": "New device \"{name}\" successfully linked"
+    "messageformat": "D'éirigh le nascadh an ghléis nua \"{name}\""
   },
   "icu:Toast--LinkedDeviceRemoved": {
-    "messageformat": "\"{name}\" unlinked"
+    "messageformat": "\"{name}\" dínasctha"
   },
   "icu:Toast--LinkedDeviceNameUpdated": {
-    "messageformat": "Device name updated"
+    "messageformat": "Ainm an ghléis nuashonraithe"
   },
   "icu:Toast--LinkedDeviceSyncComplete": {
-    "messageformat": "Message sync complete"
+    "messageformat": "Sioncronú na dteachtaireachtaí críochnaithe"
   },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "Níl féidir leat grianghraif agus comhaid a roghnú in éineacht le comhaid."
@@ -1039,6 +1039,9 @@
   },
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "Ní mór duit cead rochtana ar do cheamara a thabhairt do Dheasc Signal chun físghlaonna a chur."
+  },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Allow Signal Desktop to access your camera."
   },
   "icu:allowAccess": {
     "messageformat": "Ceadaigh Rochtain"
@@ -2901,13 +2904,13 @@
     "messageformat": "Seans nach mbeidh tú in ann an beart greamán seo a athshuiteáil mura bhfuil an teachtaireacht fhoinseach agat a thuilleadh."
   },
   "icu:stickers--StickerManager--UninstallWarning--Title": {
-    "messageformat": "Remove Sticker Pack?"
+    "messageformat": "Bain an Beart Greamán?"
   },
   "icu:stickers--StickerManager--UninstallWarning--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "Bainfear an beart greamán leis sin. Ní bheidh tú in ann é a chur leis arís gan nasc nó teachtaireacht ghreamáin."
   },
   "icu:stickers--StickerManager--UninstallWarning--Remove": {
-    "messageformat": "Remove"
+    "messageformat": "Bain de"
   },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "Iad uile"
@@ -2916,13 +2919,13 @@
     "messageformat": "Mo Ghreamáin"
   },
   "icu:stickers--StickerManagerHidePackDialog--Title": {
-    "messageformat": "Hide Sticker Pack?"
+    "messageformat": "Folaigh an Beart Greamán?"
   },
   "icu:stickers--StickerManagerHidePackDialog--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "Bainfear an beart greamán leis sin. Ní bheidh tú in ann é a chur leis arís gan nasc nó teachtaireacht ghreamáin."
   },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "Folaigh"
   },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "Cuir leis"
@@ -2931,7 +2934,7 @@
     "messageformat": "Bain de"
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "Folaigh"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Tarraing chun an beart greamán a chur in ord nua"
@@ -2991,19 +2994,19 @@
     "messageformat": "Greamán bainte de na Ceanáin"
   },
   "icu:stickers--Toast--StickerFavoritesHint": {
-    "messageformat": "Right click a sticker to add to Favorites"
+    "messageformat": "Deaschliceáil greamán lena chur le Ceanáin"
   },
   "icu:stickers--Toast--StickerFavoritesTooMany": {
     "messageformat": "{count, plural, one {Ní féidir leat ach {count,number} ghreamán a chur le Ceanáin} two {Ní féidir leat ach {count,number} ghreamán a chur le Ceanáin} few {Ní féidir leat ach {count,number} ghreamán a chur le Ceanáin} many {Ní féidir leat ach {count,number} ngreamán a chur le Ceanáin} other {Ní féidir leat ach {count,number} greamán a chur le Ceanáin}}"
   },
   "icu:stickers--Toast--StickerPackHidden": {
-    "messageformat": "Sticker pack hidden"
+    "messageformat": "Beart greamán folaithe"
   },
   "icu:stickers--Toast--StickerPackHidden--Undo": {
-    "messageformat": "Undo"
+    "messageformat": "Cealaigh"
   },
   "icu:stickers--Toast--StickerPackUnhidden": {
-    "messageformat": "Sticker pack unhidden"
+    "messageformat": "Beart greamán dífholaithe"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "Féach ar an mBeart"
@@ -3229,18 +3232,6 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Cuir Greamán leis"
-  },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "Freagair"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "Seol"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "Cuir ar ceal"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "Greamán"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Cuir ar ceal"
@@ -3476,6 +3467,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "Bacóir"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Text formatting"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Scrollaigh go barr an liosta"
   },
@@ -3556,6 +3550,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "Uile"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Reactions"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Leideanna sábháilteachta"
@@ -3992,9 +3989,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "Ísligh Lámh"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "Socruithe"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "Socruithe Glao"
   },
@@ -4024,6 +4018,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "Cuir an glao i mód lánscáileáin"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Call with {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Uasmhéadaigh an réamhamharc"
@@ -4099,9 +4096,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "Níl aon ghléasanna ar fáil"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "An réamhshocrú"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "Réamhshocrú: {deviceName}"
@@ -4733,23 +4727,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "Tuilleadh Faisnéise"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "Uasghrádaigh"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "Céard iad Baiclí Nua?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "Uasghrádú go Grúpa Nua"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "New Groups have features like @mentions and group admins, and will support more features in the future."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "All message history and media has been kept from before the upgrade."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "All message history and media will be kept from before the upgrade."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "You will need to accept an invite to join this group again, and will not receive group messages until you accept."
@@ -4762,15 +4747,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {Beidh ar {count,number} bhall glacadh leis an gcuireadh chuig an ngrúpa seo arís, agus ní bhfaighidh sé/sí grúptheachtaireachtaí go nglacfar leis.} two {Beidh ar {count,number} bhall glacadh leis an gcuireadh chuig an ngrúpa seo arís, agus ní bhfaighidh siad grúptheachtaireachtaí go nglacfar leis.} few {Beidh ar {count,number} bhall glacadh leis an gcuireadh chuig an ngrúpa seo arís, agus ní bhfaighidh siad grúptheachtaireachtaí go nglacfar leis.} many {Beidh ar {count,number} mball glacadh leis an gcuireadh chuig an ngrúpa seo arís, agus ní bhfaighidh siad grúptheachtaireachtaí go nglacfar leis.} other {Beidh ar {count,number} ball glacadh leis an gcuireadh chuig an ngrúpa seo arís, agus ní bhfaighidh siad grúptheachtaireachtaí go nglacfar leis.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "Níl na baill seo in ann dul isteach i nGrúpaí Nua, agus bainfear den ghrúpa iad:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "Níl an ball seo in ann páirt a ghlacadh i nGrúpaí Nua, agus bainfear den ghrúpa é:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {Níl {count,number} bhall in ann dul isteach i nGrúpaí Nua, agus bainfear den ghrúpa é/í.} two {Níl {count,number} bhall in ann dul isteach i nGrúpaí Nua, agus bainfear den ghrúpa iad.} few {Níl {count,number} bhall in ann dul isteach i nGrúpaí Nua, agus bainfear den ghrúpa iad.} many {Níl {count,number} mball in ann dul isteach i nGrúpaí Nua, agus bainfear den ghrúpa iad.} other {Níl {count,number} ball in ann dul isteach i nGrúpaí Nua, agus bainfear den ghrúpa iad.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "Ní raibh na baill seo in ann dul isteach i nGrúpaí Nua, agus baineadh den ghrúpa iad:"
@@ -4880,6 +4856,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "Sioncronú curtha ar sos"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Syncing paused during call"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{currentSize} as {totalSize} aischurtha"
   },
@@ -4924,6 +4903,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "Cliceáil \"{resumeButtonText}\" le leanúint leis an sioncronú"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Syncing will resume after your call"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Atosaigh"
@@ -6287,7 +6269,7 @@
     "messageformat": "Cuntas"
   },
   "icu:Preferences__button--linked-devices": {
-    "messageformat": "Linked Devices"
+    "messageformat": "Gléasanna Nasctha"
   },
   "icu:Preferences__button--general": {
     "messageformat": "Coiteann"
@@ -6359,184 +6341,196 @@
     "messageformat": "Córas"
   },
   "icu:LinkDevice--OSPrompt--Mac": {
-    "messageformat": "link a new device"
+    "messageformat": "gléas nua a nascadh"
   },
   "icu:LinkDevice--OSPrompt--Windows": {
-    "messageformat": "Verify your identity to link a new device."
+    "messageformat": "Fíoraigh do chéannacht le gléas nua a nascadh."
   },
   "icu:LinkDevice--OSPrompt--description--Linux": {
-    "messageformat": "Link a device"
+    "messageformat": "Nasc gléas"
   },
   "icu:LinkDevice--OSPrompt--message--Linux": {
-    "messageformat": "Authentication is required to link a new device."
+    "messageformat": "Éilítear fíordheimhniú le gléas nua a nascadh."
   },
   "icu:Preferences--LinkedDevices--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "Gléasanna nasctha"
   },
   "icu:Preferences--LinkedDevices--description": {
-    "messageformat": "Use Signal on another device. Your messages will sync to your linked devices. <learnMore>Learn more</learnMore>"
+    "messageformat": "Úsáid Signal ar ghléas eile. Déanfar do theachtaireachtaí a shioncronú le do ghléasanna nasctha. <learnMore>Tuilleadh faisnéise</learnMore>"
   },
   "icu:Preferences--LinkedDevices--button": {
-    "messageformat": "Link a new device"
+    "messageformat": "Nasc gléas nua"
   },
   "icu:Preferences--LinkedDevices--DeviceList--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "Gléasanna nasctha"
   },
   "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
-    "messageformat": "Linked device"
+    "messageformat": "Gléasanna nasctha"
   },
   "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
-    "messageformat": "Linked {date}"
+    "messageformat": "Nascadh é {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
-    "messageformat": "Last active {date}"
+    "messageformat": "Gníomhach roimhe seo {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
-    "messageformat": "Open menu"
+    "messageformat": "Oscail an roghchlár"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
-    "messageformat": "Rename"
+    "messageformat": "Athainmnigh"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
-    "messageformat": "Unlink"
+    "messageformat": "Dínasc"
   },
   "icu:Preferences--LinkedDevices--DeviceList--footer": {
-    "messageformat": "Messages and chat info are protected by end-to-end encryption on all devices"
+    "messageformat": "Déantar teachtaireachtaí agus faisnéis comhráite a chosaint le criptiú ó cheann ceann ar gach gléas"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
-    "messageformat": "Signal on a linked device"
+    "messageformat": "Signal ar ghléas nasctha"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
-    "messageformat": "All messaging on linked devices is private"
+    "messageformat": "Tá cur teachtaireachtaí ar ghléasanna nasctha príobháideach"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
-    "messageformat": "Signal messages are synchronized with Signal on your desktop after it is linked."
+    "messageformat": "Déanfar teachtaireachtaí Signal a shioncronú le Signal ar do dheasc tar éis nascadh leis."
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
-    "messageformat": "On your other device, visit <linkToSignal>signal.org/download</linkToSignal> to install Signal"
+    "messageformat": "Ar do ghléas eile, téigh chuig <linkToSignal>signal.org/download</linkToSignal> chun Signal a shuiteáil"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
-    "messageformat": "Edit device name"
+    "messageformat": "Cuir ainm an ghléis in eagar"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t change device name"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Unable to change device name. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
-    "messageformat": "Unlink \"{name}\""
+    "messageformat": "Dínasc \"{name}\""
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
-    "messageformat": "This device will no longer be able to send or receive messages if it is unlinked."
+    "messageformat": "Má dhínascann tú an gléas seo, ní bheidh tú in ann teachtaireachtaí a sheoladh ná glacadh leo air a thuilleadh."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
-    "messageformat": "Unlink"
+    "messageformat": "Dínasc"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t unlink device"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Unable to unlink device. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
-    "messageformat": "Scan QR code"
+    "messageformat": "Scan an cód QR"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
-    "messageformat": "Scan the QR code displayed on the device to link"
+    "messageformat": "Scan an QR code a thaispeántar ar an ngléas atá le nascadh"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "Theip ar nascadh an ghléis"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
-    "messageformat": "Make sure you are on the latest version of Signal, and scanning a QR code from within Signal and not another app."
+    "messageformat": "Cinntigh go bhfuil an leagan is déanaí de Signal ar rith, agus cód QR á scanadh laistigh de Signal agat, ní ó aip eile."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
-    "messageformat": "Retry"
+    "messageformat": "Atriail é"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
-    "messageformat": "Finish linking"
+    "messageformat": "Cuir an nascadh i gcrích"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
-    "messageformat": "Transfer Message History"
+    "messageformat": "Aistrigh stair na dteachtaireachtaí"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
-    "messageformat": "Transfer your text messages and your last 45 days of media"
+    "messageformat": "Aistrigh do theachtaireachtaí téacs agus na 45 lá deiridh de do mheáin"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
-    "messageformat": "Don't transfer"
+    "messageformat": "Ná haistrigh"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
-    "messageformat": "No old messages or media will be transferred to your linked device"
+    "messageformat": "Ní aistreofar seanteachtaireachtaí ná seanmheáin chuig do ghléas nasctha"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
-    "messageformat": "Syncing messages..."
+    "messageformat": "Teachtaireachtaí á sioncronú…"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
-    "messageformat": "{percentage,number,percent} complete"
+    "messageformat": "{percentage,number,percent} críochnaithe"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Do not close Signal"
+    "messageformat": "Ná dún Signal"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
-    "messageformat": "Linking device"
+    "messageformat": "Ag nascadh an ghléis"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
-    "messageformat": "Your device is being linked..."
+    "messageformat": "Tá do ghléas á nascadh…"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "Theip ar nascadh an ghléis"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
-    "messageformat": "Something went wrong! Please ensure that both devices are connected to the internet and try again."
+    "messageformat": "Chuaigh rud éigin mícheart! Cinntigh go bhfuil an dá ghléas nasctha leis an idirlíon agus triail arís."
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "Déan teagmháil leis an bhfoireann tacaíochta"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "Tuilleadh faisnéise"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
-    "messageformat": "Retry"
+    "messageformat": "Atriail é"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
-    "messageformat": "Not enough storage space"
+    "messageformat": "Ní leor an spás stórála"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
-    "messageformat": "You don’t have enough free storage space on your device to transfer your messages. Free up some space and try again, or link your device without transferring your messages."
+    "messageformat": "Níl go leor spás stórála agat ar do ghléas chun do theachtaireachtaí a aistriú. Saor roinnt spáis agus triail arís, nó nasc do ghléas gan do theachtaireachtaí a aistriú."
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "Theip ar shioncronú na dteachtaireachtaí"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
-    "messageformat": "Your device was successfully linked, but your messages could not be transferred."
+    "messageformat": "D'éirigh le nascadh do ghléis, ach níorbh fhéidir do theachtaireachtaí a aistriú."
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "Déan teagmháil leis an bhfoireann tacaíochta"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "Tuilleadh faisnéise"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
-    "messageformat": "Continue"
+    "messageformat": "Ar aghaidh"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "Theip ar shioncronú na dteachtaireachtaí"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
-    "messageformat": "Your messages couldn’t be transferred to your linked device. You can try re-linking and transferring again, or continue without transferring your message history."
+    "messageformat": "Níorbh fhéidir do theachtaireachtaí a aistriú chuig do ghléas nasctha. Is féidir leat athnascadh agus aistriú a thriail arís, nó leanúint leis gan do stair teachtaireachtaí a aistriú."
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
-    "messageformat": "Continue without transferring"
+    "messageformat": "Lean leis gan aistriú"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
-    "messageformat": "Retry"
+    "messageformat": "Atriail"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
-    "messageformat": "Include a debug log?"
+    "messageformat": "Cuir loga dífhabhtaithe san áireamh?"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
-    "messageformat": "Including your debug log helps us diagnose and fix the issue, and does not contain identifying information. This is optional."
+    "messageformat": "Má chuireann tú do loga dífhabhtaithe san áireamh, cabhróidh sé linn an fhadhb a dhiagnóisiú agus a réiteach, agus ní bhíonn faisnéis aitheantais ann. Fút féin atá sé sin."
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
-    "messageformat": "Include debug log"
+    "messageformat": "Cuir an loga dífhabhtaithe san áireamh"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
-    "messageformat": "View"
+    "messageformat": "Féach air"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
-    "messageformat": "No thanks"
+    "messageformat": "Níl, go raibh maith agat"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "Déan teagmháil leis an bhfoireann tacaíochta"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -8444,7 +8438,7 @@
     "messageformat": "Íoslódáil an Ceangaltán"
   },
   "icu:StoryDetailsModal__more-actions": {
-    "messageformat": "More actions"
+    "messageformat": "Tuilleadh gníomhartha"
   },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "Cumasaigh admhálacha léite chun na daoine a d'amharc ar do scéalta a fheiceáil. Oscail an aip Signal ar do ghléas móibíleach agus déan nascleanúint chuig Socruithe > Scéalta."
@@ -8601,9 +8595,6 @@
   },
   "icu:Quote__story-unavailable": {
     "messageformat": "No longer available"
-  },
-  "icu:ContextMenu--button": {
-    "messageformat": "Roghchlár comhthéacs"
   },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "Ainm úsáideora"
@@ -9079,6 +9070,21 @@
   },
   "icu:address-v2": {
     "messageformat": "Seoladh"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Unknown group"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Original message and group not found"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Reply privately"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "This person is on a version of Signal that does not support direct replies"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Reply directly"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Cad Atá Nua"

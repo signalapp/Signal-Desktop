@@ -804,16 +804,16 @@
     "messageformat": "{chatFolderName} қалтасы қосылды"
   },
   "icu:Toast--LinkedDeviceAdded": {
-    "messageformat": "New device \"{name}\" successfully linked"
+    "messageformat": "\"{name}\" атты жаңа құрылғы байланыстырылды"
   },
   "icu:Toast--LinkedDeviceRemoved": {
-    "messageformat": "\"{name}\" unlinked"
+    "messageformat": "\"{name}\" құрылғысы ажыратылды"
   },
   "icu:Toast--LinkedDeviceNameUpdated": {
-    "messageformat": "Device name updated"
+    "messageformat": "Құрылғы аты жаңартылды."
   },
   "icu:Toast--LinkedDeviceSyncComplete": {
-    "messageformat": "Message sync complete"
+    "messageformat": "Хабарлар синхрондалды"
   },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "Бұл файлдармен бірге фотосуреттерді және видеоларды таңдай алмайсыз."
@@ -1039,6 +1039,9 @@
   },
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "Видеоқоңырау шалу үшін Signal-дың компьютерлік нұсқасына камераны пайдалануға рұқсат етуіңіз керек."
+  },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Allow Signal Desktop to access your camera."
   },
   "icu:allowAccess": {
     "messageformat": "Пайдалануға рұқсат беру"
@@ -2901,13 +2904,13 @@
     "messageformat": "Бастапқы хат болмаса, бұл стикерлер жинағын қайта орната алмауыңыз мүмкін."
   },
   "icu:stickers--StickerManager--UninstallWarning--Title": {
-    "messageformat": "Remove Sticker Pack?"
+    "messageformat": "Стикерлер жинағын жою керек пе?"
   },
   "icu:stickers--StickerManager--UninstallWarning--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "Бұл әрекет стикерлер жинағын жояды. Сілтеме немесе стикер хабары болмаса, оны қайта қоса алмайсыз."
   },
   "icu:stickers--StickerManager--UninstallWarning--Remove": {
-    "messageformat": "Remove"
+    "messageformat": "Өшіру"
   },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "Барлығы"
@@ -2916,13 +2919,13 @@
     "messageformat": "Менің стикерлерім"
   },
   "icu:stickers--StickerManagerHidePackDialog--Title": {
-    "messageformat": "Hide Sticker Pack?"
+    "messageformat": "Стикерлер жинағын жасыру керек пе?"
   },
   "icu:stickers--StickerManagerHidePackDialog--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "Бұл әрекет стикерлер жинағын жояды. Сілтеме немесе стикер хабары болмаса, оны қайта қоса алмайсыз."
   },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "Жасыру"
   },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "Қосу"
@@ -2931,7 +2934,7 @@
     "messageformat": "Өшіру"
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "Жасыру"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Стикерлер жинағының ретін өзгерту үшін сүйреп апарыңыз"
@@ -2991,19 +2994,19 @@
     "messageformat": "Стикер \"Таңдаулылар\" тізімінен жойылды"
   },
   "icu:stickers--Toast--StickerFavoritesHint": {
-    "messageformat": "Right click a sticker to add to Favorites"
+    "messageformat": "Стикерді тінтуірдің оң жақ түймесімен басып, \"Таңдаулылар\" тізіміне қосыңыз"
   },
   "icu:stickers--Toast--StickerFavoritesTooMany": {
     "messageformat": "{count, plural, one {\"Таңдаулылар\" тізіміне тек {count,number} стикер қоса аласыз} other {\"Таңдаулылар\" тізіміне тек {count,number} стикер қоса аласыз}}"
   },
   "icu:stickers--Toast--StickerPackHidden": {
-    "messageformat": "Sticker pack hidden"
+    "messageformat": "Стикерлер жинағы жасырылды"
   },
   "icu:stickers--Toast--StickerPackHidden--Undo": {
-    "messageformat": "Undo"
+    "messageformat": "Болдырмау"
   },
   "icu:stickers--Toast--StickerPackUnhidden": {
-    "messageformat": "Sticker pack unhidden"
+    "messageformat": "Стикерлер жинағы жасырылды"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "Жинақты көру"
@@ -3229,18 +3232,6 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Стикер қосу"
-  },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "Жауап беру"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "Жіберу"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "Бас тарту"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "Жапсырма"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Бас тарту"
@@ -3476,6 +3467,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "Спойлер"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Text formatting"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Тізім басына өту"
   },
@@ -3556,6 +3550,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "Барлығы"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Reactions"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Қауіпсіздікке қатысты кеңестер"
@@ -3992,9 +3989,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "Қолды түсіру"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "Параметрлер"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "Қоңырау параметрлері"
   },
@@ -4024,6 +4018,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "Қоңырауды толық экранда ашу"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Call with {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Алғы көріністі барынша ұлғайту"
@@ -4099,9 +4096,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "Құрылғылар жоқ"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "Әдепкі параметр"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "Әдепкі: {deviceName}"
@@ -4733,23 +4727,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "Толығырақ"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "Жаңарту"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "Жаңа топтар деген не?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "Жаңа топқа өту"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "Жаңа топтарда @атап өту және топ әкімшілері сияқты функциялар бар және болашақта басқа да функциялар қосылады."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "Жаңартылғанға дейінгі барлық хаттар тарихы мен мультимедиа сақталды."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "Жаңартылғанға дейінгі барлық хаттар тарихы мен мультимедиа сақталады."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "Осы топқа қосылуға жіберілген шақыруды қайта қабылдауыңыз керек. Оны қабылдамайынша, топтағы хаттарды ала алмайсыз."
@@ -4762,15 +4747,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {{count,number} мүше топқа қосылуға жіберілген шақыруды қайта қабылдауы керек. Оны қабылдамайынша, топтағы хаттарды ала алмайды.} other {{count,number} мүше топқа қосылуға жіберілген шақыруды қайта қабылдауы керек. Оны қабылдамайынша, топтағы хаттарды ала алмайды.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "Бұл топ мүшелері Жаңа топтарға қосыла алмайды және топтан жойылады:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "Бұл топ мүшесі Жаңа топтарға қосыла алмайды және топтан өшіріледі:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {{count,number} мүше Жаңа топтарға қосыла алмайды және топтан өшіріледі.} other {{count,number} мүше Жаңа топтарға қосыла алмайды және топтан өшіріледі.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "Бұл топ мүшелері Жаңа топтарға қосыла алмайды және мына топтан өшірілді:"
@@ -4880,6 +4856,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "Синхрондау процесі кідіртілді"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Syncing paused during call"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{currentSize}/{totalSize} қалпына келтірілді"
   },
@@ -4924,6 +4903,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "Синхрондау процесін жалғастыру үшін \"{resumeButtonText}\" түймесін басыңыз"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Syncing will resume after your call"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Жалғастыру"
@@ -6287,7 +6269,7 @@
     "messageformat": "Аккаунт"
   },
   "icu:Preferences__button--linked-devices": {
-    "messageformat": "Linked Devices"
+    "messageformat": "Байланыстырылған құрылғылар"
   },
   "icu:Preferences__button--general": {
     "messageformat": "Жалпы"
@@ -6359,184 +6341,196 @@
     "messageformat": "Жүйе"
   },
   "icu:LinkDevice--OSPrompt--Mac": {
-    "messageformat": "link a new device"
+    "messageformat": "Жаңа құрылғыны байланыстыру"
   },
   "icu:LinkDevice--OSPrompt--Windows": {
-    "messageformat": "Verify your identity to link a new device."
+    "messageformat": "Жаңа құрылғыны байланыстыру үшін жеке басыңызды растаңыз."
   },
   "icu:LinkDevice--OSPrompt--description--Linux": {
-    "messageformat": "Link a device"
+    "messageformat": "Құрылғыны байланыстыру"
   },
   "icu:LinkDevice--OSPrompt--message--Linux": {
-    "messageformat": "Authentication is required to link a new device."
+    "messageformat": "Жаңа құрылғыны байланыстыру үшін аутентификация керек."
   },
   "icu:Preferences--LinkedDevices--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "Байланыстырылған құрылғылар"
   },
   "icu:Preferences--LinkedDevices--description": {
-    "messageformat": "Use Signal on another device. Your messages will sync to your linked devices. <learnMore>Learn more</learnMore>"
+    "messageformat": "Signal-ды басқа құрылғыда қолданыңыз. Хабарларыңыз байланыстырылған құрылғыларыңызға синхрондалады. <learnMore>Толық ақпарат</learnMore>"
   },
   "icu:Preferences--LinkedDevices--button": {
-    "messageformat": "Link a new device"
+    "messageformat": "Жаңа құрылғыны байланыстыру"
   },
   "icu:Preferences--LinkedDevices--DeviceList--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "Байланыстырылған құрылғылар"
   },
   "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
-    "messageformat": "Linked device"
+    "messageformat": "Байланыстырылған құрылғы"
   },
   "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
-    "messageformat": "Linked {date}"
+    "messageformat": "Байланыстырылған {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
-    "messageformat": "Last active {date}"
+    "messageformat": "Соңғы рет {date} кірді"
   },
   "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
-    "messageformat": "Open menu"
+    "messageformat": "Мәзірді ашу"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
-    "messageformat": "Rename"
+    "messageformat": "Атын өзгерту"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
-    "messageformat": "Unlink"
+    "messageformat": "Байланыстырмау"
   },
   "icu:Preferences--LinkedDevices--DeviceList--footer": {
-    "messageformat": "Messages and chat info are protected by end-to-end encryption on all devices"
+    "messageformat": "Хабарлар мен чат туралы ақпарат барлық құрылғыда тура шифрлау әдісімен қорғалады"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
-    "messageformat": "Signal on a linked device"
+    "messageformat": "Байланыстырылған құрылғыдағы Signal"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
-    "messageformat": "All messaging on linked devices is private"
+    "messageformat": "Байланыстырылған құрылғылардағы хаттардың барлығы құпия сақталады"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
-    "messageformat": "Signal messages are synchronized with Signal on your desktop after it is linked."
+    "messageformat": "Байланыстырылғаннан кейін Signal-дағы хабарлар компьютердегі Signal қолданбасымен синхрондалады."
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
-    "messageformat": "On your other device, visit <linkToSignal>signal.org/download</linkToSignal> to install Signal"
+    "messageformat": "Басқа құрылғыда <linkToSignal>signal.org/download</linkToSignal> сайтына кіріп, Signal қолданбасын орнатыңыз"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
-    "messageformat": "Edit device name"
+    "messageformat": "Құрылғы атын өзгерту"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t change device name"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Unable to change device name. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
-    "messageformat": "Unlink \"{name}\""
+    "messageformat": "\"{name}\" құрылғысын ажырату"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
-    "messageformat": "This device will no longer be able to send or receive messages if it is unlinked."
+    "messageformat": "Байланысы ажыратылса, бұл құрылғы арқылы хабар жіберу немесе алу мүмкін емес."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
-    "messageformat": "Unlink"
+    "messageformat": "Байланыстырмау"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t unlink device"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Unable to unlink device. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
-    "messageformat": "Scan QR code"
+    "messageformat": "QR кодты сканерлеу"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
-    "messageformat": "Scan the QR code displayed on the device to link"
+    "messageformat": "Байланыстырылатын құрылғыда көрсетілген QR кодты сканерлеңіз"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "Құрылғыны байланыстыру сәтсіз болды"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
-    "messageformat": "Make sure you are on the latest version of Signal, and scanning a QR code from within Signal and not another app."
+    "messageformat": "Signal-дың соңғы нұсқасы орнатылып тұрғанын тексеріп, Signal қолданбасымен (басқа қолданбамен емес) QR кодын сканерлеңіз."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
-    "messageformat": "Retry"
+    "messageformat": "Қайталап көру"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
-    "messageformat": "Finish linking"
+    "messageformat": "Байланыстыруды аяқтау"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
-    "messageformat": "Transfer Message History"
+    "messageformat": "Хабарлар тарихын тасымалдау"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
-    "messageformat": "Transfer your text messages and your last 45 days of media"
+    "messageformat": "Мәтіндік хабарларыңызды және соңғы 45 күндегі мультимедиа файлдарыңызды тасымалдаңыз"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
-    "messageformat": "Don't transfer"
+    "messageformat": "Тасымалдамау"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
-    "messageformat": "No old messages or media will be transferred to your linked device"
+    "messageformat": "Ескі хабарлар немесе мультимедиа файлдары байланыстырылған құрылғыға тасымалданбайды."
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
-    "messageformat": "Syncing messages..."
+    "messageformat": "Хабарлар синхрондалып жатыр..."
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
-    "messageformat": "{percentage,number,percent} complete"
+    "messageformat": "{percentage,number,percent} аяқталды"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Do not close Signal"
+    "messageformat": "Signal-ды жаппаңыз"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
-    "messageformat": "Linking device"
+    "messageformat": "Құрылғыны байланыстыру"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
-    "messageformat": "Your device is being linked..."
+    "messageformat": "Құрылғыңыз байланыстырылып жатыр..."
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "Құрылғыны байланыстыру сәтсіз болды"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
-    "messageformat": "Something went wrong! Please ensure that both devices are connected to the internet and try again."
+    "messageformat": "Бірдеңе дұрыс болмады! Екі құрылғы да интернетке қосылғанына көз жеткізіп, қайталап көріңіз."
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "Қолдау қызметіне хабарласу"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "Толық ақпарат"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
-    "messageformat": "Retry"
+    "messageformat": "Қайталап көру"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
-    "messageformat": "Not enough storage space"
+    "messageformat": "Жад көлемі жеткіліксіз"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
-    "messageformat": "You don’t have enough free storage space on your device to transfer your messages. Free up some space and try again, or link your device without transferring your messages."
+    "messageformat": "Хабарларыңызды тасымалдау үшін құрылғыңыздағы жад көлемі жеткіліксіз. Біраз орын босатып, қайталап көріңіз немесе хабарларыңызды тасымалдамай-ақ құрылғыңызды байланыстырыңыз."
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "Хабарлар синхрондалмады"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
-    "messageformat": "Your device was successfully linked, but your messages could not be transferred."
+    "messageformat": "Құрылғыңыз байланыстырылғанмен, хабарларыңыз тасымалданбады."
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "Қолдау қызметіне хабарласу"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "Толық ақпарат"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
-    "messageformat": "Continue"
+    "messageformat": "Жалғастыру"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "Хабарлар синхрондалмады"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
-    "messageformat": "Your messages couldn’t be transferred to your linked device. You can try re-linking and transferring again, or continue without transferring your message history."
+    "messageformat": "Хабарларыңыз байланыстырылған құрылғыға тасымалданбады. Құрылғыны қайта байланыстырып, хабарларды тағы тасымалдап көруіңізге болады немесе хабарлар тарихын тасымалдамай жалғастырып көріңіз."
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
-    "messageformat": "Continue without transferring"
+    "messageformat": "Тасымалдамай жалғастыру"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
-    "messageformat": "Retry"
+    "messageformat": "Қайталап көру"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
-    "messageformat": "Include a debug log?"
+    "messageformat": "Ақауларды түзету журналын қосу керек пе?"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
-    "messageformat": "Including your debug log helps us diagnose and fix the issue, and does not contain identifying information. This is optional."
+    "messageformat": "Ақауларды түзету журналын қосу мәселелерге диагностика жасап, оларды түзетуге көмектеседі және онда жеке басты анықтайтын ақпарат болмайды. Оны қосу міндетті емес."
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
-    "messageformat": "Include debug log"
+    "messageformat": "Ақауларды түзету журналын қосу"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
-    "messageformat": "View"
+    "messageformat": "Көру"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
-    "messageformat": "No thanks"
+    "messageformat": "Жоқ, рақмет"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "Қолдау қызметіне хабарласу"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -8444,7 +8438,7 @@
     "messageformat": "Тіркемені жүктеп алу"
   },
   "icu:StoryDetailsModal__more-actions": {
-    "messageformat": "More actions"
+    "messageformat": "Басқа әрекеттер"
   },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "Көрілгені туралы растаманы қосып, стористеріңізді кім көргенін біле аласыз. Мобильдік құрылғыңыздағы Signal қолданбасын ашып, \"Параметрлер > Сторис\" бөліміне өтіңіз."
@@ -8601,9 +8595,6 @@
   },
   "icu:Quote__story-unavailable": {
     "messageformat": "Бұдан былай жоқ"
-  },
-  "icu:ContextMenu--button": {
-    "messageformat": "Контекстік мәзір"
   },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "Пайдаланушы аты"
@@ -9079,6 +9070,21 @@
   },
   "icu:address-v2": {
     "messageformat": "Мекенжай"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Unknown group"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Original message and group not found"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Reply privately"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "This person is on a version of Signal that does not support direct replies"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Reply directly"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Жаңалықтар"

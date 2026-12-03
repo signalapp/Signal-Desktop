@@ -804,16 +804,16 @@
     "messageformat": "ថតឯកសារ {chatFolderName} ត្រូវបានបញ្ចូល"
   },
   "icu:Toast--LinkedDeviceAdded": {
-    "messageformat": "New device \"{name}\" successfully linked"
+    "messageformat": "ឧបករណ៍ថ្មី \"{name}\" ត្រូវបានភ្ជាប់ដោយជោគជ័យ"
   },
   "icu:Toast--LinkedDeviceRemoved": {
-    "messageformat": "\"{name}\" unlinked"
+    "messageformat": "\"{name}\" ត្រូវបានផ្តាច់"
   },
   "icu:Toast--LinkedDeviceNameUpdated": {
-    "messageformat": "Device name updated"
+    "messageformat": "ឈ្មោះឧបករណ៍ត្រូវបានធ្វើបច្ចុប្បន្នភាព"
   },
   "icu:Toast--LinkedDeviceSyncComplete": {
-    "messageformat": "Message sync complete"
+    "messageformat": "ការធ្វើសមកាលកម្មសារបានបញ្ចប់"
   },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "អ្នកមិនអាចជ្រើសរើសរូបថត និងវីដេអូរួមជាមួយឯកសារបានទេ។"
@@ -1039,6 +1039,9 @@
   },
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "សម្រាប់ការហៅជាវីដេអូ អ្នកត្រូវតែអនុញ្ញាតឲ្យ Signal Desktop ចូលប្រើកាមេរ៉ារបស់អ្នក។"
+  },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Allow Signal Desktop to access your camera."
   },
   "icu:allowAccess": {
     "messageformat": "អនុញ្ញាតចូលប្រើប្រាស់"
@@ -2901,13 +2904,13 @@
     "messageformat": "អ្នកប្រហែលមិនអាចដំឡើងកញ្ចប់ស្ទីកគ័រនេះឡើងវិញ ប្រសិនបើអ្នកមិនមានសារដើម។"
   },
   "icu:stickers--StickerManager--UninstallWarning--Title": {
-    "messageformat": "Remove Sticker Pack?"
+    "messageformat": "ដកកញ្ចប់ស្ទីកគ័រចេញ?"
   },
   "icu:stickers--StickerManager--UninstallWarning--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "ការធ្វើបែបនេះនឹងដកកញ្ចប់ស្ទីកគ័រចេញ។ អ្នកមិនអាចបញ្ចូលវាឡើងវិញបានទេ ប្រសិនបើគ្មានតំណ ឬសារដែលមានស្ទីកគ័រនោះ។"
   },
   "icu:stickers--StickerManager--UninstallWarning--Remove": {
-    "messageformat": "Remove"
+    "messageformat": "ដកចេញ"
   },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "ទាំងអស់"
@@ -2916,13 +2919,13 @@
     "messageformat": "ស្ទីកគ័ររបស់ខ្ញុំ"
   },
   "icu:stickers--StickerManagerHidePackDialog--Title": {
-    "messageformat": "Hide Sticker Pack?"
+    "messageformat": "លាក់កញ្ចប់ស្ទីកគ័រ?"
   },
   "icu:stickers--StickerManagerHidePackDialog--Body": {
-    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+    "messageformat": "ការធ្វើបែបនេះនឹងដកកញ្ចប់ស្ទីកគ័រចេញ។ អ្នកមិនអាចបញ្ចូលវាឡើងវិញបានទេ ប្រសិនបើគ្មានតំណ ឬសារដែលមានស្ទីកគ័រនោះ។"
   },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "លាក់"
   },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "បញ្ចូល"
@@ -2931,7 +2934,7 @@
     "messageformat": "ដកចេញ"
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
-    "messageformat": "Hide"
+    "messageformat": "លាក់"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "អូសដើម្បីតម្រៀបកញ្ចប់ស្ទីកគ័រឡើងវិញ"
@@ -2991,19 +2994,19 @@
     "messageformat": "ស្ទីកគ័រត្រូវបានដកចេញពីបញ្ជីសំណព្វ"
   },
   "icu:stickers--Toast--StickerFavoritesHint": {
-    "messageformat": "Right click a sticker to add to Favorites"
+    "messageformat": "ចុចម៉ៅស៍ខាងស្ដាំលើស្ទីកគ័រ ដើម្បីបញ្ចូលទៅក្នុងបញ្ជីសំណព្វ"
   },
   "icu:stickers--Toast--StickerFavoritesTooMany": {
     "messageformat": "{count, plural, other {អ្នកអាចបញ្ចូលបានតែ {count,number} ស្ទីកគ័រប៉ុណ្ណោះទៅក្នុងបញ្ជីសំណព្វ}}"
   },
   "icu:stickers--Toast--StickerPackHidden": {
-    "messageformat": "Sticker pack hidden"
+    "messageformat": "បានលាក់កញ្ចប់ស្ទីកគ័រ"
   },
   "icu:stickers--Toast--StickerPackHidden--Undo": {
-    "messageformat": "Undo"
+    "messageformat": "មិនធ្វើវិញ"
   },
   "icu:stickers--Toast--StickerPackUnhidden": {
-    "messageformat": "Sticker pack unhidden"
+    "messageformat": "កញ្ចប់ស្ទីកគ័រត្រូវបានបង្ហាញវិញ"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "មើលកញ្ចប់"
@@ -3229,18 +3232,6 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "ដាក់ស្ទីកគ័រមួយ"
-  },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "ឆ្លើយតប"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "ផ្ញើ"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "បោះបង់"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "ស្ទីកគ័រ"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "បោះបង់"
@@ -3476,6 +3467,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "ព្រាល/បង្ហាញ"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Text formatting"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "រំកិលទៅខាងលើនៃបញ្ជី"
   },
@@ -3556,6 +3550,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "ទាំងអស់"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Reactions"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "គន្លឹះសុវត្ថិភាព"
@@ -3992,9 +3989,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "ដាក់ដៃចុះ"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "ការកំណត់"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "ការកំណត់ការហៅ"
   },
@@ -4024,6 +4018,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "ការហៅពេញអេក្រង់"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Call with {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "ពង្រីកការមើលជាមុន"
@@ -4099,9 +4096,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "មិនមានឧបករណ៍ទេ"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "លំនាំដើម"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "លំនាំដើម៖ {deviceName}"
@@ -4733,23 +4727,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "ស្វែងយល់បន្ថែម"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "ដំឡើង"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "តើអ្វីជាក្រុមថ្មី?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "ដំឡើងទៅក្រុមថ្មី"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "ក្រុមថ្មី មានមុខងារដូចជា @រៀបរាប់ និងអ្នកគ្រប់គ្រងក្រុម ហើយនឹងគាំទ្រមុខងារបន្ថែមនៅពេលអនាគត។"
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "ប្រវត្តិសារ​ និងឯកសារមេឌាទាំងអស់ ត្រូវបានរក្សាទុកមុនពេលដំឡើង។"
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "ប្រវត្តិសារ​ និងឯកសារមេឌាទាំងអស់ នឹងត្រូវរក្សាទុកមុនពេលដំឡើង។"
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "អ្នកនឹងត្រូវទទួលយកការបបួលឲ្យចួលរួមក្រុមនេះម្តងទៀត ហើយនឹងមិនទទួលបានសាររបស់ក្រុមទេ រហូតទាល់តែអ្នកទទួលយកសិន។"
@@ -4762,15 +4747,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, other {សមាជិក {count,number} នាក់នឹងត្រូវទទួលយកការអញ្ជើញឱ្យចួលរួមក្រុមនេះម្តងទៀត ហើយនឹងមិនទទួលបានសារក្នុងក្រុមនេះទេ រហូតទាល់តែពួកគេទទួលយកការអញ្ជើញ។}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "សមាជិកទាំងនេះមិនអាចចូលក្រុមថ្មីបានទេ ហើយនឹងត្រូវដកចេញពីក្រុម៖"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "សមាជិកនេះមិនអាចចូលក្រុមថ្មីបានទេ ហើយនឹងត្រូវដកចេញពីក្រុម៖"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, other {សមាជិក {count,number} នាក់មិនអាចចូលក្រុមថ្មីបានទេ ហើយនឹងត្រូវដកចេញពីក្រុម។}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "សមាជិកទាំងនេះមិនអាចចូលក្រុមថ្មីបានទេ ហើយត្រូវបានដកចេញពីក្រុម៖"
@@ -4880,6 +4856,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "ការធ្វើសមកាលកម្មបានផ្អាក"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Syncing paused during call"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "បានស្ដារ {currentSize} លើ {totalSize}"
   },
@@ -4924,6 +4903,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "ចុច “{resumeButtonText}” ដើម្បីបន្តធ្វើសមកាលកម្ម"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Syncing will resume after your call"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "បន្ត"
@@ -6287,7 +6269,7 @@
     "messageformat": "គណនី"
   },
   "icu:Preferences__button--linked-devices": {
-    "messageformat": "Linked Devices"
+    "messageformat": "ឧបករណ៍ដែលបានភ្ជាប់"
   },
   "icu:Preferences__button--general": {
     "messageformat": "ទូទៅ"
@@ -6359,184 +6341,196 @@
     "messageformat": "ប្រព័ន្ធ"
   },
   "icu:LinkDevice--OSPrompt--Mac": {
-    "messageformat": "link a new device"
+    "messageformat": "ភ្ជាប់ឧបករណ៍ថ្មី"
   },
   "icu:LinkDevice--OSPrompt--Windows": {
-    "messageformat": "Verify your identity to link a new device."
+    "messageformat": "ផ្ទៀងផ្ទាត់អត្តសញ្ញាណរបស់អ្នក ដើម្បីភ្ជាប់ឧបករណ៍ថ្មី។"
   },
   "icu:LinkDevice--OSPrompt--description--Linux": {
-    "messageformat": "Link a device"
+    "messageformat": "ភ្ជាប់ឧបករណ៍"
   },
   "icu:LinkDevice--OSPrompt--message--Linux": {
-    "messageformat": "Authentication is required to link a new device."
+    "messageformat": "តម្រូវឱ្យមានការផ្ទៀងផ្ទាត់ដើម្បីភ្ជាប់ឧបករណ៍ថ្មី។"
   },
   "icu:Preferences--LinkedDevices--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "ឧបករណ៍ដែលបានភ្ជាប់"
   },
   "icu:Preferences--LinkedDevices--description": {
-    "messageformat": "Use Signal on another device. Your messages will sync to your linked devices. <learnMore>Learn more</learnMore>"
+    "messageformat": "ប្រើ Signal នៅលើឧបករណ៍ផ្សេងទៀត។ សាររបស់អ្នកនឹងធ្វើសមកាលកម្មទៅឧបករណ៍ដែលបានភ្ជាប់របស់អ្នក។ <learnMore>ស្វែងយល់បន្ថែម</learnMore>"
   },
   "icu:Preferences--LinkedDevices--button": {
-    "messageformat": "Link a new device"
+    "messageformat": "ភ្ជាប់ឧបករណ៍ថ្មី"
   },
   "icu:Preferences--LinkedDevices--DeviceList--title": {
-    "messageformat": "Linked devices"
+    "messageformat": "ឧបករណ៍ដែលបានភ្ជាប់"
   },
   "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
-    "messageformat": "Linked device"
+    "messageformat": "ឧបករណ៍ដែលបានភ្ជាប់"
   },
   "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
-    "messageformat": "Linked {date}"
+    "messageformat": "បានភ្ជាប់នៅ {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
-    "messageformat": "Last active {date}"
+    "messageformat": "សកម្មចុងក្រោយនៅ {date}"
   },
   "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
-    "messageformat": "Open menu"
+    "messageformat": "បើកម៉ឺនុយ"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
-    "messageformat": "Rename"
+    "messageformat": "ប្តូរឈ្មោះ"
   },
   "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
-    "messageformat": "Unlink"
+    "messageformat": "ផ្តាច់"
   },
   "icu:Preferences--LinkedDevices--DeviceList--footer": {
-    "messageformat": "Messages and chat info are protected by end-to-end encryption on all devices"
+    "messageformat": "សារ និងព័ត៌មានជជែកត្រូវបានការពារដោយការអ៊ីនគ្រីបទាំងសងខាងនៅលើឧបករណ៍ទាំងអស់"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
-    "messageformat": "Signal on a linked device"
+    "messageformat": "Signal នៅលើឧបករណ៍ដែលបានភ្ជាប់"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
-    "messageformat": "All messaging on linked devices is private"
+    "messageformat": "ការផ្ញើសារទាំងអស់នៅលើឧបករណ៍ដែលបានភ្ជាប់គឺមានលក្ខណៈឯកជន"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
-    "messageformat": "Signal messages are synchronized with Signal on your desktop after it is linked."
+    "messageformat": "សារនៅក្នុង Signal នឹងត្រូវបានធ្វើសមកាលកម្មជាមួយ Signal នៅលើកុំព្យូទ័ររបស់អ្នក បន្ទាប់ពីវាត្រូវបានភ្ជាប់រួច។"
   },
   "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
-    "messageformat": "On your other device, visit <linkToSignal>signal.org/download</linkToSignal> to install Signal"
+    "messageformat": "នៅលើឧបករណ៍ផ្សេងទៀតរបស់អ្នក សូមចូលទៅកាន់ <linkToSignal>signal.org/download</linkToSignal> ដើម្បីដំឡើង Signal"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
-    "messageformat": "Edit device name"
+    "messageformat": "កែឈ្មោះឧបករណ៍"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t change device name"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Unable to change device name. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
-    "messageformat": "Unlink \"{name}\""
+    "messageformat": "ផ្តាច់ \"{name}\""
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
-    "messageformat": "This device will no longer be able to send or receive messages if it is unlinked."
+    "messageformat": "ឧបករណ៍នេះនឹងមិនអាចផ្ញើ ឬទទួលសារបានទៀតទេ ប្រសិនបើវាត្រូវបានផ្តាច់។"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
-    "messageformat": "Unlink"
+    "messageformat": "ផ្តាច់"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t unlink device"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Unable to unlink device. Check your connection and try again."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
-    "messageformat": "Scan QR code"
+    "messageformat": "ស្គែនកូដ QR"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
-    "messageformat": "Scan the QR code displayed on the device to link"
+    "messageformat": "ស្កែនកូដ QR ដែលបានបង្ហាញលើឧបករណ៍ដើម្បីភ្ជាប់"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "ការភ្ជាប់ឧបករណ៍បានបរាជ័យ"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
-    "messageformat": "Make sure you are on the latest version of Signal, and scanning a QR code from within Signal and not another app."
+    "messageformat": "សូមប្រាកដថាអ្នកកំពុងប្រើប្រាស់ Signal កំណែចុងក្រោយបំផុត ហើយកំពុងស្គែនកូដ QR ពីក្នុងកម្មវិធី Signal ផ្ទាល់ មិនមែនពីកម្មវិធីផ្សេងនោះទេ។"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
-    "messageformat": "Retry"
+    "messageformat": "ព្យាយាមម្តងទៀត"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
-    "messageformat": "Finish linking"
+    "messageformat": "បញ្ចប់ការភ្ជាប់"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
-    "messageformat": "Transfer Message History"
+    "messageformat": "ប្រវត្តិផ្ទេរសារ"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
-    "messageformat": "Transfer your text messages and your last 45 days of media"
+    "messageformat": "ផ្ទេរសារជាអក្សររបស់អ្នក និងមេឌៀរយៈពេល 45 ថ្ងៃចុងក្រោយរបស់អ្នក"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
-    "messageformat": "Don't transfer"
+    "messageformat": "កុំផ្ទេរ"
   },
   "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
-    "messageformat": "No old messages or media will be transferred to your linked device"
+    "messageformat": "គ្មានសារ ឬមេឌៀចាស់ណាមួយនឹងត្រូវបានផ្ទេរទៅឧបករណ៍ដែលបានភ្ជាប់របស់អ្នកទេ"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
-    "messageformat": "Syncing messages..."
+    "messageformat": "កំពុងធ្វើសមកាលកម្មសារ…"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
-    "messageformat": "{percentage,number,percent} complete"
+    "messageformat": "បំពេញបាន {percentage,number,percent}"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
-    "messageformat": "Do not close Signal"
+    "messageformat": "កុំបិទ Signal"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
-    "messageformat": "Linking device"
+    "messageformat": "កំពុងភ្ជាប់ឧបករណ៍"
   },
   "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
-    "messageformat": "Your device is being linked..."
+    "messageformat": "ឧបករណ៍របស់អ្នកកំពុងត្រូវបានភ្ជាប់…"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
-    "messageformat": "Linking device failed"
+    "messageformat": "ការភ្ជាប់ឧបករណ៍បានបរាជ័យ"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
-    "messageformat": "Something went wrong! Please ensure that both devices are connected to the internet and try again."
+    "messageformat": "មានបញ្ហាខុសប្រក្រតី! សូមធានាថាឧបករណ៍ទាំងពីរបានភ្ជាប់អ៊ីនធឺណិត រួចព្យាយាមម្តងទៀត។"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "ទាក់ទងផ្នែកជំនួយ"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "ស្វែងយល់បន្ថែម"
   },
   "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
-    "messageformat": "Retry"
+    "messageformat": "ព្យាយាមម្តងទៀត"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
-    "messageformat": "Not enough storage space"
+    "messageformat": "ទំហំផ្ទុកមិនគ្រប់គ្រាន់ទេ"
   },
   "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
-    "messageformat": "You don’t have enough free storage space on your device to transfer your messages. Free up some space and try again, or link your device without transferring your messages."
+    "messageformat": "អ្នកមិនមានទំហំផ្ទុកទំនេរគ្រប់គ្រាន់នៅលើឧបករណ៍របស់អ្នកដើម្បីផ្ទេរសាររបស់អ្នកទេ។ បង្កើនទំហំផ្ទុកទំនេរខ្លះ ហើយព្យាយាមម្តងទៀត ឬភ្ជាប់ឧបករណ៍របស់អ្នកដោយមិនចាំបាច់ផ្ទេរសាររបស់អ្នក។"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "ការធ្វើសមកាលកម្មសារមិនបានជោគជ័យ"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
-    "messageformat": "Your device was successfully linked, but your messages could not be transferred."
+    "messageformat": "ឧបករណ៍របស់អ្នកត្រូវបានភ្ជាប់ដោយជោគជ័យ ប៉ុន្តែសាររបស់អ្នកមិនអាចផ្ទេរបានទេ។"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "ទាក់ទងផ្នែកជំនួយ"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
-    "messageformat": "Learn more"
+    "messageformat": "ស្វែងយល់បន្ថែម"
   },
   "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
-    "messageformat": "Continue"
+    "messageformat": "បន្ត"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
-    "messageformat": "Message sync failed"
+    "messageformat": "ការធ្វើសមកាលកម្មសារមិនបានជោគជ័យ"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
-    "messageformat": "Your messages couldn’t be transferred to your linked device. You can try re-linking and transferring again, or continue without transferring your message history."
+    "messageformat": "សាររបស់អ្នកមិនអាចផ្ទេរទៅឧបករណ៍ដែលបានភ្ជាប់របស់អ្នកទេ។ អ្នកអាចសាកល្បងភ្ជាប់ឡើងវិញ និងផ្ទេរម្តងទៀត ឬបន្តដោយមិនផ្ទេរប្រវត្តិសាររបស់អ្នក។"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
-    "messageformat": "Continue without transferring"
+    "messageformat": "បន្តដោយមិនចាំបាច់ផ្ទេរ"
   },
   "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
-    "messageformat": "Retry"
+    "messageformat": "ព្យាយាមម្តងទៀត"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
-    "messageformat": "Include a debug log?"
+    "messageformat": "រួមបញ្ចូលកំណត់ត្រាបញ្ហា?"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
-    "messageformat": "Including your debug log helps us diagnose and fix the issue, and does not contain identifying information. This is optional."
+    "messageformat": "ការរួមបញ្ចូលកំណត់ត្រាបញ្ហារបស់អ្នកជួយយើងវិភាគ និងដោះស្រាយបញ្ហា ហើយមិនមានព័ត៌មានកំណត់អត្តសញ្ញាណទេ។ ស្រេចចិត្តអ្នកទេ។"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
-    "messageformat": "Include debug log"
+    "messageformat": "រួមបញ្ចូលកំណត់ត្រាបញ្ហា"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
-    "messageformat": "View"
+    "messageformat": "មើល"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
-    "messageformat": "No thanks"
+    "messageformat": "ទេ អរគុណ"
   },
   "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
-    "messageformat": "Contact support"
+    "messageformat": "ទាក់ទងផ្នែកជំនួយ"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -8444,7 +8438,7 @@
     "messageformat": "ទាញយកឯកសារភ្ជាប់"
   },
   "icu:StoryDetailsModal__more-actions": {
-    "messageformat": "More actions"
+    "messageformat": "សកម្មភាពច្រើនទៀត"
   },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "បើកមុខងារមើលសារដើម្បីមើលថានរណាខ្លះដែលបានមើលរឿងរ៉ាវរបស់អ្នក។ បើកកម្មវិធី Signal នៅលើឧបករណ៍ចល័តរបស់អ្នក ហើយចូលទៅកាន់ការកំណត់ > រឿងរ៉ាវ។"
@@ -8601,9 +8595,6 @@
   },
   "icu:Quote__story-unavailable": {
     "messageformat": "លែងមានទៀតហើយ"
-  },
-  "icu:ContextMenu--button": {
-    "messageformat": "ម៉ឺនុយបរិបទ"
   },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "ឈ្មោះអ្នកប្រើ"
@@ -9079,6 +9070,21 @@
   },
   "icu:address-v2": {
     "messageformat": "អាសយដ្ឋាន"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Unknown group"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Original message and group not found"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Reply privately"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "This person is on a version of Signal that does not support direct replies"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Reply directly"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "អ្វីដែលថ្មី"
