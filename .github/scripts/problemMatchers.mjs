@@ -131,4 +131,45 @@ matchers.push(
   }
 );
 
+matchers.push(
+  {
+    owner: 'lint-intl',
+    pattern: [
+      {
+        regexp: String.raw`^${ANSI}(\S+?):(\d+):(\d+)${ANSI} (.+?) ${ANSI}\(${ANSI}(${TOKEN})${ANSI}\)${ANSI}$`,
+        file: 1,
+        line: 2,
+        column: 3,
+        message: 4,
+        code: 5,
+      },
+    ],
+  },
+  {
+    owner: 'lint-license-comments',
+    pattern: [
+      { regexp: String.raw`^${ANSI}([\w./@-]+\.\w+):${ANSI}$`, file: 1 },
+      {
+        // Lines indented further are details of the warning above them
+        regexp: String.raw`^  ${ANSI}(\S.*?)${ANSI}$|^    `,
+        message: 1,
+        loop: true,
+      },
+    ],
+  },
+  {
+    owner: 'lint-deps',
+    pattern: [
+      { regexp: String.raw`^Questionable lines:$` },
+      {
+        regexp: String.raw`^  (${TOKEN}):(\d+)  (.+)$`,
+        file: 1,
+        line: 2,
+        message: 3,
+        loop: true,
+      },
+    ],
+  }
+);
+
 process.stdout.write(`${JSON.stringify({ problemMatcher: matchers }, null, 2)}\n`);
