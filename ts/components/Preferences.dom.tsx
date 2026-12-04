@@ -2381,35 +2381,47 @@ export function Preferences({
               }
             />
             <AxoAlertDialog.Root
-              open={signalPinAdvancedDisableError != null}
+              open={
+                signalPinAdvancedDisableError != null
+                  ? { error: signalPinAdvancedDisableError }
+                  : false
+              }
               onOpenChange={(open: boolean) => {
                 if (!open) {
                   setSignalPinAdvancedDisableError(undefined);
                 }
               }}
             >
-              <AxoAlertDialog.Content escape="cancel-is-noop">
-                <AxoAlertDialog.Title screenReaderOnly>
-                  {signalPinAdvancedDisableError === 'reg-lock'
-                    ? i18n('icu:DisableSignalPinErrorDialog--reg-lock--title')
-                    : i18n('icu:DisableSignalPinErrorDialog--backups--title')}
-                </AxoAlertDialog.Title>
-                <AxoAlertDialog.Body>
-                  <AxoAlertDialog.Description>
-                    {signalPinAdvancedDisableError === 'reg-lock'
-                      ? i18n('icu:DisableSignalPinErrorDialog--reg-lock--body')
-                      : i18n('icu:DisableSignalPinErrorDialog--backups--body')}
-                  </AxoAlertDialog.Description>
-                </AxoAlertDialog.Body>
-                <AxoAlertDialog.Footer>
-                  <AxoAlertDialog.Action
-                    variant="strong-primary"
-                    onClick={() => setSignalPinAdvancedDisableError(undefined)}
-                  >
-                    {i18n('icu:DisableSignalPinErrorDialog--reg-lock--ok')}
-                  </AxoAlertDialog.Action>
-                </AxoAlertDialog.Footer>
-              </AxoAlertDialog.Content>
+              {openProps => (
+                <AxoAlertDialog.Content escape="cancel-is-noop">
+                  <AxoAlertDialog.Title screenReaderOnly>
+                    {openProps.error === 'reg-lock'
+                      ? i18n('icu:DisableSignalPinErrorDialog--reg-lock--title')
+                      : i18n('icu:DisableSignalPinErrorDialog--backups--title')}
+                  </AxoAlertDialog.Title>
+                  <AxoAlertDialog.Body>
+                    <AxoAlertDialog.Description>
+                      {openProps.error === 'reg-lock'
+                        ? i18n(
+                            'icu:DisableSignalPinErrorDialog--reg-lock--body'
+                          )
+                        : i18n(
+                            'icu:DisableSignalPinErrorDialog--backups--body'
+                          )}
+                    </AxoAlertDialog.Description>
+                  </AxoAlertDialog.Body>
+                  <AxoAlertDialog.Footer>
+                    <AxoAlertDialog.Action
+                      variant="strong-primary"
+                      onClick={() =>
+                        setSignalPinAdvancedDisableError(undefined)
+                      }
+                    >
+                      {i18n('icu:DisableSignalPinErrorDialog--reg-lock--ok')}
+                    </AxoAlertDialog.Action>
+                  </AxoAlertDialog.Footer>
+                </AxoAlertDialog.Content>
+              )}
             </AxoAlertDialog.Root>
           </PreferencesList>
         </AxoList.Group>

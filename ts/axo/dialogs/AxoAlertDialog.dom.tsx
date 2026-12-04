@@ -17,8 +17,11 @@ import {
   createStrictContext,
   useStrictContext,
 } from '../_internal/StrictContext.dom.tsx';
+import { genericMemo } from '../_internal/genericMemo.dom.tsx';
+import type { GenericMemoComponent } from '../_internal/genericMemo.dom.tsx';
 
 const {
+  useRootOpenState,
   useContentEscapeBehavior,
   useContentRestoreFocusBehavior,
   useTriggerPresenceRef,
@@ -56,23 +59,22 @@ export namespace AxoAlertDialog {
    * --------------------------------------------------------------------------
    */
 
-  export type RootProps = Readonly<{
-    /** Controlled open state. Must be used with `onOpenChange`. */
-    open?: boolean;
-    /** Called when the open state changes. */
-    onOpenChange?: (open: boolean) => void;
-    /**
-     * Called along with `onOpenChange(false)` when the dialog is dismissed
-     * without taking an action: via `Cancel`, `Ok`, pressing `Escape`, or
-     * clicking outside.
-     *
-     * Unlike `onOpenChange`, this is not called when an `Action` closes the
-     * dialog. Use this for side effects that should only happen when the
-     * user backs out of the dialog.
-     */
-    onCancel?: () => void;
-    children: ReactNode;
-  }>;
+  export type RootProps<T extends AxoBaseDialog.RootOpenValues = object> =
+    Readonly<{
+      /** Called when the open state changes. */
+      onOpenChange?: (open: boolean) => void;
+      /**
+       * Called along with `onOpenChange(false)` when the dialog is dismissed
+       * without taking an action: via `Cancel`, `Ok`, pressing `Escape`, or
+       * clicking outside.
+       *
+       * Unlike `onOpenChange`, this is not called when an `Action` closes the
+       * dialog. Use this for side effects that should only happen when the
+       * user backs out of the dialog.
+       */
+      onCancel?: () => void;
+    }> &
+      AxoBaseDialog.RootOpenProps<T>;
 
   type RootContextType = Readonly<{
     setActionTriggered: () => void;
@@ -84,31 +86,11 @@ export namespace AxoAlertDialog {
     'AxoAlertDialog.Root'
   );
 
-  /**
-   * Contains all the parts of an alert dialog.
-   *
-   * @example Discard confirmation
-   * ```tsx
-   * <AxoAlertDialog.Root open={open} onOpenChange={onOpenChange}>
-   *   <AxoAlertDialog.Content escape="cancel-is-noop">
-   *     <AxoAlertDialog.Body>
-   *       <AxoAlertDialog.Title>Discard draft?</AxoAlertDialog.Title>
-   *       <AxoAlertDialog.Description>
-   *         Your message will be deleted and cannot be recovered.
-   *       </AxoAlertDialog.Description>
-   *     </AxoAlertDialog.Body>
-   *     <AxoAlertDialog.Footer>
-   *       <AxoAlertDialog.Cancel/>
-   *       <AxoAlertDialog.Action variant="strong-destructive" onClick={onDiscard}>
-   *         Discard
-   *       </AxoAlertDialog.Action>
-   *     </AxoAlertDialog.Footer>
-   *   </AxoAlertDialog.Content>
-   * </AxoAlertDialog.Root>
-   * ```
-   */
-  export const Root: FC<RootProps> = memo(props => {
+  function RootImpl<T extends AxoBaseDialog.RootOpenValues>(
+    props: RootProps<T>
+  ): ReactNode {
     const { onOpenChange, onCancel } = props;
+    const openState = useRootOpenState(props);
     const actionTriggeredRef = useRef(false);
     const [hasTrigger, setHasTrigger] = useState(false);
 
@@ -136,12 +118,52 @@ export namespace AxoAlertDialog {
 
     return (
       <RootContext.Provider value={context}>
-        <AlertDialog.Root open={props.open} onOpenChange={handleOpenChange}>
-          {props.children}
+        <AlertDialog.Root open={openState.open} onOpenChange={handleOpenChange}>
+          {openState.children}
         </AlertDialog.Root>
       </RootContext.Provider>
     );
-  });
+  }
+
+  /**
+   * Contains all the parts of an alert dialog.
+   *
+   * @example Discard confirmation
+   * ```tsx
+   * <AxoAlertDialog.Root open={openState.open} onOpenChange={onOpenChange}>
+   *   <AxoAlertDialog.Content escape="cancel-is-noop">
+   *     <AxoAlertDialog.Body>
+   *       <AxoAlertDialog.Title>Discard draft?</AxoAlertDialog.Title>
+   *       <AxoAlertDialog.Description>
+   *         Your message will be deleted and cannot be recovered.
+   *       </AxoAlertDialog.Description>
+   *     </AxoAlertDialog.Body>
+   *     <AxoAlertDialog.Footer>
+   *       <AxoAlertDialog.Cancel/>
+   *       <AxoAlertDialog.Action variant="strong-destructive" onClick={onDiscard}>
+   *         Discard
+   *       </AxoAlertDialog.Action>
+   *     </AxoAlertDialog.Footer>
+   *   </AxoAlertDialog.Content>
+   * </AxoAlertDialog.Root>
+   * ```
+   *
+   * @example Controlled alert dialog with values
+   * ```tsx
+   * <AxoAlertDialog.Root
+   *   open={draft != null ? { draft } : false}
+   *   onOpenChange={onOpenChange}
+   * >
+   *   {openProps => (
+   *     <AxoAlertDialog.Content escape="cancel-is-noop">
+   *       ...{openProps.draft.title}...
+   *     </AxoAlertDialog.Content>
+   *   )}
+   * </AxoAlertDialog.Root>
+   * ```
+   */
+  export const Root: GenericMemoComponent<typeof RootImpl> =
+    genericMemo(RootImpl);
 
   Root.displayName = 'AxoAlertDialog.Root';
 

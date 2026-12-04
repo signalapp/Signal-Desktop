@@ -9,7 +9,6 @@ import type { ThunkActionDispatch } from 'redux-thunk';
 import { I18n } from '../../I18n.dom.tsx';
 import { tw } from '../../../axo/tw.dom.tsx';
 import { formatDateLong } from '../../../util/formatTimestamp.dom.ts';
-import { isNumber } from 'lodash';
 import { AxoBaseItem } from '../../../axo/items/_AxoBaseItem.dom.tsx';
 import { AxoButton } from '../../../axo/AxoButton.dom.tsx';
 import { AxoContactList } from '../../../axo/items/AxoContactList.dom.tsx';
@@ -413,16 +412,13 @@ export function PreferencesLinkedDevicesPage({
         theme={theme}
       />
       <EditDeviceNameDialog
-        deviceId={shouldShowEditDeviceNameDialog?.id}
-        deviceName={shouldShowEditDeviceNameDialog?.name ?? null}
+        device={shouldShowEditDeviceNameDialog ?? null}
         i18n={i18n}
-        key={shouldShowEditDeviceNameDialog?.id}
         renameDevice={renameDevice}
         setClosed={() => setShouldShowEditDeviceNameDialog(undefined)}
       />
       <ConfirmUnlinkDialog
-        deviceId={shouldShowConfirmingUnlinkDialog?.id}
-        deviceName={shouldShowConfirmingUnlinkDialog?.name ?? null}
+        device={shouldShowConfirmingUnlinkDialog ?? null}
         i18n={i18n}
         removeDevice={removeDevice}
         setClosed={() => setShouldShowConfirmingUnlinkDialog(undefined)}
@@ -1271,108 +1267,38 @@ function LinkingDeviceProgressDialog({
 
 function EditDeviceNameDialog({
   i18n,
-  deviceId,
-  deviceName,
+  device,
   setClosed,
   renameDevice,
 }: {
   i18n: LocalizerType;
-  deviceId: number | undefined;
-  deviceName: string | null;
+  device: DeviceInfo | null;
   setClosed: () => unknown;
   renameDevice: ActionCreator<typeof doRenameDevice>;
 }): ReactNode {
-  const [pending, setPending] = useState(false);
   const [shouldShowErrorDialog, setShouldShowErrorDialog] = useState(false);
-
-  const [name, setName] = useState(
-    deviceName ??
-      i18n('icu:Preferences--LinkedDevices--DeviceList--defaultName')
-  );
-  const disabled = name === deviceName || !name;
 
   return (
     <>
       <AxoDialog.Root
-        open={isNumber(deviceId)}
+        open={device ?? false}
         onOpenChange={newIsOpen => {
           if (!newIsOpen) {
             setClosed();
           }
         }}
       >
-        <AxoDialog.Content size="md" escape="cancel-is-noop">
-          <AxoDialog.Header>
-            <AxoDialog.Title>
-              {i18n(
-                'icu:Preferences--LinkedDevices--EditDeviceNameDialog--title'
-              )}
-            </AxoDialog.Title>
-            <AxoDialog.Close />
-          </AxoDialog.Header>
-          <AxoDialog.Body>
-            <div className={tw('mt-3 mb-8')}>
-              <AxoTextField.Root
-                maxBytes={DEVICE_NAME_MAX_BYTES}
-                maxGraphemes={DEVICE_NAME_MAX_GRAPHEMES}
-                onValueChange={newName => setName(newName)}
-                value={name}
-              >
-                <AxoTextField.Input
-                  autoFocus
-                  autoComplete="new-password"
-                  placeholder={i18n(
-                    'icu:StandaloneRegistration--CreatePIN--confirming--placeholder'
-                  )}
-                />
-              </AxoTextField.Root>
-            </div>
-          </AxoDialog.Body>
-          <AxoDialog.Footer>
-            <AxoDialog.Actions>
-              <AxoDialog.Action
-                disabled={pending}
-                variant="subtle-secondary"
-                onClick={setClosed}
-              >
-                {i18n('icu:cancel')}
-              </AxoDialog.Action>
-              <AxoDialog.Action
-                disabled={disabled}
-                pending={pending}
-                variant="strong-primary"
-                onClick={() => {
-                  if (!isNumber(deviceId)) {
-                    throw new Error(
-                      'EditDeviceNameDialog: deviceId is not a number!'
-                    );
-                  }
-                  if (name.length === 0) {
-                    throw new Error(
-                      'EditDeviceNameDialog: name was not provided!'
-                    );
-                  }
-
-                  const onComplete = (status: 'error' | 'success') => {
-                    if (status === 'success') {
-                      setClosed();
-                    } else if (status === 'error') {
-                      setPending(false);
-                      setShouldShowErrorDialog(true);
-                    } else {
-                      throw missingCaseError(status);
-                    }
-                  };
-
-                  renameDevice({ id: deviceId, name, onComplete });
-                  setPending(true);
-                }}
-              >
-                {i18n('icu:done')}
-              </AxoDialog.Action>
-            </AxoDialog.Actions>
-          </AxoDialog.Footer>
-        </AxoDialog.Content>
+        {openDevice => (
+          <AxoDialog.Content size="md" escape="cancel-is-noop">
+            <EditDeviceNameForm
+              i18n={i18n}
+              device={openDevice}
+              setClosed={setClosed}
+              renameDevice={renameDevice}
+              onError={() => setShouldShowErrorDialog(true)}
+            />
+          </AxoDialog.Content>
+        )}
       </AxoDialog.Root>
       <AxoAlertDialog.Root
         open={shouldShowErrorDialog}
@@ -1409,15 +1335,99 @@ function EditDeviceNameDialog({
   );
 }
 
+type EditDeviceNameFormProps = Readonly<{
+  i18n: LocalizerType;
+  device: DeviceInfo;
+  setClosed: () => unknown;
+  renameDevice: ActionCreator<typeof doRenameDevice>;
+  onError: () => void;
+}>;
+
+/** Unmounts with the dialog's content, so each opening starts fresh */
+function EditDeviceNameForm(props: EditDeviceNameFormProps): ReactNode {
+  const [pending, setPending] = useState(false);
+  const [name, setName] = useState(
+    props.device.name ??
+      props.i18n('icu:Preferences--LinkedDevices--DeviceList--defaultName')
+  );
+  const disabled = name === props.device.name || !name;
+
+  return (
+    <>
+      <AxoDialog.Header>
+        <AxoDialog.Title>
+          {props.i18n(
+            'icu:Preferences--LinkedDevices--EditDeviceNameDialog--title'
+          )}
+        </AxoDialog.Title>
+        <AxoDialog.Close />
+      </AxoDialog.Header>
+      <AxoDialog.Body>
+        <div className={tw('mt-3 mb-8')}>
+          <AxoTextField.Root
+            maxBytes={DEVICE_NAME_MAX_BYTES}
+            maxGraphemes={DEVICE_NAME_MAX_GRAPHEMES}
+            onValueChange={newName => setName(newName)}
+            value={name}
+          >
+            <AxoTextField.Input
+              autoFocus
+              autoComplete="new-password"
+              placeholder={props.i18n(
+                'icu:StandaloneRegistration--CreatePIN--confirming--placeholder'
+              )}
+            />
+          </AxoTextField.Root>
+        </div>
+      </AxoDialog.Body>
+      <AxoDialog.Footer>
+        <AxoDialog.Actions>
+          <AxoDialog.Action
+            disabled={pending}
+            variant="subtle-secondary"
+            onClick={props.setClosed}
+          >
+            {props.i18n('icu:cancel')}
+          </AxoDialog.Action>
+          <AxoDialog.Action
+            disabled={disabled}
+            pending={pending}
+            variant="strong-primary"
+            onClick={() => {
+              if (name.length === 0) {
+                throw new Error('EditDeviceNameDialog: name was not provided!');
+              }
+
+              const onComplete = (status: 'error' | 'success') => {
+                if (status === 'success') {
+                  props.setClosed();
+                } else if (status === 'error') {
+                  setPending(false);
+                  props.onError();
+                } else {
+                  throw missingCaseError(status);
+                }
+              };
+
+              props.renameDevice({ id: props.device.id, name, onComplete });
+              setPending(true);
+            }}
+          >
+            {props.i18n('icu:done')}
+          </AxoDialog.Action>
+        </AxoDialog.Actions>
+      </AxoDialog.Footer>
+    </>
+  );
+}
+
 function ConfirmUnlinkDialog({
-  deviceId,
-  deviceName,
+  device,
   i18n,
   removeDevice,
   setClosed,
 }: {
-  deviceId: number | undefined;
-  deviceName: string | null;
+  device: DeviceInfo | null;
   i18n: LocalizerType;
   removeDevice: ActionCreator<typeof doRemoveDevice>;
   setClosed: () => unknown;
@@ -1428,75 +1438,75 @@ function ConfirmUnlinkDialog({
   return (
     <>
       <AxoDialog.Root
-        open={isNumber(deviceId)}
+        open={device ?? false}
         onOpenChange={newIsOpen => {
           if (!newIsOpen) {
             setClosed();
           }
         }}
       >
-        <AxoDialog.Content size="sm" escape="cancel-is-noop">
-          <AxoDialog.Header>
-            <AxoDialog.Title>
-              {i18n(
-                'icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title',
-                {
-                  name:
-                    deviceName ??
-                    i18n(
-                      'icu:Preferences--LinkedDevices--DeviceList--defaultName'
-                    ),
-                }
-              )}
-            </AxoDialog.Title>
-          </AxoDialog.Header>
-          <AxoDialog.Body>
-            {i18n(
-              'icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description'
-            )}
-          </AxoDialog.Body>
-          <AxoDialog.Footer>
-            <AxoDialog.Actions width="fill">
-              <AxoDialog.Action
-                disabled={pending}
-                variant="subtle-secondary"
-                onClick={setClosed}
-              >
-                {i18n('icu:cancel')}
-              </AxoDialog.Action>
-              <AxoDialog.Action
-                variant="subtle-destructive"
-                pending={pending}
-                onClick={() => {
-                  if (!isNumber(deviceId)) {
-                    throw new Error(
-                      'ConfirmUnlinkDialog: deviceId is not a number!'
-                    );
-                  }
-
-                  const onComplete = (status: 'error' | 'success') => {
-                    setPending(false);
-
-                    if (status === 'success') {
-                      setClosed();
-                    } else if (status === 'error') {
-                      setShouldShowErrorDialog(true);
-                    } else {
-                      throw missingCaseError(status);
-                    }
-                  };
-
-                  removeDevice({ id: deviceId, name: deviceName, onComplete });
-                  setPending(true);
-                }}
-              >
+        {openDevice => (
+          <AxoDialog.Content size="sm" escape="cancel-is-noop">
+            <AxoDialog.Header>
+              <AxoDialog.Title>
                 {i18n(
-                  'icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton'
+                  'icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title',
+                  {
+                    name:
+                      openDevice.name ??
+                      i18n(
+                        'icu:Preferences--LinkedDevices--DeviceList--defaultName'
+                      ),
+                  }
                 )}
-              </AxoDialog.Action>
-            </AxoDialog.Actions>
-          </AxoDialog.Footer>
-        </AxoDialog.Content>
+              </AxoDialog.Title>
+            </AxoDialog.Header>
+            <AxoDialog.Body>
+              {i18n(
+                'icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description'
+              )}
+            </AxoDialog.Body>
+            <AxoDialog.Footer>
+              <AxoDialog.Actions width="fill">
+                <AxoDialog.Action
+                  disabled={pending}
+                  variant="subtle-secondary"
+                  onClick={setClosed}
+                >
+                  {i18n('icu:cancel')}
+                </AxoDialog.Action>
+                <AxoDialog.Action
+                  variant="subtle-destructive"
+                  pending={pending}
+                  onClick={() => {
+                    const onComplete = (status: 'error' | 'success') => {
+                      setPending(false);
+
+                      if (status === 'success') {
+                        setClosed();
+                      } else if (status === 'error') {
+                        setShouldShowErrorDialog(true);
+                      } else {
+                        throw missingCaseError(status);
+                      }
+                    };
+
+                    removeDevice({
+                      id: openDevice.id,
+                      name: openDevice.name,
+                      onComplete,
+                    });
+                    setPending(true);
+                  }}
+                >
+                  {i18n(
+                    'icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton'
+                  )}
+                </AxoDialog.Action>
+              </AxoDialog.Actions>
+            </AxoDialog.Footer>
+          </AxoDialog.Content>
+        )}
       </AxoDialog.Root>
       <AxoAlertDialog.Root
         open={shouldShowErrorDialog}

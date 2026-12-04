@@ -1,7 +1,7 @@
 // Copyright 2025 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { memo, useCallback, useMemo, useRef } from 'react';
+import { memo, useCallback, useMemo, useRef, useState } from 'react';
 import type {
   FC,
   FocusEvent,
@@ -39,6 +39,75 @@ export namespace AxoBaseDialog {
   });
 
   Host.displayName = 'AxoBaseDialog.Host';
+
+  /**
+   * useRootOpenState()
+   * --------------------------------------------------------------------------
+   */
+
+  /**
+   * The values a dialog renders with while open, or `true` when a render
+   * function only needs to know that it's open.
+   */
+  export type RootOpenValues = object | true;
+
+  /** Renders `Content` with the values from `open` */
+  export type RootOpenRender<T extends RootOpenValues> = (
+    openProps: T
+  ) => ReactNode;
+
+  export type RootOpenProps<T extends RootOpenValues> = Readonly<{
+    /**
+     * The controlled open state of the dialog: `false` when closed, or the
+     * values to render the open dialog with. Leave it out with a `Trigger`.
+     * Must be used in conjunction with `onOpenChange`.
+     */
+    open?: T | false;
+    /**
+     * A `Trigger` and `Content`, or a function that renders `Content` with
+     * the values from `open`. A render function needs `open`, and keeps
+     * getting the last values while the dialog animates out.
+     */
+    children: ReactNode | RootOpenRender<T>;
+  }>;
+
+  export type RootOpenState = Readonly<{
+    /** `undefined` when uncontrolled */
+    open: boolean | undefined;
+    children: ReactNode;
+  }>;
+
+  /**
+   * Returns the `open` state for Radix and the children to render, keeping
+   * the last values from `open` while the dialog animates out.
+   */
+  export function useRootOpenState<T extends RootOpenValues>(
+    props: RootOpenProps<T>
+  ): RootOpenState {
+    const openProps =
+      props.open !== false && props.open != null ? props.open : null;
+
+    // Keeps the last values to render while the dialog animates out
+    const [lastOpenProps, setLastOpenProps] = useState(openProps);
+    if (openProps != null && openProps !== lastOpenProps) {
+      setLastOpenProps(openProps);
+    }
+
+    // Radix treats `undefined` as uncontrolled, so a `Trigger` can open it
+    const open = props.open == null ? undefined : openProps != null;
+
+    // Radix unmounts closed `Content` itself after its exit animation
+    if (typeof props.children !== 'function') {
+      return { open, children: props.children };
+    }
+
+    const renderProps = openProps ?? lastOpenProps;
+    // Never opened, so there are no values to render with yet
+    if (renderProps == null) {
+      return { open, children: null };
+    }
+    return { open, children: props.children(renderProps) };
+  }
 
   /**
    * <AxoBaseDialog.Overlay>
