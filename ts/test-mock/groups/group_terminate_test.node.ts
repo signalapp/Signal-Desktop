@@ -287,6 +287,14 @@ describe('groups/terminate', function (this: Mocha.Suite) {
       .getByRole('button', { name: 'End group and delete messages' })
       .click();
 
+    debug('Bypassing capability check');
+    await window
+      .getByRole('dialog', { name: 'Some members cannot delete messages' })
+      .getByRole('button', {
+        name: 'Delete messages anyway',
+      })
+      .click();
+
     debug('Waiting for final group update');
     group = await phone.waitForGroupUpdate(group);
 
