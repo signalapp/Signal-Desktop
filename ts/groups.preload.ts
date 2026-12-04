@@ -4783,7 +4783,6 @@ function extractDiffs({
   const ACCESS_ENUM = Proto.AccessControl.AccessRequired;
 
   let areWeInGroup = false;
-  let areWeAdmin = false;
   let serviceIdKindInvitedToGroup: ServiceIdKind | undefined;
   let areWePendingApproval = false;
   let whoInvitedUsUserId = null;
@@ -4956,9 +4955,6 @@ function extractDiffs({
 
     if (uuidIsUs) {
       areWeInGroup = true;
-      if (currentMember.role === MemberRole.ADMINISTRATOR) {
-        areWeAdmin = true;
-      }
     }
 
     const oldMember = oldMemberLookup.get(aci);
@@ -5026,9 +5022,7 @@ function extractDiffs({
     details.push({
       type: 'member-remove',
       aci,
-      ...(membersWithDeleteData.has(aci) && (areWeAdmin || aci === ourAci)
-        ? { deleteData: true }
-        : {}),
+      ...(membersWithDeleteData.has(aci) ? { deleteData: true } : {}),
     });
   });
 
