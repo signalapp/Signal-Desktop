@@ -89,10 +89,18 @@ export function ConversationDetailsActions({
     ReadonlyArray<GroupV2Membership>
   >(
     () =>
-      memberships.filter(
-        ({ member }) =>
-          !member.isMe && member.capabilities?.adminRemoveAndDelete !== true
-      ),
+      memberships
+        .filter(
+          ({ member }) => member.capabilities?.adminRemoveAndDelete !== true
+        )
+        .sort(({ member: memberA }, { member: memberB }) =>
+          // oxlint-disable-next-line no-nested-ternary
+          memberA.isMe !== memberB.isMe
+            ? memberA.isMe
+              ? -1
+              : 1
+            : memberA.title.localeCompare(memberB.title)
+        ),
     [memberships]
   );
 
@@ -484,7 +492,11 @@ export function ConversationDetailsActions({
                       {...member}
                     />
                   }
-                  title={<UserText text={member.title} />}
+                  title={
+                    <UserText
+                      text={member.isMe ? i18n('icu:you') : member.title}
+                    />
+                  }
                 />
               ))}
             </AxoContactList.Root>
