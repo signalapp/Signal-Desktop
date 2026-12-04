@@ -28,7 +28,7 @@
     "lint": "npm run lint:prettier",
     "test": "npm run mocha && npm run lint",
     "prepare": "npm run build",
-    "sync-grpc-protos": "node scripts/sync-grpc-protos.mjs"
+    "sync-grpc-protos": "node scripts/sync-grpc-protos.mts"
   },
   "repository": {
     "type": "git",

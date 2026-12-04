@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // @ts-check
 
+// JS: CI runner's Node may be < 22.18
+// TODO: Convert to TS once runners ship Node 22.18+
+
 /**
  * Prints `name=true|false` per filter for $GITHUB_OUTPUT.
  *

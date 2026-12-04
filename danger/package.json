@@ -3,8 +3,8 @@
   "name": "@signalapp/desktop-danger",
   "packageManager": "pnpm@11.24.0",
   "scripts": {
-    "danger:local": "pnpm exec danger local --dangerfile ../dangerfile.mjs --base main",
-    "danger:ci": "pnpm exec danger ci --dangerfile ../dangerfile.mjs --base origin/main"
+    "danger:local": "pnpm exec danger local --dangerfile dangerfile.mts --base main",
+    "danger:ci": "pnpm exec danger ci --dangerfile dangerfile.mts --base origin/main"
   },
   "devDependencies": {
     "danger": "13.0.10",

@@ -44,10 +44,10 @@ const config = {
         'ts/windows/permissions/app.dom.tsx!',
         'ts/windows/screenShare/app.dom.tsx!',
         // Others
-        'codemods/**/*.mjs',
-        'scripts/**/*.mjs',
-        '.github/scripts/**/*.mjs',
-        '!.github/scripts/min-os-version/**/*.mjs',
+        'codemods/**/*.mts',
+        'scripts/**/*.mts',
+        '.github/scripts/**/*.mts',
+        '!.github/scripts/min-os-version/**/*.mts',
       ],
       project: [
         // Production
@@ -66,13 +66,13 @@ const config = {
         'ts/**/*.d.ts',
         'ts/util/lint/**/*.{ts,tsx}',
         'test/**/*.mjs',
-        'scripts/**/*.mjs',
-        '.github/scripts/**/*.mjs',
-        'codemods/**/*.mjs',
+        'scripts/**/*.mts',
+        '.github/scripts/**/*.mts',
+        'codemods/**/*.mts',
 
         // exclude workspaces
-        '!danger/**/*.mjs',
-        '!.github/scripts/min-os-version/**/*.mjs',
+        '!danger/**/*.mts',
+        '!.github/scripts/min-os-version/**/*.mts',
       ],
       ignoreDependencies: [
         'buffer', // same name as builtin
@@ -105,20 +105,20 @@ const config = {
         ],
       },
       oxlint: {
-        entry: ['.oxlintrc.json', '.oxlint/plugins.mjs'],
-        project: ['.oxlint/rules/**/*.mjs'],
-      },
-      danger: {
-        entry: ['dangerfile.mjs'],
-        project: ['danger/**/*.mjs'],
+        entry: ['.oxlintrc.json', '.oxlint/plugin.mts'],
+        project: ['.oxlint/rules/**/*.mts'],
       },
     },
     danger: {
-      project: ['danger-exports.mjs', 'rules/**/*.mjs'],
+      danger: {
+        // Default entry lacks .mts
+        entry: ['dangerfile.mts'],
+      },
+      project: ['**/*.mts'],
     },
     '.github/scripts/min-os-version': {
       entry: ['.pnpmfile.mjs'],
-      project: ['*.mjs'],
+      project: ['*.{mjs,mts}'],
     },
     'packages/mute-state-change': {
       ignoreBinaries: ['xcrun'],
@@ -136,7 +136,7 @@ const config = {
         'src/index.ts!',
         'certs/generate-trust-root.js',
         'certs/generate-zk-params.js',
-        'scripts/**/*.mjs',
+        'scripts/**/*.mts',
       ],
       ignoreFiles: ['src/**/*.ts', 'test/**/*.ts'],
       ignoreDependencies: ['.*'],

@@ -1,0 +1,33 @@
+// Scripts run by Node's type stripping, no build step
+// https://nodejs.org/api/typescript.html#type-stripping
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    ".github/scripts/**/*",
+    ".github/test-engine/**/*",
+    ".oxlint/**/*",
+    ".prettierrc.mts",
+    "codemods/**/*",
+    "packages/mock-server/scripts/**/*",
+    "scripts/**/*"
+  ],
+  "exclude": [
+    "**/node_modules",
+    // Own deps
+    ".github/scripts/min-os-version/**",
+    // Test fixtures
+    ".oxlint/rules/fixtures/**",
+    // Runs with tsx, imports ts/
+    "scripts/generate-db-schema.mts"
+  ],
+  "compilerOptions": {
+    "lib": ["ESNext"],
+    "types": ["node", "mocha"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": false
+  }
+}

@@ -87,7 +87,7 @@ jobs:
                 - stylesheets/**
                 - fonts/**
                 - packages/types/**
-                - scripts/generate-emoji-data.mjs
+                - scripts/generate-emoji-data.mts
                 - package.json
                 - pnpm-lock.yaml
                 - pnpm-workspace.yaml
@@ -142,7 +142,7 @@ jobs:
         background: true
         # Only fail on main, old advisories shouldn't block backports
         run: >-
-          node .github/scripts/audit-deps/check.mjs
+          node .github/scripts/audit-deps/check.mts
           ${{ (github.base_ref || github.ref_name) != 'main' && '--report-only' || '' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -189,7 +189,7 @@ jobs:
 
       - name: Register problem matchers
         run: |
-          node .github/scripts/problemMatchers.mjs > "$RUNNER_TEMP/problem-matchers.json"
+          node .github/scripts/problemMatchers.mts > "$RUNNER_TEMP/problem-matchers.json"
           echo "::add-matcher::$RUNNER_TEMP/problem-matchers.json"
 
       - id: generate
@@ -408,9 +408,9 @@ jobs:
       - name: Upload installer size
         if: ${{ github.repository == 'signalapp/Signal-Desktop-Private' && github.ref == 'refs/heads/main' }}
         run: |
-          node scripts/publish-installer-size.mjs macos-arm64
-          node scripts/publish-installer-size.mjs macos-x64
-          node scripts/publish-installer-size.mjs macos-universal
+          node scripts/publish-installer-size.mts macos-arm64
+          node scripts/publish-installer-size.mts macos-x64
+          node scripts/publish-installer-size.mts macos-universal
 
       - name: Run release tests
         run: pnpm run test-release
@@ -532,7 +532,7 @@ jobs:
 
       - name: Upload installer size
         if: ${{ github.repository == 'signalapp/Signal-Desktop-Private' && github.ref == 'refs/heads/main' }}
-        run: node scripts/publish-installer-size.mjs linux-${{ matrix.arch }}
+        run: node scripts/publish-installer-size.mts linux-${{ matrix.arch }}
 
       - name: Clone backup integration tests
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -652,7 +652,7 @@ jobs:
 
       - name: Upload installer size
         if: ${{ github.repository == 'signalapp/Signal-Desktop-Private' && github.ref == 'refs/heads/main' }}
-        run: node scripts/publish-installer-size.mjs windows
+        run: node scripts/publish-installer-size.mts windows
 
       - name: Run electron tests
         run: pnpm run test-electron
@@ -748,7 +748,7 @@ jobs:
         id: fetch
         continue-on-error: true
         run: |
-          timings=$(node .github/scripts/mock-timings/fetch.mjs)
+          timings=$(node .github/scripts/mock-timings/fetch.mts)
           echo "timings=$timings" >> "$GITHUB_OUTPUT"
         env:
           BUILDKITE_TEST_ENGINE_API_ACCESS_TOKEN: ${{ secrets.BUILDKITE_TEST_ENGINE_API_ACCESS_TOKEN }}
@@ -979,7 +979,7 @@ jobs:
 
       - name: Run OS version check
         if: ${{ steps.changes.outputs.changed == 'true' }}
-        run: node check.mjs $ARGS
+        run: node check.mts $ARGS
         working-directory: .github/scripts/min-os-version
         env:
           ARGS: ${{ steps.changes.outputs.args }}

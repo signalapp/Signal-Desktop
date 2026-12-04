@@ -57,3 +57,6 @@ __traces__/
 /.zed
 *.sublime*
 *.map
+
+# Transpiled by `danger` from danger/dangerfile.mts
+/danger/._dangerfile.mjs
