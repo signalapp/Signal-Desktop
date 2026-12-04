@@ -96,6 +96,44 @@ function ControlledDialog(props: ControlledDialogProps): ReactNode {
   );
 }
 
+type NicknameOpenProps = Readonly<{ nickname: string }>;
+
+type ValuesDialogProps = Readonly<{
+  renderContent: (openProps: NicknameOpenProps) => ReactNode;
+}>;
+
+/** A dialog opened with values from the `open` prop */
+function ValuesDialog(props: ValuesDialogProps): ReactNode {
+  const [nickname, setNickname] = useState<string | null>(null);
+  return (
+    <>
+      <button type="button" onClick={() => setNickname('Alice')}>
+        Edit Nickname
+      </button>
+      <AxoDialog.Root
+        open={nickname != null ? { nickname } : false}
+        onOpenChange={() => setNickname(null)}
+      >
+        {props.renderContent}
+      </AxoDialog.Root>
+    </>
+  );
+}
+
+function renderNicknameContent(openProps: NicknameOpenProps): ReactNode {
+  return (
+    <AxoDialog.Content size="sm" escape="cancel-is-noop">
+      <AxoDialog.Header>
+        <AxoDialog.Title>{openProps.nickname}</AxoDialog.Title>
+        <AxoDialog.Close />
+      </AxoDialog.Header>
+      <AxoDialog.Body>
+        <AxoDialog.Description>Only visible to you.</AxoDialog.Description>
+      </AxoDialog.Body>
+    </AxoDialog.Content>
+  );
+}
+
 const IMAGE = '/fixtures/cat-screenshot-3x4.png';
 const IMAGE_WIDTH = 400;
 const IMAGE_HEIGHT = 300;
@@ -246,6 +284,40 @@ describe('AxoDialog', () => {
     await userEvent.keyboard('{Escape}');
     await expect.element(dialog).not.toBeInTheDocument();
     await expect.element(opener).toHaveFocus();
+  });
+
+  test('renders the values from `open` and keeps them while closing', async () => {
+    const renderContent = vi.fn<typeof renderNicknameContent>(
+      renderNicknameContent
+    );
+    await renderAxo(<ValuesDialog renderContent={renderContent} />);
+    expect(renderContent).not.toHaveBeenCalled();
+
+    await opener.click();
+    await expect.element(dialog).toHaveAccessibleName('Alice');
+    const openCallCount = renderContent.mock.calls.length;
+    await userEvent.keyboard('{Escape}');
+    await expect.element(dialog).not.toBeInTheDocument();
+
+    for (const call of renderContent.mock.calls) {
+      expect(call).toStrictEqual([{ nickname: 'Alice' }]);
+    }
+    // Rendered again after closing, so `Content` can animate out
+    expect(renderContent.mock.calls.length).toBeGreaterThan(openCallCount);
+  });
+
+  test('renders with `true` when `open` is a boolean', async () => {
+    const renderContent = vi.fn<(openProps: true) => ReactNode>(() => {
+      return renderNicknameContent({ nickname: 'Alice' });
+    });
+    await renderAxo(
+      <AxoDialog.Root open onOpenChange={vi.fn<() => void>()}>
+        {renderContent}
+      </AxoDialog.Root>
+    );
+
+    await expect.element(dialog).toHaveAccessibleName('Alice');
+    expect(renderContent).toHaveBeenLastCalledWith(true);
   });
 
   test('"fit" size is as wide as its contents when the window has room', async () => {

@@ -41,12 +41,15 @@ import {
   createStrictContext,
   useStrictContext,
 } from '../_internal/StrictContext.dom.tsx';
+import { genericMemo } from '../_internal/genericMemo.dom.tsx';
+import type { GenericMemoComponent } from '../_internal/genericMemo.dom.tsx';
 import { forwardExtraPropsForRadix } from '../_internal/props.dom.tsx';
 import { mergeRefs } from '@react-aria/utils';
 import { FlexWrapDetector } from '../_internal/FlexWrapDetector.dom.tsx';
 import { ExperimentalAxoBaseSegmentedControl } from '../_internal/AxoBaseSegmentedControl.dom.tsx';
 
 const {
+  useRootOpenState,
   useContentEscapeBehavior,
   useContentRestoreFocusBehavior,
   useTriggerPresenceRef,
@@ -145,28 +148,60 @@ export namespace AxoDialog {
 
   const RootContext = createStrictContext<RootContextType>('AxoDialog.Root');
 
-  export type RootProps = Readonly<{
-    /**
-     * The controlled open state of the dialog.
-     * Must be used in conjunction with `onOpenChange`.
-     */
-    open?: boolean;
-    /**
-     * Event handler called when the open state of the dialog changes.
-     */
-    onOpenChange?: (open: boolean) => void;
-    /**
-     * Should be a `Trigger` and `Content`.
-     */
-    children: ReactNode;
-  }>;
+  export type RootProps<T extends AxoBaseDialog.RootOpenValues = object> =
+    Readonly<{
+      /**
+       * Event handler called when the open state of the dialog changes.
+       */
+      onOpenChange?: (open: boolean) => void;
+    }> &
+      AxoBaseDialog.RootOpenProps<T>;
+
+  function RootImpl<T extends AxoBaseDialog.RootOpenValues>(
+    props: RootProps<T>
+  ): ReactNode {
+    const openState = useRootOpenState(props);
+    const [hasHeader, setHasHeader] = useState(false);
+    const [hasFooter, setHasFooter] = useState(false);
+    const [hasTrigger, setHasTrigger] = useState(false);
+
+    const context = useMemo((): RootContextType => {
+      return {
+        hasHeader,
+        setHasHeader,
+        hasFooter,
+        setHasFooter,
+        hasTrigger,
+        setHasTrigger,
+      };
+    }, [
+      hasHeader,
+      setHasHeader,
+      hasFooter,
+      setHasFooter,
+      hasTrigger,
+      setHasTrigger,
+    ]);
+
+    return (
+      <RootContext value={context}>
+        <Dialog.Root
+          open={openState.open}
+          onOpenChange={props.onOpenChange}
+          modal
+        >
+          {openState.children}
+        </Dialog.Root>
+      </RootContext>
+    );
+  }
 
   /**
    * Contains all the parts of a dialog.
    *
    * @example Controlled dialog (most common)
    * ```tsx
-   * <AxoDialog.Root open={open} onOpenChange={onOpenChange}>
+   * <AxoDialog.Root open={openState.open} onOpenChange={onOpenChange}>
    *   <AxoDialog.Content size="sm" escape="cancel-is-noop">
    *     <AxoDialog.Header>
    *       <AxoDialog.Title>Delete attachment?</AxoDialog.Title>
@@ -208,38 +243,23 @@ export namespace AxoDialog {
    *   </AxoDialog.Content>
    * </AxoDialog.Root>
    * ```
+   *
+   * @example Controlled dialog with values
+   * ```tsx
+   * <AxoDialog.Root
+   *   open={nickname != null ? { nickname } : false}
+   *   onOpenChange={onOpenChange}
+   * >
+   *   {openProps => (
+   *     <AxoDialog.Content size="sm" escape="cancel-is-noop">
+   *       ...{openProps.nickname}...
+   *     </AxoDialog.Content>
+   *   )}
+   * </AxoDialog.Root>
+   * ```
    */
-  export const Root: FC<RootProps> = memo(props => {
-    const [hasHeader, setHasHeader] = useState(false);
-    const [hasFooter, setHasFooter] = useState(false);
-    const [hasTrigger, setHasTrigger] = useState(false);
-
-    const context = useMemo((): RootContextType => {
-      return {
-        hasHeader,
-        setHasHeader,
-        hasFooter,
-        setHasFooter,
-        hasTrigger,
-        setHasTrigger,
-      };
-    }, [
-      hasHeader,
-      setHasHeader,
-      hasFooter,
-      setHasFooter,
-      hasTrigger,
-      setHasTrigger,
-    ]);
-
-    return (
-      <RootContext value={context}>
-        <Dialog.Root open={props.open} onOpenChange={props.onOpenChange} modal>
-          {props.children}
-        </Dialog.Root>
-      </RootContext>
-    );
-  });
+  export const Root: GenericMemoComponent<typeof RootImpl> =
+    genericMemo(RootImpl);
 
   Root.displayName = 'AxoDialog.Root';
 
