@@ -43,6 +43,7 @@ type StringRendererType<
 ) => T;
 
 export type RenderOptionsType<T extends string | JSX.Element> = {
+  areWeAdmin: boolean;
   // `from` will be a PNI when the change is "declining a PNI invite".
   from?: ServiceIdString;
   i18n: LocalizerType;
@@ -95,6 +96,7 @@ function renderChangeDetail<T extends string | JSX.Element>(
   options: RenderOptionsType<T>
 ): string | T | ReadonlyArray<string | T> {
   const {
+    areWeAdmin,
     from,
     i18n: localizer,
     ourAci,
@@ -489,7 +491,7 @@ function renderChangeDetail<T extends string | JSX.Element>(
       });
     }
     if (from) {
-      if (deleteData) {
+      if (deleteData && areWeAdmin) {
         return i18n('icu:GroupV2--member-super-remove--other--other', {
           adminName: renderContact(from),
           memberName: renderContact(aci),

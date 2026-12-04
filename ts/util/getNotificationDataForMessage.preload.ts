@@ -154,7 +154,12 @@ export function getNotificationDataForMessage(
       'getNotificationData: isGroupV2Change true, but no groupV2Change!'
     );
 
+    const areWeAdmin = Boolean(
+      window.ConversationController.get(attributes.conversationId)?.areWeAdmin
+    );
+
     const changes = GroupChange.renderChange<string>(change, {
+      areWeAdmin,
       i18n,
       ourAci: itemStorage.user.getCheckedAci(),
       ourPni: itemStorage.user.getOptionalPni(),

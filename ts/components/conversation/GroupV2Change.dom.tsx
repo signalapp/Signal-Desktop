@@ -330,6 +330,7 @@ export function GroupV2Change(props: PropsType): ReactElement {
   return (
     <>
       {renderChange<JSX.Element>(change, {
+        areWeAdmin,
         i18n,
         ourAci,
         ourPni,
