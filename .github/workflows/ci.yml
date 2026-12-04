@@ -236,21 +236,12 @@ jobs:
           status: Lint / Intl
           run: pnpm run lint-intl
 
-      - name: Check Knip (All)
+      - name: Check Knip
         background: true
         uses: ./.github/actions/check
         with:
-          status: Lint / Knip (All)
-          run: pnpm run lint-knip:all
-        env:
-          FORCE_COLOR: 1
-
-      - name: Check Knip (Prod)
-        background: true
-        uses: ./.github/actions/check
-        with:
-          status: Lint / Knip (Prod)
-          run: pnpm run lint-knip:prod
+          status: Lint / Knip
+          run: pnpm run lint-knip
         env:
           FORCE_COLOR: 1
 
@@ -314,6 +305,7 @@ jobs:
         with:
           status: Lint / Unused styles
           run: pnpm run check:unused-styles:check
+
 
   test-node-macos:
     name: Test Node (macOS)
