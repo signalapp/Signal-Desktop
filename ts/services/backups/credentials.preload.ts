@@ -309,6 +309,7 @@ export class BackupCredentials {
       const credential = ctx.receive(
         credentialRes,
         redemptionTime,
+        type,
         serverPublicParams
       );
 
