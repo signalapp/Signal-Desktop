@@ -12,7 +12,7 @@ import { parseArgs, promisify } from 'node:util';
 import { unzipSync } from 'fflate';
 import * as YAML from 'js-yaml';
 import * as semver from 'semver';
-import { Parser } from 'tar';
+import { entriesSync } from 'tar';
 import packageJson from '../../../package.json' with { type: 'json' };
 
 type Platform = 'darwin' | 'win32' | 'linux';
@@ -269,26 +269,16 @@ function hasSha256(sha256: string): (data: Buffer<ArrayBuffer>) => boolean {
 
 function extractTarGz(archive: Buffer<ArrayBuffer>): FileMap {
   const files = new Map<string, Buffer<ArrayBuffer>>();
-  // Parses synchronously, so every entry has ended once end() returns
-  const parser = new Parser({
-    strict: true,
-    onReadEntry: entry => {
-      if (entry.type !== 'File') {
-        entry.resume();
-        return;
-      }
-      // `tar` chunks may use SharedArrayBuffer
-      // oxlint-disable-next-line typescript/no-unnecessary-type-arguments
-      const chunks: Array<Buffer<ArrayBufferLike>> = [];
-      entry.on('data', chunk => {
-        chunks.push(chunk);
-      });
-      entry.on('end', () => {
-        files.set(posix.normalize(entry.path), Buffer.concat(chunks));
-      });
-    },
-  });
-  parser.end(archive);
+  for (const entry of entriesSync(archive, { strict: true })) {
+    if (entry.type !== 'File') {
+      continue;
+    }
+    const data = entry.bytes();
+    files.set(
+      posix.normalize(entry.path),
+      Buffer.from(data.buffer, data.byteOffset, data.byteLength)
+    );
+  }
   return files;
 }
 
