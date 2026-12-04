@@ -1,0 +1,6 @@
+// Own deps, not in check:types: tsc -p .github/scripts/min-os-version
+{
+  "extends": "../../../tsconfig.scripts.json",
+  "include": ["**/*"],
+  "exclude": ["node_modules"]
+}

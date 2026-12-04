@@ -71,13 +71,13 @@ jobs:
         name: Apply commands
         env:
           GITHUB_TOKEN: ${{ secrets.AUTOMATED_GITHUB_PAT || github.token }}
-        run: node .github/scripts/audit-deps/apply-commands.mjs
+        run: node .github/scripts/audit-deps/apply-commands.mts
 
       - id: fix
         name: Fix advisories
         env:
           BASE_REF: origin/main
-        run: node .github/scripts/audit-deps/fix.mjs
+        run: node .github/scripts/audit-deps/fix.mts
 
       - name: Publish pull request
         env:
@@ -89,4 +89,4 @@ jobs:
           REPLY_FAILED: ${{ steps.commands.outputs.reply-failed }}
           REPLY_TO: ${{ steps.commands.outputs.reply-to }}
           REPLY_COMMENT_ID: ${{ steps.commands.outputs.reply-comment-id }}
-        run: node .github/scripts/audit-deps/publish.mjs
+        run: node .github/scripts/audit-deps/publish.mts

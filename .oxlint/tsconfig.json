@@ -1,0 +1,6 @@
+// Editors use the nearest tsconfig.json; apply script settings here, not root app ones
+{
+  "extends": "../tsconfig.scripts.json",
+  "include": ["**/*"],
+  "exclude": ["**/node_modules", "rules/fixtures/**"]
+}

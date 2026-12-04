@@ -10,9 +10,7 @@ export type Options = Readonly<{
 export class Encoder {
   constructor(options: Options);
 
-  encode(
-    data: Float32Array<ArrayBuffer>,
-  ): Uint8Array<ArrayBuffer>;
+  encode(data: Float32Array<ArrayBuffer>): Uint8Array<ArrayBuffer>;
 
   flush(): Uint8Array<ArrayBuffer>;
 

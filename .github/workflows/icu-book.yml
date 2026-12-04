@@ -38,7 +38,7 @@ jobs:
         cancel: storybook-server
 
       - name: Build stories ICU book
-        run: node scripts/compile-stories-icu-lookup.mjs stories
+        run: node scripts/compile-stories-icu-lookup.mts stories
 
       - name: Upload test artifacts
         if: github.event_name == 'workflow_dispatch'

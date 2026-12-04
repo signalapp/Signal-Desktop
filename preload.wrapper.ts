@@ -56,7 +56,7 @@ const fn = script.runInThisContext({
   displayErrors: true,
 });
 
-// See `scripts/generate-preload-cache.mjs`
+// See `scripts/generate-preload-cache.mts`
 if (process.env.GENERATE_PRELOAD_CACHE) {
   // Use hottest cache possible in CI
   if (process.env.CI) {

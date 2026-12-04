@@ -1,6 +1,6 @@
 {
-  "reporterEnabled": "spec, .github/test-engine/mocha-reporter.mjs",
-  "githubTestEngineMochaReporterMjsReporterOptions": {
+  "reporterEnabled": "spec, .github/test-engine/mocha-reporter.mts",
+  "githubTestEngineMochaReporterMtsReporterOptions": {
     "tags": { "e164": "on" }
   }
 }

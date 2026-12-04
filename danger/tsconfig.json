@@ -1,0 +1,6 @@
+// Own deps, not in check:types: tsc -p danger
+{
+  "extends": "../tsconfig.scripts.json",
+  "include": ["**/*"],
+  "exclude": ["node_modules"]
+}
