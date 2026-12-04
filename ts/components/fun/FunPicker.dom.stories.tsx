@@ -15,7 +15,7 @@ import {
   MOCK_GIFS_PAGINATED_ONE_PAGE,
   MOCK_RECENT_EMOJIS,
 } from '../../test-helpers/funPickerMocks.dom.tsx';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 const { i18n } = window.SignalContext;
 

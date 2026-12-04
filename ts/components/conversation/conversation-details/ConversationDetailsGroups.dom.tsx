@@ -8,7 +8,7 @@ import type {
 } from '../../../state/ducks/conversations.preload.ts';
 import type { LocalizerType } from '../../../types/Util.std.ts';
 import { Avatar, AvatarSize } from '../../Avatar.dom.tsx';
-import { AxoContactList } from '../../../axo/items/AxoContactList.dom.tsx';
+import { AxoContactList } from '@signalapp/axo/AxoContactList';
 
 type Props = {
   contactId: string;

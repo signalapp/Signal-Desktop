@@ -102,7 +102,7 @@ import type {
   SendPinMessageType,
   SendUnpinMessageType,
 } from '../types/PinnedMessage.std.ts';
-import type { Emoji } from '../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 import type { BlockedNumber } from '../types/StorageKeys.std.ts';
 import { isAciString } from '../util/isAciString.std.ts';
 import { GroupId } from '@signalapp/types';

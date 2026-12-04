@@ -1,7 +1,7 @@
 // Copyright 2025 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 import type { ReactNode, JSX } from 'react';
-import { AxoAlertDialog } from '../../../axo/dialogs/AxoAlertDialog.dom.tsx';
+import { AxoAlertDialog } from '@signalapp/axo/AxoAlertDialog';
 
 export function DeleteChatFolderDialog(props: {
   title: string;

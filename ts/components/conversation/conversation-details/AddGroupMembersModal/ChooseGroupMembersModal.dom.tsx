@@ -31,9 +31,9 @@ import {
   isFetchingByE164,
   isFetchingByUsername,
 } from '../../../../util/uuidFetchState.std.ts';
-import { AxoDialog } from '../../../../axo/dialogs/AxoDialog.dom.tsx';
-import { AxoSearchField } from '../../../../axo/fields/AxoSearchField.dom.tsx';
-import { tw } from '../../../../axo/tw.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { AxoSearchField } from '@signalapp/axo/AxoSearchField';
+import { tw } from '@signalapp/axo/tw';
 import { ContactPills } from '../../../ContactPills.dom.tsx';
 import { ContactPill } from '../../../ContactPill.dom.tsx';
 import type { Row } from '../../../ConversationList.dom.tsx';

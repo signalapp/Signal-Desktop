@@ -3,8 +3,8 @@
 
 import { useCallback, useState, type JSX, type MouseEvent } from 'react';
 import type { LocalizerType } from '../types/Util.std.ts';
-import { AxoConfirmDialog } from '../axo/dialogs/AxoConfirmDialog.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
+import { tw } from '@signalapp/axo/tw';
 
 export type CaptchaDialogProps = Readonly<{
   i18n: LocalizerType;

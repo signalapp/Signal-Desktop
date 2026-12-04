@@ -7,7 +7,7 @@ import type { LocalizerType } from '../types/I18N.std.ts';
 import type { NavTabPanelProps } from './NavTabs.dom.tsx';
 import { WhatsNewLink } from './WhatsNewLink.dom.tsx';
 import type { SmartConversationViewProps } from '../state/smart/ConversationView.preload.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 
 export type ChatsTabProps = Readonly<{
   otherTabsUnreadCount: number;

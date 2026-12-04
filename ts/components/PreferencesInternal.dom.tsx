@@ -20,11 +20,11 @@ import { createLogger } from '../logging/log.std.ts';
 import { isStagingServer } from '../util/isStagingServer.dom.ts';
 import { getHumanDonationAmount } from '../util/currency.dom.ts';
 import { AutoSizeTextArea } from './AutoSizeTextArea.dom.tsx';
-import { AxoButton } from '../axo/AxoButton.dom.tsx';
-import { AxoSwitch } from '../axo/AxoSwitch.dom.tsx';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { AxoSwitch } from '@signalapp/axo/AxoSwitch';
 import type { VisibleRemoteMegaphoneType } from '../types/Megaphone.std.ts';
 import { internalGetTestMegaphone } from '../util/getTestMegaphone.std.ts';
-import type { AxoSymbol } from '../axo/AxoSymbol.dom.tsx';
+import type { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 import {
   SVC_DEFAULT_MODE,
   SVC_DEFAULT_MODE_FOR_SCREENSHARE,

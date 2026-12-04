@@ -35,8 +35,9 @@ const DESIGN_SYMBOLS_JSON_PATH = join(
 
 const DESKTOP_SYMBOLS_DEFS_PATH = join(
   DESKTOP_ROOT_DIR,
-  'ts',
+  'packages',
   'axo',
+  'src',
   '_internal',
   'AxoSymbolDefs.generated.std.ts'
 );

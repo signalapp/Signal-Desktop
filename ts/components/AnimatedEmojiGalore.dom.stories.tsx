@@ -8,7 +8,7 @@ import { action } from '@storybook/addon-actions';
 import type { Meta } from '@storybook/react';
 import type { PropsType } from './AnimatedEmojiGalore.dom.tsx';
 import { AnimatedEmojiGalore } from './AnimatedEmojiGalore.dom.tsx';
-import { Emoji } from '../axo/emoji.std.ts';
+import { FakeEmoji } from '../test-helpers/fakeEmoji.std.ts';
 
 export default {
   title: 'Components/AnimatedEmojiGalore',
@@ -16,7 +16,7 @@ export default {
 
 function getDefaultProps(): PropsType {
   return {
-    emoji: Emoji.HEART,
+    emoji: FakeEmoji.HEART,
     onAnimationEnd: action('onAnimationEnd'),
   };
 }

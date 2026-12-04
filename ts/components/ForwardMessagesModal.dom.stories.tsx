@@ -15,7 +15,7 @@ import { getDefaultConversation } from '../test-helpers/getDefaultConversation.s
 import { StorybookThemeContext } from '../../.storybook/StorybookThemeContext.std.ts';
 import { CompositionTextArea } from './CompositionTextArea.dom.tsx';
 import type { MessageForwardDraft } from '../types/ForwardDraft.std.ts';
-import { Emoji } from '../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 const createAttachment = (
   props: Partial<AttachmentForUIType> = {}

@@ -5,7 +5,7 @@ import { DataWriter } from '../../sql/Client.dom.ts';
 import type { BoundActionCreatorsMapObject } from '../../hooks/useBoundActions.std.ts';
 import { useBoundActions } from '../../hooks/useBoundActions.std.ts';
 import type { FunEmojiSelection } from '../../components/fun/panels/FunPanelEmojis.dom.tsx';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 import type { AsyncStateThunk } from '../types.std.ts';
 
 const { updateEmojiUsage } = DataWriter;

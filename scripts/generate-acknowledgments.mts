@@ -33,6 +33,9 @@ const SIGNAL_LIBS = [
 
 const SKIPPED_DEPENDENCIES = new Set(SIGNAL_LIBS);
 
+// Workspace packages whose dependencies don't ship with the app
+const SKIPPED_WORKSPACE_PACKAGES = new Set(['@signalapp/mock-server']);
+
 const rootDir = join(import.meta.dirname, '..');
 const nodeModulesPath = join(rootDir, 'node_modules');
 const destinationPath = join(rootDir, 'ACKNOWLEDGMENTS.md');
@@ -41,9 +44,58 @@ function isLicenseFileName(fileName: string): boolean {
   return /^licen[s|c]e/i.test(fileName);
 }
 
-async function getMarkdownForDependency(
-  dependencyName: string
-): Promise<string> {
+type Dependency = Readonly<{
+  name: string;
+  // The node_modules directory that `name` resolves from
+  nodeModulesPath: string;
+}>;
+
+function isWorkspaceVersion(version: string): boolean {
+  return version.startsWith('workspace:');
+}
+
+// Our own workspace packages (e.g. @signalapp/axo) aren't open source projects
+// to acknowledge, but the packages they depend on get bundled into the app.
+function collectDependencies(
+  versionsByName: Readonly<Record<string, string>>,
+  fromNodeModulesPath: string,
+  result: Map<string, Dependency>,
+  visitedWorkspaces: Set<string>
+): void {
+  for (const [name, version] of Object.entries(versionsByName)) {
+    if (SKIPPED_DEPENDENCIES.has(name)) {
+      continue;
+    }
+
+    if (!isWorkspaceVersion(version)) {
+      if (!result.has(name)) {
+        result.set(name, { name, nodeModulesPath: fromNodeModulesPath });
+      }
+      continue;
+    }
+
+    if (SKIPPED_WORKSPACE_PACKAGES.has(name) || visitedWorkspaces.has(name)) {
+      continue;
+    }
+    visitedWorkspaces.add(name);
+
+    const workspacePath = fs.realpathSync(join(fromNodeModulesPath, name));
+    const workspacePackageJson = JSON.parse(
+      fs.readFileSync(join(workspacePath, 'package.json'), 'utf8')
+    );
+    collectDependencies(
+      workspacePackageJson.dependencies ?? {},
+      join(workspacePath, 'node_modules'),
+      result,
+      visitedWorkspaces
+    );
+  }
+}
+
+async function getMarkdownForDependency({
+  name: dependencyName,
+  nodeModulesPath: dependencyNodeModulesPath,
+}: Dependency): Promise<string> {
   let licenseBody: string;
 
   // fs-xattr is an optional dependency that may fail to install (on Windows, most
@@ -52,7 +104,7 @@ async function getMarkdownForDependency(
   if (dependencyName === 'fs-xattr' || dependencyName === 'growing-file') {
     licenseBody = 'License: MIT';
   } else {
-    const dependencyRootPath = join(nodeModulesPath, dependencyName);
+    const dependencyRootPath = join(dependencyNodeModulesPath, dependencyName);
 
     const licenseFileName = (
       await fs.promises.readdir(dependencyRootPath)
@@ -125,16 +177,49 @@ assert.deepStrictEqual(
   'Unexpected optionalDependencies when generating acknowledgments file. To ensure that this file is generated deterministically, make sure to special-case it the acknowledgments generation script.'
 );
 
-const dependencyNames = [
-  ...Object.keys(dependencies),
-  ...Object.keys(devDependencies),
-  ...Object.keys(optionalDependencies),
-]
-  .filter(name => !SKIPPED_DEPENDENCIES.has(name))
-  .sort();
+const dependenciesByName = new Map<string, Dependency>();
+const visitedWorkspaces = new Set<string>();
+// Root dependencies first, so they win over a workspace package's copy
+for (const versionsByName of [
+  dependencies,
+  devDependencies,
+  optionalDependencies,
+]) {
+  collectDependencies(
+    Object.fromEntries(
+      Object.entries(versionsByName).filter(
+        ([, version]) => !isWorkspaceVersion(version)
+      )
+    ),
+    nodeModulesPath,
+    dependenciesByName,
+    visitedWorkspaces
+  );
+}
+for (const versionsByName of [
+  dependencies,
+  devDependencies,
+  optionalDependencies,
+]) {
+  collectDependencies(
+    versionsByName,
+    nodeModulesPath,
+    dependenciesByName,
+    visitedWorkspaces
+  );
+}
+
+const sortedDependencies = Array.from(dependenciesByName.values()).toSorted(
+  (a, b) => {
+    if (a.name === b.name) {
+      return 0;
+    }
+    return a.name < b.name ? -1 : 1;
+  }
+);
 
 const markdownsForDependency = await pMap(
-  dependencyNames,
+  sortedDependencies,
   getMarkdownForDependency,
   // Without this, we may run into "too many open files" errors.
   {

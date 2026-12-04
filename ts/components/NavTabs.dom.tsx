@@ -9,7 +9,7 @@ import classNames from 'classnames';
 import type { LocalizerType } from '../types/Util.std.ts';
 import { NavTab, ProfileEditorPage, SettingsPage } from '../types/Nav.std.ts';
 import type { Location } from '../types/Nav.std.ts';
-import { AxoTooltip } from '../axo/AxoTooltip.dom.tsx';
+import { AxoTooltip } from '@signalapp/axo/AxoTooltip';
 import type { UnreadStats } from '../util/countUnreadStats.std.ts';
 import { getUnreadCountForBadge } from '../util/countUnreadStats.std.ts';
 import type { UnreadCountBadgeType } from '../types/StorageKeys.std.ts';

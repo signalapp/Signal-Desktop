@@ -5,17 +5,17 @@ import { useCallback, useId, useMemo, type JSX } from 'react';
 import { MuteExpiration } from '@signalapp/types';
 
 import type { LocalizerType } from '../../../types/Util.std.ts';
-import { AxoItem } from '../../../axo/items/AxoItem.dom.tsx';
-import { AxoList } from '../../../axo/items/AxoList.dom.tsx';
-import { AxoSwitch } from '../../../axo/AxoSwitch.dom.tsx';
-import { tw } from '../../../axo/tw.dom.tsx';
+import { AxoItem } from '@signalapp/axo/AxoItem';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoSwitch } from '@signalapp/axo/AxoSwitch';
+import { tw } from '@signalapp/axo/tw';
 import { MuteNotificationsDropdownMenu } from '../../MuteNotificationsMenu.dom.tsx';
 import { isConversationMuted } from '../../../util/isConversationMuted.std.ts';
 import { getMutedUntilText } from '../../../util/getMutedUntilText.std.ts';
 import { getConversationMuteMenu } from '../../../util/getMuteOptions.std.ts';
 import type { NotifyWhileMuted } from '../../../util/notifyWhileMuted.std.ts';
 import { getNotifyWhileMutedSummary } from '../../../util/notifyWhileMuted.std.ts';
-import { AxoContainer } from '../../../axo/AxoContainer.dom.tsx';
+import { AxoContainer } from '@signalapp/axo/AxoContainer';
 
 export type PropsType = {
   id: string;

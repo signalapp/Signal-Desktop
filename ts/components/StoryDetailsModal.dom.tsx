@@ -27,13 +27,13 @@ import { Time } from './Time.dom.tsx';
 import { groupBy } from '../util/mapUtil.std.ts';
 import { format as formatRelativeTime } from '../util/expirationTimer.std.ts';
 import { formatFileSize } from '../util/formatFileSize.std.ts';
-import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
-import { AxoDropdownMenu } from '../axo/menus/AxoDropdownMenu.dom.tsx';
-import { AxoContactList } from '../axo/items/AxoContactList.dom.tsx';
-import { AxoItem } from '../axo/items/AxoItem.dom.tsx';
-import { AxoList } from '../axo/items/AxoList.dom.tsx';
-import { AxoTheme } from '../axo/AxoTheme.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { AxoDropdownMenu } from '@signalapp/axo/AxoDropdownMenu';
+import { AxoContactList } from '@signalapp/axo/AxoContactList';
+import { AxoItem } from '@signalapp/axo/AxoItem';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoTheme } from '@signalapp/axo/AxoTheme';
+import { tw } from '@signalapp/axo/tw';
 
 export type PropsType = Readonly<{
   getPreferredBadge: PreferredBadgeSelectorType;

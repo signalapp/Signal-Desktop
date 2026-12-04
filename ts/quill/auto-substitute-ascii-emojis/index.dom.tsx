@@ -6,7 +6,7 @@ import Emitter from '@signalapp/quill-cjs/core/emitter.js';
 import type Quill from '@signalapp/quill-cjs';
 
 import { createLogger } from '../../logging/log.std.ts';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 const log = createLogger('index');
 
@@ -17,22 +17,22 @@ export type AutoSubstituteAsciiEmojisOptions = {
 type EmojiShortcutMap = Partial<Record<string, Emoji.Parent>>;
 
 const emojiShortcutMap: EmojiShortcutMap = {
-  ':-)': Emoji.SLIGHTLY_SMILING_FACE,
-  ':-(': Emoji.SLIGHTLY_FROWNING_FACE,
-  ':-D': Emoji.GRINNING,
-  ':-*': Emoji.KISSING_HEART,
-  ':-P': Emoji.STUCK_OUT_TONGUE,
-  ':-p': Emoji.STUCK_OUT_TONGUE,
-  ":'(": Emoji.CRY,
-  ':-\\': Emoji.CONFUSED,
-  ':-|': Emoji.NEUTRAL_FACE,
-  ';-)': Emoji.WINK,
-  '(Y)': Emoji.THUMBS_UP,
-  '(N)': Emoji.THUMBS_DOWN,
-  '(y)': Emoji.THUMBS_UP,
-  '(n)': Emoji.THUMBS_DOWN,
-  '<3': Emoji.HEART,
-  '^_^': Emoji.GRINNING,
+  ':-)': Emoji.assertParent('🙂'),
+  ':-(': Emoji.assertParent('🙁'),
+  ':-D': Emoji.assertParent('😀'),
+  ':-*': Emoji.assertParent('😘'),
+  ':-P': Emoji.assertParent('😛'),
+  ':-p': Emoji.assertParent('😛'),
+  ":'(": Emoji.assertParent('😢'),
+  ':-\\': Emoji.assertParent('😕'),
+  ':-|': Emoji.assertParent('😐'),
+  ';-)': Emoji.assertParent('😉'),
+  '(Y)': Emoji.assertParent('👍'),
+  '(N)': Emoji.assertParent('👎'),
+  '(y)': Emoji.assertParent('👍'),
+  '(n)': Emoji.assertParent('👎'),
+  '<3': Emoji.assertParent('❤️'),
+  '^_^': Emoji.assertParent('😀'),
 };
 
 function buildRegexp(obj: EmojiShortcutMap): RegExp {

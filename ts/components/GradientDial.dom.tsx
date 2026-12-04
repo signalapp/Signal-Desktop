@@ -3,11 +3,11 @@
 import type { PointerEvent, ReactNode } from 'react';
 import { useCallback, useMemo, useRef } from 'react';
 import type { LocalizerType } from '../types/Util.std.ts';
-import { tw } from '../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 import { mergeProps, useMove } from 'react-aria';
 import { strictAssert } from '../util/assert.std.ts';
 import { useSizeObserver } from '../hooks/useSizeObserver.dom.tsx';
-import type { AxoColor } from '../axo/AxoColor.std.ts';
+import type { AxoColor } from '@signalapp/axo/AxoColor';
 import { Uint32 } from '@signalapp/types';
 
 export enum KnobType {

@@ -4,9 +4,9 @@ import { type JSX, type Ref } from 'react';
 import { VisuallyHidden } from 'react-aria';
 import type { LocalizerType } from '../../types/I18N.std.ts';
 import { FunStaticEmoji } from './FunEmoji.dom.tsx';
-import { Emoji } from '../../axo/emoji.std.ts';
-import { AxoIconButton } from '../../axo/AxoIconButton.dom.tsx';
-import { forwardExtraPropsForRadix } from '../../axo/_internal/props.dom.tsx';
+import { Emoji } from '@signalapp/emoji';
+import { AxoIconButton } from '@signalapp/axo/AxoIconButton';
+import { forwardExtraPropsForRadix } from '@signalapp/axo/props';
 
 /**
  * Fun Picker Button

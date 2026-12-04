@@ -34,7 +34,7 @@ import type { BubbleColorRenderData } from '../../types/ChatStyle.std.ts';
 import type { AnyPaymentEvent } from '../../types/Payment.std.ts';
 import type { QuotedAttachmentType } from '../../model-types.std.ts';
 import type { MemberLabelType } from '../../types/GroupMemberLabels.std.ts';
-import type { Emoji } from '../../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 import { missingCaseError } from '../../util/missingCaseError.std.ts';
 import { getChatBubbleColorData } from '../../util/getChatBubbleColorData.std.ts';
 

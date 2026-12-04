@@ -191,7 +191,7 @@ import { LONG_MESSAGE } from '../../types/MIME.std.ts';
 import type { MessageRequestResponseNotificationData } from '../../components/conversation/MessageRequestResponseNotification.dom.tsx';
 import type { PinnedMessageNotificationData } from '../../components/conversation/pinned-messages/PinnedMessageNotification.dom.tsx';
 import type { PollTerminateNotificationDataType } from '../../components/conversation/PollTerminateNotification.dom.tsx';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 import { isDownloadableOrBackfillable } from '../../util/downloadAttachment.preload.ts';
 import type { TargetedMessageSource } from '../ducks/conversationsEnums.std.ts';
 import type { GroupCallPeekInfoType } from '../ducks/calling.preload.ts';

@@ -16,7 +16,7 @@ import { expect } from 'playwright/test';
 import { strictAssert } from '../util/assert.std.ts';
 import { SECOND } from '../util/durations/constants.std.ts';
 import { toNumber } from '../util/toNumber.std.ts';
-import type { Emoji } from '../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 
 const debug = createDebug('mock:test:helpers');
 

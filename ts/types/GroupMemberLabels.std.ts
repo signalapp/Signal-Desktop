@@ -6,7 +6,7 @@ import type {
   MembershipType,
 } from '../state/ducks/conversations.preload.ts';
 import { SignalService as Proto } from '../protobuf/index.std.ts';
-import type { Emoji } from '../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 
 export const missingEmojiPlaceholder = '⍰';
 

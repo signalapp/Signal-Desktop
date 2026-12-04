@@ -10,7 +10,7 @@ import type { LocalizerType } from '../types/Util.std.ts';
 import { Avatar, AvatarSize } from './Avatar.dom.tsx';
 import { SearchInput } from './SearchInput.dom.tsx';
 import { usePreviousDeprecated } from '../hooks/usePrevious.std.ts';
-import { AxoIconButton } from '../axo/AxoIconButton.dom.tsx';
+import { AxoIconButton } from '@signalapp/axo/AxoIconButton';
 
 type BasePropsType = {
   clearConversationSearch: () => void;

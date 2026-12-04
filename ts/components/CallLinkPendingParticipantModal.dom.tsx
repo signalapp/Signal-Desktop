@@ -11,12 +11,12 @@ import { ThemeType } from '../types/Util.std.ts';
 import { UserText } from './UserText.dom.tsx';
 import { SharedGroupNames } from './SharedGroupNames.dom.tsx';
 import type { ContactModalStateType } from '../types/globalModals.std.ts';
-import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
-import { AxoTheme } from '../axo/AxoTheme.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
-import { AxoButton } from '../axo/AxoButton.dom.tsx';
-import { AxoSymbol } from '../axo/AxoSymbol.dom.tsx';
-import { AxoContactName } from '../axo/AxoContactName.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { AxoTheme } from '@signalapp/axo/AxoTheme';
+import { tw } from '@signalapp/axo/tw';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
+import { AxoContactName } from '@signalapp/axo/AxoContactName';
 
 export type CallLinkPendingParticipantModalProps = Readonly<{
   i18n: LocalizerType;

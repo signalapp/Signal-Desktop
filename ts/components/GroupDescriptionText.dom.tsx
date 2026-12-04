@@ -7,7 +7,7 @@ import type { RenderTextCallbackType } from '../types/Util.std.ts';
 import { AddNewLines } from './conversation/AddNewLines.dom.tsx';
 import { Emojify } from './conversation/Emojify.dom.tsx';
 import { Linkify } from './conversation/Linkify.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 
 type PropsType = {
   text: string;

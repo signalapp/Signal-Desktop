@@ -1,6 +1,8 @@
 {
   "include": [
     "ts/**/*",
+    "packages/axo/src/**/*",
+    "packages/emoji/src/**/*",
     "app/**/*",
     "package.json",
     "build/intl-linter/**/*.ts",

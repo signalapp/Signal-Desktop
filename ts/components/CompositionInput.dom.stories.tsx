@@ -9,7 +9,7 @@ import type { Props } from './CompositionInput.dom.tsx';
 import { CompositionInput } from './CompositionInput.dom.tsx';
 import { StorybookThemeContext } from '../../.storybook/StorybookThemeContext.std.ts';
 import { generateAci } from '../test-helpers/serviceIdUtils.std.ts';
-import { Emoji } from '../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 const { i18n } = window.SignalContext;
 

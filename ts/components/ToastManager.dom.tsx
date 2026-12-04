@@ -16,8 +16,8 @@ import { missingCaseError } from '../util/missingCaseError.std.ts';
 import { ToastType } from '../types/Toast.std.ts';
 import { MegaphoneType } from '../types/Megaphone.std.ts';
 import { NavTab, SettingsPage } from '../types/Nav.std.ts';
-import { AxoSymbol } from '../axo/AxoSymbol.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
+import { tw } from '@signalapp/axo/tw';
 
 import type { LocalizerType } from '../types/Util.std.ts';
 import type { AnyToast } from '../types/Toast.std.ts';

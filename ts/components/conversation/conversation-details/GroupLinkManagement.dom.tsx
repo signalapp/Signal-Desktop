@@ -7,12 +7,12 @@ import type { LocalizerType } from '../../../types/Util.std.ts';
 import { SignalService as Proto } from '../../../protobuf/index.std.ts';
 import { copyGroupLink } from '../../../util/copyLinksWithToast.dom.ts';
 import { drop } from '../../../util/drop.std.ts';
-import { AxoConfirmDialog } from '../../../axo/dialogs/AxoConfirmDialog.dom.tsx';
-import { AxoContainer } from '../../../axo/AxoContainer.dom.tsx';
-import { AxoList } from '../../../axo/items/AxoList.dom.tsx';
-import { AxoItem } from '../../../axo/items/AxoItem.dom.tsx';
-import { AxoSwitchItem } from '../../../axo/items/AxoSwitchItem.dom.tsx';
-import { AxoClickableItem } from '../../../axo/items/AxoClickableItem.dom.tsx';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
+import { AxoContainer } from '@signalapp/axo/AxoContainer';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoItem } from '@signalapp/axo/AxoItem';
+import { AxoSwitchItem } from '@signalapp/axo/AxoSwitchItem';
+import { AxoClickableItem } from '@signalapp/axo/AxoClickableItem';
 
 const AccessControlEnum = Proto.AccessControl.AccessRequired;
 

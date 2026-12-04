@@ -4,9 +4,9 @@
 import { useState, useCallback, type JSX, type MouseEvent } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 
-import { AxoSymbol } from '../axo/AxoSymbol.dom.tsx';
-import { AxoButton } from '../axo/AxoButton.dom.tsx';
-import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
 import { QrCode } from './QrCode.dom.tsx';
 import type { ConversationType } from '../state/ducks/conversations.preload.ts';
 import { I18n } from './I18n.dom.tsx';
@@ -19,7 +19,7 @@ import {
 } from '../types/support.std.ts';
 import type { KeyTransparencyStatusType } from '../types/KeyTransparency.d.ts';
 import { missingCaseError } from '../util/missingCaseError.std.ts';
-import { tw, type TailwindStyles } from '../axo/tw.dom.tsx';
+import { tw, type TailwindStyles } from '@signalapp/axo/tw';
 
 export const SAFETY_NUMBER_VIEWER_DIALOG_BODY_MAX_HEIGHT = 560;
 

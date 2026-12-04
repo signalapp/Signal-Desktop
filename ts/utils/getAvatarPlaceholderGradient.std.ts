@@ -1,7 +1,7 @@
 // Copyright 2025 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { AxoTokens } from '../axo/AxoTokens.std.ts';
+import { AxoTokens } from '@signalapp/axo/AxoTokens';
 
 export function getAvatarPlaceholderGradient(
   identifierHash: number

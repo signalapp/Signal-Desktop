@@ -4,8 +4,8 @@ import type { ReactNode, JSX } from 'react';
 import moment from 'moment';
 import { I18n } from './I18n.dom.tsx';
 import type { LocalizerType } from '../types/Util.std.ts';
-import { tw } from '../axo/tw.dom.tsx';
-import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
 
 export type PropsType = {
   hideWhatsNewModal: () => unknown;

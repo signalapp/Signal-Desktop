@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { type JSX } from 'react';
-import { tw } from '../../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 
 export function SignalConversationBackground(): JSX.Element {
   return (

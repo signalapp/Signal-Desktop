@@ -19,7 +19,7 @@ import { SendStatus } from '../../messages/MessageSendState.std.ts';
 import { getAbsoluteAttachmentPath } from '../../util/migrations.preload.ts';
 import { getAttachmentsPath } from '../../../app/attachments.node.ts';
 import { generateAci } from '../../test-helpers/serviceIdUtils.std.ts';
-import type { Emoji } from '../../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 
 async function writeAttachmentFile(path: string) {
   await ensureFile(getAbsoluteAttachmentPath(path));

@@ -1,0 +1,26 @@
+{
+  "private": true,
+  "name": "@signalapp/emoji",
+  "description": "Emoji data, text matching and search for Signal Desktop",
+  "version": "0.0.0",
+  "license": "AGPL-3.0-only",
+  "author": {
+    "name": "Signal Messenger, LLC",
+    "email": "support@signal.org"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/Emoji.std.ts",
+    "./search": "./src/EmojiSearch.std.ts"
+  },
+  "scripts": {
+    "build": "node scripts/generateEmojiData.mts"
+  },
+  "dependencies": {
+    "emoji-regex-xs": "2.0.1",
+    "fuse.js": "7.1.0"
+  },
+  "devDependencies": {
+    "vitest": "5.0.5"
+  }
+}

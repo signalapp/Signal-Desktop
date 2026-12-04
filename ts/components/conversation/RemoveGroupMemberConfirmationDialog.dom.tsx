@@ -7,9 +7,9 @@ import type { LocalizerType } from '../../types/Util.std.ts';
 import { isAccessControlEnabled } from '../../groups/util.std.ts';
 import { I18n } from '../I18n.dom.tsx';
 import { ContactName } from './ContactName.dom.tsx';
-import { AxoConfirmDialog } from '../../axo/dialogs/AxoConfirmDialog.dom.tsx';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
 import { UserText } from '../UserText.dom.tsx';
-import { AxoAlertDialog } from '../../axo/dialogs/AxoAlertDialog.dom.tsx';
+import { AxoAlertDialog } from '@signalapp/axo/AxoAlertDialog';
 
 type PropsType = {
   group: ConversationType;

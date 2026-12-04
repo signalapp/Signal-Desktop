@@ -62,12 +62,12 @@ import { FunStickerPicker } from './fun/FunStickerPicker.dom.tsx';
 import type { FunStickerSelection } from './fun/panels/FunPanelStickers.dom.tsx';
 import { drop } from '../util/drop.std.ts';
 import { MediaQualitySelector } from './MediaQualitySelector.dom.tsx';
-import { AxoButton } from '../axo/AxoButton.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { tw } from '@signalapp/axo/tw';
 import type { FunTimeStickerStyle } from './fun/constants.dom.tsx';
 import * as Errors from '../types/errors.std.ts';
-import { AxoTheme } from '../axo/AxoTheme.dom.tsx';
-import { AxoDropdownMenu } from '../axo/menus/AxoDropdownMenu.dom.tsx';
+import { AxoTheme } from '@signalapp/axo/AxoTheme';
+import { AxoDropdownMenu } from '@signalapp/axo/AxoDropdownMenu';
 import type { StickerReferenceType } from '../types/Stickers.preload.ts';
 
 const { get, has, noop } = lodash;

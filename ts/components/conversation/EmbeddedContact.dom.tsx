@@ -8,9 +8,9 @@ import type { ReadonlyDeep } from 'type-fest';
 import { getDisplayName } from '../../types/EmbeddedContact.std.ts';
 import type { EmbeddedContactForUIType } from '../../types/EmbeddedContact.std.ts';
 import type { LocalizerType } from '../../types/Util.std.ts';
-import { AxoButton } from '../../axo/AxoButton.dom.tsx';
-import { AxoSymbol } from '../../axo/AxoSymbol.dom.tsx';
-import { tw } from '../../axo/tw.dom.tsx';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
+import { tw } from '@signalapp/axo/tw';
 import { ContactAvatar } from './contactUtil.dom.tsx';
 
 export type Props = {

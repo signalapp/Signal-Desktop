@@ -10,7 +10,7 @@ import type {
   MediaItemType,
 } from '../../../types/MediaItem.std.ts';
 import type { LocalizerType } from '../../../types/Util.std.ts';
-import { AxoSymbol } from '../../../axo/AxoSymbol.dom.tsx';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 import { FileThumbnail } from '../../FileThumbnail.dom.tsx';
 import {
   useAttachmentStatus,

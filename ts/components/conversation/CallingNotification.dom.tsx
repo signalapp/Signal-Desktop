@@ -27,8 +27,8 @@ import type { DeleteMessagesPropsType } from '../../state/ducks/globalModals.pre
 import { MINUTE } from '../../util/durations/index.std.ts';
 import { isMoreRecentThan } from '../../util/timestamp.std.ts';
 import { InAnotherCallTooltip } from './InAnotherCallTooltip.dom.tsx';
-import { AxoButton } from '../../axo/AxoButton.dom.tsx';
-import { AxoTooltip } from '../../axo/AxoTooltip.dom.tsx';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { AxoTooltip } from '@signalapp/axo/AxoTooltip';
 
 const { noop } = lodash;
 

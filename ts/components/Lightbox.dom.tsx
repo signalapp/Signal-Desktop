@@ -46,7 +46,7 @@ import { SECOND } from '../util/durations/index.std.ts';
 import { Toast } from './Toast.dom.tsx';
 import { isAbortError } from '../util/isAbortError.std.ts';
 import { strictAssert } from '../util/assert.std.ts';
-import { AxoTheme } from '../axo/AxoTheme.dom.tsx';
+import { AxoTheme } from '@signalapp/axo/AxoTheme';
 
 const { noop } = lodash;
 

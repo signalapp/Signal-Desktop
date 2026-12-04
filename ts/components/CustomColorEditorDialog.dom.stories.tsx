@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { action } from '@storybook/addon-actions';
 import type { Meta } from '@storybook/react';
 import { CustomColorEditorDialog } from './CustomColorEditorDialog.dom.tsx';
-import { AxoColor } from '../axo/AxoColor.std.ts';
+import { AxoColor } from '@signalapp/axo/AxoColor';
 import { Uint32 } from '@signalapp/types';
 
 const { i18n } = window.SignalContext;

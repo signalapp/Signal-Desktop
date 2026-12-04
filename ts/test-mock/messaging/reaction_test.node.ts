@@ -19,7 +19,10 @@ import {
   sendReaction,
   createGroup,
 } from '../helpers.node.ts';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
+import { FakeEmoji } from '../../test-helpers/fakeEmoji.std.ts';
+
+const STUCK_OUT_TONGUE = Emoji.assertVariant('😛');
 
 export const debug = createDebug('mock:test:reactions');
 
@@ -165,7 +168,7 @@ describe('reactions', function (this: Mocha.Suite) {
     await sendReaction({
       from: bob,
       to: desktop,
-      emoji: Emoji.GHOST,
+      emoji: Emoji.assertVariant('👻'),
       targetAuthor: alice,
       targetMessageTimestamp: alice1on1Timestamp,
       desktop,
@@ -175,13 +178,13 @@ describe('reactions', function (this: Mocha.Suite) {
     await sendReaction({
       from: phone,
       to: desktop,
-      emoji: Emoji.SKULL,
+      emoji: Emoji.assertVariant('💀'),
       targetAuthor: bob,
       targetMessageTimestamp: alice1on1Timestamp,
       desktop,
     });
 
-    const thumbsUp = Emoji.getDefaultVariant(Emoji.THUMBS_UP);
+    const thumbsUp = Emoji.getDefaultVariant(FakeEmoji.THUMBS_UP);
     // [✅ incoming message] alice reacting to her own message
     await sendReaction({
       from: alice,
@@ -198,7 +201,7 @@ describe('reactions', function (this: Mocha.Suite) {
     });
 
     // [✅ incoming message] phone sending message with right author
-    const wave = Emoji.getDefaultVariant(Emoji.WAVE);
+    const wave = Emoji.getDefaultVariant(FakeEmoji.WAVE);
     await sendReaction({
       from: phone,
       to: alice,
@@ -218,7 +221,7 @@ describe('reactions', function (this: Mocha.Suite) {
     await sendReaction({
       from: bob,
       to: desktop,
-      emoji: Emoji.getDefaultVariant(Emoji.WAVE),
+      emoji: Emoji.getDefaultVariant(FakeEmoji.WAVE),
       targetAuthor: phone,
       targetMessageTimestamp: outgoingTimestamp,
       desktop,
@@ -228,7 +231,7 @@ describe('reactions', function (this: Mocha.Suite) {
     await sendReaction({
       from: charlie,
       to: desktop,
-      emoji: Emoji.getDefaultVariant(Emoji.WAVE),
+      emoji: Emoji.getDefaultVariant(FakeEmoji.WAVE),
       targetAuthor: phone,
       targetMessageTimestamp: outgoingTimestamp,
       desktop,
@@ -272,7 +275,7 @@ describe('reactions', function (this: Mocha.Suite) {
     const charlieGroupTimestamp = now + 3;
 
     // [✅ outgoing message]: charlie reacting to bob's group message, early
-    const wave = Emoji.getDefaultVariant(Emoji.WAVE);
+    const wave = Emoji.getDefaultVariant(FakeEmoji.WAVE);
     await sendReaction({
       from: charlie,
       to: desktop,
@@ -322,14 +325,14 @@ describe('reactions', function (this: Mocha.Suite) {
     await sendReaction({
       from: danielle,
       to: desktop,
-      emoji: Emoji.GHOST,
+      emoji: Emoji.assertVariant('👻'),
       targetAuthor: phone,
       targetMessageTimestamp: myGroupTimestamp,
       desktop,
     });
 
     // [✅ outgoing message]: alice reacting to our group message
-    const thumbsUp = Emoji.getDefaultVariant(Emoji.THUMBS_UP);
+    const thumbsUp = Emoji.getDefaultVariant(FakeEmoji.THUMBS_UP);
     await sendReaction({
       from: alice,
       to: desktop,
@@ -353,7 +356,7 @@ describe('reactions', function (this: Mocha.Suite) {
     await sendReaction({
       from: charlie,
       to: desktop,
-      emoji: Emoji.STUCK_OUT_TONGUE,
+      emoji: STUCK_OUT_TONGUE,
       targetAuthor: alice,
       targetMessageTimestamp: aliceGroupTimestamp,
       desktop,
@@ -364,7 +367,7 @@ describe('reactions', function (this: Mocha.Suite) {
     });
 
     await expectMessageToHaveReactions(window, aliceGroupTimestamp, {
-      [Emoji.STUCK_OUT_TONGUE]: [charlie.profileName],
+      [STUCK_OUT_TONGUE]: [charlie.profileName],
     });
 
     await expectMessageToHaveReactions(window, bobGroupTimestamp, {
@@ -402,7 +405,7 @@ describe('reactions', function (this: Mocha.Suite) {
     await sendReaction({
       from: phone,
       to: desktop,
-      emoji: Emoji.getVariant(Emoji.THUMBS_UP, Emoji.SkinTone.Type3),
+      emoji: Emoji.getVariant(FakeEmoji.THUMBS_UP, Emoji.SkinTone.Type3),
       targetAuthor: phone,
       targetMessageTimestamp: ts,
       desktop,
@@ -412,7 +415,7 @@ describe('reactions', function (this: Mocha.Suite) {
     await sendReaction({
       from: bob,
       to: desktop,
-      emoji: Emoji.getVariant(Emoji.THUMBS_UP, Emoji.SkinTone.Type5),
+      emoji: Emoji.getVariant(FakeEmoji.THUMBS_UP, Emoji.SkinTone.Type5),
       targetAuthor: phone,
       targetMessageTimestamp: ts,
       desktop,

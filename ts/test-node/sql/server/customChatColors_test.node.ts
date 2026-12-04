@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { cwd } from 'node:process';
 
-import type { AxoColor } from '../../../axo/AxoColor.std.ts';
+import type { AxoColor } from '@signalapp/axo/AxoColor';
 import type { ConversationAttributesType } from '../../../model-types.std.ts';
 import type { WritableDB } from '../../../sql/Interface.std.ts';
 import {

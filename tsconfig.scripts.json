@@ -8,6 +8,7 @@
     ".oxlint/**/*",
     "oxfmt.config.mts",
     "codemods/**/*",
+    "packages/emoji/scripts/**/*",
     "packages/mock-server/scripts/**/*",
     "scripts/**/*"
   ],

@@ -6,7 +6,8 @@ import { useCallback, useEffect, useRef, type JSX } from 'react';
 import { type ComponentMeta } from '../../storybook/types.std.ts';
 import type { FunStaticEmojiProps } from './FunEmoji.dom.tsx';
 import { FunInlineEmoji, FunStaticEmoji } from './FunEmoji.dom.tsx';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
+import { FakeEmoji } from '../../test-helpers/fakeEmoji.std.ts';
 
 const { chunk } = lodash;
 
@@ -122,7 +123,7 @@ export function Inline(): JSX.Element {
         <FunInlineEmoji
           role="img"
           aria-label="Fried Shrimp"
-          emoji={Emoji.FRIED_SHRIMP}
+          emoji={FakeEmoji.HEART}
         />{' '}
         Lorem, ipsum dolor sit amet consectetur adipisicing elit. Repellat
         voluptates, mollitia tempora alias libero repudiandae nesciunt. Deleniti
@@ -131,7 +132,7 @@ export function Inline(): JSX.Element {
         <FunInlineEmoji
           role="img"
           aria-label="Fried Shrimp"
-          emoji={Emoji.FRIED_SHRIMP}
+          emoji={FakeEmoji.HEART}
         />{' '}
         Consectetur quibusdam accusantium magni ipsum nemo eligendi quisquam
         dolor, recusandae vero dolore reiciendis doloribus ducimus officiis
@@ -140,7 +141,7 @@ export function Inline(): JSX.Element {
         <FunInlineEmoji
           role="img"
           aria-label="Fried Shrimp"
-          emoji={Emoji.FRIED_SHRIMP}
+          emoji={FakeEmoji.HEART}
         />
       </p>
     </div>

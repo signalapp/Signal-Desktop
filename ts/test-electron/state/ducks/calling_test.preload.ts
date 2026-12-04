@@ -50,7 +50,8 @@ import { callLinkRefreshJobQueue } from '../../../jobs/callLinkRefreshJobQueue.p
 import { CALL_LINK_DEFAULT_STATE } from '../../../util/callLinks.std.ts';
 import { DataWriter } from '../../../sql/Client.dom.ts';
 import { generateAci } from '../../../test-helpers/serviceIdUtils.std.ts';
-import { Emoji } from '../../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
+import { FakeEmoji } from '../../../test-helpers/fakeEmoji.std.ts';
 
 const { cloneDeep, noop } = lodash;
 
@@ -1919,7 +1920,7 @@ describe('calling duck', () => {
           {
             timestamp: NOW.getTime(),
             demuxId: 123,
-            value: Emoji.HEART,
+            value: FakeEmoji.HEART,
           },
         ]);
 
@@ -1932,7 +1933,7 @@ describe('calling duck', () => {
           reactions: [
             {
               demuxId: 456,
-              value: Emoji.TADA,
+              value: Emoji.assertVariant('🎉'),
             },
           ],
         });
@@ -1946,12 +1947,12 @@ describe('calling duck', () => {
           {
             timestamp: NOW.getTime(),
             demuxId: 123,
-            value: Emoji.HEART,
+            value: FakeEmoji.HEART,
           },
           {
             timestamp: secondDate.getTime(),
             demuxId: 456,
-            value: Emoji.TADA,
+            value: Emoji.assertVariant('🎉'),
           },
         ]);
       });
@@ -1963,11 +1964,11 @@ describe('calling duck', () => {
           reactions: [
             {
               demuxId: 123,
-              value: Emoji.HEART,
+              value: FakeEmoji.HEART,
             },
             {
               demuxId: 456,
-              value: Emoji.TADA,
+              value: Emoji.assertVariant('🎉'),
             },
           ],
         });
@@ -1981,12 +1982,12 @@ describe('calling duck', () => {
           {
             timestamp: NOW.getTime(),
             demuxId: 123,
-            value: Emoji.HEART,
+            value: FakeEmoji.HEART,
           },
           {
             timestamp: NOW.getTime(),
             demuxId: 456,
-            value: Emoji.TADA,
+            value: Emoji.assertVariant('🎉'),
           },
         ]);
       });
@@ -2025,7 +2026,7 @@ describe('calling duck', () => {
         const action = getAction({
           callMode: CallMode.Group,
           conversationId: 'fake-group-call-conversation-id',
-          value: Emoji.HEART,
+          value: FakeEmoji.HEART,
         });
         const result = reducer(getState().calling, action);
 
@@ -2037,7 +2038,7 @@ describe('calling duck', () => {
           {
             timestamp: NOW.getTime(),
             demuxId: 1,
-            value: Emoji.HEART,
+            value: FakeEmoji.HEART,
           },
         ]);
       });

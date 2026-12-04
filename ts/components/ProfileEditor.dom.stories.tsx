@@ -19,7 +19,7 @@ import {
 } from '../state/ducks/usernameEnums.std.ts';
 import { getRandomColor } from '../test-helpers/getRandomColor.std.ts';
 import { SignalService as Proto } from '../protobuf/index.std.ts';
-import { Emoji } from '../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 const { i18n } = window.SignalContext;
 
@@ -132,7 +132,7 @@ const Template: StoryFn<PropsType> = args => {
 
 export const FullSet = Template.bind({});
 FullSet.args = {
-  aboutEmoji: Emoji.getDefaultVariant(Emoji.FOLDED_HANDS),
+  aboutEmoji: Emoji.getDefaultVariant(Emoji.assertParent('🙏')),
   aboutText: 'Live. Laugh. Love',
   familyName: casual.last_name,
   firstName: casual.first_name,
@@ -145,7 +145,7 @@ WithFullName.args = {
 };
 export const WithCustomAbout = Template.bind({});
 WithCustomAbout.args = {
-  aboutEmoji: Emoji.getDefaultVariant(Emoji.FOLDED_HANDS),
+  aboutEmoji: Emoji.getDefaultVariant(Emoji.assertParent('🙏')),
   aboutText: 'Live. Laugh. Love',
 };
 

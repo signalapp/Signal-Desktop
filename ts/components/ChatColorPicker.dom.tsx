@@ -14,14 +14,14 @@ import {
   resolveBubbleColorRenderData,
 } from '../util/getCustomColorStyle.std.ts';
 import { useDelayedRestoreFocus } from '../hooks/useRestoreFocus.dom.ts';
-import { AxoDropdownMenu } from '../axo/menus/AxoDropdownMenu.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
-import { AxoConfirmDialog } from '../axo/dialogs/AxoConfirmDialog.dom.tsx';
-import { AxoContainer } from '../axo/AxoContainer.dom.tsx';
-import { AxoList } from '../axo/items/AxoList.dom.tsx';
-import { AxoItem } from '../axo/items/AxoItem.dom.tsx';
-import { AxoClickableItem } from '../axo/items/AxoClickableItem.dom.tsx';
-import { AxoTokens } from '../axo/AxoTokens.std.ts';
+import { AxoDropdownMenu } from '@signalapp/axo/AxoDropdownMenu';
+import { tw } from '@signalapp/axo/tw';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
+import { AxoContainer } from '@signalapp/axo/AxoContainer';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoItem } from '@signalapp/axo/AxoItem';
+import { AxoClickableItem } from '@signalapp/axo/AxoClickableItem';
+import { AxoTokens } from '@signalapp/axo/AxoTokens';
 import { INITIAL_CUSTOM_CHAT_COLOR } from './CustomColorEditor.dom.tsx';
 
 type GetConversationsWithCustomChatColor = (

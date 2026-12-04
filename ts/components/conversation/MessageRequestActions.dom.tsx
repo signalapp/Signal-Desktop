@@ -15,9 +15,9 @@ import {
   useSharedGroupNamesOnMount,
   type GetSharedGroupNamesType,
 } from '../../util/sharedGroupNames.dom.ts';
-import { AxoButton } from '../../axo/AxoButton.dom.tsx';
-import { tw } from '../../axo/tw.dom.tsx';
-import { AxoSymbol } from '../../axo/AxoSymbol.dom.tsx';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { tw } from '@signalapp/axo/tw';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 
 export type Props = {
   i18n: LocalizerType;

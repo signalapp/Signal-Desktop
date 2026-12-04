@@ -12,11 +12,11 @@ import type {
 } from '../state/ducks/conversations.preload.ts';
 import { strictAssert } from '../util/assert.std.ts';
 import { safeParsePartial } from '../util/schemas.std.ts';
-import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
-import { AxoList } from '../axo/items/AxoList.dom.tsx';
-import { AxoFieldList } from '../axo/items/AxoFieldList.dom.tsx';
-import { AxoTextField } from '../axo/fields/AxoTextField.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { tw } from '@signalapp/axo/tw';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoFieldList } from '@signalapp/axo/AxoFieldList';
+import { AxoTextField } from '@signalapp/axo/AxoTextField';
 
 const formSchema = z.object({
   nickname: z

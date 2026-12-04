@@ -22,7 +22,7 @@ export default defineConfig(args => {
         },
     exclude: ['types'],
     ignoreIssues: {
-      'ts/axo/**/*.{ts,tsx}': ['namespaceMembers'],
+      'packages/axo/src/**/*.{ts,tsx}': ['namespaceMembers'],
     },
     workspaces: {
       '.': {
@@ -60,7 +60,6 @@ export default defineConfig(args => {
           // Production
           'ts/**/*.{ts,tsx}!',
           '!ts/**/*.stories.{ts,tsx}!',
-          '!ts/axo/_test-helpers/**/*.{ts,tsx}!',
           '!ts/storybook/**/*.{ts,tsx}!',
           '!ts/test-electron/**/*.{ts,tsx}!',
           '!ts/test-helpers/**/*.{ts,tsx}!',
@@ -70,7 +69,6 @@ export default defineConfig(args => {
           'app/**/*.{ts,tsx}!',
           // Knip follows imports in stylesheets because `sass` is a dependency
           'stylesheets/**/*.{css,sass,scss}!',
-          'ts/**/*.{css,sass,scss}!',
 
           // Development
           'ts/**/*.d.ts',
@@ -91,11 +89,9 @@ export default defineConfig(args => {
           '@types/audioworklet', // only referenced via triple-slash include
           'buildkite-test-collector', // loaded by MOCHA_OPTIONS in ci.yml
           'mocha-multi-reporters', // loaded by MOCHA_OPTIONS in ci.yml
+          'emoji-regex-xs', // used by build/intl-linter
         ],
-        ignoreFiles: [
-          'ts/components/Profiler.dom.tsx',
-          ...(productionOnly ? ['ts/axo/**/*.dom.tsx'] : []),
-        ],
+        ignoreFiles: ['ts/components/Profiler.dom.tsx'],
         ignoreBinaries: productionOnly ? ['electron'] : [],
         storybook: {
           entry: [
@@ -129,6 +125,17 @@ export default defineConfig(args => {
       '.github/scripts/min-os-version': {
         entry: ['.pnpmfile.mjs'],
         project: ['*.{mjs,mts}'],
+      },
+      'packages/axo': {
+        project: [
+          'src/**/*.{ts,tsx}!',
+          '!src/**/*.stories.{ts,tsx}!',
+          '!src/_test-helpers/**/*.{ts,tsx}!',
+        ],
+        ignoreFiles: productionOnly ? ['src/**/*.dom.tsx'] : [],
+      },
+      'packages/emoji': {
+        project: ['src/**/*.ts!', 'scripts/**/*.mts'],
       },
       'packages/mute-state-change': {
         ignoreDependencies: ['node-addon-api'],

@@ -3,9 +3,9 @@
 
 import type { JSX } from 'react';
 
-import { tw } from '../axo/tw.dom.tsx';
-import { AxoButton } from '../axo/AxoButton.dom.tsx';
-import { AxoTooltip } from '../axo/AxoTooltip.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { AxoTooltip } from '@signalapp/axo/AxoTooltip';
 import type { LocalizerType } from '../types/Util.std.ts';
 
 export type PropsType = {

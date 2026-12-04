@@ -5,9 +5,9 @@ import { useState, useCallback } from 'react';
 
 import type { JSX } from 'react';
 
-import { tw } from '../../../axo/tw.dom.tsx';
-import { AxoButton } from '../../../axo/AxoButton.dom.tsx';
-import { AxoPasswordField } from '../../../axo/fields/AxoPasswordField.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { AxoPasswordField } from '@signalapp/axo/AxoPasswordField';
 import {
   Buttons,
   Container,

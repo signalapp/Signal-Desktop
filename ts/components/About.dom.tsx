@@ -5,7 +5,7 @@ import type { JSX } from 'react';
 
 import type { LocalizerType } from '../types/Util.std.ts';
 import { useEscapeHandling } from '../hooks/useEscapeHandling.dom.ts';
-import { tw } from '../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 
 export type AboutProps = Readonly<{
   closeAbout: () => unknown;

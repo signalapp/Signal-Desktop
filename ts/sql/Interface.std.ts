@@ -82,7 +82,7 @@ import type {
 } from '../types/Megaphone.std.ts';
 import { sqlFragment, sqlId, sqlJoin } from './util.std.ts';
 import type { MIMEType } from '../types/MIME.std.ts';
-import type { Emoji } from '../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 import type {
   ReceivedTimestampMs,
   SentTimestampMs,

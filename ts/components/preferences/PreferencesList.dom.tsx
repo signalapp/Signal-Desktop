@@ -3,8 +3,8 @@
 
 import type { ReactNode } from 'react';
 
-import { AxoList } from '../../axo/items/AxoList.dom.tsx';
-import { AxoItem } from '../../axo/items/AxoItem.dom.tsx';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoItem } from '@signalapp/axo/AxoItem';
 
 type PreferencesListProps = Readonly<{
   accessibilityLabel?: string;

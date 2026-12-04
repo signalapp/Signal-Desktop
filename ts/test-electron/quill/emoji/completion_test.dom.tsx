@@ -9,10 +9,10 @@ import type {
   EmojiCompletionOptions,
   InsertEmojiOptionsType,
 } from '../../../quill/emoji/completion.dom.tsx';
-import { Emoji } from '../../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
-const SMILE = Emoji.SMILE;
-const SMILE_CAT = Emoji.SMILE_CAT;
+const SMILE = Emoji.assertParent('😄');
+const SMILE_CAT = Emoji.assertParent('😸');
 
 describe('emojiCompletion', () => {
   let emojiCompletion: EmojiCompletion;

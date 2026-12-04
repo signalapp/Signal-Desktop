@@ -11,9 +11,9 @@ import { FunGifPreview } from './fun/FunGif.dom.tsx';
 import type { FunGifSelection } from './fun/panels/FunPanelGifs.dom.tsx';
 import type { GifDownloadState } from '../state/smart/DraftGifMessageSendModal.preload.tsx';
 import { LoadingState } from '../util/loadable.std.ts';
-import { Emoji } from '../axo/emoji.std.ts';
-import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { Emoji } from '@signalapp/emoji';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { tw } from '@signalapp/axo/tw';
 
 export type DraftGifMessageSendModalProps = Readonly<{
   i18n: LocalizerType;

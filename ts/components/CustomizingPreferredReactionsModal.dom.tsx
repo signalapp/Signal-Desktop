@@ -10,9 +10,10 @@ import {
 } from './ReactionPickerPicker.dom.tsx';
 import { FunEmojiPicker } from './fun/FunEmojiPicker.dom.tsx';
 import type { FunEmojiSelection } from './fun/panels/FunPanelEmojis.dom.tsx';
-import { Emoji } from '../axo/emoji.std.ts';
-import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { Emoji } from '@signalapp/emoji';
+import { getDefaultPreferredReactionEmojis } from '../reactions/preferredReactionEmoji.std.ts';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { tw } from '@signalapp/axo/tw';
 
 const { isEqual } = lodash;
 
@@ -58,7 +59,7 @@ export function CustomizingPreferredReactionsModal({
 
   const isDefaults = useMemo(() => {
     return isEqual(
-      Emoji.getDefaultPreferredReactionEmojis(
+      getDefaultPreferredReactionEmojis(
         emojiSkinToneDefault ?? Emoji.SkinTone.None
       ),
       draftPreferredReactions

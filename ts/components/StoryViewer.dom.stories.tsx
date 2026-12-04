@@ -14,7 +14,8 @@ import { VIDEO_MP4 } from '../types/MIME.std.ts';
 import { fakeAttachment } from '../test-helpers/fakeAttachment.std.ts';
 import { getDefaultConversation } from '../test-helpers/getDefaultConversation.std.ts';
 import { getFakeStoryView } from '../test-helpers/getFakeStory.dom.tsx';
-import { Emoji } from '../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
+import { getDefaultPreferredReactionEmojis } from '../reactions/preferredReactionEmoji.std.ts';
 
 const { i18n } = window.SignalContext;
 
@@ -47,7 +48,7 @@ export default {
     onTextTooLong: action('onTextTooLong'),
     onSelectEmoji: action('onSelectEmoji'),
     onMediaPlaybackStart: action('onMediaPlaybackStart'),
-    preferredReactionEmoji: Emoji.getDefaultPreferredReactionEmojis(
+    preferredReactionEmoji: getDefaultPreferredReactionEmojis(
       Emoji.SkinTone.None
     ),
     queueStoryDownload: action('queueStoryDownload'),

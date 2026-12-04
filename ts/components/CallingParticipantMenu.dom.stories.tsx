@@ -4,12 +4,12 @@ import type { JSX } from 'react';
 
 import type { Meta } from '@storybook/react';
 import { action } from '@storybook/addon-actions';
-import { tw } from '../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 import {
   CallingParticipantMenu,
   type CallingParticipantMenuProps,
 } from './CallingParticipantMenu.dom.tsx';
-import { AxoButton } from '../axo/AxoButton.dom.tsx';
+import { AxoButton } from '@signalapp/axo/AxoButton';
 
 const { i18n } = window.SignalContext;
 

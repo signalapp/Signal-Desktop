@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { useMemo, Fragment, type JSX } from 'react';
-import { tw } from '../../../axo/tw.dom.tsx';
-import { AxoButton } from '../../../axo/AxoButton.dom.tsx';
-import { AxoSymbol } from '../../../axo/AxoSymbol.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 import { Avatar, AvatarSize } from '../../Avatar.dom.tsx';
 import { ContactName } from '../ContactName.dom.tsx';
 import { UserText } from '../../UserText.dom.tsx';
@@ -13,7 +13,7 @@ import type {
   PollVoteWithUserType,
   PollWithResolvedVotersType,
 } from '../../../state/selectors/message.preload.ts';
-import { AxoDialog } from '../../../axo/dialogs/AxoDialog.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
 
 type PollVotesModalProps = {
   i18n: LocalizerType;

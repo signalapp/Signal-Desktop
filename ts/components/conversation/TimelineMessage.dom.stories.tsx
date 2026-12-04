@@ -6,7 +6,7 @@ import lodash from 'lodash';
 
 import { action } from '@storybook/addon-actions';
 import type { Meta, StoryFn } from '@storybook/react';
-import { tw } from '../../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 
 import { SignalService } from '../../protobuf/index.std.ts';
 import {
@@ -50,9 +50,10 @@ import { PaymentEventKind } from '../../types/Payment.std.ts';
 import type { RenderAudioAttachmentProps } from '../../state/smart/renderAudioAttachment.preload.tsx';
 import type { PollVoteWithUserType } from '../../state/selectors/message.preload.ts';
 import { generateAci } from '../../test-helpers/serviceIdUtils.std.ts';
-import { Emoji } from '../../axo/emoji.std.ts';
-import { AxoColor } from '../../axo/AxoColor.std.ts';
+import { Emoji } from '@signalapp/emoji';
+import { AxoColor } from '@signalapp/axo/AxoColor';
 import { Uint32 } from '@signalapp/types';
+import { FakeEmoji } from '../../test-helpers/fakeEmoji.std.ts';
 
 const { isBoolean, noop } = lodash;
 
@@ -108,7 +109,7 @@ const messageIdToAudioUrl = {
 
 function getJoyReaction() {
   return {
-    emoji: Emoji.JOY,
+    emoji: FakeEmoji.JOY,
     from: getDefaultConversation({
       id: '+14155552674',
       phoneNumber: '+14155552674',
@@ -635,7 +636,7 @@ export function ReactionsWiderMessage(): JSX.Element {
     timestamp: Date.now() - 180 * 24 * 60 * 60 * 1000,
     reactions: [
       {
-        emoji: Emoji.getDefaultVariant(Emoji.THUMBS_UP),
+        emoji: Emoji.getDefaultVariant(FakeEmoji.THUMBS_UP),
         from: getDefaultConversation({
           isMe: true,
           id: '+14155552672',
@@ -646,7 +647,7 @@ export function ReactionsWiderMessage(): JSX.Element {
         timestamp: Date.now() - 10,
       },
       {
-        emoji: Emoji.getDefaultVariant(Emoji.THUMBS_UP),
+        emoji: Emoji.getDefaultVariant(FakeEmoji.THUMBS_UP),
         from: getDefaultConversation({
           id: '+14155552672',
           phoneNumber: '+14155552672',
@@ -656,7 +657,7 @@ export function ReactionsWiderMessage(): JSX.Element {
         timestamp: Date.now() - 10,
       },
       {
-        emoji: Emoji.getDefaultVariant(Emoji.THUMBS_UP),
+        emoji: Emoji.getDefaultVariant(FakeEmoji.THUMBS_UP),
         from: getDefaultConversation({
           id: '+14155552673',
           phoneNumber: '+14155552673',
@@ -666,7 +667,7 @@ export function ReactionsWiderMessage(): JSX.Element {
         timestamp: Date.now() - 10,
       },
       {
-        emoji: Emoji.JOY,
+        emoji: FakeEmoji.JOY,
         from: getDefaultConversation({
           id: '+14155552674',
           phoneNumber: '+14155552674',
@@ -676,7 +677,7 @@ export function ReactionsWiderMessage(): JSX.Element {
         timestamp: Date.now() - 10,
       },
       {
-        emoji: Emoji.RAGE,
+        emoji: FakeEmoji.RAGE,
         from: getDefaultConversation({
           id: '+14155552677',
           phoneNumber: '+14155552677',
@@ -686,7 +687,7 @@ export function ReactionsWiderMessage(): JSX.Element {
         timestamp: Date.now() - 10,
       },
       {
-        emoji: Emoji.getVariant(Emoji.THUMBS_DOWN, Emoji.SkinTone.None),
+        emoji: Emoji.getVariant(FakeEmoji.THUMBS_DOWN, Emoji.SkinTone.None),
         from: getDefaultConversation({
           id: '+14155552678',
           phoneNumber: '+14155552678',
@@ -696,7 +697,7 @@ export function ReactionsWiderMessage(): JSX.Element {
         timestamp: Date.now() - 10,
       },
       {
-        emoji: Emoji.HEART,
+        emoji: FakeEmoji.HEART,
         from: getDefaultConversation({
           id: '+14155552679',
           phoneNumber: '+14155552679',
@@ -720,7 +721,7 @@ export function ReactionsShortMessage(): JSX.Element {
     reactions: [
       ...joyReactions,
       {
-        emoji: Emoji.getDefaultVariant(Emoji.THUMBS_UP),
+        emoji: Emoji.getDefaultVariant(FakeEmoji.THUMBS_UP),
         from: getDefaultConversation({
           isMe: true,
           id: '+14155552672',
@@ -731,7 +732,7 @@ export function ReactionsShortMessage(): JSX.Element {
         timestamp: Date.now(),
       },
       {
-        emoji: Emoji.getDefaultVariant(Emoji.THUMBS_UP),
+        emoji: Emoji.getDefaultVariant(FakeEmoji.THUMBS_UP),
         from: getDefaultConversation({
           id: '+14155552672',
           phoneNumber: '+14155552672',
@@ -741,7 +742,7 @@ export function ReactionsShortMessage(): JSX.Element {
         timestamp: Date.now(),
       },
       {
-        emoji: Emoji.getDefaultVariant(Emoji.THUMBS_UP),
+        emoji: Emoji.getDefaultVariant(FakeEmoji.THUMBS_UP),
         from: getDefaultConversation({
           id: '+14155552673',
           phoneNumber: '+14155552673',
@@ -751,7 +752,7 @@ export function ReactionsShortMessage(): JSX.Element {
         timestamp: Date.now(),
       },
       {
-        emoji: Emoji.RAGE,
+        emoji: FakeEmoji.RAGE,
         from: getDefaultConversation({
           id: '+14155552677',
           phoneNumber: '+14155552677',
@@ -761,7 +762,7 @@ export function ReactionsShortMessage(): JSX.Element {
         timestamp: Date.now(),
       },
       {
-        emoji: Emoji.getVariant(Emoji.THUMBS_DOWN, Emoji.SkinTone.None),
+        emoji: Emoji.getVariant(FakeEmoji.THUMBS_DOWN, Emoji.SkinTone.None),
         from: getDefaultConversation({
           id: '+14155552678',
           phoneNumber: '+14155552678',
@@ -771,7 +772,7 @@ export function ReactionsShortMessage(): JSX.Element {
         timestamp: Date.now(),
       },
       {
-        emoji: Emoji.HEART,
+        emoji: FakeEmoji.HEART,
         from: getDefaultConversation({
           id: '+14155552679',
           phoneNumber: '+14155552679',
@@ -810,7 +811,7 @@ LabelInGroup.args = {
   text: 'Hello it is me, the saxophone.',
   contactNameColor: '260',
   contactLabel: {
-    labelEmoji: Emoji.POULTRY_LEG,
+    labelEmoji: Emoji.assertVariant('🍗'),
     labelString: 'Chicken Taster',
   },
 };
@@ -826,7 +827,7 @@ LabelInGroupWithLongName.args = {
   },
   contactNameColor: '260',
   contactLabel: {
-    labelEmoji: Emoji.POULTRY_LEG,
+    labelEmoji: Emoji.assertVariant('🍗'),
     labelString: 'Chicken Taster',
   },
 };
@@ -842,7 +843,7 @@ LabelInGroupWithLongNameAndLongMessage.args = {
   },
   contactNameColor: '260',
   contactLabel: {
-    labelEmoji: Emoji.POULTRY_LEG,
+    labelEmoji: Emoji.assertVariant('🍗'),
     labelString: 'Chicken Taster',
   },
 };
@@ -931,7 +932,7 @@ StickerWithLabelInGroup.args = {
   stickerRef: { packId: 'abc', stickerId: 1 },
   contactNameColor: '260',
   contactLabel: {
-    labelEmoji: Emoji.POULTRY_LEG,
+    labelEmoji: Emoji.assertVariant('🍗'),
     labelString: 'Chicken Taster',
   },
 };
@@ -957,7 +958,7 @@ StickerWithLongNameAndLabelInGroup.args = {
   },
   contactNameColor: '280',
   contactLabel: {
-    labelEmoji: Emoji.POULTRY_LEG,
+    labelEmoji: Emoji.assertVariant('🍗'),
     labelString: 'Chicken Taster',
   },
 };
@@ -3642,7 +3643,7 @@ export const StoryReplyEmoji = (): JSX.Element => {
     storyReplyContext: {
       authorTitle: conversation.firstName || conversation.title,
       bubbleColor: DEFAULT_BUBBLE_COLOR,
-      emoji: Emoji.LIPSTICK,
+      emoji: FakeEmoji.HEART,
       isFromMe: false,
       rawAttachment: fakeAttachment({
         url: '/fixtures/snow.jpg',

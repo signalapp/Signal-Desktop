@@ -7,7 +7,7 @@ import * as durations from '../../util/durations/index.std.ts';
 import type { LocalizerType } from '../../types/Util.std.ts';
 import { formatDate } from '../../util/formatTimestamp.dom.ts';
 import { Time } from '../Time.dom.tsx';
-import { tw } from '../../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 
 export function TimelineDateHeader({
   i18n,

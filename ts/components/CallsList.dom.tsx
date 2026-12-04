@@ -37,7 +37,7 @@ import { NavSidebarSearchHeader, NavSidebarEmpty } from './NavSidebar.dom.tsx';
 import { SizeObserver } from '../hooks/useSizeObserver.dom.tsx';
 import type { getCallIdFromEra } from '../util/callDisposition.preload.ts';
 import { CallsNewCallButton } from './CallsNewCallButton.dom.tsx';
-import { AxoTooltip } from '../axo/AxoTooltip.dom.tsx';
+import { AxoTooltip } from '@signalapp/axo/AxoTooltip';
 import type { CallingConversationType } from '../types/Calling.std.ts';
 import type { CallLinkType } from '../types/CallLink.std.ts';
 import {
@@ -63,8 +63,8 @@ import {
   getNotifyWhileMuted,
   type NotifyWhileMuted,
 } from '../util/notifyWhileMuted.std.ts';
-import { AxoSymbol } from '../axo/AxoSymbol.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
+import { tw } from '@signalapp/axo/tw';
 import { isConversationMuted } from '../util/isConversationMuted.std.ts';
 
 const log = createLogger('CallsList');

@@ -100,6 +100,21 @@ ruleTester.run('file-suffix', enforceFileSuffix, {
       filename: 'a.node.mts',
       code: `import type { BrowserCommand } from 'vitest/node'; import { x } from 'vitest/node';`,
     },
+    {
+      name: 'std export of source package in std file',
+      filename: 'a.std.ts',
+      code: `import { AxoTokens } from '@signalapp/axo/AxoTokens';`,
+    },
+    {
+      name: 'dom export of source package in dom file',
+      filename: 'a.dom.tsx',
+      code: `import { AxoDialog } from '@signalapp/axo/AxoDialog';`,
+    },
+    {
+      name: 'type import of dom export of source package in std file',
+      filename: 'a.std.ts',
+      code: `import type { AxoEnv } from '@signalapp/axo/AxoProvider';`,
+    },
   ],
   invalid: [
     ...DISALLOWED_REFERENCES.map(({ fileSuffix, depSuffixes }) => {
@@ -151,6 +166,32 @@ ruleTester.run('file-suffix', enforceFileSuffix, {
         {
           messageId: 'wrongFileSuffix',
           data: { fileSuffix: 'std', expectedSuffix: 'dom' },
+        },
+      ],
+    },
+
+    {
+      name: 'dom export of source package in std file',
+      filename: 'a.std.ts',
+      code: `import { AxoDialog } from '@signalapp/axo/AxoDialog';`,
+      errors: [
+        {
+          messageId: 'wrongFileSuffix',
+          data: { fileSuffix: 'std', expectedSuffix: 'dom' },
+        },
+      ],
+    },
+    {
+      name: 'missing export of source package',
+      filename: 'a.std.ts',
+      code: `import { x } from '@signalapp/axo/dialogs/AxoDialog.dom.tsx';`,
+      errors: [
+        {
+          messageId: 'unknownSourcePackageExport',
+          data: {
+            source: '@signalapp/axo/dialogs/AxoDialog.dom.tsx',
+            moduleName: '@signalapp/axo',
+          },
         },
       ],
     },

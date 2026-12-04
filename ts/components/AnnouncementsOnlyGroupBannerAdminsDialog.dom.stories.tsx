@@ -6,7 +6,7 @@ import { action } from '@storybook/addon-actions';
 import { AnnouncementsOnlyGroupBannerAdminsDialog } from './AnnouncementsOnlyGroupBannerAdminsDialog.dom.tsx';
 import { StorybookThemeContext } from '../../.storybook/StorybookThemeContext.std.ts';
 import { getDefaultConversation } from '../test-helpers/getDefaultConversation.std.ts';
-import { Emoji } from '../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 import {
   ContactNameColors,
   type ContactNameColorType,
@@ -23,7 +23,7 @@ const groupAdmins = [
   },
   {
     member: getDefaultConversation(),
-    labelEmoji: Emoji.CHECKMARK,
+    labelEmoji: Emoji.assertVariant('✅'),
     labelString: 'Planner',
   },
   {

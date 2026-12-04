@@ -4,7 +4,7 @@
 import { useMemo, useCallback, type JSX, type MouseEvent } from 'react';
 import classNames from 'classnames';
 import { v4 as uuid } from 'uuid';
-import { AxoTooltip } from '../axo/AxoTooltip.dom.tsx';
+import { AxoTooltip } from '@signalapp/axo/AxoTooltip';
 import type { LocalizerType } from '../types/Util.std.ts';
 
 export enum CallingButtonType {

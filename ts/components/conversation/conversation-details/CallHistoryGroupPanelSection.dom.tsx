@@ -15,10 +15,10 @@ import type {
 import type { LocalizerType } from '../../../types/I18N.std.ts';
 import { formatDate, formatTime } from '../../../util/formatTimestamp.dom.ts';
 import { getDirectCallNotificationText } from '../../../util/callingNotification.std.ts';
-import { AxoList } from '../../../axo/items/AxoList.dom.tsx';
-import { AxoItem } from '../../../axo/items/AxoItem.dom.tsx';
-import { AxoTextItem } from '../../../axo/items/AxoTextItem.dom.tsx';
-import type { AxoSymbol } from '../../../axo/AxoSymbol.dom.tsx';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoItem } from '@signalapp/axo/AxoItem';
+import { AxoTextItem } from '@signalapp/axo/AxoTextItem';
+import type { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 
 function describeCallHistory(
   i18n: LocalizerType,

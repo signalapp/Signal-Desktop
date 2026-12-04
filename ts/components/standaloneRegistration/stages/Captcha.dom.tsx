@@ -7,11 +7,11 @@ import type { JSX } from 'react';
 
 import { missingCaseError } from '../../../util/missingCaseError.std.ts';
 import { SECOND } from '../../../util/durations/constants.std.ts';
-import { tw } from '../../../axo/tw.dom.tsx';
-import { AxoSymbol } from '../../../axo/AxoSymbol.dom.tsx';
-import { AxoConfirmDialog } from '../../../axo/dialogs/AxoConfirmDialog.dom.tsx';
-import { AxoAlertDialog } from '../../../axo/dialogs/AxoAlertDialog.dom.tsx';
-import { AxoButton } from '../../../axo/AxoButton.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
+import { AxoAlertDialog } from '@signalapp/axo/AxoAlertDialog';
+import { AxoButton } from '@signalapp/axo/AxoButton';
 import {
   Buttons,
   Container,

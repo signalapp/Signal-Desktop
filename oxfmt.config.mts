@@ -37,12 +37,12 @@ export default defineConfig({
     'build/locale-display-names.json',
     'packages/lame/wrapper.mjs',
     'sticker-creator/src/util/protos.*',
-    'ts/axo/_internal/AxoSymbolDefs.generated.std.ts',
+    'packages/axo/src/_internal/AxoSymbolDefs.generated.std.ts',
     'ts/util/lint/exceptions.json',
 
     // Written by other tools
     'build/icons/mac/AppIcon.icon/icon.json',
-    'scripts/emoji-datasource/emoji-datasource.json',
+    'packages/emoji/data/emoji-datasource.json',
 
     // Assets and test data
     '/fixtures/',

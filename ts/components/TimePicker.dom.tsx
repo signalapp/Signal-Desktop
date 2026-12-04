@@ -10,8 +10,8 @@ import { range } from 'lodash';
 import classNames from 'classnames';
 
 import type { LocalizerType, ThemeType } from '../types/Util.std.ts';
-import { AxoSymbol } from '../axo/AxoSymbol.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
+import { tw } from '@signalapp/axo/tw';
 import {
   getMidnight,
   scheduleToTime,

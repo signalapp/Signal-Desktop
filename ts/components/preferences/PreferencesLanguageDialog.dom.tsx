@@ -5,12 +5,12 @@ import * as LocaleMatcher from '@formatjs/intl-localematcher';
 import lodash from 'lodash';
 import AVAILABLE_LOCALES from '../../../build/available-locales.json' with { type: 'json' };
 import type { LocalizerType } from '../../types/I18N.std.ts';
-import { AxoDialog } from '../../axo/dialogs/AxoDialog.dom.tsx';
-import { AxoConfirmDialog } from '../../axo/dialogs/AxoConfirmDialog.dom.tsx';
-import { AxoSearchField } from '../../axo/fields/AxoSearchField.dom.tsx';
-import { AxoList } from '../../axo/items/AxoList.dom.tsx';
-import { AxoRadioGroupList } from '../../axo/items/AxoRadioGroupList.dom.tsx';
-import { tw } from '../../axo/tw.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
+import { AxoSearchField } from '@signalapp/axo/AxoSearchField';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoRadioGroupList } from '@signalapp/axo/AxoRadioGroupList';
+import { tw } from '@signalapp/axo/tw';
 import { removeDiacritics } from '../../util/removeDiacritics.std.ts';
 import { getLocaleDisplayName } from '../../util/getLocaleDisplayName.std.ts';
 

@@ -26,7 +26,7 @@ import { isInSystemContacts } from '../../util/isInSystemContacts.std.ts';
 import { missingCaseError } from '../../util/missingCaseError.std.ts';
 import { Avatar, AvatarSize } from '../Avatar.dom.tsx';
 import { DisappearingTimeDialog } from '../DisappearingTimeDialog.dom.tsx';
-import { AxoContactName } from '../../axo/AxoContactName.dom.tsx';
+import { AxoContactName } from '@signalapp/axo/AxoContactName';
 import { UserText } from '../UserText.dom.tsx';
 import type { ContactNameData } from './ContactName.dom.tsx';
 import {
@@ -40,7 +40,7 @@ import {
 } from './InAnotherCallTooltip.dom.tsx';
 import { DeleteMessagesConfirmationDialog } from '../DeleteMessagesConfirmationDialog.dom.tsx';
 import { MuteNotificationsSubMenu } from '../MuteNotificationsMenu.dom.tsx';
-import { AxoDropdownMenu } from '../../axo/menus/AxoDropdownMenu.dom.tsx';
+import { AxoDropdownMenu } from '@signalapp/axo/AxoDropdownMenu';
 import { strictAssert } from '../../util/assert.std.ts';
 import {
   TimelineWarning,
@@ -57,12 +57,12 @@ import type {
   ContactSpoofingWarning,
   MultipleGroupMembersWithSameTitleContactSpoofingWarning,
 } from '../../state/selectors/timeline.preload.ts';
-import { tw } from '../../axo/tw.dom.tsx';
-import { AxoDragRegion } from '../../axo/AxoDragRegion.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
+import { AxoDragRegion } from '@signalapp/axo/AxoDragRegion';
 import { OfficialChatInlineBadge } from './OfficialChatInlineBadge.dom.tsx';
-import { AxoIconButton } from '../../axo/AxoIconButton.dom.tsx';
-import { AxoButton } from '../../axo/AxoButton.dom.tsx';
-import { AxoConfirmDialog } from '../../axo/dialogs/AxoConfirmDialog.dom.tsx';
+import { AxoIconButton } from '@signalapp/axo/AxoIconButton';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
 import { getControlOrAltKey } from '../../hooks/useKeyboardShortcuts.dom.tsx';
 
 function HeaderInfoTitle({

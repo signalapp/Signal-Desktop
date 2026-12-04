@@ -4,12 +4,12 @@
 import { type JSX, type ReactNode } from 'react';
 
 import type { LocalizerType } from '../types/Util.std.ts';
-import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
-import { AxoSymbol } from '../axo/AxoSymbol.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { tw } from '@signalapp/axo/tw';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 import { I18n } from './I18n.dom.tsx';
-import { AxoAlertDialog } from '../axo/dialogs/AxoAlertDialog.dom.tsx';
-import { AxoButton } from '../axo/AxoButton.dom.tsx';
+import { AxoAlertDialog } from '@signalapp/axo/AxoAlertDialog';
+import { AxoButton } from '@signalapp/axo/AxoButton';
 import { LINKED_DEVICES_URL } from '../types/support.std.ts';
 
 export function MaybeTransferModal({

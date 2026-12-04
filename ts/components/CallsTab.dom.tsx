@@ -22,10 +22,10 @@ import type { CallLinkType } from '../types/CallLink.std.ts';
 import type { CallStateType } from '../state/selectors/calling.std.ts';
 import type { StartCallData } from './ConfirmLeaveCallModal.dom.tsx';
 import { I18n } from './I18n.dom.tsx';
-import { AxoDropdownMenu } from '../axo/menus/AxoDropdownMenu.dom.tsx';
-import { AxoIconButton } from '../axo/AxoIconButton.dom.tsx';
+import { AxoDropdownMenu } from '@signalapp/axo/AxoDropdownMenu';
+import { AxoIconButton } from '@signalapp/axo/AxoIconButton';
 import type { SmartPropsType as SmartToastManagerPropsType } from '../state/smart/ToastManager.preload.tsx';
-import { AxoConfirmDialog } from '../axo/dialogs/AxoConfirmDialog.dom.tsx';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
 import type { NotifyWhileMuted } from '../util/notifyWhileMuted.std.ts';
 
 enum CallsTabSidebarView {

@@ -370,6 +370,12 @@ importers:
       '@react-spring/web':
         specifier: 10.0.3
         version: 10.0.3(react-dom@19.3.0)(react@19.3.0)
+      '@signalapp/axo':
+        specifier: workspace:*
+        version: link:packages/axo
+      '@signalapp/emoji':
+        specifier: workspace:*
+        version: link:packages/emoji
       '@signalapp/lame':
         specifier: workspace:*
         version: link:packages/lame
@@ -559,9 +565,6 @@ importers:
       '@vitest/ui':
         specifier: 5.0.5
         version: 5.0.5(vitest@5.0.5)
-      axe-core:
-        specifier: 4.14.0
-        version: 4.14.0
       better-blockmap:
         specifier: 2.0.1
         version: 2.0.1
@@ -634,9 +637,6 @@ importers:
       direction:
         specifier: 2.0.1
         version: 2.0.1
-      dom-accessibility-api:
-        specifier: 0.7.1
-        version: 0.7.1
       electron:
         specifier: 45.4.1
         version: 45.4.1(supports-color@8.1.1)
@@ -946,9 +946,6 @@ importers:
       vitest:
         specifier: 5.0.5
         version: 5.0.5(@types/node@24.12.0)(@vitest/browser-playwright@5.0.5)(@vitest/coverage-v8@5.0.5)(@vitest/ui@5.0.5)(vite@8.3.4)
-      vitest-browser-react:
-        specifier: 2.3.0
-        version: 2.3.0(@types/react-dom@19.2.3)(@types/react@19.2.14)(react-dom@19.3.0)(react@19.3.0)(vitest@5.0.5)
       wait-on:
         specifier: 9.0.5
         version: 9.0.5(debug@4.4.3)(supports-color@8.1.1)
@@ -966,6 +963,70 @@ importers:
         specifier: 0.4.0
         version: 0.4.0(patch_hash=325d1e5f73cce8e15671dbd2394e091aadb71600f41d97d1a8cb63960c188112)
 
+  packages/axo:
+    dependencies:
+      '@react-aria/utils':
+        specifier: 3.33.1
+        version: 3.33.1(react-dom@19.3.0)(react@19.3.0)
+      '@signalapp/types':
+        specifier: workspace:*
+        version: link:../types
+      dom-accessibility-api:
+        specifier: 0.7.1
+        version: 0.7.1
+      motion:
+        specifier: 12.38.0
+        version: 12.38.0(react-dom@19.3.0)(react@19.3.0)
+      radix-ui:
+        specifier: 1.5.0
+        version: 1.5.0(@types/react-dom@19.2.3)(@types/react@19.2.14)(react-dom@19.3.0)(react@19.3.0)
+      react-aria:
+        specifier: 3.47.0
+        version: 3.47.0(react-dom@19.3.0)(react@19.3.0)
+      react-aria-components:
+        specifier: 1.16.0
+        version: 1.16.0(react-dom@19.3.0)(react@19.3.0)
+      type-fest:
+        specifier: 5.5.0
+        version: 5.5.0
+    devDependencies:
+      '@signalapp/emoji':
+        specifier: workspace:*
+        version: link:../emoji
+      '@storybook/addon-actions':
+        specifier: 8.4.4
+        version: 8.4.4(storybook@8.6.19)
+      '@storybook/react':
+        specifier: 8.4.4
+        version: 8.4.4(@storybook/test@8.6.15)(@typescript/typescript6@6.0.2)(react-dom@19.3.0)(react@19.3.0)(storybook@8.6.19)
+      '@types/react':
+        specifier: 19.2.14
+        version: 19.2.14
+      '@types/react-dom':
+        specifier: 19.2.3
+        version: 19.2.3(@types/react@19.2.14)
+      axe-core:
+        specifier: 4.14.0
+        version: 4.14.0
+      fuse.js:
+        specifier: 7.1.0
+        version: 7.1.0
+      react:
+        specifier: 19.3.0
+        version: 19.3.0
+      react-dom:
+        specifier: 19.3.0
+        version: 19.3.0(react@19.3.0)
+      vite:
+        specifier: 8.3.4
+        version: 8.3.4(@types/node@24.12.0)(esbuild@0.28.1)(jiti@2.7.0)(sass@1.99.0)(terser@5.51.4)(tsx@4.23.0)(yaml@2.9.1)
+      vitest:
+        specifier: 5.0.5
+        version: 5.0.5(@types/node@24.12.0)(@vitest/browser-playwright@5.0.5)(@vitest/coverage-v8@5.0.5)(@vitest/ui@5.0.5)(vite@8.3.4)
+      vitest-browser-react:
+        specifier: 2.3.0
+        version: 2.3.0(@types/react-dom@19.2.3)(@types/react@19.2.14)(react-dom@19.3.0)(react@19.3.0)(vitest@5.0.5)
+
   packages/clonefile:
     dependencies:
       bindings:
@@ -978,6 +1039,19 @@ importers:
       oxfmt:
         specifier: 0.80.0
         version: 0.80.0
+
+  packages/emoji:
+    dependencies:
+      emoji-regex-xs:
+        specifier: 2.0.1
+        version: 2.0.1
+      fuse.js:
+        specifier: 7.1.0
+        version: 7.1.0
+    devDependencies:
+      vitest:
+        specifier: 5.0.5
+        version: 5.0.5(@types/node@24.12.0)(@vitest/browser-playwright@5.0.5)(@vitest/coverage-v8@5.0.5)(@vitest/ui@5.0.5)(vite@8.3.4)
 
   packages/lame: {}
 
@@ -23498,6 +23572,23 @@ snapshots:
       fsevents: 2.3.3
       jiti: 2.7.0
       sass: 1.101.0
+      terser: 5.51.4
+      tsx: 4.23.0
+      yaml: 2.9.1
+
+  vite@8.3.4(@types/node@24.12.0)(esbuild@0.28.1)(jiti@2.7.0)(sass@1.99.0)(terser@5.51.4)(tsx@4.23.0)(yaml@2.9.1):
+    dependencies:
+      lightningcss: 1.33.0
+      picomatch: 4.0.7
+      postcss: 8.5.31
+      rolldown: 1.2.14
+      tinyglobby: 0.2.17
+    optionalDependencies:
+      '@types/node': 24.12.0
+      esbuild: 0.28.1
+      fsevents: 2.3.3
+      jiti: 2.7.0
+      sass: 1.99.0
       terser: 5.51.4
       tsx: 4.23.0
       yaml: 2.9.1

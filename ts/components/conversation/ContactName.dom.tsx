@@ -16,8 +16,8 @@ import type { ContactNameColorType } from '../../types/ContactNameColor.std.ts';
 import type { FunStaticEmojiSize } from '../fun/FunEmoji.dom.tsx';
 import { UserText } from '../UserText.dom.tsx';
 import { OfficialChatInlineBadge } from './OfficialChatInlineBadge.dom.tsx';
-import { Emoji } from '../../axo/emoji.std.ts';
-import { AxoTokens } from '../../axo/AxoTokens.std.ts';
+import { Emoji } from '@signalapp/emoji';
+import { AxoTokens } from '@signalapp/axo/AxoTokens';
 
 export type ContactNameData = {
   contactNameColor?: ContactNameColorType;

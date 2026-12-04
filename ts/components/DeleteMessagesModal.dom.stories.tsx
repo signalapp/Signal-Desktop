@@ -7,7 +7,7 @@ import { action } from '@storybook/addon-actions';
 
 import DeleteMessagesModal from './DeleteMessagesModal.dom.tsx';
 import type { DeleteMessagesModalProps } from './DeleteMessagesModal.dom.tsx';
-import { AxoButton } from '../axo/AxoButton.dom.tsx';
+import { AxoButton } from '@signalapp/axo/AxoButton';
 
 const { i18n } = window.SignalContext;
 

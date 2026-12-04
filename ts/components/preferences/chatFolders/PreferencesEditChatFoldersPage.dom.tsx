@@ -32,7 +32,7 @@ import type { Location } from '../../../types/Nav.std.ts';
 import { useNavBlocker } from '../../../hooks/useNavBlocker.std.ts';
 import { DeleteChatFolderDialog } from './DeleteChatFolderDialog.dom.tsx';
 import { UserText } from '../../UserText.dom.tsx';
-import { AxoSwitch } from '../../../axo/AxoSwitch.dom.tsx';
+import { AxoSwitch } from '@signalapp/axo/AxoSwitch';
 import { FunEmojiPickerButton } from '../../fun/FunButton.dom.tsx';
 import { FunEmojiPicker } from '../../fun/FunEmojiPicker.dom.tsx';
 import type { FunEmojiSelection } from '../../fun/panels/FunPanelEmojis.dom.tsx';
@@ -44,9 +44,9 @@ import {
   ItemContent,
   ItemTitle,
 } from './PreferencesChatFolderItems.dom.tsx';
-import { AxoButton } from '../../../axo/AxoButton.dom.tsx';
-import { AxoAlertDialog } from '../../../axo/dialogs/AxoAlertDialog.dom.tsx';
-import { AxoConfirmDialog } from '../../../axo/dialogs/AxoConfirmDialog.dom.tsx';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { AxoAlertDialog } from '@signalapp/axo/AxoAlertDialog';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
 
 export type PreferencesEditChatFolderPageProps = Readonly<{
   i18n: LocalizerType;

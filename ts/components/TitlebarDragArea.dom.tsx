@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { ReactElement } from 'react';
-import { AxoDragRegion } from '../axo/AxoDragRegion.dom.tsx';
+import { AxoDragRegion } from '@signalapp/axo/AxoDragRegion';
 
 export function TitlebarDragArea(): ReactElement {
   return (

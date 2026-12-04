@@ -15,23 +15,23 @@ import {
   type ChatFolderId,
 } from '../../types/ChatFolder.std.ts';
 import type { LocalizerType } from '../../types/I18N.std.ts';
-import { ExperimentalAxoSegmentedControl } from '../../axo/AxoSegmentedControl.dom.tsx';
-import { tw } from '../../axo/tw.dom.tsx';
+import { ExperimentalAxoSegmentedControl } from '@signalapp/axo/AxoSegmentedControl';
+import { tw } from '@signalapp/axo/tw';
 import type {
   AllChatFoldersUnreadStats,
   UnreadStats,
 } from '../../util/countUnreadStats.std.ts';
 import { getUnreadCountForBadge } from '../../util/countUnreadStats.std.ts';
 import { WidthBreakpoint } from '../_util.std.ts';
-import { AxoSelect } from '../../axo/menus/AxoSelect.dom.tsx';
-import { AxoContextMenu } from '../../axo/menus/AxoContextMenu.dom.tsx';
+import { AxoSelect } from '@signalapp/axo/AxoSelect';
+import { AxoContextMenu } from '@signalapp/axo/AxoContextMenu';
 import { getMuteValuesOptions } from '../../util/getMuteOptions.std.ts';
 import { MuteNotificationsSubMenu } from '../MuteNotificationsMenu.dom.tsx';
 import type {
   AllChatFoldersMutedStats,
   MutedStats,
 } from '../../util/countMutedStats.std.ts';
-import type { AxoSymbol } from '../../axo/AxoSymbol.dom.tsx';
+import type { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 import { UserText } from '../UserText.dom.tsx';
 import { CurrentChatFolders } from '../../types/CurrentChatFolders.std.ts';
 import type { UnreadCountBadgeType } from '../../types/StorageKeys.std.ts';

@@ -10,9 +10,9 @@ import { MessageInteractivity } from './Message.dom.tsx';
 import { format } from '../../util/expirationTimer.std.ts';
 import { strictAssert } from '../../util/assert.std.ts';
 import { missingCaseError } from '../../util/missingCaseError.std.ts';
-import type { AxoSymbol } from '../../axo/AxoSymbol.dom.tsx';
-import { tw } from '../../axo/tw.dom.tsx';
-import { AxoButton } from '../../axo/AxoButton.dom.tsx';
+import type { AxoSymbol } from '@signalapp/axo/AxoSymbol';
+import { tw } from '@signalapp/axo/tw';
+import { AxoButton } from '@signalapp/axo/AxoButton';
 import { MessageContextMenu } from './MessageContextMenu.dom.tsx';
 
 import type { WidthBreakpoint } from '../_util.std.ts';

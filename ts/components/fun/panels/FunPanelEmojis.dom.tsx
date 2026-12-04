@@ -5,8 +5,8 @@ import type { MouseEvent, PointerEvent, JSX } from 'react';
 import { VisuallyHidden } from 'react-aria';
 import { Popover, Tooltip } from 'radix-ui';
 import classNames from 'classnames';
-import { tw } from '../../../axo/tw.dom.tsx';
-import { AxoBaseLayer } from '../../../axo/_internal/AxoBaseLayer.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
+import { AxoLayer } from '@signalapp/axo/AxoLayer';
 import type { LocalizerType } from '../../../types/I18N.std.ts';
 import { strictAssert } from '../../../util/assert.std.ts';
 import { missingCaseError } from '../../../util/missingCaseError.std.ts';
@@ -58,7 +58,8 @@ import { FunStaticEmoji } from '../FunEmoji.dom.tsx';
 import { useFunContext } from '../FunProvider.dom.tsx';
 import { FunResults, FunResultsHeader } from '../base/FunResults.dom.tsx';
 import { FunTooltip } from '../base/FunTooltip.dom.tsx';
-import { Emoji } from '../../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
+import { EmojiSearch } from '@signalapp/emoji/search';
 
 function getTitleForSection(
   i18n: LocalizerType,
@@ -201,7 +202,7 @@ export function FunPanelEmojis({
       return [
         toGridSectionNode(
           FunSectionCommon.SearchResults,
-          Emoji.search(searchQuery).map(result => {
+          EmojiSearch.search(searchQuery).map(result => {
             return Emoji.getVariant(result, skinTone);
           })
         ),
@@ -447,7 +448,7 @@ export function FunPanelEmojis({
                   <FunStaticEmoji
                     size={16}
                     role="presentation"
-                    emoji={Emoji.SLIGHTLY_FROWNING_FACE}
+                    emoji={Emoji.assertVariant('🙁')}
                   />
                 </FunResultsHeader>
               </FunResults>
@@ -717,7 +718,7 @@ const Cell = memo(function Cell(props: CellProps): JSX.Element {
         >
           {cellWithTooltip}
           <Popover.Portal>
-            <AxoBaseLayer>
+            <AxoLayer>
               <Popover.Content
                 className={classNames(
                   'FunPanelEmojis__CellPopover',
@@ -754,7 +755,7 @@ const Cell = memo(function Cell(props: CellProps): JSX.Element {
                   />
                 </div>
               </Popover.Content>
-            </AxoBaseLayer>
+            </AxoLayer>
           </Popover.Portal>
         </Popover.Root>
       ) : (
@@ -799,7 +800,7 @@ function SectionSkinToneHeaderPopover(
         </FunGridHeaderPopoverHeader>
         <FunSkinTonesList
           i18n={i18n}
-          emoji={Emoji.HAND}
+          emoji={Emoji.assertParent('✋')}
           skinTone={null}
           onSelectSkinTone={handleSelectSkinTone}
         />

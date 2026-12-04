@@ -19,12 +19,12 @@ import type {
   PresentableSource,
 } from '../types/Calling.std.ts';
 import { strictAssert } from '../util/assert.std.ts';
-import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { tw } from '@signalapp/axo/tw';
 import { createLogger } from '../logging/log.std.ts';
-import { AxoSymbol } from '../axo/AxoSymbol.dom.tsx';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 import type { Uint16 } from '@signalapp/types';
-import { AxoLoadingIndicator } from '../axo/status/AxoLoadingIndicator.dom.tsx';
+import { AxoLoadingIndicator } from '@signalapp/axo/AxoLoadingIndicator';
 import { drop } from '../util/drop.std.ts';
 import * as Errors from '../types/errors.std.ts';
 

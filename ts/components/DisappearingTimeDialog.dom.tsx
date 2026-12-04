@@ -5,8 +5,8 @@ import classNames from 'classnames';
 import { Select } from './Select.dom.tsx';
 import type { LocalizerType } from '../types/Util.std.ts';
 import { DurationInSeconds } from '../util/durations/index.std.ts';
-import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { tw } from '@signalapp/axo/tw';
 
 const DEFAULT_VALUE = 60;
 

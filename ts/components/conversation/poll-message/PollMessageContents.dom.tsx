@@ -4,9 +4,9 @@
 import { memo, useState, useEffect, useRef, type JSX } from 'react';
 import { Checkbox } from 'radix-ui';
 import { AnimatePresence, motion } from 'motion/react';
-import { type TailwindStyles, tw } from '../../../axo/tw.dom.tsx';
-import { AxoButton } from '../../../axo/AxoButton.dom.tsx';
-import { AxoSymbol } from '../../../axo/AxoSymbol.dom.tsx';
+import { type TailwindStyles, tw } from '@signalapp/axo/tw';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 import type { DirectionType } from '../Message.dom.tsx';
 import type { PollWithResolvedVotersType } from '../../../state/selectors/message.preload.ts';
 import type { LocalizerType } from '../../../types/Util.std.ts';

@@ -4,11 +4,11 @@ import { useMemo, useState, type JSX } from 'react';
 import type { ConversationType } from '../../../state/ducks/conversations.preload.ts';
 import type { LocalizerType } from '../../../types/Util.std.ts';
 import { SignalService as Proto } from '../../../protobuf/index.std.ts';
-import { AxoAlertDialog } from '../../../axo/dialogs/AxoAlertDialog.dom.tsx';
-import { AxoList } from '../../../axo/items/AxoList.dom.tsx';
-import { AxoSelectItem } from '../../../axo/items/AxoSelectItem.dom.tsx';
-import { AxoItem } from '../../../axo/items/AxoItem.dom.tsx';
-import { AxoContainer } from '../../../axo/AxoContainer.dom.tsx';
+import { AxoAlertDialog } from '@signalapp/axo/AxoAlertDialog';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoSelectItem } from '@signalapp/axo/AxoSelectItem';
+import { AxoItem } from '@signalapp/axo/AxoItem';
+import { AxoContainer } from '@signalapp/axo/AxoContainer';
 
 export type PropsDataType = {
   conversation?: ConversationType;

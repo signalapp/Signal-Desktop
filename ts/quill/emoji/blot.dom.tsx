@@ -9,7 +9,7 @@ import {
   FUN_STATIC_EMOJI_CLASS,
   getFunEmojiElementValue,
 } from '../../components/fun/FunEmoji.dom.tsx';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 // the DOM structure of this EmojiBlot should match the other emoji implementations:
 // ts/components/fun/FunEmoji.tsx

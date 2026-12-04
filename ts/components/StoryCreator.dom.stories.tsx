@@ -12,7 +12,7 @@ import {
   getDefaultGroup,
 } from '../test-helpers/getDefaultConversation.std.ts';
 import { getFakeDistributionListsWithMembers } from '../test-helpers/getFakeDistributionLists.std.ts';
-import { Emoji } from '../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 const { i18n } = window.SignalContext;
 

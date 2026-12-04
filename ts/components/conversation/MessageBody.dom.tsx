@@ -12,7 +12,7 @@ import type { RenderLocation } from './MessageTextRenderer.dom.tsx';
 import { UserText } from '../UserText.dom.tsx';
 import { shouldLinkifyMessage } from '../../types/LinkPreview.std.ts';
 import { FunJumboEmojiSize } from '../fun/FunEmoji.dom.tsx';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 import { missingCaseError } from '../../util/missingCaseError.std.ts';
 
 function getSizeClass(str: string): FunJumboEmojiSize | null {

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import type { WritableDB } from '../Interface.std.ts';
 import { sql } from '../util.std.ts';
-import EMOJI_DATA from '../../../build/emoji-data.json' with { type: 'json' };
+import { Emoji } from '@signalapp/emoji';
 
 type PrevRow = Readonly<{
   shortName?: string;
@@ -29,11 +29,6 @@ function toUpdatedRows(
     return [];
   }
 
-  const shortNameToParentEmoji = new Map<string, string>();
-  for (const [emoji, info] of Object.entries(EMOJI_DATA.emojis)) {
-    shortNameToParentEmoji.set(info.shortName, emoji);
-  }
-
   const updatedRows: Array<UpdatedRow> = [];
 
   for (const prevRow of prevRows) {
@@ -41,7 +36,7 @@ function toUpdatedRows(
       continue;
     }
 
-    const emoji = shortNameToParentEmoji.get(prevRow.shortName);
+    const emoji = Emoji.matchShortName(prevRow.shortName);
     if (emoji != null) {
       updatedRows.push({
         emoji,

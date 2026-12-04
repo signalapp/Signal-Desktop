@@ -28,9 +28,9 @@ import type {
 
 import type { SmartContactRendererType } from '../../groupChange.std.ts';
 import { renderChange } from '../../groupChange.std.ts';
-import { AxoConfirmDialog } from '../../axo/dialogs/AxoConfirmDialog.dom.tsx';
-import { AxoDialog } from '../../axo/dialogs/AxoDialog.dom.tsx';
-import { tw } from '../../axo/tw.dom.tsx';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { tw } from '@signalapp/axo/tw';
 
 const { get } = lodash;
 

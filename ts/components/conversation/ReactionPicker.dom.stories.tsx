@@ -7,7 +7,9 @@ import { action } from '@storybook/addon-actions';
 import type { Meta } from '@storybook/react';
 import type { Props as ReactionPickerProps } from './ReactionPicker.dom.tsx';
 import { ReactionPicker } from './ReactionPicker.dom.tsx';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
+import { getDefaultPreferredReactionEmojis } from '../../reactions/preferredReactionEmoji.std.ts';
+import { FakeEmoji } from '../../test-helpers/fakeEmoji.std.ts';
 
 const { i18n } = window.SignalContext;
 
@@ -20,7 +22,7 @@ export function Base(): JSX.Element {
     <ReactionPicker
       i18n={i18n}
       onPick={action('onPick')}
-      preferredReactionEmoji={Emoji.getDefaultPreferredReactionEmojis(
+      preferredReactionEmoji={getDefaultPreferredReactionEmojis(
         Emoji.SkinTone.None
       )}
     />
@@ -31,20 +33,20 @@ export function SelectedReaction(): JSX.Element {
   return (
     <>
       {[
-        Emoji.HEART,
-        Emoji.getDefaultVariant(Emoji.THUMBS_UP),
-        Emoji.getDefaultVariant(Emoji.THUMBS_DOWN),
-        Emoji.JOY,
-        Emoji.OPEN_MOUTH,
-        Emoji.CRY,
-        Emoji.RAGE,
+        FakeEmoji.HEART,
+        Emoji.getDefaultVariant(FakeEmoji.THUMBS_UP),
+        Emoji.getDefaultVariant(FakeEmoji.THUMBS_DOWN),
+        FakeEmoji.JOY,
+        FakeEmoji.OPEN_MOUTH,
+        FakeEmoji.CRY,
+        FakeEmoji.RAGE,
       ].map(e => (
         <div key={e} style={{ height: '100px' }}>
           <ReactionPicker
             i18n={i18n}
             selected={e}
             onPick={action('onPick')}
-            preferredReactionEmoji={Emoji.getDefaultPreferredReactionEmojis(
+            preferredReactionEmoji={getDefaultPreferredReactionEmojis(
               Emoji.SkinTone.None
             )}
           />

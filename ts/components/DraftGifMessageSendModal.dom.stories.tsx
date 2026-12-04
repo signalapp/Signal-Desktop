@@ -13,7 +13,7 @@ import type { SmartCompositionTextAreaProps } from '../state/smart/CompositionTe
 import { LoadingState } from '../util/loadable.std.ts';
 import { VIDEO_MP4 } from '../types/MIME.std.ts';
 import { drop } from '../util/drop.std.ts';
-import { Emoji } from '../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 const { i18n } = window.SignalContext;
 

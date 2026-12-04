@@ -15,8 +15,8 @@ import {
 } from '../util/leftPaneWidth.std.ts';
 import { WidthBreakpoint, getNavSidebarWidthBreakpoint } from './_util.std.ts';
 import type { SmartPropsType as SmartToastManagerPropsType } from '../state/smart/ToastManager.preload.tsx';
-import { AxoDragRegion } from '../axo/AxoDragRegion.dom.tsx';
-import { AxoIconButton } from '../axo/AxoIconButton.dom.tsx';
+import { AxoDragRegion } from '@signalapp/axo/AxoDragRegion';
+import { AxoIconButton } from '@signalapp/axo/AxoIconButton';
 
 export const NavSidebarWidthBreakpointContext =
   createContext<WidthBreakpoint | null>(null);

@@ -19,9 +19,9 @@ import { handleKeydownForSearch } from './handleKeydownForSearch.dom.ts';
 import { LeftPaneSearchInput } from '../LeftPaneSearchInput.dom.tsx';
 import type { ChatFolder } from '../../types/ChatFolder.std.ts';
 import { ChatFolderType } from '../../types/ChatFolder.std.ts';
-import { AxoButton } from '../../axo/AxoButton.dom.tsx';
+import { AxoButton } from '@signalapp/axo/AxoButton';
 import { NavTab, SettingsPage, type Location } from '../../types/Nav.std.ts';
-import { tw } from '../../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 
 const { last } = lodash;
 

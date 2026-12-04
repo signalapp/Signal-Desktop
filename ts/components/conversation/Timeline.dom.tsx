@@ -46,7 +46,7 @@ import {
 import { MessageInteractivity } from './Message.dom.tsx';
 import type { RenderItemProps } from '../../state/smart/TimelineItem.preload.tsx';
 import type { CollapseSet } from '../../util/CollapseSet.std.ts';
-import { tw } from '../../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 import { TargetedMessageSource } from '../../state/ducks/conversationsEnums.std.ts';
 
 const { first, isNumber, last, throttle } = lodash;

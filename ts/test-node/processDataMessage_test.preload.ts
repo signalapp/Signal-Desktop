@@ -21,7 +21,7 @@ import {
 import { toAciObject } from '../util/ServiceId.node.ts';
 import { uuidToBytes } from '../util/uuidToBytes.std.ts';
 import { generateAci } from '../test-helpers/serviceIdUtils.std.ts';
-import { Emoji } from '../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 const ACI_1 = generateAci();
 const ACI_BINARY_1 = toAciObject(ACI_1).getRawUuidBytes();
@@ -553,7 +553,7 @@ describe('processDataMessage', () => {
     assert.deepStrictEqual(
       check({
         reaction: {
-          emoji: Emoji.COOL,
+          emoji: Emoji.assertVariant('🆒'),
           remove: null,
           targetAuthorAci: null,
           targetAuthorAciBinary: ACI_BINARY_1,
@@ -561,7 +561,7 @@ describe('processDataMessage', () => {
         },
       }).reaction,
       {
-        emoji: Emoji.COOL,
+        emoji: Emoji.assertVariant('🆒'),
         remove: false,
         targetAuthorAci: ACI_1,
         targetTimestamp: TIMESTAMP,
@@ -571,7 +571,7 @@ describe('processDataMessage', () => {
     assert.deepStrictEqual(
       check({
         reaction: {
-          emoji: Emoji.COOL,
+          emoji: Emoji.assertVariant('🆒'),
           remove: true,
           targetAuthorAci: null,
           targetAuthorAciBinary: ACI_BINARY_1,
@@ -579,7 +579,7 @@ describe('processDataMessage', () => {
         },
       }).reaction,
       {
-        emoji: Emoji.COOL,
+        emoji: Emoji.assertVariant('🆒'),
         remove: true,
         targetAuthorAci: ACI_1,
         targetTimestamp: TIMESTAMP,
@@ -626,7 +626,7 @@ describe('processDataMessage', () => {
       packId: '010203',
       packKey: 'BAUG',
       stickerId: 1,
-      emoji: Emoji.ONE_HUNDRED,
+      emoji: Emoji.assertVariant('💯'),
       data: PROCESSED_ATTACHMENT,
     });
   });

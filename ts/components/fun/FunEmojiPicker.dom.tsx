@@ -10,7 +10,7 @@ import type { FunEmojiSelection } from './panels/FunPanelEmojis.dom.tsx';
 import { FunPanelEmojis } from './panels/FunPanelEmojis.dom.tsx';
 import type { ThemeType } from '../../types/Util.std.ts';
 import { FunErrorBoundary } from './base/FunErrorBoundary.dom.tsx';
-import type { Emoji } from '../../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 
 export type FunEmojiPickerProps = Readonly<{
   open: boolean;

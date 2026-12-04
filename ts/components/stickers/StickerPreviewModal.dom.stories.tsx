@@ -16,7 +16,7 @@ import type {
   StickerPackType,
   StickerType,
 } from '../../state/ducks/stickers.preload.ts';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 import { STICKER_PACK_DEFAULTS } from '../../sql/Interface.std.ts';
 
 const { i18n } = window.SignalContext;
@@ -29,19 +29,19 @@ export default {
 
 const abeSticker: StickerType = {
   id: -1,
-  emoji: Emoji.TOPHAT,
+  emoji: Emoji.assertVariant('🎩'),
   url: squareStickerUrl,
   packId: 'abe',
 };
 const wideSticker: StickerType = {
   id: -2,
-  emoji: Emoji.EXPLODING_HEAD,
+  emoji: Emoji.assertVariant('🤯'),
   url: landscapeGreenUrl,
   packId: 'wide',
 };
 const tallSticker: StickerType = {
   id: -3,
-  emoji: Emoji.FIRE,
+  emoji: Emoji.assertVariant('🔥'),
   url: portraitTealUrl,
   packId: 'tall',
 };

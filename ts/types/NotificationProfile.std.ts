@@ -7,7 +7,7 @@ import { DAY, HOUR, MINUTE } from '../util/durations/index.std.ts';
 import { strictAssert } from '../util/assert.std.ts';
 
 import type { StorageServiceFieldsType } from '../sql/Interface.std.ts';
-import type { Emoji } from '../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 
 const { isNumber, orderBy } = lodash;
 

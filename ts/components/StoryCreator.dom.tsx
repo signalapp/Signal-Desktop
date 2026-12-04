@@ -25,7 +25,7 @@ import { MediaEditor } from './MediaEditor.dom.tsx';
 import { TextStoryCreator } from './TextStoryCreator.dom.tsx';
 import type { DraftBodyRanges } from '../types/BodyRange.std.ts';
 import type { processAttachment } from '../util/processAttachment.preload.ts';
-import { AxoTheme } from '../axo/AxoTheme.dom.tsx';
+import { AxoTheme } from '@signalapp/axo/AxoTheme';
 
 function usePortalElement(testid: string): HTMLDivElement | null {
   const [element, setElement] = useState<HTMLDivElement | null>(null);

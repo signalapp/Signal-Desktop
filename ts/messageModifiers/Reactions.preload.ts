@@ -49,7 +49,7 @@ import {
 } from '../jobs/conversationJobQueue.preload.ts';
 import { maybeNotify } from '../messages/maybeNotify.preload.ts';
 import { itemStorage } from '../textsecure/Storage.dom.ts';
-import type { Emoji } from '../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 import { isValidSenderAciForConversation } from './helpers/isValidSenderAciForConversation.dom.ts';
 
 const { maxBy } = lodash;

@@ -19,7 +19,8 @@ import { createLogger } from '../../logging/log.std.ts';
 import { FunStaticEmoji } from '../../components/fun/FunEmoji.dom.tsx';
 import type { FunEmojiSelection } from '../../components/fun/panels/FunPanelEmojis.dom.tsx';
 import { strictAssert } from '../../util/assert.std.ts';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
+import { EmojiSearch } from '@signalapp/emoji/search';
 
 const { isNumber, debounce } = lodash;
 
@@ -199,7 +200,7 @@ export class EmojiCompletion {
         return PASS_THROUGH;
       }
 
-      const showEmojiResults = Emoji.search(leftTokenText, 10);
+      const showEmojiResults = EmojiSearch.search(leftTokenText, 10);
 
       if (showEmojiResults.length > 0) {
         this.results = showEmojiResults;

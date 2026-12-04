@@ -5,7 +5,7 @@ import type { JSX } from 'react';
 
 import type { LocalizerType } from '../../../types/Util.std.ts';
 import type { MediaTabType } from '../../../types/MediaItem.std.ts';
-import { tw } from '../../../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 import { missingCaseError } from '../../../util/missingCaseError.std.ts';
 
 export type Props = {

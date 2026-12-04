@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { StickerPackType } from '../../state/ducks/stickers.preload.ts';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 export enum FunPickerTabKey {
   EmojisTab = 'EmojisTab',

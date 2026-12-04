@@ -3,9 +3,9 @@
 import type { ReactNode } from 'react';
 import type { LocalizerType } from '../types/Util.std.ts';
 import { formatFileSize } from '../util/formatFileSize.std.ts';
-import { AxoAlertDialog } from '../axo/dialogs/AxoAlertDialog.dom.tsx';
-import { AxoSymbol } from '../axo/AxoSymbol.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { AxoAlertDialog } from '@signalapp/axo/AxoAlertDialog';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
+import { tw } from '@signalapp/axo/tw';
 
 export type LowDiskSpaceBackupImportModalProps = Readonly<{
   bytesNeeded: number;

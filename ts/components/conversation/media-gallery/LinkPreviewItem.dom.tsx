@@ -14,8 +14,8 @@ import type {
   LinkPreviewMediaItemType,
 } from '../../../types/MediaItem.std.ts';
 import type { LocalizerType, ThemeType } from '../../../types/Util.std.ts';
-import { tw } from '../../../axo/tw.dom.tsx';
-import { AxoSymbol } from '../../../axo/AxoSymbol.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 import type { AttachmentStatusType } from '../../../hooks/useAttachmentStatus.std.ts';
 import { ImageOrBlurhash } from '../../ImageOrBlurhash.dom.tsx';
 import { ListItem } from './ListItem.dom.tsx';

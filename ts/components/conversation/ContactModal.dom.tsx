@@ -21,22 +21,22 @@ import { RemoveGroupMemberConfirmationDialog } from './RemoveGroupMemberConfirma
 import { missingCaseError } from '../../util/missingCaseError.std.ts';
 import { UserText } from '../UserText.dom.tsx';
 import { isInSystemContacts } from '../../util/isInSystemContacts.std.ts';
-import { AxoContactName } from '../../axo/AxoContactName.dom.tsx';
+import { AxoContactName } from '@signalapp/axo/AxoContactName';
 import { canHaveNicknameAndNote } from '../../util/nicknames.dom.ts';
 import { InAnotherCallTooltip } from './InAnotherCallTooltip.dom.tsx';
 import type { ToggleGroupMemberLabelInfoModalType } from '../../state/ducks/globalModals.preload.ts';
 import type { ContactModalStateType } from '../../types/globalModals.std.ts';
 import { GroupMemberLabel } from './ContactName.dom.tsx';
 import { SignalService as Proto } from '../../protobuf/index.std.ts';
-import { AxoDialog } from '../../axo/dialogs/AxoDialog.dom.tsx';
-import { AxoSymbol } from '../../axo/AxoSymbol.dom.tsx';
-import { tw } from '../../axo/tw.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
+import { tw } from '@signalapp/axo/tw';
 import { strictAssert } from '../../util/assert.std.ts';
 import type { RemoveClientType } from '../../types/Calling.std.ts';
 import type { ContactNameColorType } from '../../types/ContactNameColor.std.ts';
-import type { Emoji } from '../../axo/emoji.std.ts';
-import { AxoConfirmDialog } from '../../axo/dialogs/AxoConfirmDialog.dom.tsx';
-import { AxoStackedButton } from '../../axo/AxoStackedButton.dom.tsx';
+import type { Emoji } from '@signalapp/emoji';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
+import { AxoStackedButton } from '@signalapp/axo/AxoStackedButton';
 
 const ACCESS_ENUM = Proto.AccessControl.AccessRequired;
 

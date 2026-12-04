@@ -4,7 +4,7 @@
 import type { ReactNode } from 'react';
 
 import type { LocalizerType } from '../../types/I18N.std.ts';
-import { AxoTooltip } from '../../axo/AxoTooltip.dom.tsx';
+import { AxoTooltip } from '@signalapp/axo/AxoTooltip';
 
 type Props = {
   i18n: LocalizerType;

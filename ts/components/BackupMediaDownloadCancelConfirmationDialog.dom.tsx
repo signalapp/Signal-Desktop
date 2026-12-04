@@ -4,8 +4,8 @@
 import type { JSX } from 'react';
 import type { LocalizerType } from '../types/I18N.std.ts';
 import { I18n } from './I18n.dom.tsx';
-import { AxoConfirmDialog } from '../axo/dialogs/AxoConfirmDialog.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
+import { tw } from '@signalapp/axo/tw';
 
 const BACKUP_AND_RESTORE_SUPPORT_PAGE =
   'https://support.signal.org/hc/articles/360007059752-Backup-and-Restore-Messages';

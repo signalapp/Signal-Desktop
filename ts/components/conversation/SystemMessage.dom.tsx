@@ -4,8 +4,8 @@
 import type { ReactNode } from 'react';
 import { forwardRef } from 'react';
 import classNames from 'classnames';
-import { AxoSymbol } from '../../axo/AxoSymbol.dom.tsx';
-import { tw } from '../../axo/tw.dom.tsx';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
+import { tw } from '@signalapp/axo/tw';
 import { ExpireTimer } from './ExpireTimer.dom.tsx';
 import { calculateExpirationTimestamp } from '../../util/expirationTimer.std.ts';
 import { DurationInSeconds } from '../../util/durations/duration-in-seconds.std.ts';

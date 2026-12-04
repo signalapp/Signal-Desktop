@@ -19,7 +19,7 @@ import { useGlobalModalActions } from '../ducks/globalModals.preload.ts';
 import { useStoriesActions } from '../ducks/stories.preload.ts';
 import { getGroupMemberships } from '../../util/getGroupMemberships.std.ts';
 import { useNavActions } from '../ducks/nav.std.ts';
-import { tw } from '../../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 import { isInSystemContacts } from '../../util/isInSystemContacts.std.ts';
 import { computeGroupNameHash } from '../../util/Conversation.preload.ts';
 

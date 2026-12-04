@@ -85,8 +85,8 @@ const excludedFilesRegexp = RegExp(
     // Github workflows
     '^.github/.+',
 
-    // Installable local dependencies
-    '^packages/.+',
+    // Installable local dependencies (axo source is checked like ts/)
+    '^packages/(?!(axo|emoji)/src/).+',
 
     // Modules we trust
     '^node_modules/@react-aria/.+',
@@ -121,6 +121,8 @@ const excludedFilesRegexp = RegExp(
     '^node_modules/@chanzuckerberg/axe-storybook-testing/.+',
     '^node_modules/@humanwhocodes/config-array/.+',
     '^node_modules/@eslint/.+',
+    '^node_modules/@signalapp/axo/.+',
+    '^node_modules/@signalapp/emoji/.+',
     '^node_modules/@signalapp/mock-server/.+',
     '^node_modules/@signalapp/mute-state-change/node_modules/oxfmt/.+',
     '^node_modules/@signalapp/clonefile/node_modules/oxfmt/.+',

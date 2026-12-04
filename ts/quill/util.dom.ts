@@ -17,7 +17,7 @@ import {
 } from './formatting/menu.dom.tsx';
 import { isNotNil } from '../util/isNotNil.std.ts';
 import type { AciString } from '../types/ServiceId.std.ts';
-import { Emoji } from '../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 import { missingCaseError } from '../util/missingCaseError.std.ts';
 
 export type Matcher = (

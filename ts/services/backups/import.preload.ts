@@ -171,13 +171,13 @@ import type { PinnedMessageParams } from '../../types/PinnedMessage.std.ts';
 import type { ThemeType } from '../../util/preload.sandbox.ts';
 import { toNumber } from '../../util/toNumber.std.ts';
 import { isKnownProtoEnumMember } from '../../util/isKnownProtoEnumMember.std.ts';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 import {
   STORAGE_KEY_DEFAULTS,
   type UnreadCountBadgeType,
 } from '../../types/StorageKeys.std.ts';
 import { fromAciUuidBytes } from '../../util/ServiceId.node.ts';
-import type { AxoColor } from '../../axo/AxoColor.std.ts';
+import type { AxoColor } from '@signalapp/axo/AxoColor';
 import { registrationJobQueue } from '../../jobs/registrationJobQueue.preload.ts';
 import { canIncludeExpiringMessageInBackup as expectExpiringMessageToBeInBackup } from './util/expiration.std.ts';
 

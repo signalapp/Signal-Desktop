@@ -7,8 +7,8 @@ import {
   type ReactNode,
 } from 'react';
 import type { LocalizerType } from '../../types/Util.std.ts';
-import { AxoDialog } from '../../axo/dialogs/AxoDialog.dom.tsx';
-import { tw } from '../../axo/tw.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { tw } from '@signalapp/axo/tw';
 import { openLinkInWebBrowser } from '../../util/openLinkInWebBrowser.dom.ts';
 
 export type ChatSessionRefreshedDialogProps = Readonly<{

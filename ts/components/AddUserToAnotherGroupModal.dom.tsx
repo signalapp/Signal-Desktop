@@ -15,15 +15,15 @@ import {
   DisabledReason,
   GroupListItem,
 } from './conversationList/GroupListItem.dom.tsx';
-import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
-import { AxoSearchField } from '../axo/fields/AxoSearchField.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { AxoSearchField } from '@signalapp/axo/AxoSearchField';
+import { tw } from '@signalapp/axo/tw';
 import { ListView } from './ListView.dom.tsx';
 import { ListTile } from './ListTile.dom.tsx';
 import type { ShowToastAction } from '../state/ducks/toast.dom.ts';
 import { SizeObserver } from '../hooks/useSizeObserver.dom.tsx';
 import { strictAssert } from '../util/assert.std.ts';
-import { AxoConfirmDialog } from '../axo/dialogs/AxoConfirmDialog.dom.tsx';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
 
 const { pick } = lodash;
 

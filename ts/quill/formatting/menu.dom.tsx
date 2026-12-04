@@ -11,7 +11,7 @@ import type { Op } from '@signalapp/quill-cjs';
 import { createLogger } from '../../logging/log.std.ts';
 import type { LocalizerType } from '../../types/Util.std.ts';
 import { createKeybindingsHandler } from 'tinykeys';
-import { AxoTooltip } from '../../axo/AxoTooltip.dom.tsx';
+import { AxoTooltip } from '@signalapp/axo/AxoTooltip';
 
 const { isString } = lodash;
 

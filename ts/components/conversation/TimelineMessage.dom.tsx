@@ -37,9 +37,9 @@ import { MessageContextMenu } from './MessageContextMenu.dom.tsx';
 import { ForwardMessagesModalType } from '../ForwardMessagesModal.dom.tsx';
 import { useGroupedAndOrderedReactions } from '../../util/groupAndOrderReactions.std.ts';
 import { isNotNil } from '../../util/isNotNil.std.ts';
-import type { AxoMenuBuilder } from '../../axo/menus/AxoMenuBuilder.dom.tsx';
-import { AxoContextMenu } from '../../axo/menus/AxoContextMenu.dom.tsx';
-import type { Emoji } from '../../axo/emoji.std.ts';
+import type { AxoMenuBuilder } from '@signalapp/axo/AxoMenuBuilder';
+import { AxoContextMenu } from '@signalapp/axo/AxoContextMenu';
+import type { Emoji } from '@signalapp/emoji';
 import type { StickerReferenceType } from '../../types/Stickers.preload.ts';
 
 const { useAxoContextMenuOutsideKeyboardTrigger } = AxoContextMenu;

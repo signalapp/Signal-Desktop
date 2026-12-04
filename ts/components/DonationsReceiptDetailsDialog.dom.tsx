@@ -3,17 +3,17 @@
 import { useCallback, useMemo, type ReactNode } from 'react';
 import type { LocalizerType } from '../types/Util.std.ts';
 import type { DonationReceipt } from '../types/Donations.std.ts';
-import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
-import { AxoBrand } from '../axo/AxoBrand.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { AxoBrand } from '@signalapp/axo/AxoBrand';
+import { tw } from '@signalapp/axo/tw';
 import { getDateTimeFormatter } from '../util/formatTimestamp.dom.ts';
 import {
   getHumanDonationAmount,
   toHumanCurrencyString,
 } from '../util/currency.dom.ts';
-import { AxoList } from '../axo/items/AxoList.dom.tsx';
-import { AxoItem } from '../axo/items/AxoItem.dom.tsx';
-import { AxoTextItem } from '../axo/items/AxoTextItem.dom.tsx';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoItem } from '@signalapp/axo/AxoItem';
+import { AxoTextItem } from '@signalapp/axo/AxoTextItem';
 
 export type DonationsReceiptDetailsDialogProps = Readonly<{
   i18n: LocalizerType;

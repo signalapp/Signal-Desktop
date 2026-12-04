@@ -8,7 +8,7 @@ import type { BubbleColorRenderData } from '../types/ChatStyle.std.ts';
 import type { LocalizerType } from '../types/Util.std.ts';
 import { formatTime } from '../util/formatTimestamp.dom.ts';
 import { getMessageMetadataStatusIconClassName } from './conversation/MessageMetadata.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 import { strictAssert } from '../util/assert.std.ts';
 import { isDevEnvironment } from '../environment.std.ts';
 import { DurationMs } from '@signalapp/types';

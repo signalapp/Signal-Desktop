@@ -5,7 +5,7 @@ import { useCallback, type JSX } from 'react';
 import { Button, ButtonVariant } from './Button.dom.tsx';
 import type { LocalizerType } from '../types/Util.std.ts';
 import { ScreenShareStatus } from '../types/Calling.std.ts';
-import { AxoDragRegion } from '../axo/AxoDragRegion.dom.tsx';
+import { AxoDragRegion } from '@signalapp/axo/AxoDragRegion';
 
 export type PropsType = {
   i18n: LocalizerType;

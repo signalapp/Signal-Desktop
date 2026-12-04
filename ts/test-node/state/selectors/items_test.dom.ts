@@ -11,7 +11,9 @@ import {
 } from '../../../state/selectors/items.dom.ts';
 import type { StateType } from '../../../state/reducer.preload.ts';
 import type { ItemsStateType } from '../../../state/ducks/items.preload.ts';
-import { Emoji } from '../../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
+
+const SPARKLES = Emoji.assertVariant('✨');
 
 describe('both/state/selectors/items', () => {
   // Note: we would like to use the full reducer here, to get a real empty state object
@@ -121,12 +123,12 @@ describe('both/state/selectors/items', () => {
 
     it('returns a custom set of emoji', () => {
       const preferredReactionEmoji = [
-        Emoji.SPARKLES,
-        Emoji.SPARKLE,
-        Emoji.getVariant(Emoji.CALL_ME_HAND, Emoji.SkinTone.Type1),
-        Emoji.SHARK,
-        Emoji.SPARKLES,
-        Emoji.PARKING,
+        SPARKLES,
+        Emoji.assertVariant('❇️'),
+        Emoji.getVariant(Emoji.assertParent('🤙'), Emoji.SkinTone.Type1),
+        Emoji.assertVariant('🦈'),
+        SPARKLES,
+        Emoji.assertVariant('🅿️'),
       ];
       const state = getRootState({
         emojiSkinToneDefault: Emoji.SkinTone.Type5,

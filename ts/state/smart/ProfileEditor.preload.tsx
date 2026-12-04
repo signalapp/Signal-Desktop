@@ -35,7 +35,7 @@ import { NavTab, SettingsPage } from '../../types/Nav.std.ts';
 
 import type { ProfileEditorPage } from '../../types/Nav.std.ts';
 import type { SmartUsernameEditorProps } from './UsernameEditor.preload.tsx';
-import { AxoConfirmDialog } from '../../axo/dialogs/AxoConfirmDialog.dom.tsx';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
 import * as Bytes from '../../Bytes.std.ts';
 
 function renderUsernameEditor(props: SmartUsernameEditorProps): JSX.Element {

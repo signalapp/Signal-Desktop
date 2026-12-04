@@ -17,11 +17,11 @@ import { canMessageSharedContact } from '../../util/sharedContact.std.ts';
 import { format as formatPhoneNumber } from '../../types/PhoneNumber.std.ts';
 import { ContactAvatar } from './contactUtil.dom.tsx';
 import { InAnotherCallTooltip } from './InAnotherCallTooltip.dom.tsx';
-import { AxoStackedButton } from '../../axo/AxoStackedButton.dom.tsx';
-import { AxoList } from '../../axo/items/AxoList.dom.tsx';
-import { AxoItem } from '../../axo/items/AxoItem.dom.tsx';
-import { AxoClickableItem } from '../../axo/items/AxoClickableItem.dom.tsx';
-import { tw } from '../../axo/tw.dom.tsx';
+import { AxoStackedButton } from '@signalapp/axo/AxoStackedButton';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoItem } from '@signalapp/axo/AxoItem';
+import { AxoClickableItem } from '@signalapp/axo/AxoClickableItem';
+import { tw } from '@signalapp/axo/tw';
 
 import type {
   EmbeddedContactForUIType,

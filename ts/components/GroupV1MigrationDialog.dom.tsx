@@ -6,9 +6,9 @@ import type { ConversationType } from '../state/ducks/conversations.preload.ts';
 import type { PreferredBadgeSelectorType } from '../state/selectors/badges.std.ts';
 import { Avatar, AvatarSize } from './Avatar.dom.tsx';
 import { UserText } from './UserText.dom.tsx';
-import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
-import { AxoContactList } from '../axo/items/AxoContactList.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { AxoContactList } from '@signalapp/axo/AxoContactList';
+import { tw } from '@signalapp/axo/tw';
 import { sortByTitle } from '../util/sortByTitle.std.ts';
 import { missingCaseError } from '../util/missingCaseError.std.ts';
 

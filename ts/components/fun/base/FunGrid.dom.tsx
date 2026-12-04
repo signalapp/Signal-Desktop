@@ -3,9 +3,9 @@
 import type { CSSProperties, ReactNode, JSX, Ref } from 'react';
 import classNames from 'classnames';
 import { Popover } from 'radix-ui';
-import { forwardExtraPropsForRadix } from '../../../axo/_internal/props.dom.tsx';
-import { tw } from '../../../axo/tw.dom.tsx';
-import { AxoBaseLayer } from '../../../axo/_internal/AxoBaseLayer.dom.tsx';
+import { forwardExtraPropsForRadix } from '@signalapp/axo/props';
+import { tw } from '@signalapp/axo/tw';
+import { AxoLayer } from '@signalapp/axo/AxoLayer';
 import { FunScrollerSection } from './FunScroller.dom.tsx';
 
 /**
@@ -163,7 +163,7 @@ export function FunGridHeaderPopover(
 ): JSX.Element {
   return (
     <Popover.Portal>
-      <AxoBaseLayer>
+      <AxoLayer>
         <Popover.Content
           className={tw('legacy-z-index-above-popup')}
           side="bottom"
@@ -173,7 +173,7 @@ export function FunGridHeaderPopover(
         >
           <div className="FunGrid__HeaderPopoverDialog">{props.children}</div>
         </Popover.Content>
-      </AxoBaseLayer>
+      </AxoLayer>
     </Popover.Portal>
   );
 }

@@ -10,7 +10,7 @@ import type { StorageAccessType } from '../../types/Storage.d.ts';
 import type { ConfigMapType as RemoteConfigType } from '../../RemoteConfig.std.ts';
 import type { AsyncStateThunk, SyncStateThunk } from '../types.std.ts';
 import { runStorageServiceUploadJob } from '../../services/storage.preload.ts';
-import type { Emoji } from '../../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 
 const { omit } = lodash;
 

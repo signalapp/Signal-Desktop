@@ -29,14 +29,14 @@ import {
 import type { ReserveUsernameOptionsType } from '../state/ducks/username.preload.ts';
 import type { ShowToastAction } from '../state/ducks/toast.dom.ts';
 import { useConfirmDiscard } from '../hooks/useConfirmDiscard.dom.tsx';
-import { AxoButton } from '../axo/AxoButton.dom.tsx';
-import { AxoConfirmDialog } from '../axo/dialogs/AxoConfirmDialog.dom.tsx';
-import { AxoSymbol } from '../axo/AxoSymbol.dom.tsx';
-import { AxoFieldGroup } from '../axo/fields/AxoFieldGroup.dom.tsx';
-import { AxoTextField } from '../axo/fields/AxoTextField.dom.tsx';
-import { AxoFieldList } from '../axo/items/AxoFieldList.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
-import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
+import { AxoFieldGroup } from '@signalapp/axo/AxoFieldGroup';
+import { AxoTextField } from '@signalapp/axo/AxoTextField';
+import { AxoFieldList } from '@signalapp/axo/AxoFieldList';
+import { tw } from '@signalapp/axo/tw';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
 
 const { noop } = lodash;
 

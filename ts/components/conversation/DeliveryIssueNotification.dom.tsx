@@ -6,7 +6,7 @@ import type { LocalizerType } from '../../types/Util.std.ts';
 import { I18n } from '../I18n.dom.tsx';
 import { DeliveryIssueDialog } from './DeliveryIssueDialog.dom.tsx';
 import { UserText } from '../UserText.dom.tsx';
-import { AxoChatEvent } from '../../axo/chat/AxoChatEvent.dom.tsx';
+import { AxoChatEvent } from '@signalapp/axo/AxoChatEvent';
 
 export type PropsDataType = {
   sender?: ConversationType;

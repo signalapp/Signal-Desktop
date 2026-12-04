@@ -4,10 +4,10 @@
 import type { JSX, ReactNode } from 'react';
 import classNames from 'classnames';
 
-import { tw } from '../../../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 
 import type { LocalizerType } from '../../../types/I18N.std.ts';
-import { AxoIconButton } from '../../../axo/AxoIconButton.dom.tsx';
+import { AxoIconButton } from '@signalapp/axo/AxoIconButton';
 
 export const PIN_ARTICLE_ON_SUPPORT =
   'https://support.signal.org/hc/articles/360007059792-Signal-PIN';

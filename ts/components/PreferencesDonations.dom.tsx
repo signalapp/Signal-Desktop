@@ -56,8 +56,8 @@ import type {
 import { drop } from '../util/drop.std.ts';
 import { DonationsOfflineTooltip } from './conversation/DonationsOfflineTooltip.dom.tsx';
 import { getInProgressDonation } from '../util/donations.dom.ts';
-import { AxoButton } from '../axo/AxoButton.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { tw } from '@signalapp/axo/tw';
 import { BadgeImage } from './BadgeImage.dom.tsx';
 import { SpinnerV2 } from './SpinnerV2.dom.tsx';
 import { DonationsReceiptDetailsDialog } from './DonationsReceiptDetailsDialog.dom.tsx';

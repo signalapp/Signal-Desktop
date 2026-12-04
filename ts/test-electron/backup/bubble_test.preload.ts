@@ -35,7 +35,8 @@ import { generateAttachmentKeys } from '../../AttachmentCrypto.node.ts';
 import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { BodyRange } from '../../types/BodyRange.std.ts';
 import { generateAci } from '../../test-helpers/serviceIdUtils.std.ts';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
+import { FakeEmoji } from '../../test-helpers/fakeEmoji.std.ts';
 
 const CONTACT_A = generateAci();
 const CONTACT_B = generateAci();
@@ -533,19 +534,19 @@ describe('backup/bubble messages', () => {
       timestamp: 3,
       reactions: [
         {
-          emoji: Emoji.ONE,
+          emoji: Emoji.assertVariant('1️⃣'),
           fromId: contactA.id,
           targetTimestamp: 3,
           timestamp: 3,
         },
         {
-          emoji: Emoji.TWO,
+          emoji: Emoji.assertVariant('2️⃣'),
           fromId: generateGuid(),
           targetTimestamp: 3,
           timestamp: 3,
         },
         {
-          emoji: Emoji.THREE,
+          emoji: Emoji.assertVariant('3️⃣'),
           fromId: contactB.id,
           targetTimestamp: 3,
           timestamp: 3,
@@ -1448,7 +1449,7 @@ describe('backup/bubble messages', () => {
         unidentifiedDeliveryReceived: true,
         sourceServiceId: CONTACT_A,
         storyReaction: {
-          emoji: Emoji.getDefaultVariant(Emoji.SHRUG),
+          emoji: Emoji.getDefaultVariant(Emoji.assertParent('🤷')),
           targetAuthorAci: OUR_ACI,
           targetTimestamp: 0, // targetTimestamp is not roundtripped
         },
@@ -1461,7 +1462,7 @@ describe('backup/bubble messages', () => {
         type: 'outgoing',
         sourceServiceId: OUR_ACI,
         storyReaction: {
-          emoji: Emoji.getDefaultVariant(Emoji.SHRUG),
+          emoji: Emoji.getDefaultVariant(Emoji.assertParent('🤷')),
           targetAuthorAci: CONTACT_A,
           targetTimestamp: 0, // targetTimestamp is not roundtripped
         },
@@ -1940,13 +1941,13 @@ describe('backup/bubble messages', () => {
           },
           reactions: [
             {
-              emoji: Emoji.getDefaultVariant(Emoji.THUMBS_UP),
+              emoji: Emoji.getDefaultVariant(FakeEmoji.THUMBS_UP),
               fromId: contactA.id,
               targetTimestamp: 3,
               timestamp: 3,
             },
             {
-              emoji: Emoji.HEART,
+              emoji: FakeEmoji.HEART,
               fromId: contactB.id,
               targetTimestamp: 3,
               timestamp: 3,

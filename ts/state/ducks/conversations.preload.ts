@@ -264,7 +264,7 @@ import {
   computeGroupNameHash,
   getPinnedConversationLimit,
 } from '../../util/Conversation.preload.ts';
-import type { Emoji } from '../../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 import {
   isDeletedConversation,
   isReservedConversation,
