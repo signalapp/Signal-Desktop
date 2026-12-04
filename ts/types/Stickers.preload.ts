@@ -303,16 +303,14 @@ export async function createPacksFromBackup(
     });
   }
 
-  const packsToStore = pairs.map(
-    ({ id, key }): StickerPackType => ({
-      ...STICKER_PACK_DEFAULTS,
+  const packsToStore = pairs.map(({ id, key }): StickerPackType => ({
+    ...STICKER_PACK_DEFAULTS,
 
-      id,
-      key,
-      attemptedStatus: 'installed' as const,
-      status: 'pending' as const,
-    })
-  );
+    id,
+    key,
+    attemptedStatus: 'installed' as const,
+    status: 'pending' as const,
+  }));
 
   await DataWriter.createOrUpdateStickerPacks(packsToStore);
   await DataWriter.addUninstalledStickerPacks(uninstalled);

@@ -60,10 +60,12 @@ button.grey {
   font-family: inherit;
   color: light-dark(colors.$color-gray-60, colors.$color-gray-60);
   background: light-dark(colors.$color-gray-02, colors.$color-gray-02);
-  box-shadow: 0 0 10px -5px light-dark(colors.$color-black-alpha-40, colors.$color-white-alpha-60);
+  box-shadow: 0 0 10px -5px
+    light-dark(colors.$color-black-alpha-40, colors.$color-white-alpha-60);
 
   &:hover {
-    box-shadow: 0 0 10px -3px light-dark(colors.$color-black-alpha-60, colors.$color-white-alpha-80);
+    box-shadow: 0 0 10px -3px
+      light-dark(colors.$color-black-alpha-60, colors.$color-white-alpha-80);
   }
 
   &[disabled='disabled'] {

@@ -13,7 +13,7 @@
   }
 
   body {
-    @apply h-screen w-screen bg-surface-primary print:bg-white font-sans type-body-large text-primary;
+    @apply h-screen w-screen bg-surface-primary font-sans type-body-large text-primary print:bg-white;
   }
 
   a[href] {

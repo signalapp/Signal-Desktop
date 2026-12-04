@@ -6,7 +6,7 @@ description: Runs a check and reports it as its own commit status
 
 inputs:
   status:
-    description: Commit status name, for example "Lint / Prettier"
+    description: Commit status name, for example "Lint / Oxfmt"
     required: true
   run:
     description: Bash script to run

@@ -3,7 +3,7 @@
 import { rm, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { glob } from 'tinyglobby';
-import prettier from 'prettier';
+import { formatWithOxfmt } from './oxfmt.mts';
 import pMap from 'p-map';
 import z from 'zod';
 import { authenticate, API_BASE, PROJECT_ID } from './utils/smartling.mts';
@@ -109,8 +109,6 @@ const fileLocalePairs = (
   )
 ).flat();
 
-const prettierConfig = await prettier.resolveConfig('_locales');
-
 console.log('Downloading strings');
 
 await pMap(
@@ -158,10 +156,7 @@ await pMap(
         delete value.description;
       }
       delete json.smartling;
-      output = await prettier.format(JSON.stringify(json, null, 2), {
-        ...prettierConfig,
-        filepath: targetFile,
-      });
+      output = await formatWithOxfmt(targetFile, JSON.stringify(json, null, 2));
     } else {
       output = await fileRes.text();
     }

@@ -8,18 +8,18 @@ body:
         Our bug tracker is ONLY for bugs. It is not for feature requests, questions, or comments.
 
         Please try these locations if you have a question or comment:
-        
+
           https://community.signalusers.org/
           http://support.signal.org/
           support@signal.org
-        
+
         Please fill out this template with all the information you have. We can't do much without
         both the logs and a detailed description of what you've encountered. Please do your best!
   - type: checkboxes
     id: supported-version-and-no-duplicates
     attributes:
-      label: "Using a supported version?"
-      description: "Search issues here: https://github.com/signalapp/Signal-Desktop/issues"
+      label: 'Using a supported version?'
+      description: 'Search issues here: https://github.com/signalapp/Signal-Desktop/issues'
       options:
         - label: I have searched open and closed issues for duplicates.
           required: true
@@ -73,7 +73,7 @@ body:
     id: screenshots
     attributes:
       label: Screenshots
-      description: "How to take screenshots on all Operating Systems: https://www.take-a-screenshot.org/"
+      description: 'How to take screenshots on all Operating Systems: https://www.take-a-screenshot.org/'
       placeholder: You can drag and drop images into this text box.
     validations:
       required: false
@@ -89,7 +89,7 @@ body:
     id: os
     attributes:
       label: Operating system
-      description: "Instructions for finding your OS version are here: http://whatsmyos.com/"
+      description: 'Instructions for finding your OS version are here: http://whatsmyos.com/'
       placeholder: Windows 11
     validations:
       required: true
@@ -97,7 +97,7 @@ body:
     id: primary-device
     attributes:
       label: Version of Signal on your phone
-      description: "Settings->Help"
+      description: 'Settings->Help'
       placeholder:
     validations:
       required: false

@@ -47,7 +47,9 @@ export function parseCommands(text: string): ParsedCommands {
 
     const ghsaId = args.shift() ?? null;
     if (ghsaId == null || !GHSA_ID.test(ghsaId)) {
-      errors.push(`\`${line}\`: expected a GHSA id, like \`GHSA-xxxx-xxxx-xxxx\``);
+      errors.push(
+        `\`${line}\`: expected a GHSA id, like \`GHSA-xxxx-xxxx-xxxx\``
+      );
       continue;
     }
 
@@ -85,8 +87,10 @@ export function renderCommandHelp(suggestions: ReadonlyArray<Command>): string {
   let text = '';
   text += '### Commands\n';
   text += '\n';
-  text += 'Comment on this issue or the pull request with one command per line. ';
-  text += 'They are added to the pull request (opened if needed), and the workflow replies with the result.\n';
+  text +=
+    'Comment on this issue or the pull request with one command per line. ';
+  text +=
+    'They are added to the pull request (opened if needed), and the workflow replies with the result.\n';
   text += '\n';
   text +=
     '- `!ignore [workspace] <GHSA> [reason]`: add it to `auditConfig.ignoreGhsas`, with the reason in a comment\n';
@@ -102,7 +106,8 @@ export function renderCommandHelp(suggestions: ReadonlyArray<Command>): string {
     return text;
   }
 
-  text += ' To decide on everything above, copy these, remove the ones you want to leave, and edit the reasons:\n';
+  text +=
+    ' To decide on everything above, copy these, remove the ones you want to leave, and edit the reasons:\n';
   text += '\n';
   text += '```text\n';
   for (const suggestion of suggestions) {

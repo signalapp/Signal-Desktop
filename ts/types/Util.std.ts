@@ -57,13 +57,13 @@ export type LocalizerType = {
 };
 
 export enum SentMediaQualityType {
-  'standard' = 'standard',
-  'high' = 'high',
+  standard = 'standard',
+  high = 'high',
 }
 
 export enum ThemeType {
-  'light' = 'light',
-  'dark' = 'dark',
+  light = 'light',
+  dark = 'dark',
 }
 
 export enum SystemThemeType {

@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs, styleText } from 'node:util';
 import pMap from 'p-map';
-import prettier from 'prettier';
+import { formatWithOxfmt } from './oxfmt.mts';
 import packageJson from '../package.json' with { type: 'json' };
 
 // During development, you might use local versions of dependencies which are missing
@@ -169,11 +169,7 @@ const unformattedOutput = [
   markdownsFromSignalLibs.join('\n\n'),
 ].join('\n');
 
-const prettierConfig = await prettier.resolveConfig(destinationPath);
-const output = await prettier.format(unformattedOutput, {
-  ...prettierConfig,
-  filepath: destinationPath,
-});
+const output = await formatWithOxfmt(destinationPath, unformattedOutput);
 
 if (args.check) {
   // `pnpm install` rewrites the file, so compare with the committed one

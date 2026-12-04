@@ -65,11 +65,11 @@ const matchers: Array<Matcher> = [
     ],
   },
   {
-    owner: 'prettier',
+    owner: 'oxfmt',
     severity: 'error',
     pattern: [
       {
-        regexp: String.raw`^\[${ANSI}warn${ANSI}\] ((?!Code style issues)\S.*)$`,
+        regexp: String.raw`^${ANSI}(\S+?)${ANSI} \(\d+m?s\)$`,
         file: 1,
         message: 1,
       },
@@ -137,4 +137,6 @@ matchers.push(
   }
 );
 
-process.stdout.write(`${JSON.stringify({ problemMatcher: matchers }, null, 2)}\n`);
+process.stdout.write(
+  `${JSON.stringify({ problemMatcher: matchers }, null, 2)}\n`
+);

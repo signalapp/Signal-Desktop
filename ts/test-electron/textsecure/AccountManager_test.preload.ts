@@ -408,29 +408,25 @@ describe('AccountManager', () => {
       const now = Date.now();
       preKeys = [
         // The latest batch
-        ...range(0, 100).map(
-          (id): PreKeyType => ({
-            id: `${ourAci}:${id}`,
+        ...range(0, 100).map((id): PreKeyType => ({
+          id: `${ourAci}:${id}`,
 
-            createdAt: now - DAY,
-            keyId: 1,
-            ourServiceId: ourAci,
-            privateKey: privKey,
-            publicKey: pubKey,
-          })
-        ),
+          createdAt: now - DAY,
+          keyId: 1,
+          ourServiceId: ourAci,
+          privateKey: privKey,
+          publicKey: pubKey,
+        })),
         // Second-oldest batch, won't be dropped
-        ...range(100, 200).map(
-          (id): PreKeyType => ({
-            id: `${ourAci}:${id}`,
+        ...range(100, 200).map((id): PreKeyType => ({
+          id: `${ourAci}:${id}`,
 
-            createdAt: now - DAY * 40,
-            keyId: 1,
-            ourServiceId: ourAci,
-            privateKey: privKey,
-            publicKey: pubKey,
-          })
-        ),
+          createdAt: now - DAY * 40,
+          keyId: 1,
+          ourServiceId: ourAci,
+          privateKey: privKey,
+          publicKey: pubKey,
+        })),
         // Oldest batch, will be dropped
         {
           id: `${ourAci}:6`,
@@ -535,31 +531,27 @@ describe('AccountManager', () => {
       const now = Date.now();
       kyberPreKeys = [
         // The latest batch
-        ...range(0, 100).map(
-          (id): KyberPreKeyType => ({
-            id: `${ourAci}:${id}`,
+        ...range(0, 100).map((id): KyberPreKeyType => ({
+          id: `${ourAci}:${id}`,
 
-            createdAt: now - DAY,
-            data: getRandomBytes(32),
-            isConfirmed: false,
-            isLastResort: false,
-            keyId: 1,
-            ourServiceId: ourAci,
-          })
-        ),
+          createdAt: now - DAY,
+          data: getRandomBytes(32),
+          isConfirmed: false,
+          isLastResort: false,
+          keyId: 1,
+          ourServiceId: ourAci,
+        })),
         // Second-oldest batch, won't be dropped
-        ...range(100, 200).map(
-          (id): KyberPreKeyType => ({
-            id: `${ourAci}:${id}`,
+        ...range(100, 200).map((id): KyberPreKeyType => ({
+          id: `${ourAci}:${id}`,
 
-            createdAt: now - DAY * 45,
-            data: getRandomBytes(32),
-            isConfirmed: false,
-            isLastResort: false,
-            keyId: 4,
-            ourServiceId: ourAci,
-          })
-        ),
+          createdAt: now - DAY * 45,
+          data: getRandomBytes(32),
+          isConfirmed: false,
+          isLastResort: false,
+          keyId: 4,
+          ourServiceId: ourAci,
+        })),
         // Oldest batch, will be dropped
         {
           id: `${ourAci}:6`,

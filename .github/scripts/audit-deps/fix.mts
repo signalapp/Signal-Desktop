@@ -64,12 +64,14 @@ const FIX_STEPS: ReadonlyArray<
 > = [
   {
     method: 'update',
-    skip: async (_workspace, context) => context.remainingAdvisories.length === 0,
+    skip: async (_workspace, context) =>
+      context.remainingAdvisories.length === 0,
     run: workspace => runPnpmStep(workspace, ['audit', '--fix=update']),
   },
   {
     method: 'override',
-    skip: async (_workspace, context) => context.remainingAdvisories.length === 0,
+    skip: async (_workspace, context) =>
+      context.remainingAdvisories.length === 0,
     async run(workspace, context) {
       // `--fix=override` only writes the overrides, it doesn't install them
       await runPnpmStep(workspace, ['audit', '--fix=override']);
@@ -285,7 +287,14 @@ async function hasWorkspaceChanges(workspace: Workspace): Promise<boolean> {
     }
   }
   const { code } = await git(
-    ['diff', '--quiet', BASE_REF, '--', getWorkspacePath(workspace), ...excludes],
+    [
+      'diff',
+      '--quiet',
+      BASE_REF,
+      '--',
+      getWorkspacePath(workspace),
+      ...excludes,
+    ],
     { allowFailure: true }
   );
   return code !== 0;
@@ -494,7 +503,8 @@ async function getStaleIgnores(
     );
     // e.g. `>=2.3.3 <3.0.0 || >=4.0.8`
     const fixedVersions =
-      advisory.patchedVersions.match(/\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?/g) ?? [];
+      advisory.patchedVersions.match(/\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?/g) ??
+      [];
 
     for (const version of fixedVersions) {
       const time = publishTimes[version];
@@ -561,7 +571,11 @@ function getAdvisoryRow(
     }
   }
 
-  if (!fixed && facts.overrideRisk != null && advisory.patchedVersions != null) {
+  if (
+    !fixed &&
+    facts.overrideRisk != null &&
+    advisory.patchedVersions != null
+  ) {
     notes.push(`Override skipped (${facts.overrideRisk})`);
   }
   if (fixMethod === 'override') {
@@ -658,7 +672,9 @@ async function fixWorkspace(workspace: Workspace): Promise<WorkspaceResult> {
   }
 
   const deprecated =
-    failure != null ? initialDeprecated : await getDeprecatedPackages(workspace);
+    failure != null
+      ? initialDeprecated
+      : await getDeprecatedPackages(workspace);
   const upgradedDeprecated = initialDeprecated.filter(initial => {
     return !deprecated.some(pkg => {
       return pkg.name === initial.name && pkg.version === initial.version;
@@ -1014,7 +1030,8 @@ function renderIssueBody(results: ReadonlyArray<WorkspaceResult>): string {
       sections += '#### Deprecated packages\n';
       sections += '\n';
       sections += deprecatedTable;
-      sections += 'Upgrade or replace them, or add them to `allowedDeprecatedVersions` in `pnpm-workspace.yaml`.\n';
+      sections +=
+        'Upgrade or replace them, or add them to `allowedDeprecatedVersions` in `pnpm-workspace.yaml`.\n';
       sections += '\n';
     }
     sections += staleIgnoreSection;
@@ -1025,7 +1042,8 @@ function renderIssueBody(results: ReadonlyArray<WorkspaceResult>): string {
   }
 
   let text = '';
-  text += "Dependencies that `.github/scripts/audit-deps/fix.mts` couldn't fix automatically. This issue is updated by the workflow and closed when nothing is left.\n";
+  text +=
+    "Dependencies that `.github/scripts/audit-deps/fix.mts` couldn't fix automatically. This issue is updated by the workflow and closed when nothing is left.\n";
   text += '\n';
   text += sections;
   text += renderCommandHelp(getSuggestedCommands(results));
@@ -1033,7 +1051,11 @@ function renderIssueBody(results: ReadonlyArray<WorkspaceResult>): string {
 }
 
 if (!dryRun) {
-  const { stdout } = await git(['status', '--porcelain', '--untracked-files=no']);
+  const { stdout } = await git([
+    'status',
+    '--porcelain',
+    '--untracked-files=no',
+  ]);
   assert(
     stdout.trim() === '',
     'Commit or stash your changes first, failed fixes are undone with `git checkout`'

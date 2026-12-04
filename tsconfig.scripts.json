@@ -6,7 +6,7 @@
     ".github/scripts/**/*",
     ".github/test-engine/**/*",
     ".oxlint/**/*",
-    ".prettierrc.mts",
+    "oxfmt.config.mts",
     "codemods/**/*",
     "packages/mock-server/scripts/**/*",
     "scripts/**/*"

@@ -265,12 +265,10 @@ export const BackupHeadersSchema = z
     'x-signal-zk-auth': z.string().transform(fromBase64),
     'x-signal-zk-auth-signature': z.string().transform(fromBase64),
   })
-  .transform(
-    (headers): BackupSignedPresentation => ({
-      presentation: headers['x-signal-zk-auth'],
-      presentationSignature: headers['x-signal-zk-auth-signature'],
-    }),
-  );
+  .transform((headers): BackupSignedPresentation => ({
+    presentation: headers['x-signal-zk-auth'],
+    presentationSignature: headers['x-signal-zk-auth-signature'],
+  }));
 
 export const SetBackupKeySchema = z.object({
   backupIdPublicKey: z.string().transform(fromBase64),

@@ -10,9 +10,9 @@
     ".github/test-engine/**/*",
     "codemods/**/*",
     "test/test.mjs",
-    ".prettierrc.mts",
     ".stylelintrc.ts",
     "knip.js",
+    "oxfmt.config.mts",
     "vitest.config.mts"
   ],
   "exclude": [

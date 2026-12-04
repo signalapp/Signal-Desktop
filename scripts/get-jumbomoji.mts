@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { Buffer } from 'node:buffer';
 import z from 'zod';
-import prettier from 'prettier';
+import { formatWithOxfmt } from './oxfmt.mts';
 import {
   OptionalResourcesDictSchema,
   type OptionalResourceType,
@@ -74,22 +74,18 @@ for (const [sheet, resource] of extraResources) {
   resources[`emoji-sheet-${sheet}.proto`] = resource;
 }
 
-const prettierConfig = await prettier.resolveConfig(
-  join(import.meta.dirname, '..', 'build')
-);
-
 {
-  const output = await prettier.format(JSON.stringify(jumbomoji, null, 2), {
-    ...prettierConfig,
-    filepath: manifestPath,
-  });
+  const output = await formatWithOxfmt(
+    manifestPath,
+    JSON.stringify(jumbomoji, null, 2)
+  );
   await writeFile(manifestPath, output);
 }
 
 {
-  const output = await prettier.format(JSON.stringify(resources, null, 2), {
-    ...prettierConfig,
-    filepath: resourcesPath,
-  });
+  const output = await formatWithOxfmt(
+    resourcesPath,
+    JSON.stringify(resources, null, 2)
+  );
   await writeFile(resourcesPath, output);
 }

@@ -59,7 +59,12 @@ themselves.
 test("can't be toggled when disabled", async () => {
   const onCheckedChange = vi.fn();
   const screen = await renderAxo(
-    <AxoSwitch.Root label="Wi-Fi" disabled checked={false} onCheckedChange={onCheckedChange} />
+    <AxoSwitch.Root
+      label="Wi-Fi"
+      disabled
+      checked={false}
+      onCheckedChange={onCheckedChange}
+    />
   );
   await screen.getByRole('switch', { name: 'Wi-Fi' }).click();
   expect(onCheckedChange).not.toHaveBeenCalled();

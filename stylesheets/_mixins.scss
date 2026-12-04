@@ -20,19 +20,9 @@
   /* Farsi (Persian) */
   &:lang(fa) {
     font-family:
-      'Vazirmatn',
-      Inter,
-      'Noto Sans Arabic',
-      'Signal Emoji Large',
-      'Signal Emoji Small',
-      -apple-system,
-      system-ui,
-      BlinkMacSystemFont,
-      'Segoe UI',
-      Tahoma,
-      Helvetica,
-      Arial,
-      sans-serif;
+      'Vazirmatn', Inter, 'Noto Sans Arabic', 'Signal Emoji Large',
+      'Signal Emoji Small', -apple-system, system-ui, BlinkMacSystemFont,
+      'Segoe UI', Tahoma, Helvetica, Arial, sans-serif;
   }
   /* Urdu */
   &:lang(ur) {
@@ -262,7 +252,7 @@ $rtl-icon-map: (
   'chevron-right-compact-bold.svg': 'chevron-left-compact-bold.svg',
   'chevron-right-bold.svg': 'chevron-left-bold.svg',
   'arrow-left.svg': 'arrow-right.svg',
-  'arrow-right.svg': 'arrow-left.svg'
+  'arrow-right.svg': 'arrow-left.svg',
 );
 
 @function get-rtl-svg($svg) {
@@ -275,7 +265,7 @@ $rtl-icon-map: (
     }
   }
   @if string.index($svg, 'left') or string.index($svg, 'right') {
-    @error "Missing RTL icon for #{$svg}";
+    @error 'Missing RTL icon for #{$svg}';
   }
   @return false;
 }

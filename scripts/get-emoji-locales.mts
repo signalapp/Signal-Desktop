@@ -4,7 +4,7 @@ import { writeFile, readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import z from 'zod';
-import prettier from 'prettier';
+import { formatWithOxfmt } from './oxfmt.mts';
 import {
   OptionalResourcesDictSchema,
   type OptionalResourceType,
@@ -79,12 +79,8 @@ for (const [locale, resource] of extraResources) {
   resources[`emoji-index-${locale}.json`] = resource;
 }
 
-const prettierConfig = await prettier.resolveConfig(
-  join(import.meta.dirname, '..', 'build')
+const output = await formatWithOxfmt(
+  resourcesPath,
+  JSON.stringify(resources, null, 2)
 );
-
-const output = await prettier.format(JSON.stringify(resources, null, 2), {
-  ...prettierConfig,
-  filepath: resourcesPath,
-});
 await writeFile(resourcesPath, output);

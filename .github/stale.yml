@@ -19,11 +19,11 @@ exemptLabels:
   - Bug
   - Regression
   - "Don't mark stale"
-  - "Feature Request"
-  - "Good starter task"
-  - "Upstream Change Needed"
-  - "PR: Needs Review"
-  - "PR: Ready to Merge"
+  - 'Feature Request'
+  - 'Good starter task'
+  - 'Upstream Change Needed'
+  - 'PR: Needs Review'
+  - 'PR: Ready to Merge'
 
 # Set to true to ignore issues in a project (defaults to false)
 exemptProjects: false

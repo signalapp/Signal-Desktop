@@ -44,7 +44,8 @@ class FetchError extends Error {
       return false;
     }
     return (
-      this.#response == null || RETRIABLE_STATUS_CODES.has(this.#response.status)
+      this.#response == null ||
+      RETRIABLE_STATUS_CODES.has(this.#response.status)
     );
   }
 
@@ -152,7 +153,7 @@ export async function getGitHubAdvisory(
 ): Promise<GitHubAdvisory> {
   const result = await fetchGitHubApi({
     method: 'GET',
-    path: `/advisories/${encodeURIComponent(ghsaId)}`
+    path: `/advisories/${encodeURIComponent(ghsaId)}`,
   });
   return result as GitHubAdvisory;
 }
@@ -168,7 +169,7 @@ export async function getGitHubOpenPullRequests(
   const query = new URLSearchParams({ state: 'open', head });
   const result = await fetchGitHubApi({
     method: 'GET',
-    path: `/repos/${repo}/pulls?${query.toString()}`
+    path: `/repos/${repo}/pulls?${query.toString()}`,
   });
   return result as ReadonlyArray<GitHubPullRequest>;
 }
@@ -188,7 +189,7 @@ export async function createGitHubPullRequest(
   const result = await fetchGitHubApi({
     method: 'POST',
     path: `/repos/${repo}/pulls`,
-    json: pullRequest
+    json: pullRequest,
   });
   return result as GitHubPullRequest;
 }
@@ -206,7 +207,7 @@ export async function addGitHubIssueLabels(
   await fetchGitHubApi({
     method: 'POST',
     path: `/repos/${repo}/issues/${number}/labels`,
-    json: { labels }
+    json: { labels },
   });
 }
 
@@ -225,7 +226,7 @@ export async function updateGitHubPullRequest(
   await fetchGitHubApi({
     method: 'PATCH',
     path: `/repos/${repo}/pulls/${number}`,
-    json: changes
+    json: changes,
   });
 }
 
@@ -255,7 +256,7 @@ export async function getGitHubIssueComments(
   const query = new URLSearchParams({ per_page: '100', page: `${page}` });
   const result = await fetchGitHubApi({
     method: 'GET',
-    path: `/repos/${repo}/issues/${number}/comments?${query.toString()}`
+    path: `/repos/${repo}/issues/${number}/comments?${query.toString()}`,
   });
   return result as ReadonlyArray<GitHubIssueComment>;
 }
@@ -286,7 +287,7 @@ export async function updateGitHubIssueComment(
   await fetchGitHubApi({
     method: 'PATCH',
     path: `/repos/${repo}/issues/comments/${commentId}`,
-    json: { body }
+    json: { body },
   });
 }
 

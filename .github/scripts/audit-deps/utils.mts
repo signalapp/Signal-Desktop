@@ -5,10 +5,7 @@ import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { appendFile, readFile, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
-import {
-  getGitHubAdvisory,
-  getGitHubOpenPullRequests,
-} from './github.mts';
+import { getGitHubAdvisory, getGitHubOpenPullRequests } from './github.mts';
 
 import type { GitHubPullRequest } from './github.mts';
 

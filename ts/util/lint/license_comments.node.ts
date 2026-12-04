@@ -19,7 +19,6 @@ const EXTENSIONS_TO_CHECK = new Set([
   '.gitattributes',
   '.gitignore',
   '.nvmrc',
-  '.prettierignore',
   '.sh',
   '.snyk',
   '.yml',

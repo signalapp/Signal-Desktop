@@ -27,21 +27,19 @@ const createMemberships = ({
   includeMe,
   unknownContactIndices = [],
 }: CreateMembershipsArgs): Array<GroupV2Membership> => {
-  return Array.from(new Array(count)).map(
-    (_, i): GroupV2Membership => ({
-      isAdmin: i % 3 === 0,
-      labelEmoji: i % 6 === 0 ? Emoji.GREEN_CIRCLE : undefined,
-      labelString: i % 3 === 0 ? `Task Wrangler ${i}` : undefined,
-      member: unknownContactIndices.includes(i)
-        ? getDefaultConversation({
-            isMe: includeMe && i === 0,
-            titleShortNoDefault: undefined,
-          })
-        : getDefaultConversation({
-            isMe: includeMe && i === 0, // First member is "me" if includeMe is true
-          }),
-    })
-  );
+  return Array.from(new Array(count)).map((_, i): GroupV2Membership => ({
+    isAdmin: i % 3 === 0,
+    labelEmoji: i % 6 === 0 ? Emoji.GREEN_CIRCLE : undefined,
+    labelString: i % 3 === 0 ? `Task Wrangler ${i}` : undefined,
+    member: unknownContactIndices.includes(i)
+      ? getDefaultConversation({
+          isMe: includeMe && i === 0,
+          titleShortNoDefault: undefined,
+        })
+      : getDefaultConversation({
+          isMe: includeMe && i === 0, // First member is "me" if includeMe is true
+        }),
+  }));
 };
 
 export default {

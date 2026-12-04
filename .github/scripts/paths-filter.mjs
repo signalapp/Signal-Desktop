@@ -52,7 +52,9 @@ for (const [name, filter] of Object.entries(filters)) {
   const keys = Object.keys(filter);
   const unknownKeys = keys.filter(key => !KEYS.has(key));
   if (keys.length === 0 || unknownKeys.length > 0) {
-    throw new Error(`Filter ${name} has no or unknown keys: ${keys.join(', ')}`);
+    throw new Error(
+      `Filter ${name} has no or unknown keys: ${keys.join(', ')}`
+    );
   }
   if (filter.if != null && typeof filter.if !== 'boolean') {
     throw new Error(`Filter ${name} has a non-boolean if: ${filter.if}`);

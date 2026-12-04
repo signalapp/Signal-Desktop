@@ -286,9 +286,7 @@ async function applyIgnore(command: WorkspaceCommand): Promise<string | null> {
   }
   await setIgnoredGhsas(workspace, [...ignored, ghsaId]);
   const comment =
-    reason != null
-      ? `${advisory.moduleName} (${reason})`
-      : advisory.moduleName;
+    reason != null ? `${advisory.moduleName} (${reason})` : advisory.moduleName;
   await addIgnoreComment(workspace, ghsaId, comment);
   return `Ignore ${advisory.moduleName} advisory in ${workspace.label}`;
 }
@@ -345,13 +343,18 @@ async function applyOverride(
   const overrides: Record<string, string> = { ...before };
   let added = false;
   for (const [key, value] of Object.entries(after)) {
-    if (!Object.hasOwn(before, key) && isEntryForModule(key, advisory.moduleName)) {
+    if (
+      !Object.hasOwn(before, key) &&
+      isEntryForModule(key, advisory.moduleName)
+    ) {
       overrides[key] = value;
       added = true;
     }
   }
   if (!added) {
-    throw new CommandError("`pnpm audit --fix=override` didn't add an override for it");
+    throw new CommandError(
+      "`pnpm audit --fix=override` didn't add an override for it"
+    );
   }
   await setProjectConfig(workspace, 'overrides', overrides);
   // Frozen by default in CI
@@ -445,7 +448,9 @@ if (hasOpenPr && !blocked) {
       // oxlint-disable-next-line no-await-in-loop
       if (await carryDecisions(workspace, base)) {
         // oxlint-disable-next-line no-await-in-loop
-        await commit(`Keep decisions from the pull request in ${workspace.label}`);
+        await commit(
+          `Keep decisions from the pull request in ${workspace.label}`
+        );
       }
     } catch (error) {
       if (!(error instanceof CommandError)) {

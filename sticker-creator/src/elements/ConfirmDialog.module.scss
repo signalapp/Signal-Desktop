@@ -14,7 +14,9 @@
   display: flex;
   flex-direction: column;
   border-radius: 8px;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 8px 20px 0 rgba(0, 0, 0, 0.33);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.08),
+    0 8px 20px 0 rgba(0, 0, 0, 0.33);
   background: light-dark(colors.$color-white, colors.$color-gray-75);
 }
 

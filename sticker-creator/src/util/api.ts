@@ -24,7 +24,10 @@ export type UploadOptions = Readonly<{
 }>;
 
 export class APIError extends Error {
-  constructor(message: string, public readonly errorMessageI18nKey: string) {
+  constructor(
+    message: string,
+    public readonly errorMessageI18nKey: string
+  ) {
     super(message);
   }
 }

@@ -108,7 +108,7 @@
   &--label-pill--list,
   &--label-pill--contact-modal {
     color: color-mix(in srgb, var(--contact-name-color-light), black 70%);
-    background-color: rgb(from var(--contact-name-color-light) r g b/ 10%);
+    background-color: rgb(from var(--contact-name-color-light) r g b / 10%);
     @include mixins.dark-theme() {
       color: color-mix(in srgb, var(--contact-name-color-dark), white 75%);
       background-color: rgb(from var(--contact-name-color-dark) r g b / 32%);

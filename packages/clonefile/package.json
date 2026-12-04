@@ -28,10 +28,10 @@
   },
   "scripts": {
     "format": "npm run format:js && npm run format:c",
-    "format:js": "prettier --cache --write .",
+    "format:js": "oxfmt",
     "format:c": "xcrun clang-format --style=chromium -Werror --verbose -i *.cc"
   },
   "devDependencies": {
-    "prettier": "3.6.2"
+    "oxfmt": "0.80.0"
   }
 }

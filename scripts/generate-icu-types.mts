@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import ts from 'typescript';
-import prettier from 'prettier';
+import { formatWithOxfmt } from './oxfmt.mts';
 import {
   getICUMessageParams,
   type ICUMessageParamType,
@@ -271,11 +271,7 @@ try {
   // Ignore errors
 }
 
-const prettierConfig = await prettier.resolveConfig(destinationPath);
-const output = await prettier.format(unformattedOutput, {
-  ...prettierConfig,
-  filepath: destinationPath,
-});
+const output = await formatWithOxfmt(destinationPath, unformattedOutput);
 
 const newHash = createHash('sha512').update(output).digest('hex');
 if (oldHash === newHash) {

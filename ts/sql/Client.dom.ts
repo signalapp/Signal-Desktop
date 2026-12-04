@@ -445,9 +445,11 @@ type Uint8ArrayStorageAccessType = {
 };
 
 type ItemSpecsType = {
-  [K in keyof Uint8ArrayStorageAccessType as Uint8ArrayStorageAccessType[K] extends never
-    ? never
-    : K]: ObjectMappingSpecType;
+  [
+    K in keyof Uint8ArrayStorageAccessType as Uint8ArrayStorageAccessType[K] extends never
+      ? never
+      : K
+  ]: ObjectMappingSpecType;
 };
 
 const ITEM_SPECS: ItemSpecsType = {

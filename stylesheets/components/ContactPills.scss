@@ -18,8 +18,6 @@
   }
 
   .module-ContactPill {
-    max-width: calc(
-      100% - 15px
-    ); // 6px for the right margin and 9px for the scrollbar
+    max-width: calc(100% - 15px); // 6px for the right margin and 9px for the scrollbar
   }
 }

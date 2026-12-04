@@ -32,7 +32,10 @@ async function convertCanvasToWebp(canvas: OffscreenCanvas): Promise<Blob> {
 }
 
 export class ProcessImageError extends Error {
-  constructor(message: string, public readonly errorMessageI18nKey: string) {
+  constructor(
+    message: string,
+    public readonly errorMessageI18nKey: string
+  ) {
     super(message);
   }
 }

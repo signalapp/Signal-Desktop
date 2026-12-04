@@ -144,7 +144,7 @@ async function closePullRequest(
     // Don't delete other people's work
     await updateStatusComment(
       pr,
-      "`main` no longer has advisories that can be fixed automatically, but this branch has commits from other people, so it was left open."
+      '`main` no longer has advisories that can be fixed automatically, but this branch has commits from other people, so it was left open.'
     );
     return;
   }
@@ -180,7 +180,8 @@ async function publishFixes(
     );
     if (pr != null) {
       let comment = '';
-      comment += "This branch has commits from other people, so it wasn't updated with the latest fixes. Merge or close this PR to get new fixes.\n";
+      comment +=
+        "This branch has commits from other people, so it wasn't updated with the latest fixes. Merge or close this PR to get new fixes.\n";
       comment += '\n';
       comment += '<details><summary>Latest report</summary>\n';
       comment += '\n';
@@ -246,7 +247,8 @@ async function publishFixes(
  */
 async function syncIssue(prUrl: string | null): Promise<void> {
   const issues = await getGitHubOpenIssues(repo, LABEL);
-  const issue = issues.find(candidate => candidate.pull_request == null) ?? null;
+  const issue =
+    issues.find(candidate => candidate.pull_request == null) ?? null;
 
   if (issueBody === '') {
     if (issue != null) {

@@ -120,7 +120,9 @@ export type IPCEventUpdaterType<Key extends keyof SettingsValuesType> =
 
 export type ZoomFactorChangeCallback = (zoomFactor: ZoomFactorType) => void;
 export type IPCEventsGettersType = {
-  [Key in keyof ValuesWithGetters as IPCEventGetterType<Key>]: () => ValuesWithGetters[Key];
+  [
+    Key in keyof ValuesWithGetters as IPCEventGetterType<Key>
+  ]: () => ValuesWithGetters[Key];
 } & {
   // Async
   getAutoLaunch: () => Promise<boolean>;

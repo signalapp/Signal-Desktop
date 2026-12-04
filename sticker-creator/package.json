@@ -13,10 +13,7 @@
     "build": "pnpm run build:protos && tsc6 && vite build --base=./",
     "check:types": "tsc6 --noEmit",
     "preview": "vite preview",
-    "lint": "run-p eslint prettier:format",
-    "eslint": "eslint --cache .",
-    "prettier:format": "prettier --list-different --cache --write .",
-    "prettier:check": "prettier --cache --check .",
+    "lint": "eslint --cache .",
     "build:protos": "protopiler --output src/util/protos.js --typedefs src/util/protos.d.ts ./protos"
   },
   "dependencies": {
@@ -51,7 +48,6 @@
     "eslint": "8.38.0",
     "eslint-config-airbnb-typescript-prettier": "5.0.0",
     "eslint-plugin-react": "7.32.2",
-    "npm-run-all2": "8.0.4",
     "prettier": "2.8.7",
     "sass": "1.101.0",
     "typescript": "npm:@typescript/typescript6@6.0.2",
