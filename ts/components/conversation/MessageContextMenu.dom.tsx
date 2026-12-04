@@ -114,7 +114,7 @@ export function MessageContextMenu({
         )}
         {onReplyPrivately && (
           <AxoMenuBuilder.Item
-            symbol="person"
+            symbol="person-reply"
             onSelect={() => {
               shouldReturnFocusToTrigger.current = false;
               onReplyPrivately();

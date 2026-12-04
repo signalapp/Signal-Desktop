@@ -115,6 +115,7 @@ export type _AxoSymbolName =
   | 'badge-set'
   | 'badge-set-fill'
   | 'bear'
+  | 'bear-fill'
   | 'bell'
   | 'bell-fill'
   | 'bell-ring'
@@ -134,6 +135,14 @@ export type _AxoSymbolName =
   | 'bolt-fill'
   | 'boost'
   | 'boost-fill'
+  | 'brush'
+  | 'brush-marker'
+  | 'brush-highlighter'
+  | 'brush-eraser'
+  | 'brush-circle'
+  | 'brush-marker-circle'
+  | 'brush-highlighter-circle'
+  | 'brush-eraser-circle'
   | 'brushsize-thin'
   | 'brushsize-regular'
   | 'brushsize-medium'
@@ -154,6 +163,7 @@ export type _AxoSymbolName =
   | 'camera-swap'
   | 'camera-swap-fill'
   | 'car'
+  | 'car-fill'
   | 'cellularbars'
   | 'check'
   | 'check-circle'
@@ -231,6 +241,7 @@ export type _AxoSymbolName =
   | 'device-phone-laptop'
   | 'device-phone-laptop-fill'
   | 'download'
+  | 'download-alt'
   | 'draghandle'
   | 'draghandle-alt'
   | 'drive'
@@ -240,6 +251,8 @@ export type _AxoSymbolName =
   | 'dropper'
   | 'dropper-fill'
   | 'emoticon'
+  | 'eraser'
+  | 'eraser-fill'
   | 'error'
   | 'error-circle'
   | 'error-circle-fill'
@@ -251,9 +264,13 @@ export type _AxoSymbolName =
   | 'face-smiling'
   | 'face-smiling-fill'
   | 'face-smiling-plus'
+  | 'face-smiling-dashed'
   | 'face-excited'
+  | 'face-excited-fill'
   | 'face-sad'
+  | 'face-sad-fill'
   | 'face-angry'
+  | 'face-angry-fill'
   | 'file'
   | 'file-fill'
   | 'file-slash'
@@ -271,8 +288,11 @@ export type _AxoSymbolName =
   | 'flash-auto-fill'
   | 'flip'
   | 'folder'
+  | 'folder-fill'
   | 'folder-plus'
+  | 'folder-plus-fill'
   | 'folder-minus'
+  | 'folder-minus-fill'
   | 'folder-settings'
   | 'forward'
   | 'forward-fill'
@@ -290,6 +310,8 @@ export type _AxoSymbolName =
   | 'grid-rectangle-fill'
   | 'grid-sidebar'
   | 'grid-sidebar-fill'
+  | 'grid-arrow-up'
+  | 'grid-arrow-up-fill'
   | 'group'
   | 'group-fill'
   | 'group-x'
@@ -311,6 +333,7 @@ export type _AxoSymbolName =
   | 'info'
   | 'info-circle'
   | 'info-circle-fill'
+  | 'inputsymbols'
   | 'invite'
   | 'invite-fill'
   | 'key'
@@ -327,6 +350,7 @@ export type _AxoSymbolName =
   | 'label-fill'
   | 'leave'
   | 'lightbulb'
+  | 'lightbulb-fill'
   | 'link'
   | 'link-alt'
   | 'link-broken'
@@ -412,6 +436,8 @@ export type _AxoSymbolName =
   | 'person-plus-fill'
   | 'person-minus'
   | 'person-minus-fill'
+  | 'person-reply'
+  | 'person-reply-fill'
   | 'person-x'
   | 'person-x-fill'
   | 'person-question'
@@ -492,8 +518,8 @@ export type _AxoSymbolName =
   | 'scan'
   | 'scan-qrcode'
   | 'scribble'
-  | 'seal-fill'
   | 'seal'
+  | 'seal-fill'
   | 'seal-check'
   | 'seal-check-fill'
   | 'search'
@@ -538,10 +564,15 @@ export type _AxoSymbolName =
   | 'star-slash'
   | 'star-slash-fill'
   | 'sticker'
+  | 'sticker-fill'
   | 'sticker-smiley'
+  | 'sticker-smiley-fill'
   | 'sticker-slash'
+  | 'sticker-slash-fill'
   | 'stickerpack'
+  | 'stickerpack-fill'
   | 'stickerpack-plus'
+  | 'stickerpack-plus-fill'
   | 'stop'
   | 'stop-fill'
   | 'stop-circle'
@@ -550,12 +581,18 @@ export type _AxoSymbolName =
   | 'stop-square-fill'
   | 'stories'
   | 'stories-fill'
+  | 'strokeweight'
   | 'sun'
   | 'sun-fill'
   | 'sun-horizon'
   | 'sun-horizon-fill'
   | 'swap'
   | 'tada'
+  | 'tada-fill'
+  | 'tap'
+  | 'tap-fill'
+  | 'teacup'
+  | 'teacup-fill'
   | 'text-square'
   | 'text-square-fill'
   | 'text-outline'
@@ -739,6 +776,7 @@ const BASE: Record<string, string> = {
   'badge-set': '\u{E0DA}',
   'badge-set-fill': '\u{E17D}',
   'bear': '\u{E0FE}',
+  'bear-fill': '\u{E336}',
   'bell': '\u{E01E}',
   'bell-fill': '\u{E248}',
   'bell-ring': '\u{E020}',
@@ -758,6 +796,14 @@ const BASE: Record<string, string> = {
   'bolt-fill': '\u{E218}',
   'boost': '\u{E0E2}',
   'boost-fill': '\u{E219}',
+  'brush': '\u{E24C}',
+  'brush-marker': '\u{E24D}',
+  'brush-highlighter': '\u{E24E}',
+  'brush-eraser': '\u{E24F}',
+  'brush-circle': '\u{E250}',
+  'brush-marker-circle': '\u{E0DC}',
+  'brush-highlighter-circle': '\u{E0DD}',
+  'brush-eraser-circle': '\u{E251}',
   'brushsize-thin': '\u{E0E1}',
   'brushsize-regular': '\u{E0E0}',
   'brushsize-medium': '\u{E0DF}',
@@ -778,6 +824,7 @@ const BASE: Record<string, string> = {
   'camera-swap': '\u{E0E5}',
   'camera-swap-fill': '\u{E17F}',
   'car': '\u{E102}',
+  'car-fill': '\u{E337}',
   'cellularbars': '\u{E339}',
   'check': '\u{E180}',
   'check-circle': '\u{E022}',
@@ -855,6 +902,7 @@ const BASE: Record<string, string> = {
   'device-phone-laptop': '\u{E112}',
   'device-phone-laptop-fill': '\u{E252}',
   'download': '\u{E0C8}',
+  'download-alt': '\u{E344}',
   'draghandle': '\u{E0F5}',
   'draghandle-alt': '\u{E0F6}',
   'drive': '\u{E288}',
@@ -864,6 +912,8 @@ const BASE: Record<string, string> = {
   'dropper': '\u{E278}',
   'dropper-fill': '\u{E279}',
   'emoticon': '\u{E106}',
+  'eraser': '\u{E34B}',
+  'eraser-fill': '\u{E34C}',
   'error': '\u{E11A}',
   'error-circle': '\u{E032}',
   'error-circle-fill': '\u{E093}',
@@ -875,9 +925,13 @@ const BASE: Record<string, string> = {
   'face-smiling': '\u{E18D}',
   'face-smiling-fill': '\u{E18E}',
   'face-smiling-plus': '\u{E0F8}',
+  'face-smiling-dashed': '\u{E345}',
   'face-excited': '\u{E0F9}',
+  'face-excited-fill': '\u{E33A}',
   'face-sad': '\u{E0FA}',
+  'face-sad-fill': '\u{E33B}',
   'face-angry': '\u{E0FB}',
+  'face-angry-fill': '\u{E33C}',
   'file': '\u{E034}',
   'file-fill': '\u{E190}',
   'file-slash': '\u{E0B1}',
@@ -895,8 +949,11 @@ const BASE: Record<string, string> = {
   'flash-auto-fill': '\u{E194}',
   'flip': '\u{E10C}',
   'folder': '\u{E0B2}',
+  'folder-fill': '\u{E2DA}',
   'folder-plus': '\u{E0B3}',
+  'folder-plus-fill': '\u{E2DB}',
   'folder-minus': '\u{E274}',
+  'folder-minus-fill': '\u{E2DC}',
   'folder-settings': '\u{E0B4}',
   'forward': '\u{E035}',
   'forward-fill': '\u{E036}',
@@ -914,6 +971,8 @@ const BASE: Record<string, string> = {
   'grid-rectangle-fill': '\u{E199}',
   'grid-sidebar': '\u{E13B}',
   'grid-sidebar-fill': '\u{E23C}',
+  'grid-arrow-up': '\u{E34F}',
+  'grid-arrow-up-fill': '\u{E353}',
   'group': '\u{E19B}',
   'group-fill': '\u{E19D}',
   'group-x': '\u{E19C}',
@@ -935,6 +994,7 @@ const BASE: Record<string, string> = {
   'info': '\u{E21A}',
   'info-circle': '\u{E03B}',
   'info-circle-fill': '\u{E1A7}',
+  'inputsymbols': '\u{E340}',
   'invite': '\u{E0B9}',
   'invite-fill': '\u{E2A9}',
   'key': '\u{E0BA}',
@@ -951,6 +1011,7 @@ const BASE: Record<string, string> = {
   'label-fill': '\u{E280}',
   'leave': '\u{E1AA}',
   'lightbulb': '\u{E103}',
+  'lightbulb-fill': '\u{E33E}',
   'link': '\u{E03E}',
   'link-alt': '\u{E03F}',
   'link-broken': '\u{E057}',
@@ -1036,6 +1097,8 @@ const BASE: Record<string, string> = {
   'person-plus-fill': '\u{E257}',
   'person-minus': '\u{E200}',
   'person-minus-fill': '\u{E259}',
+  'person-reply': '\u{E346}',
+  'person-reply-fill': '\u{E348}',
   'person-x': '\u{E201}',
   'person-x-fill': '\u{E25B}',
   'person-question': '\u{E202}',
@@ -1116,8 +1179,8 @@ const BASE: Record<string, string> = {
   'scan': '\u{E138}',
   'scan-qrcode': '\u{E216}',
   'scribble': '\u{E0F7}',
-  'seal-fill': '\u{E2BA}',
   'seal': '\u{E2B9}',
+  'seal-fill': '\u{E2BA}',
   'seal-check': '\u{E086}',
   'seal-check-fill': '\u{E087}',
   'search': '\u{E0C7}',
@@ -1162,10 +1225,15 @@ const BASE: Record<string, string> = {
   'star-slash': '\u{E276}',
   'star-slash-fill': '\u{E277}',
   'sticker': '\u{E070}',
+  'sticker-fill': '\u{E2C7}',
   'sticker-smiley': '\u{E143}',
+  'sticker-smiley-fill': '\u{E2C8}',
   'sticker-slash': '\u{E144}',
+  'sticker-slash-fill': '\u{E2C9}',
   'stickerpack': '\u{E145}',
+  'stickerpack-fill': '\u{E2CA}',
   'stickerpack-plus': '\u{E146}',
+  'stickerpack-plus-fill': '\u{E2CB}',
   'stop': '\u{E147}',
   'stop-fill': '\u{E1D9}',
   'stop-circle': '\u{E148}',
@@ -1174,12 +1242,18 @@ const BASE: Record<string, string> = {
   'stop-square-fill': '\u{E1DB}',
   'stories': '\u{E0D0}',
   'stories-fill': '\u{E0D1}',
+  'strokeweight': '\u{E34A}',
   'sun': '\u{E0D2}',
   'sun-fill': '\u{E1DC}',
   'sun-horizon': '\u{E0D3}',
   'sun-horizon-fill': '\u{E1DD}',
   'swap': '\u{E0D4}',
   'tada': '\u{E0FF}',
+  'tada-fill': '\u{E341}',
+  'tap': '\u{E2CC}',
+  'tap-fill': '\u{E2CD}',
+  'teacup': '\u{E342}',
+  'teacup-fill': '\u{E343}',
   'text-square': '\u{E14D}',
   'text-square-fill': '\u{E1DE}',
   'text-outline': '\u{E14E}',
@@ -1337,6 +1411,8 @@ const RTL: Record<string, string> = {
   'note': '\u{E096}',
   'note-fill': '\u{E2D3}',
   'open': '\u{E23B}',
+  'person-reply': '\u{E347}',
+  'person-reply-fill': '\u{E349}',
   'person-circle-plus': '\u{E321}',
   'poll': '\u{E272}',
   'poll-fill': '\u{E273}',
