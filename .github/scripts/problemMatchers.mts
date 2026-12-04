@@ -34,8 +34,9 @@ const TOKEN = String.raw`[^\s\u001b]\S*?`;
 const STYLELINT_SYMBOLS = { error: '✖', warning: '⚠' };
 
 const matchers: Array<Matcher> = [
+  // `oxlint --format=stylish` and scripts/lintKnip.mts
   {
-    owner: 'oxlint',
+    owner: 'stylish',
     pattern: [
       { regexp: String.raw`^${ANSI}(\S.*?)${ANSI}$`, file: 1 },
       {
@@ -94,39 +95,6 @@ for (const [severity, symbol] of Object.entries(STYLELINT_SYMBOLS)) {
     ],
   });
 }
-
-// The runner keeps the first pattern's values, so section titles go in `code`
-matchers.push(
-  {
-    owner: 'knip-files',
-    pattern: [
-      { regexp: String.raw`^${ANSI}(Unused files)${ANSI} \(\d+\)$`, code: 1 },
-      {
-        regexp: String.raw`^${ANSI}(${TOKEN})${ANSI}$`,
-        file: 1,
-        message: 1,
-        loop: true,
-      },
-    ],
-  },
-  {
-    owner: 'knip-symbols',
-    pattern: [
-      {
-        regexp: String.raw`^${ANSI}((?:Unused|Unlisted|Unresolved|Duplicate)(?! files)[^(\u001b]*?)${ANSI} \(\d+\)$`,
-        code: 1,
-      },
-      {
-        regexp: String.raw`^${ANSI}(${TOKEN})${ANSI}\s.*?${ANSI}(${TOKEN}):(\d+):(\d+)${ANSI}$`,
-        message: 1,
-        file: 2,
-        line: 3,
-        column: 4,
-        loop: true,
-      },
-    ],
-  }
-);
 
 matchers.push(
   {

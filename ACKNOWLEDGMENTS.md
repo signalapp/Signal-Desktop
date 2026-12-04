@@ -7955,7 +7955,7 @@ Signal Desktop makes use of the following open source projects.
 
     ISC License (ISC)
 
-    Copyright 2022-2025 Lars Kappert
+    Copyright 2022-2026 Lars Kappert
 
     Permission to use, copy, modify, and/or distribute this software for any purpose
     with or without fee is hereby granted, provided that the above copyright notice
