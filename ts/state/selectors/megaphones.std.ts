@@ -4,7 +4,6 @@
 import { createSelector } from 'reselect';
 import type { StateType } from '../reducer.preload.ts';
 import type { MegaphonesStateType } from '../ducks/megaphones.dom.ts';
-import { IMAGE_SVG } from '../../types/MIME.std.ts';
 import {
   MegaphoneType,
   type RemoteMegaphoneDisplayType,
@@ -47,7 +46,6 @@ export const getVisibleMegaphonesForDisplay: StateSelector<
       : getLocalAttachmentUrl(
           {
             path: megaphone.imagePath,
-            contentType: IMAGE_SVG,
           },
           {
             disposition: AttachmentDisposition.PlaintextMegaphones,
