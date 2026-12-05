@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { type JSX } from 'react';
-import { tw } from '../../axo/tw.dom.tsx';
-import { AxoSymbol } from '../../axo/AxoSymbol.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 
 export function OfficialChatInlineBadge(): JSX.Element {
   return (

@@ -6,7 +6,7 @@ import { useMemo } from 'react';
 // oxlint-disable-next-line signal-desktop/no-restricted-paths
 import type { Reaction } from '../components/conversation/ReactionViewer.dom.tsx';
 import { isNotNil } from './isNotNil.std.ts';
-import { Emoji } from '../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 const { groupBy, orderBy } = lodash;
 

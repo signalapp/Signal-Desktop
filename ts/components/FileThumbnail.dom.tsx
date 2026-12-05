@@ -5,7 +5,7 @@ import type { JSX } from 'react';
 
 import { getExtensionForDisplay } from '../util/Attachment.std.ts';
 import { isFileDangerous } from '../util/isFileDangerous.std.ts';
-import { tw } from '../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 
 export type PropsType = Readonly<Parameters<typeof getExtensionForDisplay>[0]>;
 

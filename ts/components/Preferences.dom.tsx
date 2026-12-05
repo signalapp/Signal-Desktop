@@ -42,7 +42,7 @@ import { Avatar, AvatarSize } from './Avatar.dom.tsx';
 import { NavSidebar } from './NavSidebar.dom.tsx';
 import type { SettingsLocation } from '../types/Nav.std.ts';
 import { SettingsPage, ProfileEditorPage } from '../types/Nav.std.ts';
-import { tw } from '../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 import type {
   AudioDevicePref,
   MediaDeviceSettingsRenderProps,
@@ -99,17 +99,17 @@ import { TitlebarDragArea } from './TitlebarDragArea.dom.tsx';
 import { LinkedDevicesOnboardingDialog } from './preferences/LinkedDevicesOnboardingDialog.dom.tsx';
 import { SignalAccountKeys } from './preferences/SignalAccountKeys.dom.tsx';
 import { SignalAccountKeysButton } from './preferences/SignalAccountKeysButton.dom.tsx';
-import { Emoji } from '../axo/emoji.std.ts';
-import { AxoAlertDialog } from '../axo/dialogs/AxoAlertDialog.dom.tsx';
-import { AxoConfirmDialog } from '../axo/dialogs/AxoConfirmDialog.dom.tsx';
-import { AxoSymbol } from '../axo/AxoSymbol.dom.tsx';
-import { AxoItem } from '../axo/items/AxoItem.dom.tsx';
-import { AxoList } from '../axo/items/AxoList.dom.tsx';
-import { AxoSwitchItem } from '../axo/items/AxoSwitchItem.dom.tsx';
-import { AxoSelectItem } from '../axo/items/AxoSelectItem.dom.tsx';
-import { AxoClickableItem } from '../axo/items/AxoClickableItem.dom.tsx';
-import { AxoTextItem } from '../axo/items/AxoTextItem.dom.tsx';
-import { AxoPanel } from '../axo/AxoPanel.dom.tsx';
+import { Emoji } from '@signalapp/emoji';
+import { AxoAlertDialog } from '@signalapp/axo/AxoAlertDialog';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
+import { AxoItem } from '@signalapp/axo/AxoItem';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoSwitchItem } from '@signalapp/axo/AxoSwitchItem';
+import { AxoSelectItem } from '@signalapp/axo/AxoSelectItem';
+import { AxoClickableItem } from '@signalapp/axo/AxoClickableItem';
+import { AxoTextItem } from '@signalapp/axo/AxoTextItem';
+import { AxoPanel } from '@signalapp/axo/AxoPanel';
 import { PinLearnMoreLink } from './standaloneRegistration/util/StepComponents.dom.tsx';
 import { CallingDeviceSelectionItems } from './CallingDeviceSelectionItems.dom.tsx';
 import { PreferencesList } from './preferences/PreferencesList.dom.tsx';
@@ -1323,7 +1323,7 @@ export function Preferences({
               <AxoItem.Accessory>
                 <FunSkinTonesList
                   i18n={i18n}
-                  emoji={Emoji.HAND}
+                  emoji={Emoji.assertParent('✋')}
                   skinTone={emojiSkinToneDefault}
                   onSelectSkinTone={onEmojiSkinToneDefaultChange}
                 />

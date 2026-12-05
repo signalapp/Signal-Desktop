@@ -1,6 +1,6 @@
 // Copyright 2026 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
-import { Emoji } from '../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 import { drop } from '../util/drop.std.ts';
 
 export async function loadLocalizedEmojiList(): Promise<void> {

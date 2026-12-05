@@ -5,10 +5,10 @@ import { forwardRef, memo, useCallback, useMemo } from 'react';
 import { Tabs } from 'radix-ui';
 import { AnimatePresence, motion } from 'motion/react';
 import type { LocalizerType } from '../../../types/I18N.std.ts';
-import { tw } from '../../../axo/tw.dom.tsx';
-import { AxoIconButton } from '../../../axo/AxoIconButton.dom.tsx';
-import { AxoDropdownMenu } from '../../../axo/menus/AxoDropdownMenu.dom.tsx';
-import { AriaClickable } from '../../../axo/AriaClickable.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
+import { AxoIconButton } from '@signalapp/axo/AxoIconButton';
+import { AxoDropdownMenu } from '@signalapp/axo/AxoDropdownMenu';
+import { AriaClickable } from '@signalapp/axo/AriaClickable';
 import { UserText } from '../../UserText.dom.tsx';
 import type { PinnedMessageId } from '../../../types/PinnedMessage.std.ts';
 import {
@@ -16,7 +16,7 @@ import {
   RenderLocation,
 } from '../MessageTextRenderer.dom.tsx';
 import type { HydratedBodyRangesType } from '../../../types/BodyRange.std.ts';
-import { AxoSymbol } from '../../../axo/AxoSymbol.dom.tsx';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 import { missingCaseError } from '../../../util/missingCaseError.std.ts';
 import { stripNewlinesForLeftPane } from '../../../util/stripNewlinesForLeftPane.std.ts';
 import { usePrevious } from '../../../hooks/usePrevious.std.ts';

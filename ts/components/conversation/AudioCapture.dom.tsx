@@ -8,7 +8,7 @@ import type { AttachmentDraftType } from '../../types/Attachment.std.ts';
 import type { LocalizerType } from '../../types/Util.std.ts';
 import { ToastType } from '../../types/Toast.std.ts';
 import { useHasAnyOverlay } from '../../hooks/useKeyboardShortcuts.dom.tsx';
-import { AxoIconButton } from '../../axo/AxoIconButton.dom.tsx';
+import { AxoIconButton } from '@signalapp/axo/AxoIconButton';
 
 export type PropsType = {
   conversationId: string;

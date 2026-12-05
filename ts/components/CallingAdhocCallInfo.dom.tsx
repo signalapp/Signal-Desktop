@@ -16,7 +16,7 @@ import type {
   CallingParticipantType,
   PropsType as CallingParticipantsListPropsType,
 } from './CallingParticipantsList.dom.tsx';
-import { AxoConfirmDialog } from '../axo/dialogs/AxoConfirmDialog.dom.tsx';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
 
 const { partition } = lodash;
 

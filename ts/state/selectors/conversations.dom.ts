@@ -101,7 +101,7 @@ import { getCallHistoryUnreadCountsByConversationId } from './callHistory.std.ts
 import { getRingingCall } from './calling.std.ts';
 import { NavTab } from '../../types/Nav.std.ts';
 import { ReadStatus } from '../../messages/MessageReadStatus.std.ts';
-import type { Emoji } from '../../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 
 const { isNumber, pick } = lodash;
 

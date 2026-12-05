@@ -14,7 +14,7 @@ import lodash from 'lodash';
 import { v4 as uuid } from 'uuid';
 import { Emojify } from './conversation/Emojify.dom.tsx';
 import { useReducedMotion } from '../hooks/useReducedMotion.dom.ts';
-import type { Emoji } from '../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 
 const { random } = lodash;
 

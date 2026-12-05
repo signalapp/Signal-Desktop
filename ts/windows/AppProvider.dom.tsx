@@ -2,10 +2,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import type { FC, ReactNode } from 'react';
 import { memo, StrictMode } from 'react';
-import { AxoProvider } from '../axo/AxoProvider.dom.tsx';
-import type { AxoProviderProps } from '../axo/AxoProvider.dom.tsx';
-import type { AxoIntl } from '../axo/_internal/AxoIntl.dom.tsx';
-import type { AxoEnv } from '../axo/_internal/AxoEnv.dom.tsx';
+import { AxoProvider } from '@signalapp/axo/AxoProvider';
+import type { AxoProviderProps } from '@signalapp/axo/AxoProvider';
+import type { AxoEnv, AxoIntl } from '@signalapp/axo/AxoProvider';
 import type { LanguageTag } from '@signalapp/types';
 import {
   Environment,

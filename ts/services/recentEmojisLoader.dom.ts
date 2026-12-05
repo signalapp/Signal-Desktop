@@ -1,7 +1,7 @@
 // Copyright 2026 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 import { DataReader } from '../sql/Client.dom.ts';
-import type { Emoji } from '../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 import type { EmojisStateType } from '../state/ducks/emojis.dom.ts';
 
 let recentEmojis: ReadonlyArray<Emoji.Parent>;

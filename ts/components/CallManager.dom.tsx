@@ -66,7 +66,7 @@ import { strictAssert } from '../util/assert.std.ts';
 import type { SetLocalPreviewContainerType } from '../services/calling.preload.ts';
 import type { ContactModalStateType } from '../types/globalModals.std.ts';
 import type { PropsType as SmartCallingParticipantMenuProps } from '../state/smart/CallingParticipantMenu.preload.tsx';
-import { AxoTheme } from '../axo/AxoTheme.dom.tsx';
+import { AxoTheme } from '@signalapp/axo/AxoTheme';
 
 const { noop } = lodash;
 

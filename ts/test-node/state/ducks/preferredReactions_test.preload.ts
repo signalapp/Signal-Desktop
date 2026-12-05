@@ -14,7 +14,11 @@ import {
   reducer,
 } from '../../../state/ducks/preferredReactions.dom.ts';
 import { itemStorage } from '../../../textsecure/Storage.dom.ts';
-import { Emoji } from '../../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
+import { getDefaultPreferredReactionEmojis } from '../../../reactions/preferredReactionEmoji.std.ts';
+import { FakeEmoji } from '../../../test-helpers/fakeEmoji.std.ts';
+
+const SPARKLES = Emoji.assertVariant('✨');
 
 describe('preferred reactions duck', () => {
   const getEmptyRootState = (): StateType =>
@@ -31,20 +35,20 @@ describe('preferred reactions duck', () => {
     ...getEmptyState(),
     customizePreferredReactionsModal: {
       draftPreferredReactions: [
-        Emoji.SPARKLES,
-        Emoji.SPARKLE,
-        Emoji.FIREWORK_SPARKLER,
-        Emoji.SHARK,
-        Emoji.SPARKLING_HEART,
-        Emoji.PARKING,
+        SPARKLES,
+        Emoji.assertVariant('❇️'),
+        Emoji.assertVariant('🎇'),
+        Emoji.assertVariant('🦈'),
+        Emoji.assertVariant('💖'),
+        Emoji.assertVariant('🅿️'),
       ],
       originalPreferredReactions: [
-        Emoji.BLUE_HEART,
-        Emoji.getDefaultVariant(Emoji.THUMBS_UP),
-        Emoji.getDefaultVariant(Emoji.THUMBS_DOWN),
-        Emoji.JOY,
-        Emoji.OPEN_MOUTH,
-        Emoji.CRY,
+        Emoji.assertVariant('💙'),
+        Emoji.getDefaultVariant(FakeEmoji.THUMBS_UP),
+        Emoji.getDefaultVariant(FakeEmoji.THUMBS_DOWN),
+        FakeEmoji.JOY,
+        FakeEmoji.OPEN_MOUTH,
+        FakeEmoji.CRY,
       ],
       selectedDraftEmojiIndex: undefined,
       isSaving: false as const,
@@ -140,7 +144,7 @@ describe('preferred reactions duck', () => {
 
       const result = reducer(rootState.preferredReactions, action);
 
-      const expectedEmoji = Emoji.getDefaultPreferredReactionEmojis(
+      const expectedEmoji = getDefaultPreferredReactionEmojis(
         Emoji.SkinTone.Type5
       );
 
@@ -155,12 +159,12 @@ describe('preferred reactions duck', () => {
 
     it('opens the customization modal with stored values', () => {
       const storedPreferredReactionEmoji = [
-        Emoji.SPARKLES,
-        Emoji.SPARKLE,
-        Emoji.FIREWORK_SPARKLER,
-        Emoji.SHARK,
-        Emoji.SPARKLING_HEART,
-        Emoji.PARKING,
+        SPARKLES,
+        Emoji.assertVariant('❇️'),
+        Emoji.assertVariant('🎇'),
+        Emoji.assertVariant('🦈'),
+        Emoji.assertVariant('💖'),
+        Emoji.assertVariant('🅿️'),
       ];
 
       const emptyRootState = getEmptyRootState();
@@ -193,7 +197,7 @@ describe('preferred reactions duck', () => {
 
     it('is a no-op if the customization modal is not open', () => {
       const state = getEmptyState();
-      const action = replaceSelectedDraftEmoji(Emoji.SHARK);
+      const action = replaceSelectedDraftEmoji(Emoji.assertVariant('🦈'));
       const result = reducer(state, action);
 
       assert.strictEqual(result, state);
@@ -201,7 +205,7 @@ describe('preferred reactions duck', () => {
 
     it('is a no-op if no emoji is selected', () => {
       const action = replaceSelectedDraftEmoji(
-        Emoji.getDefaultVariant(Emoji.NAIL_CARE)
+        Emoji.getDefaultVariant(Emoji.assertParent('💅'))
       );
       const result = reducer(stateWithOpenCustomizationModal, action);
 
@@ -209,7 +213,7 @@ describe('preferred reactions duck', () => {
     });
 
     it('replaces the selected draft emoji and deselects', () => {
-      const action = replaceSelectedDraftEmoji(Emoji.CAT);
+      const action = replaceSelectedDraftEmoji(Emoji.assertVariant('🐱'));
       const result = reducer(
         stateWithOpenCustomizationModalAndSelectedEmoji,
         action
@@ -218,12 +222,12 @@ describe('preferred reactions duck', () => {
       assert.deepStrictEqual(
         result.customizePreferredReactionsModal?.draftPreferredReactions,
         [
-          Emoji.SPARKLES,
-          Emoji.CAT,
-          Emoji.FIREWORK_SPARKLER,
-          Emoji.SHARK,
-          Emoji.SPARKLING_HEART,
-          Emoji.PARKING,
+          SPARKLES,
+          Emoji.assertVariant('🐱'),
+          Emoji.assertVariant('🎇'),
+          Emoji.assertVariant('🦈'),
+          Emoji.assertVariant('💖'),
+          Emoji.assertVariant('🅿️'),
         ]
       );
       assert.isUndefined(
@@ -258,7 +262,7 @@ describe('preferred reactions duck', () => {
 
       assert.deepEqual(
         result.customizePreferredReactionsModal?.draftPreferredReactions,
-        Emoji.getDefaultPreferredReactionEmojis(Emoji.SkinTone.None)
+        getDefaultPreferredReactionEmojis(Emoji.SkinTone.None)
       );
     });
 

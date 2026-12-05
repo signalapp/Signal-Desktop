@@ -14,7 +14,7 @@ import { AvatarColors } from '../types/Avatar.std.ts';
 import { getInitials } from '../util/getInitials.std.ts';
 import { imagePathToBytes } from '../util/imagePathToBytes.dom.ts';
 import { type ConversationType } from '../state/ducks/conversations.preload.ts';
-import { AxoTokens } from '../axo/AxoTokens.std.ts';
+import { AxoTokens } from '@signalapp/axo/AxoTokens';
 
 const { noop } = lodash;
 

@@ -17,7 +17,7 @@ import { ContactNameColors } from '../types/ContactNameColor.std.ts';
 import { getDefaultConversation } from '../test-helpers/getDefaultConversation.std.ts';
 import { PaymentEventKind } from '../types/Payment.std.ts';
 import { isNotNil } from '../util/isNotNil.std.ts';
-import { Emoji } from '../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 const { i18n } = window.SignalContext;
 
@@ -29,7 +29,7 @@ const groupAdmins = [
   },
   {
     member: getDefaultConversation(),
-    labelEmoji: Emoji.CHECKMARK,
+    labelEmoji: Emoji.assertVariant('✅'),
     labelString: 'Planner',
   },
   {

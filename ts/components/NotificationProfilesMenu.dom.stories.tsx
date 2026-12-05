@@ -14,10 +14,10 @@ import {
 import { DayOfWeek } from '../types/NotificationProfile.std.ts';
 import type { NotificationProfileIdString } from '../types/NotificationProfile.std.ts';
 import { HOUR } from '../util/durations/index.std.ts';
-import { AxoDropdownMenu } from '../axo/menus/AxoDropdownMenu.dom.tsx';
-import { AxoButton } from '../axo/AxoButton.dom.tsx';
+import { AxoDropdownMenu } from '@signalapp/axo/AxoDropdownMenu';
+import { AxoButton } from '@signalapp/axo/AxoButton';
 import type { ConversationType } from '../state/ducks/conversations.preload.ts';
-import { Emoji } from '../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 const { i18n } = window.SignalContext;
 
@@ -35,7 +35,7 @@ const threeProfiles = [
   {
     id: 'Weekday' as NotificationProfileIdString,
     name: 'Weekday',
-    emoji: Emoji.GRIMACING,
+    emoji: Emoji.assertVariant('😬'),
     color: 0xffe3e3fe,
 
     createdAtMs: Date.now(),
@@ -64,7 +64,7 @@ const threeProfiles = [
   {
     id: 'Weekend' as NotificationProfileIdString,
     name: 'Weekend',
-    emoji: Emoji.HEART_ON_FIRE,
+    emoji: Emoji.assertVariant('❤️‍🔥'),
     color: 0xffd7d7d9,
 
     createdAtMs: Date.now(),

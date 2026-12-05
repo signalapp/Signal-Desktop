@@ -18,7 +18,7 @@ import {
 } from '../ReactionPickerPicker.dom.tsx';
 import { FunEmojiPicker } from '../fun/FunEmojiPicker.dom.tsx';
 import type { FunEmojiSelection } from '../fun/panels/FunPanelEmojis.dom.tsx';
-import type { Emoji } from '../../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 import { tinykeys } from 'tinykeys';
 
 export type OwnProps = {

@@ -8,7 +8,7 @@ import lodash from 'lodash';
 import { useReducedMotion } from '../hooks/useReducedMotion.dom.ts';
 import { FunStaticEmoji } from './fun/FunEmoji.dom.tsx';
 import { strictAssert } from '../util/assert.std.ts';
-import { Emoji } from '../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 const { random } = lodash;
 

@@ -7,11 +7,11 @@ import type { ReadonlyDeep } from 'type-fest';
 
 import { getContactInitials } from '../../types/EmbeddedContact.std.ts';
 import { useAttachmentStatus } from '../../hooks/useAttachmentStatus.std.ts';
-import { AxoAvatar } from '../../axo/AxoAvatar.dom.tsx';
-import { AxoSymbol } from '../../axo/AxoSymbol.dom.tsx';
-import type { AxoTokens } from '../../axo/AxoTokens.std.ts';
-import { AxoProgressIndicator } from '../../axo/status/AxoProgressIndicator.dom.tsx';
-import { tw } from '../../axo/tw.dom.tsx';
+import { AxoAvatar } from '@signalapp/axo/AxoAvatar';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
+import type { AxoTokens } from '@signalapp/axo/AxoTokens';
+import { AxoProgressIndicator } from '@signalapp/axo/AxoProgressIndicator';
+import { tw } from '@signalapp/axo/tw';
 
 import type { EmbeddedContactForUIType } from '../../types/EmbeddedContact.std.ts';
 

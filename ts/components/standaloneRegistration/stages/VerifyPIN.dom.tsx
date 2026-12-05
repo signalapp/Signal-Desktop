@@ -6,8 +6,8 @@ import { useState, useCallback, useRef } from 'react';
 import type { JSX, ReactNode } from 'react';
 
 import { I18n } from '../../I18n.dom.tsx';
-import { AxoButton } from '../../../axo/AxoButton.dom.tsx';
-import { tw } from '../../../axo/tw.dom.tsx';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { tw } from '@signalapp/axo/tw';
 import {
   Buttons,
   Container,
@@ -27,14 +27,14 @@ import type {
   goToCreatePINStage as doGoToCreatePINStage,
   verifyPIN as doVerifyPIN,
 } from '../../../state/ducks/standaloneInstaller.preload.ts';
-import { AxoPasswordField } from '../../../axo/fields/AxoPasswordField.dom.tsx';
-import { AxoAlertDialog } from '../../../axo/dialogs/AxoAlertDialog.dom.tsx';
+import { AxoPasswordField } from '@signalapp/axo/AxoPasswordField';
+import { AxoAlertDialog } from '@signalapp/axo/AxoAlertDialog';
 import { openLinkInWebBrowser } from '../../../util/openLinkInWebBrowser.dom.ts';
 import { CONTACT_SUPPORT_URL } from '../../../util/contactSupport.dom.tsx';
-import { AxoDropdownMenu } from '../../../axo/menus/AxoDropdownMenu.dom.tsx';
-import { AxoSymbol } from '../../../axo/AxoSymbol.dom.tsx';
+import { AxoDropdownMenu } from '@signalapp/axo/AxoDropdownMenu';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 import { isNumber } from 'lodash';
-import { AxoDialog } from '../../../axo/dialogs/AxoDialog.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
 
 const FIRST_REGLOCK_TRIES_THRESHOLD = 5;
 const SECOND_REGLOCK_TRIES_THRESHOLD = 3;

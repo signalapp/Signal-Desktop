@@ -16,7 +16,7 @@ import { createLogger } from '../logging/log.std.ts';
 import { usePrevious, usePreviousEffect } from '../hooks/usePrevious.std.ts';
 import { useReducedMotion } from '../hooks/useReducedMotion.dom.ts';
 import { CallingStatusIndicatorHandRaised } from './CallingStatusIndicatorHandRaised.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 
 const log = createLogger('CallingRaisedHandsList');
 

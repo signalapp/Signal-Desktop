@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import type { ReactNode } from 'react';
 import type { LocalizerType } from '../types/I18N.std.ts';
-import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { tw } from '@signalapp/axo/tw';
 import { LocalBackupsSetupIcon } from './LocalBackupsSetupIcon.dom.tsx';
 
 export type LocalBackupsConfirmKeyDialogProps = Readonly<{

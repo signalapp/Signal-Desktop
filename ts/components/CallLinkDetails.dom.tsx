@@ -15,13 +15,13 @@ import { copyCallLink } from '../util/copyLinksWithToast.dom.ts';
 import { getColorForCallLink } from '../util/getColorForCallLink.std.ts';
 import { isCallLinkAdmin } from '../types/CallLink.std.ts';
 import { InAnotherCallTooltip } from './conversation/InAnotherCallTooltip.dom.tsx';
-import { AxoConfirmDialog } from '../axo/dialogs/AxoConfirmDialog.dom.tsx';
-import { AxoButton } from '../axo/AxoButton.dom.tsx';
-import { AxoList } from '../axo/items/AxoList.dom.tsx';
-import { AxoItem } from '../axo/items/AxoItem.dom.tsx';
-import { AxoClickableItem } from '../axo/items/AxoClickableItem.dom.tsx';
-import { AxoContainer } from '../axo/AxoContainer.dom.tsx';
-import { AxoSwitchItem } from '../axo/items/AxoSwitchItem.dom.tsx';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoItem } from '@signalapp/axo/AxoItem';
+import { AxoClickableItem } from '@signalapp/axo/AxoClickableItem';
+import { AxoContainer } from '@signalapp/axo/AxoContainer';
+import { AxoSwitchItem } from '@signalapp/axo/AxoSwitchItem';
 
 function toUrlWithoutProtocol(url: URL): string {
   return `${url.hostname}${url.pathname}${url.search}${url.hash}`;

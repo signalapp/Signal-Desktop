@@ -18,7 +18,7 @@ import {
   getFittedFontSize,
   getFontSizes,
 } from '../util/avatarTextSizeCalculator.std.ts';
-import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
 
 const { noop } = lodash;
 

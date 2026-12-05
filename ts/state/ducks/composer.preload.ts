@@ -132,7 +132,7 @@ import {
   getSelectedConversationId,
 } from '../selectors/nav.std.ts';
 import { isPoll } from '../../messages/helpers.std.ts';
-import type { Emoji } from '../../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 import { isFeaturedEnabledNoRedux } from '../../util/isFeatureEnabled.dom.ts';
 
 const { debounce, isEqual } = lodash;

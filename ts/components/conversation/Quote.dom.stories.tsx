@@ -26,9 +26,10 @@ import { getDefaultConversation } from '../../test-helpers/getDefaultConversatio
 import { WidthBreakpoint } from '../_util.std.ts';
 import { ThemeType } from '../../types/Util.std.ts';
 import { PaymentEventKind } from '../../types/Payment.std.ts';
-import { Emoji } from '../../axo/emoji.std.ts';
-import { AxoColor } from '../../axo/AxoColor.std.ts';
+import { Emoji } from '@signalapp/emoji';
+import { AxoColor } from '@signalapp/axo/AxoColor';
 import { Uint32 } from '@signalapp/types';
+import { FakeEmoji } from '../../test-helpers/fakeEmoji.std.ts';
 
 const { i18n } = window.SignalContext;
 
@@ -248,7 +249,7 @@ IncomingByAnotherWithLabel.args = {
   authorTitle: getDefaultConversation().title,
   isIncoming: true,
   authorLabel: {
-    labelEmoji: Emoji.ONE,
+    labelEmoji: Emoji.assertVariant('1️⃣'),
     labelString: 'First',
   },
 };
@@ -267,7 +268,7 @@ export function IncomingOutgoingColors(args: Props): JSX.Element {
           ...args,
           bubbleColor: { bubbleColorPreset: color },
           authorLabel: {
-            labelEmoji: Emoji.ONE,
+            labelEmoji: Emoji.assertVariant('1️⃣'),
             labelString: 'First',
           },
         })
@@ -700,7 +701,7 @@ IsStoryReplyEmoji.args = {
       url: pngUrl,
     },
   },
-  reactionEmoji: Emoji.getDefaultVariant(Emoji.WEIGHT_LIFTER),
+  reactionEmoji: FakeEmoji.HEART,
 };
 
 export const Payment = Template.bind({});

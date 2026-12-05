@@ -7,7 +7,7 @@ import type { Transition } from 'motion/react';
 import { motion } from 'motion/react';
 import type { ReadonlyDeep } from 'type-fest';
 
-import { tw } from '../../../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 import { formatFileSize } from '../../../util/formatFileSize.std.ts';
 import { durationToPlaybackText } from '../../../util/durationToPlaybackText.std.ts';
 import type {

@@ -5,16 +5,16 @@ import type { ReactNode, JSX } from 'react';
 import { useCallback, useMemo, useState } from 'react';
 import type { LocalizerType } from '../../../types/Util.std.ts';
 import { DeleteMessagesConfirmationDialog } from '../../DeleteMessagesConfirmationDialog.dom.tsx';
-import { AxoConfirmDialog } from '../../../axo/dialogs/AxoConfirmDialog.dom.tsx';
-import { AxoList } from '../../../axo/items/AxoList.dom.tsx';
-import { AxoItem } from '../../../axo/items/AxoItem.dom.tsx';
-import { AxoClickableItem } from '../../../axo/items/AxoClickableItem.dom.tsx';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoItem } from '@signalapp/axo/AxoItem';
+import { AxoClickableItem } from '@signalapp/axo/AxoClickableItem';
 import type { GroupV2Membership } from './ConversationDetailsMembershipList.dom.tsx';
-import { AxoDialog } from '../../../axo/dialogs/AxoDialog.dom.tsx';
-import { AxoContactList } from '../../../axo/items/AxoContactList.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { AxoContactList } from '@signalapp/axo/AxoContactList';
 import { Avatar, AvatarSize } from '../../Avatar.dom.tsx';
 import { UserText } from '../../UserText.dom.tsx';
-import { tw } from '../../../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 
 export type Props = {
   acceptConversation: (id: string) => void;

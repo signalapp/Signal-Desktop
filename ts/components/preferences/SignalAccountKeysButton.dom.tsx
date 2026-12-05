@@ -4,7 +4,7 @@
 import { useId, useCallback, useState } from 'react';
 import type { ReactNode } from 'react';
 
-import { tw } from '../../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 import { createLogger } from '../../logging/log.std.ts';
 import type { LocalizerType } from '../../types/Util.std.ts';
 import { toLogFormat } from '../../types/errors.std.ts';
@@ -12,7 +12,7 @@ import type {
   PromptOSAuthReasonType,
   PromptOSAuthResultType,
 } from '../../util/os/promptOSAuthMain.main.ts';
-import { AxoItem } from '../../axo/items/AxoItem.dom.tsx';
+import { AxoItem } from '@signalapp/axo/AxoItem';
 import { OSAuthErrorDialog } from './OSAuthErrorDialog.dom.tsx';
 
 type SignalAccountKeysButtonPropsType = Readonly<{

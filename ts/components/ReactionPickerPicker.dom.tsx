@@ -6,7 +6,7 @@ import { forwardRef } from 'react';
 import classNames from 'classnames';
 import { FunStaticEmoji } from './fun/FunEmoji.dom.tsx';
 import { createLogger } from '../logging/log.std.ts';
-import { Emoji } from '../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 const log = createLogger('ReactionPickerPicker');
 

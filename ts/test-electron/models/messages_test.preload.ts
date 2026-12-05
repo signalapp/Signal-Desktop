@@ -32,7 +32,11 @@ import { send } from '../../messages/send.preload.ts';
 import { messageSender } from '../../textsecure/SendMessage.preload.ts';
 import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { generateAci } from '../../test-helpers/serviceIdUtils.std.ts';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
+
+const CAMERA = Emoji.assertVariant('📷');
+const MOVIE_CAMERA = Emoji.assertVariant('🎥');
+const PAPERCLIP = Emoji.assertVariant('📎');
 
 describe('Message', () => {
   const i18n = setupI18n('en', enMessages);
@@ -287,7 +291,7 @@ describe('Message', () => {
             },
           ],
         }),
-        { text: 'View-once Photo', emoji: Emoji.CAMERA }
+        { text: 'View-once Photo', emoji: CAMERA }
       );
     });
 
@@ -303,7 +307,7 @@ describe('Message', () => {
             },
           ],
         }),
-        { text: 'View-once Video', emoji: Emoji.MOVIE_CAMERA }
+        { text: 'View-once Video', emoji: MOVIE_CAMERA }
       );
     });
 
@@ -319,7 +323,7 @@ describe('Message', () => {
             },
           ],
         }),
-        { text: 'Media Message', emoji: Emoji.PAPERCLIP }
+        { text: 'Media Message', emoji: PAPERCLIP }
       );
     });
 
@@ -514,7 +518,7 @@ describe('Message', () => {
         },
         expectedResult: {
           text: 'GIF',
-          emoji: Emoji.FERRIS_WHEEL,
+          emoji: Emoji.assertVariant('🎡'),
           bodyRanges: [],
         },
       },
@@ -526,7 +530,7 @@ describe('Message', () => {
         },
         expectedResult: {
           text: 'Photo',
-          emoji: Emoji.CAMERA,
+          emoji: CAMERA,
           bodyRanges: [],
         },
       },
@@ -538,7 +542,7 @@ describe('Message', () => {
         },
         expectedResult: {
           text: 'Video',
-          emoji: Emoji.MOVIE_CAMERA,
+          emoji: MOVIE_CAMERA,
           bodyRanges: [],
         },
       },
@@ -551,7 +555,7 @@ describe('Message', () => {
         },
         expectedResult: {
           text: 'Voice Message',
-          emoji: Emoji.MICROPHONE,
+          emoji: Emoji.assertVariant('🎤'),
           bodyRanges: [],
         },
       },
@@ -564,7 +568,7 @@ describe('Message', () => {
         },
         expectedResult: {
           text: 'Audio Message',
-          emoji: Emoji.SPEAKER,
+          emoji: Emoji.assertVariant('🔈'),
           bodyRanges: [],
         },
       },
@@ -576,7 +580,7 @@ describe('Message', () => {
         },
         expectedResult: {
           text: 'File',
-          emoji: Emoji.PAPERCLIP,
+          emoji: PAPERCLIP,
           bodyRanges: [],
         },
       },
@@ -588,7 +592,7 @@ describe('Message', () => {
         },
         expectedResult: {
           text: 'File',
-          emoji: Emoji.PAPERCLIP,
+          emoji: PAPERCLIP,
           bodyRanges: [],
         },
       },

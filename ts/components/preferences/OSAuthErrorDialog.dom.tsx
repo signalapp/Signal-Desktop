@@ -3,7 +3,7 @@
 
 import type { ReactNode } from 'react';
 import type { LocalizerType } from '../../types/Util.std.ts';
-import { AxoAlertDialog } from '../../axo/dialogs/AxoAlertDialog.dom.tsx';
+import { AxoAlertDialog } from '@signalapp/axo/AxoAlertDialog';
 
 type OSAuthErrorDialogPropsType = Readonly<{
   i18n: LocalizerType;

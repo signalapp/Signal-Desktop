@@ -3,7 +3,7 @@
 
 import { useCallback, type JSX } from 'react';
 import type { LocalizerType } from '../types/Util.std.ts';
-import { AxoAlertDialog } from '../axo/dialogs/AxoAlertDialog.dom.tsx';
+import { AxoAlertDialog } from '@signalapp/axo/AxoAlertDialog';
 
 export type PropsType = Readonly<{
   i18n: LocalizerType;

@@ -79,15 +79,15 @@ jobs:
                 - '**/pnpm-workspace.yaml'
                 - '**/.pnpmfile.mjs'
                 - .github/workflows/ci.yml
-            # Lint keeps ts/axo from importing the rest of ts/
+            # Lint keeps packages/axo from importing the rest of the app
             axo:
               paths-any:
-                - ts/axo/**
+                - packages/axo/**
                 - vitest.config.mts
                 - stylesheets/**
                 - fonts/**
                 - packages/types/**
-                - scripts/generate-emoji-data.mts
+                - packages/emoji/**
                 - package.json
                 - pnpm-lock.yaml
                 - pnpm-workspace.yaml
@@ -1075,7 +1075,7 @@ jobs:
         with:
           install-playwright: true
 
-      # Imported by ts/axo/emoji.std.ts
+      # Imported by @signalapp/emoji (axo stories and tests)
       - name: Build emoji data
         run: pnpm run build:emoji-data
 
@@ -1087,7 +1087,7 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: axo-test-failures
-          path: ts/axo/**/__traces__
+          path: packages/axo/src/**/__traces__
           if-no-files-found: ignore
 
   axo-visual:
@@ -1118,7 +1118,7 @@ jobs:
           apt-packages: fonts-noto-core
           install-playwright: true
 
-      # Imported by ts/axo/emoji.std.ts
+      # Imported by @signalapp/emoji (axo stories and tests)
       - name: Build emoji data
         run: pnpm run build:emoji-data
 

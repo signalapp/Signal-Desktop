@@ -21,8 +21,8 @@ import type {
   SaveAvatarToDiskActionType,
 } from '../../types/Avatar.std.ts';
 import { AvatarColors } from '../../types/Avatar.std.ts';
-import { AxoConfirmDialog } from '../../axo/dialogs/AxoConfirmDialog.dom.tsx';
-import { AxoDialog } from '../../axo/dialogs/AxoDialog.dom.tsx';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
 import { NavSidebarBackButton } from '../NavSidebar.dom.tsx';
 
 export type LeftPaneSetGroupMetadataPropsType = {

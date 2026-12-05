@@ -1,10 +1,29 @@
 // Copyright 2021 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { Emoji } from '../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 const MAX_STORED_LENGTH = 20;
 const MAX_ITEM_LENGTH = 20;
+
+const DEFAULT_PREFERRED_REACTION_EMOJI: ReadonlyArray<Emoji.Parent> = [
+  Emoji.assertParent('❤️'),
+  Emoji.assertParent('👍'),
+  Emoji.assertParent('👎'),
+  Emoji.assertParent('😂'),
+  Emoji.assertParent('😮'),
+  Emoji.assertParent('😢'),
+];
+
+export function getDefaultPreferredReactionEmojis(
+  skinTone: Emoji.SkinTone
+): ReadonlyArray<Emoji.Variant> {
+  const result: Array<Emoji.Variant> = [];
+  for (const emoji of DEFAULT_PREFERRED_REACTION_EMOJI) {
+    result.push(Emoji.getVariant(emoji, skinTone));
+  }
+  return result;
+}
 
 export function getPreferredReactionEmoji(
   storedValueTyped: ReadonlyArray<string> | undefined,
@@ -12,8 +31,7 @@ export function getPreferredReactionEmoji(
 ): Array<Emoji.Variant> {
   const storedValue = storedValueTyped as Array<string | null | undefined>;
 
-  const defaultEmojis =
-    Emoji.getDefaultPreferredReactionEmojis(emojiSkinToneDefault);
+  const defaultEmojis = getDefaultPreferredReactionEmojis(emojiSkinToneDefault);
 
   return defaultEmojis.map((defaultEmoji, index) => {
     const storedItem = storedValue?.[index];

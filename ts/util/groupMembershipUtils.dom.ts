@@ -16,7 +16,7 @@ import {
   STRING_GRAPHEME_LIMIT,
 } from '../types/GroupMemberLabels.std.ts';
 import { isConversationAccepted } from './isConversationAccepted.dom.ts';
-import type { Emoji } from '../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 
 export function isMemberPending(
   conversationAttrs: Pick<

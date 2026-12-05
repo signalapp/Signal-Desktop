@@ -17,11 +17,11 @@ import { shouldNeverBeCalled } from '../util/shouldNeverBeCalled.std.ts';
 import { useTheme } from '../hooks/useTheme.dom.ts';
 import { isSameDay } from '../util/timestamp.std.ts';
 import { TimelineDateHeader } from './conversation/TimelineDateHeader.dom.tsx';
-import { AxoContextMenu } from '../axo/menus/AxoContextMenu.dom.tsx';
+import { AxoContextMenu } from '@signalapp/axo/AxoContextMenu';
 import { drop } from '../util/drop.std.ts';
-import type { AxoMenuBuilder } from '../axo/menus/AxoMenuBuilder.dom.tsx';
+import type { AxoMenuBuilder } from '@signalapp/axo/AxoMenuBuilder';
 import { strictAssert } from '../util/assert.std.ts';
-import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
 
 const { noop } = lodash;
 

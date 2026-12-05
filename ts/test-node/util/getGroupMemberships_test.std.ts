@@ -9,7 +9,7 @@ import { getDefaultConversationWithServiceId } from '../../test-helpers/getDefau
 
 import { getGroupMemberships } from '../../util/getGroupMemberships.std.ts';
 import { generateAci } from '../../test-helpers/serviceIdUtils.std.ts';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 describe('getGroupMemberships', () => {
   const normalConversation1 = getDefaultConversationWithServiceId();
@@ -109,7 +109,7 @@ describe('getGroupMemberships', () => {
           {
             aci: normalizeAci(normalConversation1.serviceId, 'test'),
             isAdmin: true,
-            labelEmoji: Emoji.CHECKMARK,
+            labelEmoji: Emoji.assertVariant('✅'),
             labelString: 'Task Wrangler',
           },
         ],
@@ -130,7 +130,7 @@ describe('getGroupMemberships', () => {
       assert.deepEqual(result[1], {
         isAdmin: true,
         member: normalConversation1,
-        labelEmoji: Emoji.CHECKMARK,
+        labelEmoji: Emoji.assertVariant('✅'),
         labelString: 'Task Wrangler',
       });
     });

@@ -35,7 +35,7 @@ import { CallingToastProvider, useCallingToasts } from './CallingToast.dom.tsx';
 import { CallingButtonToastsContainer } from './CallingToastManager.dom.tsx';
 import { isGroupOrAdhocCallMode } from '../util/isGroupOrAdhocCall.std.ts';
 import { Button, ButtonVariant } from './Button.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 import { SpinnerV2 } from './SpinnerV2.dom.tsx';
 import type { SetLocalPreviewContainerType } from '../services/calling.preload.ts';
 

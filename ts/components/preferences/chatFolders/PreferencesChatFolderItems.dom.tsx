@@ -4,9 +4,9 @@
 import classNames from 'classnames';
 import { forwardRef } from 'react';
 import type { ForwardedRef, HTMLAttributes, ReactNode, JSX } from 'react';
-import { tw } from '../../../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 import type { LocalizerType } from '../../../types/I18N.std.ts';
-import { AxoSymbol } from '../../../axo/AxoSymbol.dom.tsx';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 import type { ChatFolderPresetId } from './PreferencesChatFoldersPage.dom.tsx';
 
 export const itemClassName = classNames(

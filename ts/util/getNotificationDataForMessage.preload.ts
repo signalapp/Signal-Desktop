@@ -62,7 +62,12 @@ import { MessageRequestResponseEvent } from '../types/MessageRequestResponseEven
 import { missingCaseError } from './missingCaseError.std.ts';
 import { getUserConversationId } from '../state/selectors/user.std.ts';
 import { itemStorage } from '../textsecure/Storage.dom.ts';
-import { Emoji } from '../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
+
+const BAR_CHART = Emoji.assertVariant('📊');
+const CAMERA = Emoji.assertVariant('📷');
+const MOVIE_CAMERA = Emoji.assertVariant('🎥');
+const PAPERCLIP = Emoji.assertVariant('📎');
 
 const log = createLogger('getNotificationDataForMessage');
 const { i18n } = window.SignalContext;
@@ -84,7 +89,7 @@ export function getNotificationDataForMessage(
 } {
   if (isDeliveryIssue(attributes)) {
     return {
-      emoji: Emoji.WARNING,
+      emoji: Emoji.assertVariant('⚠️'),
       text: i18n('icu:DeliveryIssue--preview'),
     };
   }
@@ -118,7 +123,7 @@ export function getNotificationDataForMessage(
 
   if (isChatSessionRefreshed(attributes)) {
     return {
-      emoji: Emoji.REPEAT,
+      emoji: Emoji.assertVariant('🔁'),
       text: i18n('icu:ChatRefresh--notification'),
     };
   }
@@ -193,7 +198,7 @@ export function getNotificationDataForMessage(
         sender.isMe,
         i18n
       ),
-      emoji: Emoji.CREDIT_CARD,
+      emoji: Emoji.assertVariant('💳'),
     };
   }
 
@@ -255,18 +260,18 @@ export function getNotificationDataForMessage(
     if (Attachment.isImage(attachments)) {
       return {
         text: i18n('icu:message--getDescription--disappearing-photo'),
-        emoji: Emoji.CAMERA,
+        emoji: CAMERA,
       };
     }
     if (Attachment.isVideo(attachments)) {
       return {
         text: i18n('icu:message--getDescription--disappearing-video'),
-        emoji: Emoji.MOVIE_CAMERA,
+        emoji: MOVIE_CAMERA,
       };
     }
     // There should be an image or video attachment, but we have a fallback just in
     //   case.
-    return { text: i18n('icu:mediaMessage'), emoji: Emoji.PAPERCLIP };
+    return { text: i18n('icu:mediaMessage'), emoji: PAPERCLIP };
   }
 
   if (isGroupUpdate(attributes)) {
@@ -375,7 +380,7 @@ export function getNotificationDataForMessage(
     ).length;
     if (tooBigAttachmentCount === attachments.length) {
       return {
-        emoji: Emoji.PAPERCLIP,
+        emoji: PAPERCLIP,
         text: i18n('icu:message--attachmentTooBig--one'),
       };
     }
@@ -383,35 +388,35 @@ export function getNotificationDataForMessage(
     if (contentType === MIME.IMAGE_GIF || Attachment.isGIF(attachment)) {
       return {
         bodyRanges,
-        emoji: Emoji.FERRIS_WHEEL,
+        emoji: Emoji.assertVariant('🎡'),
         text: body || i18n('icu:message--getNotificationText--gif'),
       };
     }
     if (Attachment.isImage(attachments)) {
       return {
         bodyRanges,
-        emoji: Emoji.CAMERA,
+        emoji: CAMERA,
         text: body || i18n('icu:message--getNotificationText--photo'),
       };
     }
     if (Attachment.isVideo(attachments)) {
       return {
         bodyRanges,
-        emoji: Emoji.MOVIE_CAMERA,
+        emoji: MOVIE_CAMERA,
         text: body || i18n('icu:message--getNotificationText--video'),
       };
     }
     if (Attachment.isVoiceMessage(attachment)) {
       return {
         bodyRanges,
-        emoji: Emoji.MICROPHONE,
+        emoji: Emoji.assertVariant('🎤'),
         text: body || i18n('icu:message--getNotificationText--voice-message'),
       };
     }
     if (Attachment.isAudio(attachments)) {
       return {
         bodyRanges,
-        emoji: Emoji.SPEAKER,
+        emoji: Emoji.assertVariant('🔈'),
         text: body || i18n('icu:message--getNotificationText--audio-message'),
       };
     }
@@ -419,7 +424,7 @@ export function getNotificationDataForMessage(
     return {
       bodyRanges,
       text: body || i18n('icu:message--getNotificationText--file'),
-      emoji: Emoji.PAPERCLIP,
+      emoji: PAPERCLIP,
     };
   }
 
@@ -489,13 +494,13 @@ export function getNotificationDataForMessage(
         // oxlint-disable-next-line typescript/no-non-null-assertion
         EmbeddedContact.getDisplayName(contacts[0]!) ||
         i18n('icu:unknownContact'),
-      emoji: Emoji.BUST_IN_SILHOUETTE,
+      emoji: Emoji.assertVariant('👤'),
     };
   }
 
   const { giftBadge } = attributes;
   if (giftBadge) {
-    const emoji = Emoji.SPARKLES;
+    const emoji = Emoji.assertVariant('✨');
 
     if (isOutgoing(attributes)) {
       const toContact = window.ConversationController.get(
@@ -536,7 +541,7 @@ export function getNotificationDataForMessage(
     }
 
     return {
-      emoji: Emoji.PUSHPIN,
+      emoji: Emoji.assertVariant('📌'),
       text,
     };
   }
@@ -544,7 +549,7 @@ export function getNotificationDataForMessage(
   const { poll } = attributes;
   if (poll) {
     return {
-      emoji: Emoji.BAR_CHART,
+      emoji: BAR_CHART,
       text: i18n('icu:Poll--preview', {
         pollQuestion: poll.question,
       }),
@@ -566,7 +571,7 @@ export function getNotificationDataForMessage(
         });
 
     return {
-      emoji: Emoji.BAR_CHART,
+      emoji: BAR_CHART,
       text,
     };
   }

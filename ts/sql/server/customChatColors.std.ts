@@ -1,7 +1,7 @@
 // Copyright 2026 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import type { AxoColor } from '../../axo/AxoColor.std.ts';
+import type { AxoColor } from '@signalapp/axo/AxoColor';
 import { Uint32 } from '@signalapp/types';
 import { createLogger } from '../../logging/log.std.ts';
 import type { ChatStyle } from '../../types/ChatStyle.std.ts';

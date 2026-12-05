@@ -14,7 +14,7 @@ import type {
   StickerReferenceType,
 } from '../../types/Stickers.preload.ts';
 import { dropNull } from '../../util/dropNull.std.ts';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 export type StickerRow = Readonly<{
   id: number;

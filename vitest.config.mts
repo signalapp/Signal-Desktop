@@ -5,11 +5,11 @@ import { defineConfig } from 'vitest/config';
 import type { TestProjectInlineConfiguration } from 'vitest/config';
 import { playwright } from '@vitest/browser-playwright';
 import tailwindcss from '@tailwindcss/vite';
-import { axoBrowserCommands } from './ts/axo/_test-setup/setup-commands.std.mts';
+import { axoBrowserCommands } from './packages/axo/src/_test-setup/setup-commands.std.mts';
 import {
   OrphanedScreenshotsReporter,
   resolveScreenshotPath,
-} from './ts/axo/_test-setup/orphaned-screenshots.node.mts';
+} from './packages/axo/src/_test-setup/orphaned-screenshots.node.mts';
 
 const VISUAL_PROJECT_NAME = 'axo-visual';
 
@@ -18,8 +18,8 @@ const IS_CI = process.env.GITHUB_ACTIONS === 'true';
 const BROWSER_SETUP_FILES = [
   './stylesheets/tailwind-config.css',
   './stylesheets/manifest.scss',
-  './ts/axo/_test-setup/setup.dom.tsx',
-  './ts/axo/_test-setup/setup.css',
+  './packages/axo/src/_test-setup/setup.dom.tsx',
+  './packages/axo/src/_test-setup/setup.css',
 ];
 
 /**
@@ -89,7 +89,7 @@ export default defineConfig({
   optimizeDeps: {
     // Discover all of the dependencies of components upfront, otherwise Vite
     // finds them mid-run and reloads the page, which can cause flakiness
-    entries: ['ts/axo/**/*.{std,dom}.{ts,tsx}'],
+    entries: ['packages/axo/src/**/*.{std,dom}.{ts,tsx}'],
   },
   test: {
     pool: 'threads',
@@ -119,18 +119,24 @@ export default defineConfig({
         test: {
           name: 'axo-node',
           environment: 'node',
-          include: ['ts/axo/**/*.{std,node}.test.{ts,tsx}'],
+          include: [
+            'packages/axo/src/**/*.{std,node}.test.{ts,tsx}',
+            'packages/emoji/src/**/*.std.test.ts',
+          ],
         },
       },
       {
         extends: true,
         test: {
           name: 'axo-browser',
-          include: ['ts/axo/**/*.dom.test.{ts,tsx}'],
+          include: ['packages/axo/src/**/*.dom.test.{ts,tsx}'],
           // Reruns failed tests to record a trace, see `trace` above
           retry: IS_CI ? 1 : 0,
           benchmark: {
-            include: ['ts/axo/**/*.{std,dom}.bench.{ts,tsx}'],
+            include: [
+              'packages/axo/src/**/*.{std,dom}.bench.{ts,tsx}',
+              'packages/emoji/src/**/*.std.bench.ts',
+            ],
           },
           setupFiles: BROWSER_SETUP_FILES,
           browser: browserConfig(),
@@ -142,7 +148,7 @@ export default defineConfig({
         extends: true,
         test: {
           name: VISUAL_PROJECT_NAME,
-          include: ['ts/axo/**/*.dom.visual.test.{ts,tsx}'],
+          include: ['packages/axo/src/**/*.dom.visual.test.{ts,tsx}'],
           setupFiles: BROWSER_SETUP_FILES,
           browser: browserConfig({
             // Traces double how long these take, and failures already save
@@ -169,14 +175,14 @@ export default defineConfig({
     ],
     coverage: {
       provider: 'v8',
-      include: ['ts/axo/**/*.{ts,tsx}'],
+      include: ['packages/axo/src/**/*.{ts,tsx}'],
       exclude: [
-        'ts/axo/**/*.stories.tsx',
-        'ts/axo/**/*.test.{ts,tsx}',
-        'ts/axo/**/*.bench.{ts,tsx}',
-        'ts/axo/_storybook-helpers/**',
-        'ts/axo/_test-helpers/**',
-        'ts/axo/_test-setup/**',
+        'packages/axo/src/**/*.stories.tsx',
+        'packages/axo/src/**/*.test.{ts,tsx}',
+        'packages/axo/src/**/*.bench.{ts,tsx}',
+        'packages/axo/src/_storybook-helpers/**',
+        'packages/axo/src/_test-helpers/**',
+        'packages/axo/src/_test-setup/**',
       ],
     },
   },

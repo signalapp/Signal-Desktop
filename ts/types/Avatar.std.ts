@@ -4,7 +4,7 @@
 import type { AddressableAttachmentType } from './Attachment.std.ts';
 import { strictAssert } from '../util/assert.std.ts';
 import { areEqual } from '../Bytes.std.ts';
-import { AxoTokens } from '../axo/AxoTokens.std.ts';
+import { AxoTokens } from '@signalapp/axo/AxoTokens';
 
 export type AvatarColorType = AxoTokens.Avatar.ColorName;
 

@@ -4,7 +4,7 @@
 import { useEffect, useState, type JSX } from 'react';
 
 import { SpinnerV2 } from './SpinnerV2.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 
 import type { ComponentMeta } from '../storybook/types.std.ts';
 import type { Props } from './SpinnerV2.dom.tsx';

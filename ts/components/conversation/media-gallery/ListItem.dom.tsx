@@ -10,9 +10,9 @@ import type { GenericMediaItemType } from '../../../types/MediaItem.std.ts';
 import type { AttachmentForUIType } from '../../../types/Attachment.std.ts';
 import type { LocalizerType } from '../../../types/Util.std.ts';
 import { SpinnerV2 } from '../../SpinnerV2.dom.tsx';
-import { tw } from '../../../axo/tw.dom.tsx';
-import { AriaClickable } from '../../../axo/AriaClickable.dom.tsx';
-import { AxoSymbol } from '../../../axo/AxoSymbol.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
+import { AriaClickable } from '@signalapp/axo/AriaClickable';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 import { UserText } from '../../UserText.dom.tsx';
 import {
   useAttachmentStatus,

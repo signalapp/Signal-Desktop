@@ -42,12 +42,12 @@ import { FunEmojiPicker } from './fun/FunEmojiPicker.dom.tsx';
 import { FunEmojiPickerButton } from './fun/FunButton.dom.tsx';
 import type { FunEmojiSelection } from './fun/panels/FunPanelEmojis.dom.tsx';
 import { useConfirmDiscard } from '../hooks/useConfirmDiscard.dom.tsx';
-import { AxoContextMenu } from '../axo/menus/AxoContextMenu.dom.tsx';
-import type { AxoMenuBuilder } from '../axo/menus/AxoMenuBuilder.dom.tsx';
+import { AxoContextMenu } from '@signalapp/axo/AxoContextMenu';
+import type { AxoMenuBuilder } from '@signalapp/axo/AxoMenuBuilder';
 import { drop } from '../util/drop.std.ts';
 import type { ContactModalStateType } from '../types/globalModals.std.ts';
-import type { Emoji } from '../axo/emoji.std.ts';
-import { AxoConfirmDialog } from '../axo/dialogs/AxoConfirmDialog.dom.tsx';
+import type { Emoji } from '@signalapp/emoji';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
 import { strictAssert } from '../util/assert.std.ts';
 
 const { noop, orderBy } = lodash;

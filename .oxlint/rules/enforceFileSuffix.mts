@@ -1,5 +1,7 @@
 // Copyright 2025 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
+import { readFileSync } from 'node:fs';
+import { join, posix } from 'node:path';
 import { ESLintUtils, type TSESTree } from '@typescript-eslint/utils';
 import { getReferenceType } from './utils/getReferenceType.mts';
 import { isStringLiteral } from './utils/astUtils.mts';
@@ -225,6 +227,7 @@ const STD_PACKAGES = new Set([
   '@indutny/sneequals',
   '@internationalized/date',
   '@react-types/shared',
+  '@signalapp/emoji',
   '@signalapp/types',
   '@signalapp/minimask',
   '@signalapp/parchment-cjs',
@@ -305,6 +308,29 @@ const STD_PACKAGES = new Set([
   'zod',
 ]);
 
+// Workspace packages whose `exports` point at suffixed source files. Imports
+// of these use the suffix of the file that the export points at.
+// ex: `@signalapp/axo/AxoDialog` -> `./src/dialogs/AxoDialog.dom.tsx`
+const SOURCE_PACKAGE_DIRS = new Map<string, string>([
+  ['@signalapp/axo', 'packages/axo'],
+]);
+
+const SOURCE_PACKAGE_EXPORTS = new Map<string, string>();
+for (const [pkgName, pkgDir] of SOURCE_PACKAGE_DIRS) {
+  const pkgJsonPath = join(
+    import.meta.dirname,
+    '../..',
+    pkgDir,
+    'package.json'
+  );
+  const pkgJson = JSON.parse(readFileSync(pkgJsonPath, 'utf8')) as {
+    exports: Record<string, string>;
+  };
+  for (const [subpath, target] of Object.entries(pkgJson.exports)) {
+    SOURCE_PACKAGE_EXPORTS.set(posix.join(pkgName, subpath), target);
+  }
+}
+
 // Optional segments allowed between the suffix and the extension
 // ex: `Foo.dom.stories.tsx`, `Foo.dom.test.tsx`, `foo.std.bench.ts`
 const SUFFIX_MODIFIERS = '(?:\\.stories|\\.test|\\.visual\\.test|\\.bench)?';
@@ -321,6 +347,8 @@ export const enforceFileSuffix = ESLintUtils.RuleCreator.withoutDocs({
     type: 'problem',
     messages: {
       missingFileSuffix: 'Missing file suffix in {{source}} import',
+      unknownSourcePackageExport:
+        '"{{source}}" is not in the exports of {{moduleName}}/package.json',
       unrecognizedFileSuffix:
         'Unrecognized file suffix in {{source}}, expected: node/sandbox/preload/main/std, found: {{depSuffix}}',
       commonJsImportOfElectronNoAllowed:
@@ -493,6 +521,19 @@ export const enforceFileSuffix = ESLintUtils.RuleCreator.withoutDocs({
 
       const [, moduleName] = match;
       assert(moduleName, 'Missing moduleName');
+      if (SOURCE_PACKAGE_DIRS.has(moduleName)) {
+        const target = SOURCE_PACKAGE_EXPORTS.get(source);
+        if (target == null) {
+          context.report({
+            node,
+            messageId: 'unknownSourcePackageExport',
+            data: { source, moduleName },
+          });
+          return;
+        }
+        trackLocalDep(node, target);
+        return;
+      }
       if (NODE_PACKAGES.has(moduleName)) {
         if (fileSuffix === 'preload' && !PRELOAD_PACKAGES.has(moduleName)) {
           context.report({

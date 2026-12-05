@@ -3,8 +3,8 @@
 
 import type { Tagged } from 'type-fest';
 import type { Uint32 } from '@signalapp/types';
-import type { AxoColor } from '../axo/AxoColor.std.ts';
-import { AxoTokens } from '../axo/AxoTokens.std.ts';
+import type { AxoColor } from '@signalapp/axo/AxoColor';
+import { AxoTokens } from '@signalapp/axo/AxoTokens';
 
 export const ConversationColors = [
   'ultramarine',

@@ -17,26 +17,26 @@ import { sleep } from '../../../util/sleep.std.ts';
 import { SignalService as Proto } from '../../../protobuf/index.std.ts';
 import { ContactNameColors } from '../../../types/ContactNameColor.std.ts';
 import { DEFAULT_BUBBLE_COLOR } from '../../../types/ChatStyle.std.ts';
-import { Emoji } from '../../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 const { i18n } = window.SignalContext;
 
 function getRandomEmoji() {
   return sample([
-    Emoji.BLACK_CIRCLE,
-    Emoji.HEART,
-    Emoji.DOTTED_LINE_FACE,
-    Emoji.WHITE_HEART,
-    Emoji.TWO,
-    Emoji.THREE,
-    Emoji.CLINKING_GLASSES,
-    Emoji.CONFETTI_BALL,
-    Emoji.PLUS,
-    Emoji.FACE_WITH_SPIRAL_EYES,
-    Emoji.BIKE,
-    Emoji.DOG,
-    Emoji.CAT,
-    Emoji.HOUSE,
+    Emoji.assertVariant('⚫'),
+    Emoji.assertVariant('❤️'),
+    Emoji.assertVariant('🫥'),
+    Emoji.assertVariant('🤍'),
+    Emoji.assertVariant('2️⃣'),
+    Emoji.assertVariant('3️⃣'),
+    Emoji.assertVariant('🥂'),
+    Emoji.assertVariant('🎊'),
+    Emoji.assertVariant('➕'),
+    Emoji.assertVariant('😵‍💫'),
+    Emoji.assertVariant('🚲'),
+    Emoji.assertVariant('🐶'),
+    Emoji.assertVariant('🐱'),
+    Emoji.assertVariant('🏠'),
   ]);
 }
 
@@ -47,7 +47,7 @@ export default {
 const createProps = (): PropsType => ({
   bubbleColor: DEFAULT_BUBBLE_COLOR,
   canAddLabel: true,
-  existingLabelEmoji: Emoji.ELEPHANT,
+  existingLabelEmoji: Emoji.assertVariant('🐘'),
   existingLabelString: 'Good Memory',
   getPreferredBadge: () => undefined,
   group: getDefaultConversation({ type: 'group' }),

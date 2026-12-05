@@ -68,7 +68,7 @@ jobs:
           apt-packages: fonts-noto-core
           install-playwright: true
 
-      # Imported by ts/axo/emoji.std.ts
+      # Imported by @signalapp/emoji (axo stories and tests)
       - name: Build emoji data
         run: pnpm run build:emoji-data
 

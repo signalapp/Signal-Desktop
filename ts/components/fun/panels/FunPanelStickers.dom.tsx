@@ -70,8 +70,9 @@ import {
 import { FunSticker } from '../FunSticker.dom.tsx';
 import { getAnalogTime } from '../../../util/getAnalogTime.std.ts';
 import { getDateTimeFormatter } from '../../../util/formatTimestamp.dom.ts';
-import { Emoji } from '../../../axo/emoji.std.ts';
-import { AxoContextMenu } from '../../../axo/menus/AxoContextMenu.dom.tsx';
+import { Emoji } from '@signalapp/emoji';
+import { EmojiSearch } from '@signalapp/emoji/search';
+import { AxoContextMenu } from '@signalapp/axo/AxoContextMenu';
 import { ToastType } from '../../../types/Toast.std.ts';
 
 const STICKER_GRID_COLUMNS = 4;
@@ -279,7 +280,7 @@ export function FunPanelStickers({
 
   const sections = useMemo(() => {
     if (searchQuery !== '') {
-      const emojis = new Set<Emoji.Parent>(Emoji.search(searchQuery));
+      const emojis = new Set<Emoji.Parent>(EmojiSearch.search(searchQuery));
 
       const allStickers = installedStickerPacks.flatMap(pack => pack.stickers);
       const matchingStickers = allStickers.filter(sticker => {
@@ -549,7 +550,7 @@ export function FunPanelStickers({
                 <FunStaticEmoji
                   size={16}
                   role="presentation"
-                  emoji={Emoji.SLIGHTLY_FROWNING_FACE}
+                  emoji={Emoji.assertVariant('🙁')}
                 />
               </FunResultsHeader>
             </FunResults>

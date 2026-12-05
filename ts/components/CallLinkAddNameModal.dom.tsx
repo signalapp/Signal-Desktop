@@ -9,12 +9,12 @@ import {
   type CallLinkType,
 } from '../types/CallLink.std.ts';
 import { getColorForCallLink } from '../util/getColorForCallLink.std.ts';
-import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
-import { AxoFieldList } from '../axo/items/AxoFieldList.dom.tsx';
-import { AxoList } from '../axo/items/AxoList.dom.tsx';
-import { AxoTextField } from '../axo/fields/AxoTextField.dom.tsx';
-import { AxoAvatar } from '../axo/AxoAvatar.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { AxoFieldList } from '@signalapp/axo/AxoFieldList';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoTextField } from '@signalapp/axo/AxoTextField';
+import { AxoAvatar } from '@signalapp/axo/AxoAvatar';
+import { tw } from '@signalapp/axo/tw';
 
 export type CallLinkAddNameModalProps = Readonly<{
   i18n: LocalizerType;

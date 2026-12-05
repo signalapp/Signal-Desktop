@@ -16,7 +16,7 @@ import {
   recentStickers,
 } from '../../test-helpers/stickersMocks.std.ts';
 import { Select } from '../Select.dom.tsx';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 const { i18n } = window.SignalContext;
 

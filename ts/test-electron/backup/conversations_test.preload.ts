@@ -14,7 +14,7 @@ import {
   deriveGroupSecretParams,
 } from '../../util/zkgroup.node.ts';
 import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
-import type { AxoColor } from '../../axo/AxoColor.std.ts';
+import type { AxoColor } from '@signalapp/axo/AxoColor';
 import type { ConversationAttributesType } from '../../model-types.std.ts';
 import { strictAssert } from '../../util/assert.std.ts';
 import { itemStorage } from '../../textsecure/Storage.dom.ts';

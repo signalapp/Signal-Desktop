@@ -5,14 +5,14 @@ import { useState, useCallback } from 'react';
 
 import type { JSX } from 'react';
 
-import { tw } from '../../../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 import { I18n } from '../../I18n.dom.tsx';
-import { AxoSymbol } from '../../../axo/AxoSymbol.dom.tsx';
-import { AxoDialog } from '../../../axo/dialogs/AxoDialog.dom.tsx';
-import { AxoAlertDialog } from '../../../axo/dialogs/AxoAlertDialog.dom.tsx';
-import { AxoButton } from '../../../axo/AxoButton.dom.tsx';
-import { AxoDropdownMenu } from '../../../axo/menus/AxoDropdownMenu.dom.tsx';
-import { AxoPasswordField } from '../../../axo/fields/AxoPasswordField.dom.tsx';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { AxoAlertDialog } from '@signalapp/axo/AxoAlertDialog';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { AxoDropdownMenu } from '@signalapp/axo/AxoDropdownMenu';
+import { AxoPasswordField } from '@signalapp/axo/AxoPasswordField';
 import {
   Buttons,
   Container,

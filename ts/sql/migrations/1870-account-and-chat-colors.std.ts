@@ -6,7 +6,7 @@ import type { LoggerType } from '../../types/Logging.std.ts';
 import { sql } from '../util.std.ts';
 import { type JsonValue, Uint32 } from '@signalapp/types';
 import type { ChatStyle } from '../../types/ChatStyle.std.ts';
-import type { AxoColor } from '../../axo/AxoColor.std.ts';
+import type { AxoColor } from '@signalapp/axo/AxoColor';
 
 const LIGHTNESS_TABLE = {
   0: 45,

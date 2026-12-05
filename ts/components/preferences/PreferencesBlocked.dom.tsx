@@ -7,10 +7,10 @@ import { isNumber } from 'lodash';
 
 import type { JSX } from 'react';
 
-import { AxoContactList } from '../../axo/items/AxoContactList.dom.tsx';
-import { AxoList } from '../../axo/items/AxoList.dom.tsx';
-import { AxoPanel } from '../../axo/AxoPanel.dom.tsx';
-import { AxoClickableItem } from '../../axo/items/AxoClickableItem.dom.tsx';
+import { AxoContactList } from '@signalapp/axo/AxoContactList';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoPanel } from '@signalapp/axo/AxoPanel';
+import { AxoClickableItem } from '@signalapp/axo/AxoClickableItem';
 import { Avatar, AvatarSize } from '../Avatar.dom.tsx';
 import { shouldNeverBeCalled } from '../../util/shouldNeverBeCalled.std.ts';
 import { PreferencesList } from './PreferencesList.dom.tsx';

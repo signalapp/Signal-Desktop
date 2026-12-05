@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { PaginatedGifResults } from '../components/fun/panels/FunPanelGifs.dom.tsx';
-import { Emoji } from '../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 import { strictAssert } from '../util/assert.std.ts';
 
 function getEmoji(input: string): Emoji.Parent {

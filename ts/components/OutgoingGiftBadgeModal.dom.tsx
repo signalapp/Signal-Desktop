@@ -5,8 +5,8 @@ import { getBadgeImageFileLocalPath } from '../badges/getBadgeImageFileLocalPath
 import { BadgeImageTheme } from '../badges/BadgeImageTheme.std.ts';
 import type { PreferredBadgeSelectorType } from '../state/selectors/badges.std.ts';
 import type { LocalizerType } from '../types/Util.std.ts';
-import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { tw } from '@signalapp/axo/tw';
 
 export type OutgoingGiftBadgeModalProps = Readonly<{
   i18n: LocalizerType;

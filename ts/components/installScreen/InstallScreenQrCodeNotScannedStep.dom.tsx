@@ -22,10 +22,10 @@ import { TitlebarDragArea } from '../TitlebarDragArea.dom.tsx';
 import { InstallScreenSignalLogo } from './InstallScreenSignalLogo.dom.tsx';
 import { InstallScreenUpdateDialog } from './InstallScreenUpdateDialog.dom.tsx';
 import type { UpdatesStateType } from '../../state/ducks/updates.dom.ts';
-import { AxoAlertDialog } from '../../axo/dialogs/AxoAlertDialog.dom.tsx';
-import { AxoIconButton } from '../../axo/AxoIconButton.dom.tsx';
-import { tw } from '../../axo/tw.dom.tsx';
-import { AxoTheme } from '../../axo/AxoTheme.dom.tsx';
+import { AxoAlertDialog } from '@signalapp/axo/AxoAlertDialog';
+import { AxoIconButton } from '@signalapp/axo/AxoIconButton';
+import { tw } from '@signalapp/axo/tw';
+import { AxoTheme } from '@signalapp/axo/AxoTheme';
 import { LINKED_DEVICES_URL } from '../../types/support.std.ts';
 
 const { noop } = lodash;

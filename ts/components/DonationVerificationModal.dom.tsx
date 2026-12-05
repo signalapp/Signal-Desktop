@@ -4,8 +4,8 @@ import type { JSX, MouseEvent } from 'react';
 import { useEffect, useState, useCallback } from 'react';
 import type { LocalizerType } from '../types/Util.std.ts';
 import { DAY } from '../util/durations/index.std.ts';
-import { AxoConfirmDialog } from '../axo/dialogs/AxoConfirmDialog.dom.tsx';
-import { useTimers } from '../axo/timers.dom.tsx';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
+import { useTimers } from '@signalapp/axo/timers';
 
 export type PropsType = Readonly<{
   // Test-only

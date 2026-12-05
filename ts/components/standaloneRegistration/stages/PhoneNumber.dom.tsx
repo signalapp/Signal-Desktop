@@ -7,11 +7,11 @@ import { flushSync } from 'react-dom';
 import type { JSX } from 'react';
 
 import { parseNumber } from '../../../util/libphonenumberUtil.std.ts';
-import { tw } from '../../../axo/tw.dom.tsx';
-import { AxoButton } from '../../../axo/AxoButton.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
+import { AxoButton } from '@signalapp/axo/AxoButton';
 import { ConfirmPhoneNumberDialog } from '../util/ConfirmPhoneNumberDialog.dom.tsx';
 import { ChooseCountryCodeModal } from '../../CountryCodeSelect.dom.tsx';
-import { AxoTextField } from '../../../axo/fields/AxoTextField.dom.tsx';
+import { AxoTextField } from '@signalapp/axo/AxoTextField';
 import {
   Buttons,
   Container,
@@ -28,7 +28,7 @@ import type { ActionCreator } from '../../../state/types.std.ts';
 import type { PhoneNumberStage } from '../../../types/StandaloneRegistration.std.ts';
 import type { moveToCaptchaStage as doMoveToCaptchaStage } from '../../../state/ducks/standaloneInstaller.preload.ts';
 import type { CountryDataType } from '../../../util/getCountryData.dom.ts';
-import { AxoSymbol } from '../../../axo/AxoSymbol.dom.tsx';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 
 export function PhoneNumberScreen({
   i18n,

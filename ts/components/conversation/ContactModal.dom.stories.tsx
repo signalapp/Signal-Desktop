@@ -12,7 +12,7 @@ import { ThemeType } from '../../types/Util.std.ts';
 import { getDefaultConversation } from '../../test-helpers/getDefaultConversation.std.ts';
 import { getFakeBadges } from '../../test-helpers/getFakeBadge.std.ts';
 import { SignalService as Proto } from '../../protobuf/index.std.ts';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 const ACCESS_ENUM = Proto.AccessControl.AccessRequired;
 
@@ -87,7 +87,10 @@ AsNonAdmin.args = {
 export const WithLabel = Template.bind({});
 WithLabel.args = {
   areWeAdmin: false,
-  contactLabelEmoji: Emoji.getVariant(Emoji.MUSCLE, Emoji.SkinTone.Type2),
+  contactLabelEmoji: Emoji.getVariant(
+    Emoji.assertParent('💪'),
+    Emoji.SkinTone.Type2
+  ),
   contactLabelString: 'Strong',
   contactNameColor: '180',
 };
@@ -109,21 +112,21 @@ WithLabelInvalidEmoji.args = {
 
 export const LongLabel = Template.bind({});
 LongLabel.args = {
-  contactLabelEmoji: Emoji.BEE,
+  contactLabelEmoji: Emoji.assertVariant('🐝'),
   contactLabelString: '𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫𒐫',
   contactNameColor: '270',
 };
 
 export const LongLabel2 = Template.bind({});
 LongLabel2.args = {
-  contactLabelEmoji: Emoji.BEE,
+  contactLabelEmoji: Emoji.assertVariant('🐝'),
   contactLabelString: '﷽﷽﷽﷽﷽﷽﷽﷽﷽﷽﷽﷽﷽﷽﷽﷽﷽﷽﷽﷽﷽﷽﷽﷽',
   contactNameColor: '270',
 };
 
 export const LongLabelAllEmoji = Template.bind({});
 LongLabelAllEmoji.args = {
-  contactLabelEmoji: Emoji.BEE,
+  contactLabelEmoji: Emoji.assertVariant('🐝'),
   contactLabelString: '🐝🐝🐝🐝🐝🐝🐝🐝🐝🐝🐝🐝🐝🐝🐝🐝🐝🐝🐝🐝🐝🐝🐝🐝',
   contactNameColor: '270',
 };

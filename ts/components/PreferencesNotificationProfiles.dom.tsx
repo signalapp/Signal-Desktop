@@ -17,11 +17,11 @@ import type { MutableRefObject, JSX, ReactNode } from 'react';
 import { FunStaticEmoji } from './fun/FunEmoji.dom.tsx';
 import { FunEmojiPicker } from './fun/FunEmojiPicker.dom.tsx';
 import { FunEmojiPickerButton } from './fun/FunButton.dom.tsx';
-import { tw, type TailwindStyles } from '../axo/tw.dom.tsx';
-import { AxoButton } from '../axo/AxoButton.dom.tsx';
-import { AxoSelect } from '../axo/menus/AxoSelect.dom.tsx';
-import { AxoSwitch } from '../axo/AxoSwitch.dom.tsx';
-import { AxoSymbol } from '../axo/AxoSymbol.dom.tsx';
+import { tw, type TailwindStyles } from '@signalapp/axo/tw';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { AxoSelect } from '@signalapp/axo/AxoSelect';
+import { AxoSwitch } from '@signalapp/axo/AxoSwitch';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 import { Input } from './Input.dom.tsx';
 import { Checkbox } from './Checkbox.dom.tsx';
 import { AvatarColorMap, AvatarColors } from '../types/Avatar.std.ts';
@@ -32,9 +32,9 @@ import { missingCaseError } from '../util/missingCaseError.std.ts';
 import { strictAssert } from '../util/assert.std.ts';
 import { SettingsPage } from '../types/Nav.std.ts';
 import { useConfirmDiscard } from '../hooks/useConfirmDiscard.dom.tsx';
-import { AriaClickable } from '../axo/AriaClickable.dom.tsx';
-import { Emoji } from '../axo/emoji.std.ts';
-import { AxoConfirmDialog } from '../axo/dialogs/AxoConfirmDialog.dom.tsx';
+import { AriaClickable } from '@signalapp/axo/AriaClickable';
+import { Emoji } from '@signalapp/emoji';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
 import { NotificationProfilesOnboardingDialog } from './preferences/notificationProfiles/NotificationProfilesOnboardingDialog.dom.tsx';
 import { formatTimeForDisplay, TimePicker } from './TimePicker.dom.tsx';
 
@@ -571,23 +571,23 @@ function NotificationProfilesNamePage({
   const sampleProfileNames = useMemo(() => {
     return [
       {
-        emoji: Emoji.getDefaultVariant(Emoji.MUSCLE),
+        emoji: Emoji.getDefaultVariant(Emoji.assertParent('💪')),
         text: i18n('icu:NotificationProfiles--sample-name__work'),
       },
       {
-        emoji: Emoji.SLEEPING,
+        emoji: Emoji.assertVariant('😴'),
         text: i18n('icu:NotificationProfiles--sample-name__sleep'),
       },
       {
-        emoji: Emoji.CAR,
+        emoji: Emoji.assertVariant('🚗'),
         text: i18n('icu:NotificationProfiles--sample-name__driving'),
       },
       {
-        emoji: Emoji.BLUSH,
+        emoji: Emoji.assertVariant('😊'),
         text: i18n('icu:NotificationProfiles--sample-name__downtime'),
       },
       {
-        emoji: Emoji.BULB,
+        emoji: Emoji.assertVariant('💡'),
         text: i18n('icu:NotificationProfiles--sample-name__focus'),
       },
     ] as const;

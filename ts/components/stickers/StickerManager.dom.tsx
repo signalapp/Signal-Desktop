@@ -27,10 +27,10 @@ import type {
   StickerManagerTabType,
   StickerReferenceType,
 } from '../../types/Stickers.preload.ts';
-import { tw } from '../../axo/tw.dom.tsx';
-import { AxoButton } from '../../axo/AxoButton.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
+import { AxoButton } from '@signalapp/axo/AxoButton';
 import { ListBox, useDragAndDrop } from 'react-aria-components';
-import { AxoConfirmDialog } from '../../axo/dialogs/AxoConfirmDialog.dom.tsx';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
 
 export type OwnProps = {
   readonly blessedPacks: ReadonlyArray<StickerPackType>;

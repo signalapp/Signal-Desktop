@@ -12,7 +12,7 @@ import type { ConversationType } from '../state/ducks/conversations.preload.ts';
 import type { AciString, ServiceIdString } from './ServiceId.std.ts';
 import type { CallLinkConversationType } from './CallLink.std.ts';
 import type { CallMode } from './CallDisposition.std.ts';
-import type { Emoji } from '../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 import type { Uint16 } from '@signalapp/types';
 
 export const MAX_CALLING_REACTIONS = 5;

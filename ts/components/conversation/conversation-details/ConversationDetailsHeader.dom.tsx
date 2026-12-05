@@ -15,10 +15,10 @@ import { BadgeDialog } from '../../BadgeDialog.dom.tsx';
 import type { BadgeType } from '../../../badges/types.std.ts';
 import { UserText } from '../../UserText.dom.tsx';
 import { isInSystemContacts } from '../../../util/isInSystemContacts.std.ts';
-import { AxoContactName } from '../../../axo/AxoContactName.dom.tsx';
+import { AxoContactName } from '@signalapp/axo/AxoContactName';
 import type { ContactModalStateType } from '../../../types/globalModals.std.ts';
-import { tw } from '../../../axo/tw.dom.tsx';
-import { AxoSymbol } from '../../../axo/AxoSymbol.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 import { OfficialChatInlineBadge } from '../OfficialChatInlineBadge.dom.tsx';
 
 export type Props = {

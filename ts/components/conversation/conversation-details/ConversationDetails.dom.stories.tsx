@@ -24,7 +24,7 @@ import { DEFAULT_BUBBLE_COLOR } from '../../../types/ChatStyle.std.ts';
 import { getBubbleColorRenderDataBackground } from '../../../util/getCustomColorStyle.std.ts';
 import { isNotNil } from '../../../util/isNotNil.std.ts';
 import { strictAssert } from '../../../util/assert.std.ts';
-import { Emoji } from '../../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 const { times } = lodash;
 
@@ -51,7 +51,7 @@ const createProps = (
 ): Props => {
   const memberships = times(32, i => ({
     isAdmin: i === 1,
-    labelEmoji: i % 6 === 0 ? Emoji.GREEN_CIRCLE : undefined,
+    labelEmoji: i % 6 === 0 ? Emoji.assertVariant('🟢') : undefined,
     labelString: i % 3 === 0 ? `Task Wrangler ${i}` : undefined,
     member: getDefaultConversation({
       isMe: i === 2,
@@ -238,7 +238,7 @@ export function AsLastAdmin(): JSX.Element {
       isAdmin
       memberships={times(32, i => ({
         isAdmin: i === 2,
-        labelEmoji: i % 6 === 0 ? Emoji.GREEN_CIRCLE : undefined,
+        labelEmoji: i % 6 === 0 ? Emoji.assertVariant('🟢') : undefined,
         labelString: i % 3 === 0 ? `Last Admin ${i}` : undefined,
         member: getDefaultConversation({
           isMe: i === 2,

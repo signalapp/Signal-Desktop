@@ -12,10 +12,10 @@ import {
 } from 'react';
 import { flushSync } from 'react-dom';
 import { v4 as generateUuid } from 'uuid';
-import { tw } from '../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 import type { LocalizerType } from '../types/Util.std.ts';
 import { AutoSizeTextArea } from './AutoSizeTextArea.dom.tsx';
-import { AxoSwitch } from '../axo/AxoSwitch.dom.tsx';
+import { AxoSwitch } from '@signalapp/axo/AxoSwitch';
 import { FunEmojiPicker } from './fun/FunEmojiPicker.dom.tsx';
 import { FunEmojiPickerButton } from './fun/FunButton.dom.tsx';
 import type { FunEmojiSelection } from './fun/panels/FunPanelEmojis.dom.tsx';
@@ -29,8 +29,8 @@ import {
 } from '../types/Polls.dom.ts';
 import { count as countGraphemes } from '../util/grapheme.std.ts';
 import { MAX_MESSAGE_BODY_BYTE_LENGTH } from '../util/longAttachment.std.ts';
-import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
-import { AxoSymbol } from '../axo/AxoSymbol.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 
 type PollOption = {
   id: string;

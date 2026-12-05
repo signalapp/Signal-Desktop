@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { useCallback, useMemo, type ReactNode } from 'react';
 import type { LocalizerType } from '../types/Util.std.ts';
-import { AxoSelectItem } from '../axo/items/AxoSelectItem.dom.tsx';
+import { AxoSelectItem } from '@signalapp/axo/AxoSelectItem';
 import { strictAssert } from '../util/assert.std.ts';
 import type { AudioDeviceList } from '@signalapp/ringrtc';
 import { findBestMatchingCameraId } from '../calling/findBestMatchingDevice.std.ts';

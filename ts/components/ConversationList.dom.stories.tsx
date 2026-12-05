@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { useContext, useState, type JSX } from 'react';
+import { Emoji } from '@signalapp/emoji';
 import lodash from 'lodash';
 import { v4 as generateUuid } from 'uuid';
 import { MuteExpiration } from '@signalapp/types';
@@ -17,7 +18,6 @@ import { getDefaultConversation } from '../test-helpers/getDefaultConversation.s
 import { ThemeType } from '../types/Util.std.ts';
 import { StorybookThemeContext } from '../../.storybook/StorybookThemeContext.std.ts';
 import { makeFakeLookupConversationWithoutServiceId } from '../test-helpers/fakeLookupConversationWithoutServiceId.std.ts';
-import { Emoji } from '../axo/emoji.std.ts';
 
 const { times, omit } = lodash;
 
@@ -352,7 +352,7 @@ export const ConversationWithDraft = (): JSX.Element =>
     shouldShowDraft: true,
     draftPreview: {
       text: "I'm in the middle of typing this...",
-      prefix: Emoji.MICROPHONE,
+      prefix: Emoji.assertVariant('🎤'),
       bodyRanges: [],
     },
   });

@@ -6,7 +6,7 @@ import type { Meta } from '@storybook/react';
 import { action } from '@storybook/addon-actions';
 import type { Pin, PinMessage } from './PinnedMessagesBar.dom.tsx';
 import { PinnedMessagesBar } from './PinnedMessagesBar.dom.tsx';
-import { tw } from '../../../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 import type { PinnedMessageId } from '../../../types/PinnedMessage.std.ts';
 import { BodyRange } from '../../../types/BodyRange.std.ts';
 

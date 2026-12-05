@@ -6,7 +6,7 @@ import { useCallback, useEffect, useEffectEvent, useRef } from 'react';
 import { tinykeys } from 'tinykeys';
 import classNames from 'classnames';
 import { Avatar, AvatarSize } from './Avatar.dom.tsx';
-import { AxoTooltip } from '../axo/AxoTooltip.dom.tsx';
+import { AxoTooltip } from '@signalapp/axo/AxoTooltip';
 import { I18n } from './I18n.dom.tsx';
 import { getParticipantName } from '../util/callingGetParticipantName.std.ts';
 import { ContactName } from './conversation/ContactName.dom.tsx';
@@ -20,7 +20,7 @@ import type {
 } from '../state/ducks/calling.preload.ts';
 import { missingCaseError } from '../util/missingCaseError.std.ts';
 import { UserText } from './UserText.dom.tsx';
-import { AxoDragRegion } from '../axo/AxoDragRegion.dom.tsx';
+import { AxoDragRegion } from '@signalapp/axo/AxoDragRegion';
 import { getControlOrAltKey } from '../hooks/useKeyboardShortcuts.dom.tsx';
 
 const { useDisableDragRegions } = AxoDragRegion;

@@ -11,7 +11,7 @@ dist/**
 libtextsecure/components.js
 stylesheets/*.css
 ts/**/*.js
-ts/axo/_internal/AxoSymbolDefs.generated.std.ts
+packages/axo/src/_internal/AxoSymbolDefs.generated.std.ts
 ts/protobuf/*.d.ts
 ts/protobuf/*.js
 stylesheets/manifest.css
@@ -42,7 +42,7 @@ danger/node_modules/**
 .github/scripts/min-os-version/node_modules/**
 sticker-creator/node_modules/**
 components/**
-scripts/emoji-datasource/emoji-datasource.json
+packages/emoji/data/emoji-datasource.json
 
 # Assets
 /images/

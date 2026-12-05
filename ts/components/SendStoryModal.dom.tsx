@@ -49,10 +49,10 @@ import {
 import { UserText } from './UserText.dom.tsx';
 import { Theme } from '../util/theme.std.ts';
 import { strictAssert } from '../util/assert.std.ts';
-import { AxoConfirmDialog } from '../axo/dialogs/AxoConfirmDialog.dom.tsx';
-import { AxoButton } from '../axo/AxoButton.dom.tsx';
-import { AxoContextMenu } from '../axo/menus/AxoContextMenu.dom.tsx';
-import { AxoDropdownMenu } from '../axo/menus/AxoDropdownMenu.dom.tsx';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { AxoContextMenu } from '@signalapp/axo/AxoContextMenu';
+import { AxoDropdownMenu } from '@signalapp/axo/AxoDropdownMenu';
 
 const { noop, sortBy } = lodash;
 

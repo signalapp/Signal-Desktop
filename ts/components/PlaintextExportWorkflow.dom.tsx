@@ -7,16 +7,16 @@ import {
   LocalExportErrors,
   PlaintextExportSteps,
 } from '../types/LocalExport.std.ts';
-import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
-import { AxoAlertDialog } from '../axo/dialogs/AxoAlertDialog.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { AxoAlertDialog } from '@signalapp/axo/AxoAlertDialog';
 
 import type { PlaintextExportWorkflowType } from '../types/LocalExport.std.ts';
 import type { LocalizerType } from '../types/I18N.std.ts';
-import { AxoCheckbox } from '../axo/AxoCheckbox.dom.tsx';
+import { AxoCheckbox } from '@signalapp/axo/AxoCheckbox';
 import { formatFileSize } from '../util/formatFileSize.std.ts';
 import { ProgressBar } from './ProgressBar.dom.tsx';
 import { missingCaseError } from '../util/missingCaseError.std.ts';
-import { tw } from '../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 import { I18n } from './I18n.dom.tsx';
 
 export type PropsType = {

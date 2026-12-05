@@ -8,12 +8,12 @@ import type { JSX } from 'react';
 
 import { missingCaseError } from '../../util/missingCaseError.std.ts';
 import { TitlebarDragArea } from '../TitlebarDragArea.dom.tsx';
-import { tw } from '../../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 import {
   FatalErrorType,
   RegistrationStage,
 } from '../../types/StandaloneRegistration.std.ts';
-import { AxoConfirmDialog } from '../../axo/dialogs/AxoConfirmDialog.dom.tsx';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
 import { PhoneNumberScreen } from './stages/PhoneNumber.dom.tsx';
 import { CaptchaScreen } from './stages/Captcha.dom.tsx';
 import { VerificationCodeScreen } from './stages/VerificationCode.dom.tsx';

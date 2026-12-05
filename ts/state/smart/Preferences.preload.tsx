@@ -108,7 +108,7 @@ import {
   SmartNotificationProfilesHome,
 } from './PreferencesNotificationProfiles.preload.tsx';
 import { getBackupKeyHash } from '../../services/backups/crypto.preload.ts';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 import { AppProvider } from '../../windows/AppProvider.dom.tsx';
 import { useMegaphonesActions } from '../ducks/megaphones.dom.ts';
 import { DialogType } from '../../types/Dialogs.std.ts';

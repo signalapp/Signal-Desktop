@@ -13,12 +13,12 @@ import {
 import type { LocalizerType } from '../../types/Util.std.ts';
 import type { StickerPackType } from '../../state/ducks/stickers.preload.ts';
 import { UserText } from '../UserText.dom.tsx';
-import { AxoConfirmDialog } from '../../axo/dialogs/AxoConfirmDialog.dom.tsx';
-import { AxoIconButton } from '../../axo/AxoIconButton.dom.tsx';
-import { tw } from '../../axo/tw.dom.tsx';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
+import { AxoIconButton } from '@signalapp/axo/AxoIconButton';
+import { tw } from '@signalapp/axo/tw';
 import { OfficialChatInlineBadge } from '../conversation/OfficialChatInlineBadge.dom.tsx';
-import { AxoContextMenu } from '../../axo/menus/AxoContextMenu.dom.tsx';
-import { AxoSymbol } from '../../axo/AxoSymbol.dom.tsx';
+import { AxoContextMenu } from '@signalapp/axo/AxoContextMenu';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 import { ListBoxItem } from 'react-aria-components';
 
 export type OwnProps = {

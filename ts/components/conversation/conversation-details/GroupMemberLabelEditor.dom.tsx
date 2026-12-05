@@ -7,8 +7,8 @@ import { noop } from 'lodash';
 import { Input } from '../../Input.dom.tsx';
 import { FunEmojiPicker } from '../../fun/FunEmojiPicker.dom.tsx';
 import { FunEmojiPickerButton } from '../../fun/FunButton.dom.tsx';
-import { tw } from '../../../axo/tw.dom.tsx';
-import { AxoButton } from '../../../axo/AxoButton.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
+import { AxoButton } from '@signalapp/axo/AxoButton';
 import {
   STRING_BYTE_LIMIT,
   STRING_GRAPHEME_LIMIT,
@@ -21,7 +21,7 @@ import {
 import type { BubbleColorRenderData } from '../../../types/ChatStyle.std.ts';
 import type { ContactNameColorType } from '../../../types/ContactNameColor.std.ts';
 import { WidthBreakpoint } from '../../_util.std.ts';
-import { AxoAlertDialog } from '../../../axo/dialogs/AxoAlertDialog.dom.tsx';
+import { AxoAlertDialog } from '@signalapp/axo/AxoAlertDialog';
 import { Avatar, AvatarSize } from '../../Avatar.dom.tsx';
 import { UserText } from '../../UserText.dom.tsx';
 import { GroupMemberLabel } from '../ContactName.dom.tsx';
@@ -36,9 +36,9 @@ import type { LocalizerType, ThemeType } from '../../../types/Util.std.ts';
 import type { PreferredBadgeSelectorType } from '../../../state/selectors/badges.std.ts';
 import type { Location } from '../../../types/Nav.std.ts';
 import { usePreviousDeprecated } from '../../../hooks/usePrevious.std.ts';
-import type { Emoji } from '../../../axo/emoji.std.ts';
-import { AxoList } from '../../../axo/items/AxoList.dom.tsx';
-import { AxoItem } from '../../../axo/items/AxoItem.dom.tsx';
+import type { Emoji } from '@signalapp/emoji';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoItem } from '@signalapp/axo/AxoItem';
 
 export type PropsDataType = {
   bubbleColor: BubbleColorRenderData;

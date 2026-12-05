@@ -61,7 +61,7 @@ import { isNotNil } from '../util/isNotNil.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 
 import { toNumber } from '../util/toNumber.std.ts';
-import { Emoji } from '../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 import { DurationSecs, GroupId, SentTimestampMs } from '@signalapp/types';
 
 const { isNumber } = lodash;

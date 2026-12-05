@@ -18,7 +18,7 @@ import {
 } from '../util/signalRoutes.std.ts';
 import type { Backups } from '../protobuf/index.std.ts';
 import type { LinkPreviewType } from './message/LinkPreviews.std.ts';
-import { Emoji } from '../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 const { isNumber, compact, isEmpty } = lodash;
 

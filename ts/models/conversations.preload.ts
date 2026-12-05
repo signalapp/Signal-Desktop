@@ -289,7 +289,7 @@ import { missingCaseError } from '../util/missingCaseError.std.ts';
 import * as Message from '../types/Message2.dom.ts';
 import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { isUsernameValid } from '../util/Username.std.ts';
-import type { Emoji } from '../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 import { keyTransparency } from '../services/keyTransparency.preload.ts';
 import type { PollSource } from '../messageModifiers/Polls.preload.ts';
 import {

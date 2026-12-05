@@ -9,7 +9,7 @@ import {
 } from './GroupMembersSearchDialog.dom.tsx';
 import type { GroupV2Membership } from './ConversationDetailsMembershipList.dom.tsx';
 import { getDefaultConversation } from '../../../test-helpers/getDefaultConversation.std.ts';
-import { Emoji } from '../../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 import { action } from '@storybook/addon-actions';
 
 const { i18n } = window.SignalContext;
@@ -37,7 +37,7 @@ function mockMembers(
 
     return {
       isAdmin,
-      labelEmoji: i % 6 === 0 ? Emoji.GREEN_CIRCLE : undefined,
+      labelEmoji: i % 6 === 0 ? Emoji.assertVariant('🟢') : undefined,
       labelString: i % 3 === 0 ? `Task Wrangler ${i}` : undefined,
       member,
     };

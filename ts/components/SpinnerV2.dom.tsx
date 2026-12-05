@@ -3,7 +3,7 @@
 
 import type { JSX } from 'react';
 
-import { tw, type TailwindStyles } from '../axo/tw.dom.tsx';
+import { tw, type TailwindStyles } from '@signalapp/axo/tw';
 import { roundFractionForProgressBar } from '../util/numbers.std.ts';
 
 export type Props = {

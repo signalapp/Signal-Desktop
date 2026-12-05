@@ -7,7 +7,7 @@ import { action } from '@storybook/addon-actions';
 
 import { DurationInSeconds } from '../../util/durations/duration-in-seconds.std.ts';
 import { WidthBreakpoint } from '../_util.std.ts';
-import { tw } from '../../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 import { CollapseSetViewer } from './CollapseSet.dom.tsx';
 
 import type { Props } from './CollapseSet.dom.tsx';

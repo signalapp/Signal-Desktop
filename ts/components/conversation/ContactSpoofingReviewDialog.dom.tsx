@@ -17,9 +17,9 @@ import { assertDev } from '../../util/assert.std.ts';
 import { missingCaseError } from '../../util/missingCaseError.std.ts';
 import { isInSystemContacts } from '../../util/isInSystemContacts.std.ts';
 import type { ContactModalStateType } from '../../types/globalModals.std.ts';
-import { AxoDialog } from '../../axo/dialogs/AxoDialog.dom.tsx';
-import { tw } from '../../axo/tw.dom.tsx';
-import { AxoButton } from '../../axo/AxoButton.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { tw } from '@signalapp/axo/tw';
+import { AxoButton } from '@signalapp/axo/AxoButton';
 import { isSignalConversation } from '../../util/isReservedConversation.dom.ts';
 
 export type ReviewPropsType = Readonly<

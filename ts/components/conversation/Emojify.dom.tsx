@@ -5,7 +5,7 @@ import { useMemo } from 'react';
 import type { RenderTextCallbackType } from '../../types/Util.std.ts';
 import { missingCaseError } from '../../util/missingCaseError.std.ts';
 import { FunInlineEmoji } from '../fun/FunEmoji.dom.tsx';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 export type Props = {
   fontSizeOverride?: number | null;

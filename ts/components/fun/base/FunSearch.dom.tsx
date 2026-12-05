@@ -5,8 +5,8 @@ import { useCallback, useId } from 'react';
 import { getInteractionModality } from '@react-aria/interactions';
 import type { LocalizerType } from '../../../types/I18N.std.ts';
 import { useFunContext } from '../FunProvider.dom.tsx';
-import { AxoSearchField } from '../../../axo/fields/AxoSearchField.dom.tsx';
-import { tw } from '../../../axo/tw.dom.tsx';
+import { AxoSearchField } from '@signalapp/axo/AxoSearchField';
+import { tw } from '@signalapp/axo/tw';
 
 export type FunSearchProps = Readonly<{
   i18n: LocalizerType;

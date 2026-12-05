@@ -7,7 +7,8 @@ import { action } from '@storybook/addon-actions';
 import type { Meta } from '@storybook/react';
 import type { PropsType } from './CustomizingPreferredReactionsModal.dom.tsx';
 import { CustomizingPreferredReactionsModal } from './CustomizingPreferredReactionsModal.dom.tsx';
-import { Emoji } from '../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
+import { getDefaultPreferredReactionEmojis } from '../reactions/preferredReactionEmoji.std.ts';
 
 const { i18n } = window.SignalContext;
 
@@ -22,21 +23,21 @@ const defaultProps: ComponentProps<typeof CustomizingPreferredReactionsModal> =
     ),
     deselectDraftEmoji: action('deselectDraftEmoji'),
     draftPreferredReactions: [
-      Emoji.SPARKLES,
-      Emoji.SPARKLE,
-      Emoji.FIREWORK_SPARKLER,
-      Emoji.SHARK,
-      Emoji.SPARKLING_HEART,
-      Emoji.PARKING,
+      Emoji.assertVariant('✨'),
+      Emoji.assertVariant('❇️'),
+      Emoji.assertVariant('🎇'),
+      Emoji.assertVariant('🦈'),
+      Emoji.assertVariant('💖'),
+      Emoji.assertVariant('🅿️'),
     ],
     hadSaveError: false,
     i18n,
     isSaving: false,
     onEmojiSkinToneDefaultChange: action('onEmojiSkinToneDefaultChange'),
-    originalPreferredReactions: Emoji.getDefaultPreferredReactionEmojis(
+    originalPreferredReactions: getDefaultPreferredReactionEmojis(
       Emoji.SkinTone.None
     ),
-    recentEmojis: [Emoji.CAKE],
+    recentEmojis: [Emoji.assertParent('🍰')],
     replaceSelectedDraftEmoji: action('replaceSelectedDraftEmoji'),
     resetDraftEmoji: action('resetDraftEmoji'),
     savePreferredReactions: action('savePreferredReactions'),

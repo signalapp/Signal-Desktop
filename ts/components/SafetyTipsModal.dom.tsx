@@ -3,10 +3,10 @@
 import { type JSX, useId, useMemo, useState } from 'react';
 import { Tabs } from 'radix-ui';
 import type { LocalizerType } from '../types/I18N.std.ts';
-import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { tw } from '@signalapp/axo/tw';
 import { useReducedMotion } from '../hooks/useReducedMotion.dom.ts';
-import { AxoIconButton } from '../axo/AxoIconButton.dom.tsx';
+import { AxoIconButton } from '@signalapp/axo/AxoIconButton';
 
 export type SafetyTipsModalProps = Readonly<{
   i18n: LocalizerType;

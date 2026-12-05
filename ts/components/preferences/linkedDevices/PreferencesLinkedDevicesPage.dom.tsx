@@ -7,17 +7,17 @@ import type { ReactNode } from 'react';
 import type { ThunkActionDispatch } from 'redux-thunk';
 
 import { I18n } from '../../I18n.dom.tsx';
-import { tw } from '../../../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 import { formatDateLong } from '../../../util/formatTimestamp.dom.ts';
-import { AxoBaseItem } from '../../../axo/items/_AxoBaseItem.dom.tsx';
-import { AxoButton } from '../../../axo/AxoButton.dom.tsx';
-import { AxoContactList } from '../../../axo/items/AxoContactList.dom.tsx';
-import { AxoDialog } from '../../../axo/dialogs/AxoDialog.dom.tsx';
-import { AxoDropdownMenu } from '../../../axo/menus/AxoDropdownMenu.dom.tsx';
-import { AxoList } from '../../../axo/items/AxoList.dom.tsx';
-import { AxoPanel } from '../../../axo/AxoPanel.dom.tsx';
-import { AxoSymbol } from '../../../axo/AxoSymbol.dom.tsx';
-import { AxoTextField } from '../../../axo/fields/AxoTextField.dom.tsx';
+import { AxoItem } from '@signalapp/axo/AxoItem';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { AxoContactList } from '@signalapp/axo/AxoContactList';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { AxoDropdownMenu } from '@signalapp/axo/AxoDropdownMenu';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoPanel } from '@signalapp/axo/AxoPanel';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
+import { AxoTextField } from '@signalapp/axo/AxoTextField';
 import {
   LinkDeviceWorkflowStage,
   LinkedDeviceCapabilities,
@@ -25,9 +25,9 @@ import {
 import { ProgressBar } from '../../ProgressBar.dom.tsx';
 import { missingCaseError } from '../../../util/missingCaseError.std.ts';
 import { fromBase64 } from '../../../Bytes.std.ts';
-import { AxoAlertDialog } from '../../../axo/dialogs/AxoAlertDialog.dom.tsx';
+import { AxoAlertDialog } from '@signalapp/axo/AxoAlertDialog';
 import { createLogger } from '../../../logging/log.std.ts';
-import { AxoCheckbox } from '../../../axo/AxoCheckbox.dom.tsx';
+import { AxoCheckbox } from '@signalapp/axo/AxoCheckbox';
 import { openLinkInWebBrowser } from '../../../util/openLinkInWebBrowser.dom.ts';
 import { LINKED_DEVICES_URL } from '../../../types/support.std.ts';
 import { QrScanner } from '../../QrScanner.dom.tsx';
@@ -287,7 +287,7 @@ export function PreferencesLinkedDevicesPage({
             <AxoList.Group>
               <AxoList.Root>
                 <AxoList.Body>
-                  <AxoBaseItem.Group spacing="sm">
+                  <AxoItem.Group spacing="sm">
                     {devices.map(device => (
                       <AxoContactList.Item
                         key={device.id}
@@ -376,7 +376,7 @@ export function PreferencesLinkedDevicesPage({
                         }
                       />
                     ))}
-                  </AxoBaseItem.Group>
+                  </AxoItem.Group>
                 </AxoList.Body>
               </AxoList.Root>
             </AxoList.Group>

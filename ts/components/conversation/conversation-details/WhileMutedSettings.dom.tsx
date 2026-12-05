@@ -4,16 +4,16 @@
 import { useCallback, type JSX, type ReactNode } from 'react';
 
 import type { LocalizerType } from '../../../types/Util.std.ts';
-import type { AxoSymbol } from '../../../axo/AxoSymbol.dom.tsx';
-import { AxoItem } from '../../../axo/items/AxoItem.dom.tsx';
-import { AxoList } from '../../../axo/items/AxoList.dom.tsx';
-import { AxoSwitch } from '../../../axo/AxoSwitch.dom.tsx';
-import { tw } from '../../../axo/tw.dom.tsx';
+import type { AxoSymbol } from '@signalapp/axo/AxoSymbol';
+import { AxoItem } from '@signalapp/axo/AxoItem';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoSwitch } from '@signalapp/axo/AxoSwitch';
+import { tw } from '@signalapp/axo/tw';
 import type {
   NotifyWhileMuted,
   NotifyWhileMutedKey,
 } from '../../../util/notifyWhileMuted.std.ts';
-import { AxoContainer } from '../../../axo/AxoContainer.dom.tsx';
+import { AxoContainer } from '@signalapp/axo/AxoContainer';
 
 export type PropsType = {
   i18n: LocalizerType;

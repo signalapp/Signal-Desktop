@@ -10,8 +10,8 @@ import {
 } from './MessageRequestActionsConfirmation.dom.tsx';
 import { I18n } from '../I18n.dom.tsx';
 import type { LocalizerType } from '../../types/Util.std.ts';
-import { tw } from '../../axo/tw.dom.tsx';
-import { AxoButton } from '../../axo/AxoButton.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
+import { AxoButton } from '@signalapp/axo/AxoButton';
 
 export type Props = {
   i18n: LocalizerType;

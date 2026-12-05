@@ -19,8 +19,8 @@ import {
 } from '../../../util/Attachment.std.ts';
 import { ImageOrBlurhash } from '../../ImageOrBlurhash.dom.tsx';
 import { SpinnerV2 } from '../../SpinnerV2.dom.tsx';
-import { tw } from '../../../axo/tw.dom.tsx';
-import { AxoSymbol } from '../../../axo/AxoSymbol.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 import {
   useAttachmentStatus,
   type AttachmentStatusType,

@@ -3,9 +3,9 @@
 
 import type { ReactNode } from 'react';
 import type { LocalizerType } from '../types/Util.std.ts';
-import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
-import { AxoList } from '../axo/items/AxoList.dom.tsx';
-import { AxoItem } from '../axo/items/AxoItem.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoItem } from '@signalapp/axo/AxoItem';
 import { CallingDeviceSelectionItems } from './CallingDeviceSelectionItems.dom.tsx';
 
 import type {

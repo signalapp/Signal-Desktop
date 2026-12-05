@@ -1,6 +1,7 @@
 // Copyright 2025 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 import type { Range } from '@tanstack/react-virtual';
+import { Emoji } from '@signalapp/emoji';
 import { defaultRangeExtractor, useVirtualizer } from '@tanstack/react-virtual';
 import type { PointerEvent, JSX } from 'react';
 import {
@@ -64,13 +65,12 @@ import type { LocalizerType } from '../../../types/I18N.std.ts';
 import { isAbortError } from '../../../util/isAbortError.std.ts';
 import { createLogger } from '../../../logging/log.std.ts';
 import * as Errors from '../../../types/errors.std.ts';
-import { Emoji } from '../../../axo/emoji.std.ts';
 import type { fetchGiphyFile } from '../../../state/smart/fun/giphy.preload.ts';
 import {
   GIPHY_SEARCH_QUERY_MAX_CODE_POINTS,
   isGiphyCdnUrl,
 } from '../../../util/giphy.std.ts';
-import { tw } from '../../../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 import { isScrollAtTop } from '../../../hooks/useSizeObserver.dom.tsx';
 
 const log = createLogger('FunPanelGifs');
@@ -558,7 +558,7 @@ export function FunPanelGifs({
                   <FunStaticEmoji
                     size={16}
                     role="presentation"
-                    emoji={Emoji.SLIGHTLY_FROWNING_FACE}
+                    emoji={Emoji.assertVariant('🙁')}
                   />
                 </FunResultsHeader>
               )}

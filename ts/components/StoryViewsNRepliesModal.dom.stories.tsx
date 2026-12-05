@@ -12,7 +12,9 @@ import { SendStatus } from '../messages/MessageSendState.std.ts';
 import { StoryViewsNRepliesModal } from './StoryViewsNRepliesModal.dom.tsx';
 import { getDefaultConversation } from '../test-helpers/getDefaultConversation.std.ts';
 import { StoryViewTargetType } from '../types/Stories.std.ts';
-import { Emoji } from '../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
+import { getDefaultPreferredReactionEmojis } from '../reactions/preferredReactionEmoji.std.ts';
+import { FakeEmoji } from '../test-helpers/fakeEmoji.std.ts';
 
 const { i18n } = window.SignalContext;
 
@@ -40,7 +42,7 @@ export default {
     onReply: action('onReply'),
     onTextTooLong: action('onTextTooLong'),
     onSelectEmoji: action('onSelectEmoji'),
-    preferredReactionEmoji: Emoji.getDefaultPreferredReactionEmojis(
+    preferredReactionEmoji: getDefaultPreferredReactionEmojis(
       Emoji.SkinTone.None
     ),
     replies: [],
@@ -121,7 +123,7 @@ function getViewsAndReplies() {
       author: p4,
       conversationId: p4.id,
       id: generateUuid(),
-      reactionEmoji: Emoji.HEART,
+      reactionEmoji: FakeEmoji.HEART,
       timestamp: Date.now() - 5 * durations.MINUTE,
     },
     {

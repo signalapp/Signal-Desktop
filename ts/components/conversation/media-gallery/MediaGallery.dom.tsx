@@ -35,7 +35,7 @@ import { openLinkInWebBrowser } from '../../../util/openLinkInWebBrowser.dom.ts'
 import { useIntersectionObserver } from '../../../hooks/useIntersectionObserver.std.ts';
 import type { AttachmentForUIType } from '../../../types/Attachment.std.ts';
 import { PanelType } from '../../../types/Panels.std.ts';
-import { tw } from '../../../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 
 export type Props = {
   conversationId: string;

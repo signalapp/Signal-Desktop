@@ -12,7 +12,7 @@ import { SignalService as Proto } from '../ts/protobuf/index.std.ts';
 import { parseUnknown } from '../ts/util/schemas.std.ts';
 import { utf16ToEmoji } from '../ts/util/utf16ToEmoji.node.ts';
 import { getAppRootDir } from '../ts/util/appRootDir.main.ts';
-import { Emoji } from '../ts/axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 const MANIFEST_PATH = join(getAppRootDir(), 'build', 'jumbomoji.json');
 

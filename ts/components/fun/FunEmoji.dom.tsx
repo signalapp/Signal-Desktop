@@ -6,7 +6,7 @@ import { useMemo, useState, useCallback } from 'react';
 import MANIFEST from '../../../build/jumbomoji.json';
 import type { FunImageAriaProps } from './types.dom.tsx';
 import { createLogger } from '../../logging/log.std.ts';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 const log = createLogger('FunEmoji');
 

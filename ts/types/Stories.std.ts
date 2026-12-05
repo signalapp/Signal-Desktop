@@ -15,7 +15,7 @@ import type { SendStatus } from '../messages/MessageSendState.std.ts';
 import type { StoryDistributionListDataType } from '../state/ducks/storyDistributionLists.preload.ts';
 import type { ServiceIdString } from './ServiceId.std.ts';
 import type { StoryDistributionIdString } from './StoryDistributionId.std.ts';
-import type { Emoji } from '../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 
 export type ReplyType = {
   author: Pick<

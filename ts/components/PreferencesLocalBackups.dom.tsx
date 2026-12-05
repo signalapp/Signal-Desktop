@@ -22,18 +22,18 @@ import type {
   PromptOSAuthReasonType,
   PromptOSAuthResultType,
 } from '../util/os/promptOSAuthMain.main.ts';
-import { AxoButton } from '../axo/AxoButton.dom.tsx';
-import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
-import { AxoCheckbox } from '../axo/AxoCheckbox.dom.tsx';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { AxoCheckbox } from '@signalapp/axo/AxoCheckbox';
 import { SECOND } from '../util/durations/constants.std.ts';
 import { formatBackupKeyForDisplay } from '../util/formatBackupKeyForDisplay.std.ts';
 import { formatTimestamp } from '../util/formatTimestamp.dom.ts';
 import type { LocalBackupExportMetadata } from '../types/LocalExport.std.ts';
-import { tw } from '../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 import { createLogger } from '../logging/log.std.ts';
 import { toLogFormat } from '../types/errors.std.ts';
-import { AxoAlertDialog } from '../axo/dialogs/AxoAlertDialog.dom.tsx';
-import { AxoSymbol } from '../axo/AxoSymbol.dom.tsx';
+import { AxoAlertDialog } from '@signalapp/axo/AxoAlertDialog';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 import { LocalBackupsConfirmKeyDialog } from './LocalBackupsConfirmKeyDialog.dom.tsx';
 import { LocalBackupsSetupIcon } from './LocalBackupsSetupIcon.dom.tsx';
 

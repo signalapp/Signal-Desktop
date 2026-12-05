@@ -28,15 +28,15 @@ import { formatDateTimeLong } from '../../util/formatTimestamp.dom.ts';
 import { DurationInSeconds } from '../../util/durations/index.std.ts';
 import { format as formatRelativeTime } from '../../util/expirationTimer.std.ts';
 import { missingCaseError } from '../../util/missingCaseError.std.ts';
-import { AxoContainer } from '../../axo/AxoContainer.dom.tsx';
-import { AxoList } from '../../axo/items/AxoList.dom.tsx';
-import { AxoItem } from '../../axo/items/AxoItem.dom.tsx';
-import { AxoClickableItem } from '../../axo/items/AxoClickableItem.dom.tsx';
+import { AxoContainer } from '@signalapp/axo/AxoContainer';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoItem } from '@signalapp/axo/AxoItem';
+import { AxoClickableItem } from '@signalapp/axo/AxoClickableItem';
 import { drop } from '../../util/drop.std.ts';
-import { AxoTextItem } from '../../axo/items/AxoTextItem.dom.tsx';
-import { AxoContactList } from '../../axo/items/AxoContactList.dom.tsx';
-import { tw } from '../../axo/tw.dom.tsx';
-import { AxoSymbol } from '../../axo/AxoSymbol.dom.tsx';
+import { AxoTextItem } from '@signalapp/axo/AxoTextItem';
+import { AxoContactList } from '@signalapp/axo/AxoContactList';
+import { tw } from '@signalapp/axo/tw';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 
 const { noop } = lodash;
 

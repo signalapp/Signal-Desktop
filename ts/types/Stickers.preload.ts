@@ -54,7 +54,7 @@ import {
   getStickerPackManifest,
 } from '../textsecure/WebAPI.preload.ts';
 import { getExistingAttachmentDataForReuse } from '../util/attachments/deduplicateAttachment.preload.ts';
-import { Emoji } from '../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 import {
   maybeUnhideStickerPack,
   updateFavoriteStickersAlreadyInstalled,

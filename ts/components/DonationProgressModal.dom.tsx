@@ -4,9 +4,9 @@ import { useEffect, type ReactNode } from 'react';
 import type { LocalizerType } from '../types/Util.std.ts';
 import { SpinnerV2 } from './SpinnerV2.dom.tsx';
 import { SECOND } from '../util/durations/index.std.ts';
-import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
-import { useTimers } from '../axo/timers.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { tw } from '@signalapp/axo/tw';
+import { useTimers } from '@signalapp/axo/timers';
 
 export type DonationProgressModalProps = Readonly<{
   i18n: LocalizerType;

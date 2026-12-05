@@ -329,7 +329,7 @@ import {
 } from '../util/messageFilePaths.std.ts';
 import { createMessagesOnInsertTrigger } from './migrations/1500-search-polls.std.ts';
 import { isValidPlaintextHash } from '../types/Crypto.std.ts';
-import type { Emoji } from '../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 import { WalCheckpoints } from './WalCheckpoints.std.ts';
 import {
   getExternalDraftFilesForConversation,

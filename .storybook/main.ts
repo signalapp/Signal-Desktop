@@ -16,7 +16,10 @@ const storybookConfig: StorybookConfig = {
     reactDocgen: false,
   },
 
-  stories: ['../ts/axo/**/*.stories.tsx', '../ts/components/**/*.stories.tsx'],
+  stories: [
+    '../packages/axo/src/**/*.stories.tsx',
+    '../ts/components/**/*.stories.tsx',
+  ],
 
   addons: [
     '@storybook/addon-a11y',

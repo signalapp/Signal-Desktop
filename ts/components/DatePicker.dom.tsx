@@ -21,8 +21,8 @@ import type { CalendarDate } from '@internationalized/date';
 import classNames from 'classnames';
 
 import type { LocalizerType } from '../types/Util.std.ts';
-import { AxoSymbol } from '../axo/AxoSymbol.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
+import { tw } from '@signalapp/axo/tw';
 
 type AriaLabelPropsType =
   | { 'aria-label': string; 'aria-labelledby'?: never }

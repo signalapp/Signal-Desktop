@@ -16,8 +16,8 @@ import { isCallLink } from '../../types/LinkPreview.std.ts';
 import { Avatar } from '../Avatar.dom.tsx';
 import { getColorForCallLink } from '../../util/getColorForCallLink.std.ts';
 import { getKeyFromCallLink } from '../../util/callLinks.std.ts';
-import { tw } from '../../axo/tw.dom.tsx';
-import { AxoIconButton } from '../../axo/AxoIconButton.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
+import { AxoIconButton } from '@signalapp/axo/AxoIconButton';
 
 const { unescape } = lodash;
 

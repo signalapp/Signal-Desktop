@@ -114,14 +114,14 @@ import type { TapToViewNotAvailableModalData } from '../TapToViewNotAvailableMod
 import { FileThumbnail } from '../FileThumbnail.dom.tsx';
 import { FunStaticEmoji } from '../fun/FunEmoji.dom.tsx';
 import { useGroupedAndOrderedReactions } from '../../util/groupAndOrderReactions.std.ts';
-import type { AxoMenuBuilder } from '../../axo/menus/AxoMenuBuilder.dom.tsx';
-import { AxoSymbol } from '../../axo/AxoSymbol.dom.tsx';
+import type { AxoMenuBuilder } from '@signalapp/axo/AxoMenuBuilder';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 import type { RenderAudioAttachmentProps } from '../../state/smart/renderAudioAttachment.preload.tsx';
 import type { MemberLabelType } from '../../types/GroupMemberLabels.std.ts';
 import type { ContactModalStateType } from '../../types/globalModals.std.ts';
-import { tw } from '../../axo/tw.dom.tsx';
-import { Emoji } from '../../axo/emoji.std.ts';
-import { AxoButton } from '../../axo/AxoButton.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
+import { Emoji } from '@signalapp/emoji';
+import { AxoButton } from '@signalapp/axo/AxoButton';
 import { TargetedMessageSource } from '../../state/ducks/conversationsEnums.std.ts';
 import { isReleaseNoteCtaId } from '../../types/releaseNotes.std.ts';
 

@@ -4,8 +4,8 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import type { JSX } from 'react';
 import type { LocalizerType } from '../../types/Util.std.ts';
 import { GroupDescriptionText } from '../GroupDescriptionText.dom.tsx';
-import { AxoDialog } from '../../axo/dialogs/AxoDialog.dom.tsx';
-import { tw } from '../../axo/tw.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { tw } from '@signalapp/axo/tw';
 import { strictAssert } from '../../util/assert.std.ts';
 
 export type PropsType = {

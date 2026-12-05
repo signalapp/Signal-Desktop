@@ -1,8 +1,8 @@
 // Copyright 2021 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { AxoColor } from '../axo/AxoColor.std.ts';
-import { AxoTokens } from '../axo/AxoTokens.std.ts';
+import { AxoColor } from '@signalapp/axo/AxoColor';
+import { AxoTokens } from '@signalapp/axo/AxoTokens';
 import type { BubbleColorRenderData } from '../types/ChatStyle.std.ts';
 
 type SolidData = Readonly<{

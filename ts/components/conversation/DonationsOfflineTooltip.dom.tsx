@@ -3,7 +3,7 @@
 
 import type { ReactNode, JSX } from 'react';
 
-import { AxoTooltip } from '../../axo/AxoTooltip.dom.tsx';
+import { AxoTooltip } from '@signalapp/axo/AxoTooltip';
 
 import type { LocalizerType } from '../../types/I18N.std.ts';
 

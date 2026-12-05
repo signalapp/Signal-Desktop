@@ -138,7 +138,7 @@ import {
 import { getConversationIdForLogging } from './util/idForLogging.dom.ts';
 import { toNumber } from './util/toNumber.std.ts';
 import { computeGroupNameHash } from './util/Conversation.preload.ts';
-import { Emoji } from './axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 import { areWeInGroupWith } from './util/areWeInGroupWith.dom.ts';
 import { registrationJobQueue } from './jobs/registrationJobQueue.preload.ts';
 

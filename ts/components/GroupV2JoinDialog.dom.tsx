@@ -4,8 +4,8 @@ import { useCallback, type ReactNode } from 'react';
 import type { LocalizerType } from '../types/Util.std.ts';
 import { Avatar, AvatarBlur } from './Avatar.dom.tsx';
 import { GroupDescription } from './conversation/GroupDescription.dom.tsx';
-import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { tw } from '@signalapp/axo/tw';
 
 export type GroupV2JoinDialogProps = Readonly<{
   i18n: LocalizerType;

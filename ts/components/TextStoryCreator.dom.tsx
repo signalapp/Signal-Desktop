@@ -16,7 +16,7 @@ import type { LinkPreviewForUIType } from '../types/message/LinkPreviews.std.ts'
 import { ThemeType, type LocalizerType } from '../types/Util.std.ts';
 import type { TextAttachmentType } from '../types/Attachment.std.ts';
 import { Button, ButtonVariant } from './Button.dom.tsx';
-import { AxoDropdownMenu } from '../axo/menus/AxoDropdownMenu.dom.tsx';
+import { AxoDropdownMenu } from '@signalapp/axo/AxoDropdownMenu';
 import { LinkPreviewSourceType, findLinks } from '../types/LinkPreview.std.ts';
 import type { MaybeGrabLinkPreviewOptionsType } from '../types/LinkPreview.std.ts';
 import { Input } from './Input.dom.tsx';
@@ -36,7 +36,7 @@ import { FunEmojiPicker } from './fun/FunEmojiPicker.dom.tsx';
 import type { FunEmojiSelection } from './fun/panels/FunPanelEmojis.dom.tsx';
 import { FunEmojiPickerButton } from './fun/FunButton.dom.tsx';
 import { useConfirmDiscard } from '../hooks/useConfirmDiscard.dom.tsx';
-import { AxoTheme } from '../axo/AxoTheme.dom.tsx';
+import { AxoTheme } from '@signalapp/axo/AxoTheme';
 import { missingCaseError } from '../util/missingCaseError.std.ts';
 
 export type PropsType = {

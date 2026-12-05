@@ -7,8 +7,8 @@ import '../sandboxedInit.dom.ts';
 import { Pdf } from '../../components/Pdf.dom.tsx';
 import { strictAssert } from '../../util/assert.std.ts';
 import { AppProvider } from '../AppProvider.dom.tsx';
-import { AxoTheme } from '../../axo/AxoTheme.dom.tsx';
-import { tw } from '../../axo/tw.dom.tsx';
+import { AxoTheme } from '@signalapp/axo/AxoTheme';
+import { tw } from '@signalapp/axo/tw';
 import { setDocumentLocale } from '../../util/setDocumentLocale.dom.ts';
 
 const { PDFWindowProps } = window.Signal;

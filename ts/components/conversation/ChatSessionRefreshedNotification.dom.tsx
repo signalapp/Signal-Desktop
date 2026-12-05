@@ -4,7 +4,7 @@
 import type { ReactElement } from 'react';
 import type { LocalizerType } from '../../types/Util.std.ts';
 import { ChatSessionRefreshedDialog } from './ChatSessionRefreshedDialog.dom.tsx';
-import { AxoChatEvent } from '../../axo/chat/AxoChatEvent.dom.tsx';
+import { AxoChatEvent } from '@signalapp/axo/AxoChatEvent';
 
 type PropsHousekeepingType = {
   i18n: LocalizerType;

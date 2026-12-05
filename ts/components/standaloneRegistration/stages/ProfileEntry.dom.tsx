@@ -10,12 +10,12 @@ import { AvatarColors } from '../../../types/Avatar.std.ts';
 import { PhoneNumberDiscoverability } from '../../../util/phoneNumberDiscoverability.std.ts';
 import { AvatarPreview } from '../../AvatarPreview.dom.tsx';
 import { AvatarEditor } from '../../AvatarEditor.dom.tsx';
-import { tw } from '../../../axo/tw.dom.tsx';
-import { AxoSymbol } from '../../../axo/AxoSymbol.dom.tsx';
-import { AxoButton } from '../../../axo/AxoButton.dom.tsx';
-import { AxoDialog } from '../../../axo/dialogs/AxoDialog.dom.tsx';
-import { AxoRadioGroup } from '../../../axo/controls/AxoRadioGroup.dom.tsx';
-import { AxoTextField } from '../../../axo/fields/AxoTextField.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { AxoRadioGroup } from '@signalapp/axo/AxoRadioGroup';
+import { AxoTextField } from '@signalapp/axo/AxoTextField';
 
 import type { LocalizerType } from '../../../types/I18N.std.ts';
 import type { ActionCreator } from '../../../state/types.std.ts';

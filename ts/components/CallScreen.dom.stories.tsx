@@ -37,7 +37,9 @@ import { MINUTE } from '../util/durations/index.std.ts';
 import { strictAssert } from '../util/assert.std.ts';
 import { generateAci } from '../test-helpers/serviceIdUtils.std.ts';
 import { renderCallingParticipantMenu } from './CallingParticipantMenu.dom.stories.tsx';
-import { Emoji } from '../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
+import { getDefaultPreferredReactionEmojis } from '../reactions/preferredReactionEmoji.std.ts';
+import { FakeEmoji } from '../test-helpers/fakeEmoji.std.ts';
 
 const { sample, shuffle, times } = lodash;
 
@@ -840,16 +842,16 @@ export function GroupCallReactionsSkinTones(): JSX.Element {
     activeCall: props.activeCall as ActiveGroupCallType,
     frequency: 500,
     emojis: [
-      Emoji.getVariant(Emoji.THUMBS_UP, Emoji.SkinTone.None),
-      Emoji.getVariant(Emoji.THUMBS_UP, Emoji.SkinTone.Type1),
-      Emoji.getVariant(Emoji.THUMBS_UP, Emoji.SkinTone.Type2),
-      Emoji.getVariant(Emoji.THUMBS_UP, Emoji.SkinTone.Type3),
-      Emoji.getVariant(Emoji.THUMBS_UP, Emoji.SkinTone.Type4),
-      Emoji.getVariant(Emoji.THUMBS_UP, Emoji.SkinTone.Type5),
-      Emoji.HEART,
-      Emoji.JOY,
-      Emoji.OPEN_MOUTH,
-      Emoji.CRY,
+      Emoji.getVariant(FakeEmoji.THUMBS_UP, Emoji.SkinTone.None),
+      Emoji.getVariant(FakeEmoji.THUMBS_UP, Emoji.SkinTone.Type1),
+      Emoji.getVariant(FakeEmoji.THUMBS_UP, Emoji.SkinTone.Type2),
+      Emoji.getVariant(FakeEmoji.THUMBS_UP, Emoji.SkinTone.Type3),
+      Emoji.getVariant(FakeEmoji.THUMBS_UP, Emoji.SkinTone.Type4),
+      Emoji.getVariant(FakeEmoji.THUMBS_UP, Emoji.SkinTone.Type5),
+      FakeEmoji.HEART,
+      FakeEmoji.JOY,
+      FakeEmoji.OPEN_MOUTH,
+      FakeEmoji.CRY,
     ],
   });
 
@@ -862,9 +864,7 @@ export function GroupCallReactionsManyInOrder(): JSX.Element {
   const remoteParticipants = allRemoteParticipants.slice(0, 5);
   const reactions = remoteParticipants.map((participant, i) => {
     const { demuxId } = participant;
-    const defaults = Emoji.getDefaultPreferredReactionEmojis(
-      Emoji.SkinTone.None
-    );
+    const defaults = getDefaultPreferredReactionEmojis(Emoji.SkinTone.None);
     const value = defaults[i % defaults.length];
     strictAssert(value, 'Missing value');
     return { timestamp, demuxId, value };
@@ -885,7 +885,7 @@ function useReactionsEmitter({
   activeCall,
   frequency = 2000,
   removeAfter = 5000,
-  emojis = Emoji.getDefaultPreferredReactionEmojis(Emoji.SkinTone.None),
+  emojis = getDefaultPreferredReactionEmojis(Emoji.SkinTone.None),
 }: {
   activeCall: ActiveGroupCallType;
   frequency?: number;

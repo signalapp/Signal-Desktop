@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { ReactElement } from 'react';
-import { AxoBrand } from '../../axo/AxoBrand.dom.tsx';
-import { tw } from '../../axo/tw.dom.tsx';
+import { AxoBrand } from '@signalapp/axo/AxoBrand';
+import { tw } from '@signalapp/axo/tw';
 
 export function InstallScreenSignalLogo(): ReactElement {
   return (

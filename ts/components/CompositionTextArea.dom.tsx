@@ -15,7 +15,7 @@ import * as grapheme from '../util/grapheme.std.ts';
 import { FunEmojiPicker } from './fun/FunEmojiPicker.dom.tsx';
 import type { FunEmojiSelection } from './fun/panels/FunPanelEmojis.dom.tsx';
 import { FunEmojiPickerButton } from './fun/FunButton.dom.tsx';
-import type { Emoji } from '../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 import type { ConversationType } from '../state/ducks/conversations.preload.ts';
 
 export type CompositionTextAreaProps = {

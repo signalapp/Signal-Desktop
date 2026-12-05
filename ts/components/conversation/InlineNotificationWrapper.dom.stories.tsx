@@ -7,7 +7,7 @@ import type { Meta } from '@storybook/react';
 
 import { InlineNotificationWrapper } from './InlineNotificationWrapper.dom.js';
 import { action } from '@storybook/addon-actions';
-import { tw } from '../../axo/tw.dom.js';
+import { tw } from '@signalapp/axo/tw';
 
 import type { Props } from './InlineNotificationWrapper.dom.js';
 

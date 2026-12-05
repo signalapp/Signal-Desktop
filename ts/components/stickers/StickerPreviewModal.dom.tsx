@@ -19,10 +19,10 @@ import type {
 } from '../../state/ducks/stickers.preload.ts';
 import type { ShowToastAction } from '../../state/ducks/toast.dom.ts';
 import { UserText } from '../UserText.dom.tsx';
-import { AxoConfirmDialog } from '../../axo/dialogs/AxoConfirmDialog.dom.tsx';
-import { AxoDialog } from '../../axo/dialogs/AxoDialog.dom.tsx';
-import { tw } from '../../axo/tw.dom.tsx';
-import { AxoStackedButton } from '../../axo/AxoStackedButton.dom.tsx';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { tw } from '@signalapp/axo/tw';
+import { AxoStackedButton } from '@signalapp/axo/AxoStackedButton';
 import { SpinnerV2 } from '../SpinnerV2.dom.tsx';
 import { OfficialChatInlineBadge } from '../conversation/OfficialChatInlineBadge.dom.tsx';
 import { artAddStickersRoute } from '../../util/signalRoutes.std.ts';
@@ -31,8 +31,8 @@ import { ToastType } from '../../types/Toast.std.ts';
 import { fromBase64PackKeyToHex } from '../../util/Stickers.std.ts';
 import { useRestoreFocus } from '../../hooks/useRestoreFocus.dom.ts';
 import type { StickerReferenceType } from '../../types/Stickers.preload.ts';
-import { AxoItem } from '../../axo/items/AxoItem.dom.tsx';
-import { AriaClickable } from '../../axo/AriaClickable.dom.tsx';
+import { AxoItem } from '@signalapp/axo/AxoItem';
+import { AriaClickable } from '@signalapp/axo/AriaClickable';
 
 export type Props = Readonly<{
   onClose?: () => void;

@@ -7,16 +7,16 @@ import {
   LocalExportErrors,
   LocalBackupExportSteps,
 } from '../types/LocalExport.std.ts';
-import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
-import { AxoAlertDialog } from '../axo/dialogs/AxoAlertDialog.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { AxoAlertDialog } from '@signalapp/axo/AxoAlertDialog';
 
 import type { LocalBackupExportWorkflowType } from '../types/LocalExport.std.ts';
 import type { LocalizerType } from '../types/I18N.std.ts';
 import { formatFileSize } from '../util/formatFileSize.std.ts';
 import { ProgressBar } from './ProgressBar.dom.tsx';
 import { missingCaseError } from '../util/missingCaseError.std.ts';
-import { tw } from '../axo/tw.dom.tsx';
-import { AxoSymbol } from '../axo/AxoSymbol.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 
 export type PropsType = {
   cancelWorkflow: () => void;

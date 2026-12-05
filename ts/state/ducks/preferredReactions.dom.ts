@@ -10,7 +10,8 @@ import { useBoundActions } from '../../hooks/useBoundActions.std.ts';
 import { getPreferredReactionEmoji } from '../../reactions/preferredReactionEmoji.std.ts';
 import { getEmojiSkinToneDefault } from '../selectors/items.dom.ts';
 import { itemStorage } from '../../textsecure/Storage.dom.ts';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
+import { getDefaultPreferredReactionEmojis } from '../../reactions/preferredReactionEmoji.std.ts';
 import type { AsyncStateThunk, SyncStateThunk } from '../types.std.ts';
 
 const { omit } = lodash;
@@ -276,7 +277,7 @@ export function reducer(
         customizePreferredReactionsModal: {
           ...state.customizePreferredReactionsModal,
           draftPreferredReactions:
-            Emoji.getDefaultPreferredReactionEmojis(emojiSkinTone),
+            getDefaultPreferredReactionEmojis(emojiSkinTone),
           selectedDraftEmojiIndex: undefined,
         },
       };

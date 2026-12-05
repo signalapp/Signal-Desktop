@@ -11,13 +11,13 @@ import {
 import { linkCallRoute } from '../util/signalRoutes.std.ts';
 import { getColorForCallLink } from '../util/getColorForCallLink.std.ts';
 import { InAnotherCallTooltip } from './conversation/InAnotherCallTooltip.dom.tsx';
-import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
-import { AxoButton } from '../axo/AxoButton.dom.tsx';
-import { AxoList } from '../axo/items/AxoList.dom.tsx';
-import { AxoItem } from '../axo/items/AxoItem.dom.tsx';
-import { AxoClickableItem } from '../axo/items/AxoClickableItem.dom.tsx';
-import { AxoSwitchItem } from '../axo/items/AxoSwitchItem.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { tw } from '@signalapp/axo/tw';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoItem } from '@signalapp/axo/AxoItem';
+import { AxoClickableItem } from '@signalapp/axo/AxoClickableItem';
+import { AxoSwitchItem } from '@signalapp/axo/AxoSwitchItem';
 
 export type CallLinkEditModalProps = {
   i18n: LocalizerType;

@@ -6,7 +6,7 @@ import { ListBox, ListBoxItem } from 'react-aria-components';
 import { strictAssert } from '../../util/assert.std.ts';
 import { FunStaticEmoji } from './FunEmoji.dom.tsx';
 import type { LocalizerType } from '../../types/I18N.std.ts';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 export type FunSkinTonesListProps = Readonly<{
   i18n: LocalizerType;

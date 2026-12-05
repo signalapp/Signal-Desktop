@@ -1,6 +1,7 @@
 @import 'tailwindcss' source(none);
-@import '../ts/axo/_tailwind.css';
+@import '@signalapp/axo/tailwind.css';
 
+@source '../packages/axo/src';
 @source '../ts';
 @source '../test';
 @source '../.storybook';

@@ -8,7 +8,7 @@ import { AnimatePresence, motion } from 'motion/react';
 
 import { Avatar, AvatarSize } from './Avatar.dom.tsx';
 import { ContactName } from './conversation/ContactName.dom.tsx';
-import { AxoContactName } from '../axo/AxoContactName.dom.tsx';
+import { AxoContactName } from '@signalapp/axo/AxoContactName';
 import type { LocalizerType } from '../types/Util.std.ts';
 import type { ConversationType } from '../state/ducks/conversations.preload.ts';
 import { isInSystemContacts } from '../util/isInSystemContacts.std.ts';
@@ -20,7 +20,7 @@ import { Button, ButtonVariant } from './Button.dom.tsx';
 import type { ServiceIdString } from '../types/ServiceId.std.ts';
 import { Dialog } from 'radix-ui';
 import { useReducedMotion } from '../hooks/useReducedMotion.dom.ts';
-import { AxoConfirmDialog } from '../axo/dialogs/AxoConfirmDialog.dom.tsx';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
 
 const { noop } = lodash;
 

@@ -43,21 +43,21 @@ import type { UsernameLinkState } from '../state/ducks/usernameEnums.std.ts';
 import type { ShowToastAction } from '../state/ducks/toast.dom.ts';
 import type { FunEmojiSelection } from './fun/panels/FunPanelEmojis.dom.tsx';
 import { useConfirmDiscard } from '../hooks/useConfirmDiscard.dom.tsx';
-import { AxoButton } from '../axo/AxoButton.dom.tsx';
+import { AxoButton } from '@signalapp/axo/AxoButton';
 import { normalizeProfileName } from '../util/normalizeProfileName.std.ts';
-import { Emoji } from '../axo/emoji.std.ts';
-import { AxoTextField } from '../axo/fields/AxoTextField.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
-import { AxoConfirmDialog } from '../axo/dialogs/AxoConfirmDialog.dom.tsx';
-import { AxoList } from '../axo/items/AxoList.dom.tsx';
-import { AxoItem } from '../axo/items/AxoItem.dom.tsx';
-import { AxoClickableItem } from '../axo/items/AxoClickableItem.dom.tsx';
-import { AriaClickable } from '../axo/AriaClickable.dom.tsx';
-import { AxoDropdownMenu } from '../axo/menus/AxoDropdownMenu.dom.tsx';
+import { Emoji } from '@signalapp/emoji';
+import { AxoTextField } from '@signalapp/axo/AxoTextField';
+import { tw } from '@signalapp/axo/tw';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoItem } from '@signalapp/axo/AxoItem';
+import { AxoClickableItem } from '@signalapp/axo/AxoClickableItem';
+import { AriaClickable } from '@signalapp/axo/AriaClickable';
+import { AxoDropdownMenu } from '@signalapp/axo/AxoDropdownMenu';
 import { drop } from '../util/drop.std.ts';
-import { AxoSymbol } from '../axo/AxoSymbol.dom.tsx';
-import { AxoFieldList } from '../axo/items/AxoFieldList.dom.tsx';
-import { AxoPanel } from '../axo/AxoPanel.dom.tsx';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
+import { AxoFieldList } from '@signalapp/axo/AxoFieldList';
+import { AxoPanel } from '@signalapp/axo/AxoPanel';
 
 type ProfileEditorData = {
   firstName: string;
@@ -122,23 +122,23 @@ function getDefaultBios(i18n: LocalizerType): Array<DefaultBio> {
   return [
     {
       i18nLabel: i18n('icu:Bio--speak-freely'),
-      emojiParent: Emoji.WAVE,
+      emojiParent: Emoji.assertParent('👋'),
     },
     {
       i18nLabel: i18n('icu:Bio--encrypted'),
-      emojiParent: Emoji.ZIPPER_MOUTH_FACE,
+      emojiParent: Emoji.assertParent('🤐'),
     },
     {
       i18nLabel: i18n('icu:Bio--free-to-chat'),
-      emojiParent: Emoji.THUMBS_UP,
+      emojiParent: Emoji.assertParent('👍'),
     },
     {
       i18nLabel: i18n('icu:Bio--coffee-lover'),
-      emojiParent: Emoji.COFFEE,
+      emojiParent: Emoji.assertParent('☕'),
     },
     {
       i18nLabel: i18n('icu:Bio--taking-break'),
-      emojiParent: Emoji.MOBILE_PHONE_OFF,
+      emojiParent: Emoji.assertParent('📴'),
     },
   ];
 }

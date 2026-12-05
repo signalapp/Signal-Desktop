@@ -12,7 +12,7 @@ import type {
 } from '../../../types/MediaItem.std.ts';
 import { missingCaseError } from '../../../util/missingCaseError.std.ts';
 import { strictAssert } from '../../../util/assert.std.ts';
-import { tw } from '../../../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 
 export type Props = {
   header?: string;

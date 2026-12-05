@@ -16,7 +16,7 @@ import type { ConversationType } from '../../../state/ducks/conversations.preloa
 import type { PinnedMessage } from '../../../types/PinnedMessage.std.ts';
 import type { SmartTimelineItemProps } from '../../../state/smart/TimelineItem.preload.tsx';
 import { WidthBreakpoint } from '../../_util.std.ts';
-import { AxoScrollArea } from '../../../axo/AxoScrollArea.dom.tsx';
+import { AxoScrollArea } from '@signalapp/axo/AxoScrollArea';
 import {
   createScrollerLock,
   ScrollerLockContext,
@@ -25,9 +25,9 @@ import { getWidthBreakpoint } from '../../../util/timelineUtil.std.ts';
 import { strictAssert } from '../../../util/assert.std.ts';
 import { useSizeObserver } from '../../../hooks/useSizeObserver.dom.tsx';
 import { MessageInteractivity } from '../Message.dom.tsx';
-import { tw } from '../../../axo/tw.dom.tsx';
-import { AxoButton } from '../../../axo/AxoButton.dom.tsx';
-import { AxoAlertDialog } from '../../../axo/dialogs/AxoAlertDialog.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { AxoAlertDialog } from '@signalapp/axo/AxoAlertDialog';
 
 export type PinnedMessagesPanelProps = Readonly<{
   i18n: LocalizerType;

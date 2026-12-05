@@ -306,7 +306,7 @@ import { initMessageCleanup } from './services/messageStateCleanup.dom.ts';
 import { MessageCache } from './services/MessageCache.preload.ts';
 import { saveAndNotify } from './messages/saveAndNotify.preload.ts';
 import { getBackupKeyHash } from './services/backups/crypto.preload.ts';
-import { Emoji } from './axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 import { isTrustedContact } from './util/isConversationAccepted.dom.ts';
 import { registrationJobQueue } from './jobs/registrationJobQueue.preload.ts';
 import {

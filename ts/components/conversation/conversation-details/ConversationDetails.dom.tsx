@@ -51,18 +51,18 @@ import { CallHistoryGroupPanelSection } from './CallHistoryGroupPanelSection.dom
 import { InAnotherCallTooltip } from '../InAnotherCallTooltip.dom.tsx';
 import type { ContactModalStateType } from '../../../types/globalModals.std.ts';
 import type { ContactNameColorType } from '../../../types/ContactNameColor.std.ts';
-import { AxoConfirmDialog } from '../../../axo/dialogs/AxoConfirmDialog.dom.tsx';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
 import { CONTACT_SUPPORT_URL } from '../../../util/contactSupport.dom.tsx';
-import { AxoStackedButton } from '../../../axo/AxoStackedButton.dom.tsx';
+import { AxoStackedButton } from '@signalapp/axo/AxoStackedButton';
 import { getConversationMuteMenu } from '../../../util/getMuteOptions.std.ts';
 import { MuteNotificationsDropdownMenu } from '../../MuteNotificationsMenu.dom.tsx';
-import { AxoList } from '../../../axo/items/AxoList.dom.tsx';
-import { AxoItem } from '../../../axo/items/AxoItem.dom.tsx';
-import { AxoClickableItem } from '../../../axo/items/AxoClickableItem.dom.tsx';
-import { AxoTextItem } from '../../../axo/items/AxoTextItem.dom.tsx';
-import { AxoContainer } from '../../../axo/AxoContainer.dom.tsx';
-import { AriaClickable } from '../../../axo/AriaClickable.dom.tsx';
-import { AxoDropdownMenu } from '../../../axo/menus/AxoDropdownMenu.dom.tsx';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoItem } from '@signalapp/axo/AxoItem';
+import { AxoClickableItem } from '@signalapp/axo/AxoClickableItem';
+import { AxoTextItem } from '@signalapp/axo/AxoTextItem';
+import { AxoContainer } from '@signalapp/axo/AxoContainer';
+import { AriaClickable } from '@signalapp/axo/AriaClickable';
+import { AxoDropdownMenu } from '@signalapp/axo/AxoDropdownMenu';
 
 enum ModalState {
   AddingGroupMembers,

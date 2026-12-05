@@ -4,8 +4,8 @@
 import type { JSX } from 'react';
 
 import classNames from 'classnames';
-import { AxoSymbol } from '../axo/AxoSymbol.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
+import { tw } from '@signalapp/axo/tw';
 
 export type PropsType = {
   isOnlyHandRaised: boolean;

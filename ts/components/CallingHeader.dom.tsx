@@ -6,11 +6,11 @@ import { useCallback } from 'react';
 
 import type { LocalizerType } from '../types/Util.std.ts';
 import { CallViewMode } from '../types/Calling.std.ts';
-import { AxoDropdownMenu } from '../axo/menus/AxoDropdownMenu.dom.tsx';
-import { AxoIconButton } from '../axo/AxoIconButton.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { AxoDropdownMenu } from '@signalapp/axo/AxoDropdownMenu';
+import { AxoIconButton } from '@signalapp/axo/AxoIconButton';
+import { tw } from '@signalapp/axo/tw';
 import { missingCaseError } from '../util/missingCaseError.std.ts';
-import type { AxoSymbol } from '../axo/AxoSymbol.dom.tsx';
+import type { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 
 export type PropsType = {
   callViewMode?: CallViewMode;

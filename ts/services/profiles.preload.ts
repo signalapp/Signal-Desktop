@@ -61,7 +61,7 @@ import { ProfileDecryptError } from '../types/errors.std.ts';
 import { signalProtocolStore } from '../SignalProtocolStore.preload.ts';
 import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { runMegaphoneCheck } from './megaphone.preload.ts';
-import { Emoji } from '../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 import { isAciString } from '../util/isAciString.std.ts';
 
 const log = createLogger('profiles');

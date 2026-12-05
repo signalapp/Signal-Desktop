@@ -5,7 +5,11 @@ import { PurgeCSS, type UserDefinedOptions } from 'purgecss';
 import createParser, { type Node } from 'postcss-selector-parser';
 
 const options: UserDefinedOptions = {
-  content: ['{app,ts}/**/*.{ts,tsx}', '*.html'],
+  content: [
+    '{app,ts}/**/*.{ts,tsx}',
+    'packages/axo/src/**/*.{ts,tsx}',
+    '*.html',
+  ],
   css: ['stylesheets/manifest.css'],
   rejected: true,
   dynamicAttributes: ['data-focus-visible', 'data-dragging', 'data-state'],

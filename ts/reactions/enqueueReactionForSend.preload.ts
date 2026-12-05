@@ -24,7 +24,7 @@ import { isAciString } from '../util/isAciString.std.ts';
 import { SendStatus } from '../messages/MessageSendState.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 import { getMessageIdForLogging } from '../util/idForLogging.dom.ts';
-import type { Emoji } from '../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 
 const log = createLogger('enqueueReactionForSend');
 

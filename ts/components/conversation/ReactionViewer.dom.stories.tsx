@@ -9,7 +9,8 @@ import type { Props } from './ReactionViewer.dom.tsx';
 import { ReactionViewer } from './ReactionViewer.dom.tsx';
 import { getDefaultConversation } from '../../test-helpers/getDefaultConversation.std.ts';
 import { ThemeType } from '../../types/Util.std.ts';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
+import { FakeEmoji } from '../../test-helpers/fakeEmoji.std.ts';
 
 const { i18n } = window.SignalContext;
 
@@ -31,7 +32,7 @@ export function AllReactions(): JSX.Element {
   const props = createProps({
     reactions: [
       {
-        emoji: Emoji.HEART,
+        emoji: FakeEmoji.HEART,
         timestamp: 1,
         from: getDefaultConversation({
           id: '+14155552671',
@@ -41,7 +42,7 @@ export function AllReactions(): JSX.Element {
         }),
       },
       {
-        emoji: Emoji.HEART,
+        emoji: FakeEmoji.HEART,
         timestamp: 2,
         from: getDefaultConversation({
           id: '+14155552672',
@@ -50,7 +51,7 @@ export function AllReactions(): JSX.Element {
         }),
       },
       {
-        emoji: Emoji.HEART,
+        emoji: FakeEmoji.HEART,
         timestamp: 3,
         from: getDefaultConversation({
           id: '+14155552673',
@@ -59,7 +60,7 @@ export function AllReactions(): JSX.Element {
         }),
       },
       {
-        emoji: Emoji.HEART,
+        emoji: FakeEmoji.HEART,
         timestamp: 4,
         from: getDefaultConversation({
           id: '+14155552674',
@@ -68,7 +69,7 @@ export function AllReactions(): JSX.Element {
         }),
       },
       {
-        emoji: Emoji.getDefaultVariant(Emoji.THUMBS_UP),
+        emoji: Emoji.getDefaultVariant(FakeEmoji.THUMBS_UP),
         timestamp: 9,
         from: getDefaultConversation({
           id: '+14155552678',
@@ -78,7 +79,7 @@ export function AllReactions(): JSX.Element {
         }),
       },
       {
-        emoji: Emoji.getDefaultVariant(Emoji.THUMBS_DOWN),
+        emoji: Emoji.getDefaultVariant(FakeEmoji.THUMBS_DOWN),
         timestamp: 10,
         from: getDefaultConversation({
           id: '+14155552673',
@@ -87,7 +88,7 @@ export function AllReactions(): JSX.Element {
         }),
       },
       {
-        emoji: Emoji.JOY,
+        emoji: FakeEmoji.JOY,
         timestamp: 11,
         from: getDefaultConversation({
           id: '+14155552674',
@@ -96,7 +97,7 @@ export function AllReactions(): JSX.Element {
         }),
       },
       {
-        emoji: Emoji.OPEN_MOUTH,
+        emoji: FakeEmoji.OPEN_MOUTH,
         timestamp: 12,
         from: getDefaultConversation({
           id: '+14155552675',
@@ -105,7 +106,7 @@ export function AllReactions(): JSX.Element {
         }),
       },
       {
-        emoji: Emoji.CRY,
+        emoji: FakeEmoji.CRY,
         timestamp: 13,
         from: getDefaultConversation({
           id: '+14155552676',
@@ -114,7 +115,7 @@ export function AllReactions(): JSX.Element {
         }),
       },
       {
-        emoji: Emoji.RAGE,
+        emoji: FakeEmoji.RAGE,
         timestamp: 14,
         from: getDefaultConversation({
           id: '+14155552676',
@@ -129,10 +130,10 @@ export function AllReactions(): JSX.Element {
 
 export function PickedReaction(): JSX.Element {
   const props = createProps({
-    pickedReaction: Emoji.HEART,
+    pickedReaction: FakeEmoji.HEART,
     reactions: [
       {
-        emoji: Emoji.HEART,
+        emoji: FakeEmoji.HEART,
         from: getDefaultConversation({
           id: '+14155552671',
           name: 'Amelia Briggs',
@@ -143,7 +144,7 @@ export function PickedReaction(): JSX.Element {
         timestamp: Date.now(),
       },
       {
-        emoji: Emoji.getDefaultVariant(Emoji.THUMBS_UP),
+        emoji: Emoji.getDefaultVariant(FakeEmoji.THUMBS_UP),
         from: getDefaultConversation({
           id: '+14155552671',
           phoneNumber: '+14155552671',
@@ -160,10 +161,10 @@ export function PickedReaction(): JSX.Element {
 
 export function PickedMissingReaction(): JSX.Element {
   const props = createProps({
-    pickedReaction: Emoji.RAGE,
+    pickedReaction: FakeEmoji.RAGE,
     reactions: [
       {
-        emoji: Emoji.HEART,
+        emoji: FakeEmoji.HEART,
         from: getDefaultConversation({
           id: '+14155552671',
           name: 'Amelia Briggs',
@@ -174,7 +175,7 @@ export function PickedMissingReaction(): JSX.Element {
         timestamp: Date.now(),
       },
       {
-        emoji: Emoji.getDefaultVariant(Emoji.THUMBS_UP),
+        emoji: Emoji.getDefaultVariant(FakeEmoji.THUMBS_UP),
         from: getDefaultConversation({
           id: '+14155552671',
           phoneNumber: '+14155552671',
@@ -190,11 +191,11 @@ export function PickedMissingReaction(): JSX.Element {
 }
 
 const thumbsUpHands = Emoji.SKIN_TONE_ORDER.map(skinTone => {
-  return Emoji.getVariant(Emoji.THUMBS_UP, skinTone);
+  return Emoji.getVariant(FakeEmoji.THUMBS_UP, skinTone);
 });
 
 const okHands = Emoji.SKIN_TONE_ORDER.map(skinTone => {
-  return Emoji.getVariant(Emoji.OK_HAND, skinTone);
+  return Emoji.getVariant(FakeEmoji.WAVE, skinTone);
 }).toReversed();
 
 const createReaction = (
@@ -213,7 +214,7 @@ const createReaction = (
 
 export function ReactionSkinTones(): JSX.Element {
   const props = createProps({
-    pickedReaction: Emoji.RAGE,
+    pickedReaction: FakeEmoji.RAGE,
     reactions: [
       ...thumbsUpHands.map((emoji, n) =>
         // oxlint-disable-next-line react/purity

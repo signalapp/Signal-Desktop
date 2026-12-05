@@ -7,11 +7,12 @@ import {
   canBeSynced,
   getPreferredReactionEmoji,
 } from '../../reactions/preferredReactionEmoji.std.ts';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
+import { getDefaultPreferredReactionEmojis } from '../../reactions/preferredReactionEmoji.std.ts';
 
 describe('preferred reaction emoji utilities', () => {
   describe('getPreferredReactionEmoji', () => {
-    const defaultsForSkinTone2 = Emoji.getDefaultPreferredReactionEmojis(
+    const defaultsForSkinTone2 = getDefaultPreferredReactionEmojis(
       Emoji.SkinTone.Type2
     );
 

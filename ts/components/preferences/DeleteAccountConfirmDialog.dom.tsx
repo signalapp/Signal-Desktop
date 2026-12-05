@@ -4,11 +4,11 @@
 import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { PhoneNumberFormat } from 'google-libphonenumber';
 
-import { tw } from '../../axo/tw.dom.tsx';
-import { AxoDialog } from '../../axo/dialogs/AxoDialog.dom.tsx';
-import { AxoSymbol } from '../../axo/AxoSymbol.dom.tsx';
-import { AxoFieldList } from '../../axo/items/AxoFieldList.dom.tsx';
-import { AxoTextField } from '../../axo/fields/AxoTextField.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
+import { AxoFieldList } from '@signalapp/axo/AxoFieldList';
+import { AxoTextField } from '@signalapp/axo/AxoTextField';
 import { parseNumber } from '../../util/libphonenumberUtil.std.ts';
 import { parseAndFormatPhoneNumber } from '../../util/libphonenumberInstance.std.ts';
 
