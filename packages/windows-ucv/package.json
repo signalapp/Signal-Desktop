@@ -15,7 +15,7 @@
   "scripts": {
     "watch": "npm run build -- --watch",
     "preinstall": "npm run build",
-    "build": "tsc6",
+    "build": "tsc",
     "clean": "rm -rf dist"
   },
   "keywords": [
@@ -37,6 +37,6 @@
   "devDependencies": {
     "@types/bindings": "1.5.5",
     "@types/node": "24.12.0",
-    "typescript": "npm:@typescript/typescript6@6.0.2"
+    "typescript": "7.1.1-rc"
   }
 }
