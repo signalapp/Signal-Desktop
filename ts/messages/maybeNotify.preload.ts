@@ -189,7 +189,7 @@ export async function maybeNotify(args: MaybeNotifyArgs): Promise<void> {
         sender: senderName,
         group: conversation.getTitle(),
       });
-  const { url, absolutePath } = await conversation.getAvatarOrIdenticon();
+  const { url, tempPath } = await conversation.getAvatarOrIdenticon();
   const messageId = messageForNotification.id;
   notificationService.add({
     senderTitle,
@@ -198,7 +198,7 @@ export async function maybeNotify(args: MaybeNotifyArgs): Promise<void> {
       ? undefined
       : messageForNotification.storyId,
     iconUrl: url,
-    iconAbsolutePath: absolutePath ?? null,
+    iconTempPath: tempPath ?? null,
     isExpiringMessage: isExpiringMessage(messageForNotification),
     message: getNotificationTextForMessage(messageForNotification),
     messageId,

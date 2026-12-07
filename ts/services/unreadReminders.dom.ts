@@ -189,14 +189,14 @@ class UnreadReminderService {
       return false;
     }
 
-    const { url, absolutePath } = await conversation.getAvatarOrIdenticon();
+    const { url, tempPath } = await conversation.getAvatarOrIdenticon();
 
     notificationService.add({
       conversationId,
       type: NotificationType.UnreadReminder,
       summary,
       iconUrl: url ?? null,
-      iconAbsolutePath: absolutePath ?? null,
+      iconTempPath: tempPath ?? null,
     });
 
     return true;

@@ -7,7 +7,6 @@ import {
   createAbsolutePathGetter,
   getUnusedFilename,
   saveAttachmentToDisk,
-  copyIntoAttachmentsDirectory,
 } from '../windows/main/attachments.preload.ts';
 import {
   getImageDimensions,
@@ -31,7 +30,6 @@ import { createLogger } from '../logging/log.std.ts';
 import { itemStorage } from '../textsecure/Storage.dom.ts';
 import {
   ATTACHMENTS_PATH,
-  DRAFT_PATH,
   TEMP_PATH,
   DOWNLOADS_PATH,
 } from './basePaths.preload.ts';
@@ -224,21 +222,12 @@ export const deleteTempFile = createDeleter(AttachmentDisposition.Temporary);
 export const readTempData = createEncryptedReader(
   AttachmentDisposition.Temporary
 );
-export const copyAttachmentIntoTempDirectory = copyIntoAttachmentsDirectory({
-  sourceDir: ATTACHMENTS_PATH,
-  targetDir: TEMP_PATH,
-});
 
-export const getAbsoluteDraftPath = createAbsolutePathGetter(DRAFT_PATH);
 export const writeNewDraftData = createEncryptedWriterForNew(
   AttachmentDisposition.Draft
 );
 export const deleteDraftFile = createDeleter(AttachmentDisposition.Draft);
 export const readDraftData = createEncryptedReader(AttachmentDisposition.Draft);
-export const copyDraftIntoAttachmentDirectory = copyIntoAttachmentsDirectory({
-  sourceDir: DRAFT_PATH,
-  targetDir: ATTACHMENTS_PATH,
-});
 
 export async function writeNewDraftStream(
   stream: Readable,

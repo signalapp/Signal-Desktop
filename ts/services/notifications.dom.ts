@@ -34,7 +34,7 @@ type QueuedNotificationData = Readonly<
       messageId: string;
       message: string;
       iconUrl: string | null;
-      iconAbsolutePath: string | null;
+      iconTempPath: string | null;
       reaction?: {
         emoji: Emoji.Variant;
         targetAuthorAci: string;
@@ -54,7 +54,7 @@ type QueuedNotificationData = Readonly<
       conversationId: string;
       summary: UnreadReminderSummary;
       iconUrl: string | null;
-      iconAbsolutePath: string | null;
+      iconTempPath: string | null;
     }
 >;
 
@@ -64,7 +64,7 @@ export type ProcessedNotificationData = Readonly<
     title: string;
     body: string;
     iconUrl: string | null;
-    iconAbsolutePath: string | null;
+    iconTempPath: string | null;
     silent: boolean;
   } & (
     | {
@@ -234,15 +234,8 @@ export class NotificationService {
    * which includes debouncing and user permission logic.
    */
   public rawNotify(data: ProcessedNotificationData): void {
-    const {
-      conversationId,
-      iconUrl,
-      iconAbsolutePath,
-      body,
-      silent,
-      title,
-      type,
-    } = data;
+    const { conversationId, iconUrl, iconTempPath, body, silent, title, type } =
+      data;
 
     const messageId = 'messageId' in data ? data.messageId : undefined;
     const storyId = 'storyId' in data ? (data.storyId ?? undefined) : undefined;
@@ -265,7 +258,7 @@ export class NotificationService {
       // Note: showing a windows notification clears all previous notifications first
       drop(
         window.IPC.showWindowsNotification({
-          avatarPath: iconAbsolutePath ?? undefined,
+          avatarPath: iconTempPath ?? undefined,
           body,
           heading: title,
           type,
@@ -506,7 +499,7 @@ export class NotificationService {
           title: content.title,
           body: content.body,
           iconUrl: content.iconUrl,
-          iconAbsolutePath: content.iconAbsolutePath,
+          iconTempPath: content.iconTempPath,
           sentAt: queuedNotificationData.sentAt,
           messageId: queuedNotificationData.messageId,
           storyId: queuedNotificationData.storyId ?? null,
@@ -536,9 +529,9 @@ export class NotificationService {
           silent: !shouldPlayNotificationSound,
           iconUrl:
             contentSetting === 'full' ? queuedNotificationData.iconUrl : null,
-          iconAbsolutePath:
+          iconTempPath:
             contentSetting === 'full'
-              ? queuedNotificationData.iconAbsolutePath
+              ? queuedNotificationData.iconTempPath
               : null,
         });
       }
@@ -657,18 +650,18 @@ function redactMessageNotificationContent({
   title: string;
   body: string;
   iconUrl: string | null;
-  iconAbsolutePath: string | null;
+  iconTempPath: string | null;
 } {
   let title: string;
   let body: string;
   let iconUrl: string | null = null;
-  let iconAbsolutePath: string | null = null;
+  let iconTempPath: string | null = null;
 
   switch (contentSetting) {
     case NotificationSetting.NameOnly:
     case NotificationSetting.NameAndMessage: {
       title = notificationData.senderTitle;
-      ({ iconUrl, iconAbsolutePath } = notificationData);
+      ({ iconUrl, iconTempPath } = notificationData);
 
       if (
         notificationData.isExpiringMessage &&
@@ -708,7 +701,7 @@ function redactMessageNotificationContent({
   return {
     title,
     body,
-    iconAbsolutePath,
+    iconTempPath,
     iconUrl,
   };
 }

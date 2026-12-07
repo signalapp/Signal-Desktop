@@ -165,6 +165,20 @@ export type IPCType = {
       sources: ReadonlyArray<DesktopCapturerSource>
     ) => Promise<DesktopCapturerSource | undefined>
   ) => void;
+  copyAttachment: (
+    options: {
+      path: string;
+    } & (
+      | {
+          from: 'attachment';
+          to: 'temporary';
+        }
+      | {
+          from: 'draft';
+          to: 'attachment';
+        }
+    )
+  ) => Promise<string>;
 };
 
 export type FeatureFlagType = {

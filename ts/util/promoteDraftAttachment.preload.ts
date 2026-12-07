@@ -6,10 +6,6 @@ import type {
   AttachmentType,
   ScreenshotType,
 } from '../types/Attachment.std.ts';
-import {
-  copyDraftIntoAttachmentDirectory,
-  getAbsoluteDraftPath,
-} from './migrations.preload.ts';
 import { getExistingAttachmentDataForReuse } from './attachments/deduplicateAttachment.preload.ts';
 import { CURRENT_ATTACHMENT_VERSION } from './Attachment.std.ts';
 
@@ -50,9 +46,11 @@ async function reuseOrCopy({
     }
   }
 
-  const { path: newPath } = await copyDraftIntoAttachmentDirectory(
-    getAbsoluteDraftPath(path)
-  );
+  const newPath = await window.IPC.copyAttachment({
+    path,
+    from: 'draft',
+    to: 'attachment',
+  });
 
   return {
     version: CURRENT_ATTACHMENT_VERSION,

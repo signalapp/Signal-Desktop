@@ -1,83 +1,23 @@
 // Copyright 2018 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import lodash from 'lodash';
-import {
-  join,
-  normalize,
-  dirname,
-  basename,
-  parse as pathParse,
-} from 'node:path';
+import { join, normalize, basename, parse as pathParse } from 'node:path';
 import { existsSync, createWriteStream } from 'node:fs';
-import { mkdir, unlink } from 'node:fs/promises';
+import { unlink } from 'node:fs/promises';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
-import { clonefile } from '@signalapp/clonefile';
-import fse from 'fs-extra';
 import { v4 as getGuid } from 'uuid';
 
 import { isPathInside } from '../../util/isPathInside.node.ts';
 import { writeWindowsZoneIdentifier } from '../../util/windowsZoneIdentifier.node.ts';
 import OS from '../../util/os/osPreload.dom.ts';
-import { getRelativePath, createName } from '../../util/attachmentPath.node.ts';
 import { toHex } from '../../Bytes.std.ts';
 import { getRandomBytes } from '../../Crypto.node.ts';
 import { createLogger } from '../../logging/log.std.ts';
 
-const { isString } = lodash;
-
 const log = createLogger('attachments');
 
 const GET_UNUSED_FILENAME_MAX_ATTEMPTS = 100;
-
-export const copyIntoAttachmentsDirectory = ({
-  sourceDir,
-  targetDir,
-}: {
-  sourceDir: string;
-  targetDir: string;
-}): ((sourcePath: string) => Promise<{ path: string; size: number }>) => {
-  if (!isString(sourceDir)) {
-    throw new TypeError("'sourceDir' must be a path");
-  }
-  if (!isString(targetDir)) {
-    throw new TypeError("'targetDir' must be a path");
-  }
-
-  return async (
-    sourcePath: string
-  ): Promise<{ path: string; size: number }> => {
-    if (!isString(sourcePath)) {
-      throw new TypeError('sourcePath must be a string');
-    }
-
-    if (!isPathInside(sourcePath, sourceDir)) {
-      throw new Error(
-        "'sourcePath' must be relative to the user config directory"
-      );
-    }
-
-    const name = createName();
-    const relativePath = getRelativePath(name);
-    const absolutePath = join(targetDir, relativePath);
-    const normalized = normalize(absolutePath);
-    if (!isPathInside(normalized, targetDir)) {
-      throw new Error('Invalid relative path');
-    }
-
-    await mkdir(dirname(normalized), {
-      recursive: true,
-    });
-    await clonefile(sourcePath, normalized);
-    const { size } = await fse.stat(normalized);
-
-    return {
-      path: relativePath,
-      size,
-    };
-  };
-};
 
 export const createAbsolutePathGetter =
   (rootPath: string) =>
