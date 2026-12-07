@@ -76,7 +76,7 @@
     "@types/uuid": "^8.3.4",
     "@types/ws": "^8.18.1",
     "mocha": "^11.7.5",
-    "typescript": "^5.9.3"
+    "typescript": "7.1.1-rc"
   },
   "pnpm": {
     "patchedDependencies": {

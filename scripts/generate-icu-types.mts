@@ -3,7 +3,15 @@
 import fs from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
-import ts from 'typescript';
+import { API } from '@typescript/native/sync';
+import {
+  SyntaxKind,
+  TokenFlags,
+  type Statement,
+  type TypeElement,
+  type TypeNode,
+} from '@typescript/native/ast';
+import * as factory from '@typescript/native/ast/factory';
 import prettier from 'prettier';
 import {
   getICUMessageParams,
@@ -15,28 +23,28 @@ import { DELETED_REGEXP } from './utils/intlMessages.mts';
 
 function translateParamType(
   param: ICUMessageParamType,
-  stringType: ts.TypeNode,
-  componentType: ts.TypeNode
-): ts.TypeNode {
+  stringType: TypeNode,
+  componentType: TypeNode
+): TypeNode {
   switch (param.type) {
     case 'string':
       return stringType;
     case 'number':
-      return ts.factory.createToken(ts.SyntaxKind.NumberKeyword);
+      return factory.createKeywordTypeNode(SyntaxKind.NumberKeyword);
     case 'date':
     case 'time':
-      return ts.factory.createTypeReferenceNode('Date');
+      return factory.createTypeReferenceNode(factory.createIdentifier('Date'));
     case 'jsx':
       return componentType;
     case 'select':
-      return ts.factory.createUnionTypeNode(
+      return factory.createUnionTypeNode(
         param.validOptions.map(option => {
           if (option === 'other') {
             return stringType;
           }
 
-          return ts.factory.createLiteralTypeNode(
-            ts.factory.createStringLiteral(option, true)
+          return factory.createLiteralTypeNode(
+            factory.createStringLiteral(option, TokenFlags.SingleQuote)
           );
         })
       );
@@ -67,14 +75,17 @@ function filterDefaultParams(
   return filteredParams;
 }
 
-const ComponentOrStringNode =
-  ts.factory.createTypeReferenceNode('ComponentOrString');
-const ComponentNode = ts.factory.createTypeReferenceNode('Component');
-const StringToken = ts.factory.createToken(ts.SyntaxKind.StringKeyword);
-const NeverToken = ts.factory.createToken(ts.SyntaxKind.NeverKeyword);
+const ComponentOrStringNode = factory.createTypeReferenceNode(
+  factory.createIdentifier('ComponentOrString')
+);
+const ComponentNode = factory.createTypeReferenceNode(
+  factory.createIdentifier('Component')
+);
+const StringToken = factory.createKeywordTypeNode(SyntaxKind.StringKeyword);
+const NeverToken = factory.createKeywordTypeNode(SyntaxKind.NeverKeyword);
 
-function generateType(name: string, supportsComponents: boolean): ts.Statement {
-  const props: Array<ts.TypeElement> = [];
+function generateType(name: string, supportsComponents: boolean): Statement {
+  const props: Array<TypeElement> = [];
   for (const key of messageKeys) {
     if (key === 'smartling') {
       continue;
@@ -105,103 +116,94 @@ function generateType(name: string, supportsComponents: boolean): ts.Statement {
     const stringType = supportsComponents ? ComponentOrStringNode : StringToken;
     const componentType = supportsComponents ? ComponentNode : NeverToken;
 
-    let paramType: ts.TypeNode;
+    let paramType: TypeNode;
     if (params.size === 0) {
-      paramType = ts.factory.createToken(ts.SyntaxKind.UndefinedKeyword);
+      paramType = factory.createKeywordTypeNode(SyntaxKind.UndefinedKeyword);
     } else {
-      const subTypes: Array<ts.TypeElement> = [];
+      const subTypes: Array<TypeElement> = [];
 
       for (const [paramName, value] of params) {
         subTypes.push(
-          ts.factory.createPropertySignature(
+          factory.createPropertySignatureDeclaration(
             undefined,
-            ts.factory.createStringLiteral(paramName, true),
+            factory.createStringLiteral(paramName, TokenFlags.SingleQuote),
             undefined,
             translateParamType(value, stringType, componentType)
           )
         );
       }
 
-      paramType = ts.factory.createTypeLiteralNode(subTypes);
+      paramType = factory.createTypeLiteralNode(subTypes);
     }
 
     props.push(
-      ts.factory.createPropertySignature(
+      factory.createPropertySignatureDeclaration(
         undefined,
-        ts.factory.createStringLiteral(key, true),
+        factory.createStringLiteral(key, TokenFlags.SingleQuote),
         undefined,
         paramType
       )
     );
   }
 
-  return ts.factory.createTypeAliasDeclaration(
-    [ts.factory.createToken(ts.SyntaxKind.ExportKeyword)],
-    name,
+  return factory.createTypeAliasDeclaration(
+    [factory.createToken(SyntaxKind.ExportKeyword)],
+    factory.createIdentifier(name),
     undefined,
-    ts.factory.createTypeLiteralNode(props)
+    factory.createTypeLiteralNode(props)
   );
 }
 
-const statements: Array<ts.Statement> = [];
+const statements: Array<Statement> = [];
 
-let top = ts.factory.createImportDeclaration(
-  undefined,
-  ts.factory.createImportClause(
-    true,
+statements.push(
+  factory.createImportDeclaration(
     undefined,
-    ts.factory.createNamedImports([
-      ts.factory.createImportSpecifier(
-        false,
-        undefined,
-        ts.factory.createIdentifier('JSX')
-      ),
-      ts.factory.createImportSpecifier(
-        false,
-        undefined,
-        ts.factory.createIdentifier('ReactNode')
-      ),
-    ])
-  ),
-  ts.factory.createStringLiteral('react')
+    factory.createImportClause(
+      SyntaxKind.TypeKeyword,
+      undefined,
+      factory.createNamedImports([
+        factory.createImportSpecifier(
+          false,
+          undefined,
+          factory.createIdentifier('JSX')
+        ),
+        factory.createImportSpecifier(
+          false,
+          undefined,
+          factory.createIdentifier('ReactNode')
+        ),
+      ])
+    ),
+    factory.createStringLiteral('react', TokenFlags.SingleQuote)
+  )
 );
 
-top = ts.addSyntheticLeadingComment(
-  top,
-  ts.SyntaxKind.SingleLineCommentTrivia,
-  ` Copyright ${new Date().getFullYear()} Signal Messenger, LLC`
-);
-
-top = ts.addSyntheticLeadingComment(
-  top,
-  ts.SyntaxKind.SingleLineCommentTrivia,
-  ' SPDX-License-Identifier: AGPL-3.0-only'
-);
-
-statements.push(top);
-
-const JSXElement = ts.factory.createTypeReferenceNode(
-  ts.factory.createQualifiedName(ts.factory.createIdentifier('JSX'), 'Element')
+const JSXElement = factory.createTypeReferenceNode(
+  factory.createQualifiedName(
+    factory.createIdentifier('JSX'),
+    factory.createIdentifier('Element')
+  )
 );
 
 statements.push(
-  ts.factory.createTypeAliasDeclaration(
+  factory.createTypeAliasDeclaration(
     undefined,
-    'Component',
+    factory.createIdentifier('Component'),
     undefined,
-    ts.factory.createUnionTypeNode([
+    factory.createUnionTypeNode([
       JSXElement,
-      ts.factory.createFunctionTypeNode(
+      factory.createFunctionTypeNode(
         undefined,
         [
-          ts.factory.createParameterDeclaration(
+          factory.createParameterDeclaration(
             undefined,
             undefined,
-            'parts',
+            factory.createIdentifier('parts'),
             undefined,
-            ts.factory.createTypeReferenceNode('Array', [
-              ts.factory.createUnionTypeNode([
-                ts.factory.createToken(ts.SyntaxKind.StringKeyword),
+            factory.createTypeReferenceNode(factory.createIdentifier('Array'), [
+              factory.createUnionTypeNode([
+                factory.createKeywordTypeNode(SyntaxKind.StringKeyword),
                 JSXElement,
               ]),
             ])
@@ -214,19 +216,22 @@ statements.push(
 );
 
 statements.push(
-  ts.factory.createTypeAliasDeclaration(
+  factory.createTypeAliasDeclaration(
     undefined,
-    'ComponentOrString',
+    factory.createIdentifier('ComponentOrString'),
     undefined,
-    ts.factory.createUnionTypeNode([
-      ts.factory.createToken(ts.SyntaxKind.StringKeyword),
-      ts.factory.createTypeReferenceNode('ReadonlyArray', [
-        ts.factory.createUnionTypeNode([
-          ts.factory.createToken(ts.SyntaxKind.StringKeyword),
-          JSXElement,
-        ]),
-      ]),
-      ts.factory.createTypeReferenceNode('Component'),
+    factory.createUnionTypeNode([
+      factory.createKeywordTypeNode(SyntaxKind.StringKeyword),
+      factory.createTypeReferenceNode(
+        factory.createIdentifier('ReadonlyArray'),
+        [
+          factory.createUnionTypeNode([
+            factory.createKeywordTypeNode(SyntaxKind.StringKeyword),
+            JSXElement,
+          ]),
+        ]
+      ),
+      factory.createTypeReferenceNode(factory.createIdentifier('Component')),
     ])
   )
 );
@@ -235,24 +240,24 @@ statements.push(generateType('ICUJSXMessageParamsByKeyType', true));
 
 statements.push(generateType('ICUStringMessageParamsByKeyType', false));
 
-const root = ts.factory.createSourceFile(
-  statements,
-  ts.factory.createToken(ts.SyntaxKind.EndOfFileToken),
-  ts.NodeFlags.None
-);
+const header = [
+  `// Copyright ${new Date().getFullYear()} Signal Messenger, LLC`,
+  '// SPDX-License-Identifier: AGPL-3.0-only',
+];
 
-const resultFile = ts.createSourceFile(
-  'icuTypes.d.ts',
-  '',
-  ts.ScriptTarget.Latest,
-  false,
-  ts.ScriptKind.TS
-);
-const printer = ts.createPrinter({ newLine: ts.NewLineKind.LineFeed });
-const unformattedOutput = printer.printNode(
-  ts.EmitHint.Unspecified,
-  root,
-  resultFile
+function printStatements(
+  nodes: ReadonlyArray<Statement>
+): ReadonlyArray<string> {
+  using api = new API({ cwd: import.meta.dirname });
+  const printed: Array<string> = [];
+  for (const node of nodes) {
+    printed.push(api.printer.printNode(node));
+  }
+  return printed;
+}
+
+const unformattedOutput = [...header, ...printStatements(statements)].join(
+  '\n'
 );
 
 const destinationPath = path.join(
