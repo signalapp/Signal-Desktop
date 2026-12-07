@@ -8,7 +8,6 @@ import {
   getLocalAttachmentUrl,
   AttachmentDisposition,
 } from './getLocalAttachmentUrl.std.ts';
-import { getAbsoluteDraftPath } from './migrations.preload.ts';
 
 const log = createLogger('resolveDraftAttachmentOnDisk');
 
@@ -22,7 +21,14 @@ export function resolveDraftAttachmentOnDisk(
 
   if (attachment.screenshotPath) {
     // Legacy
-    url = getAbsoluteDraftPath(attachment.screenshotPath);
+    url = getLocalAttachmentUrl(
+      {
+        path: attachment.screenshotPath,
+      },
+      {
+        disposition: AttachmentDisposition.Draft,
+      }
+    );
   } else if (attachment.screenshot?.path) {
     url = getLocalAttachmentUrl(attachment.screenshot, {
       disposition: AttachmentDisposition.Draft,

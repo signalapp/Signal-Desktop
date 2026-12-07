@@ -10,6 +10,7 @@ import {
 } from '@indutny/simple-windows-notifications';
 
 import { createLogger } from '../ts/logging/log.std.ts';
+import { getTempPath } from './attachments.node.ts';
 import { AUMID } from './startup_config.main.ts';
 import type { WindowsNotificationData } from '../ts/services/notifications.dom.ts';
 import OS from '../ts/util/os/osMain.node.ts';
@@ -34,7 +35,16 @@ if (OS.isWindows()) {
         // First, clear all previous notifications - we want just one
         // notification at a time
         notifier.remove(NOTIFICATION_ID);
-        notifier.show(renderWindowsToast(data), NOTIFICATION_ID);
+        notifier.show(
+          renderWindowsToast({
+            ...data,
+            avatarPath:
+              data.avatarPath == null
+                ? undefined
+                : getTempPath(data.avatarPath),
+          }),
+          NOTIFICATION_ID
+        );
       } catch (error) {
         log.error(
           `Windows Notifications: Failed to show notification: ${error.stack}`

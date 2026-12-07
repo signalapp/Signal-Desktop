@@ -7,6 +7,7 @@ import {
   ValidatingPassThrough,
   inferChunkSize,
 } from '@signalapp/libsignal-client/dist/incremental_mac.js';
+import { clonefile } from '@signalapp/clonefile';
 import { ipcMain, protocol } from 'electron';
 import { LRUCache } from 'lru-cache';
 import { randomBytes } from 'node:crypto';
@@ -618,6 +619,67 @@ export function initialize({
     const duration = Date.now() - start;
     log.info(`cleanupDownloads: took ${duration}ms`);
   });
+
+  ipcMain.handle(
+    'copyAttachment',
+    async (
+      _event: Electron.Event,
+      {
+        path,
+        from,
+        to,
+      }: {
+        path: string;
+        from: 'attachment' | 'draft';
+        to: 'temporary' | 'attachment';
+      }
+    ) => {
+      strictAssert(attachmentsDir != null, 'not initialized');
+      strictAssert(draftDir != null, 'not initialized');
+      strictAssert(tempDir != null, 'not initialized');
+
+      let sourceDir: string;
+      let targetDir: string;
+      if (from === 'attachment') {
+        strictAssert(
+          to === 'temporary',
+          `Unsupported target: ${to} for source: ${from}`
+        );
+        sourceDir = attachmentsDir;
+        targetDir = tempDir;
+      } else if (from === 'draft') {
+        strictAssert(
+          to === 'attachment',
+          `Unsupported target: ${to} for source: ${from}`
+        );
+        sourceDir = draftDir;
+        targetDir = attachmentsDir;
+      } else {
+        throw missingCaseError(from);
+      }
+
+      const sourcePath = join(sourceDir, path);
+      if (!isPathInside(sourcePath, sourceDir)) {
+        throw new Error(
+          "'sourcePath' must be relative to the user config directory"
+        );
+      }
+      const name = createName();
+      const relativePath = getRelativePath(name);
+      const absolutePath = join(targetDir, relativePath);
+      const normalized = normalize(absolutePath);
+      if (!isPathInside(normalized, targetDir)) {
+        throw new Error('Invalid relative path');
+      }
+
+      await mkdir(dirname(normalized), {
+        recursive: true,
+      });
+      await clonefile(sourcePath, normalized);
+
+      return relativePath;
+    }
+  );
 
   protocol.handle('attachment', handleAttachmentRequest);
 }

@@ -23,7 +23,6 @@ import { getConversation } from '../util/getConversation.preload.ts';
 import {
   maybeDeleteAttachmentFile,
   doesAttachmentExist,
-  getAbsoluteTempPath,
   readAttachmentData,
   readStickerData,
   upgradeMessageSchema,
@@ -6074,16 +6073,14 @@ export class ConversationModel {
 
   async getAvatarOrIdenticon(): Promise<{
     url: string;
-    absolutePath?: string;
+    tempPath?: string;
   }> {
     const saveToDisk = shouldSaveNotificationAvatarToDisk();
     const avatarUrl = getLocalAvatarUrl(this.attributes);
     if (avatarUrl) {
       return {
         url: avatarUrl,
-        absolutePath: saveToDisk
-          ? await this.#getTemporaryAvatarPath()
-          : undefined,
+        tempPath: saveToDisk ? await this.#getTemporaryAvatarPath() : undefined,
       };
     }
 
@@ -6092,7 +6089,7 @@ export class ConversationModel {
     });
     return {
       url,
-      absolutePath: path ? getAbsoluteTempPath(path) : undefined,
+      tempPath: path,
     };
   }
 
@@ -6107,18 +6104,12 @@ export class ConversationModel {
       return undefined;
     }
 
-    // Already plaintext
-    if (avatar.version !== 2) {
-      return avatarPath;
-    }
-
     if (!avatar.localKey || !avatar.size) {
       return undefined;
     }
 
     const data = await readAttachmentData(avatar);
-    const tempPath = await writeNewPlaintextTempData(data);
-    return getAbsoluteTempPath(tempPath);
+    return writeNewPlaintextTempData(data);
   }
 
   async #getIdenticon({ saveToDisk }: { saveToDisk?: boolean } = {}): Promise<{

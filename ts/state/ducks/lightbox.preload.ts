@@ -26,11 +26,7 @@ import {
   getLocalAttachmentUrl,
   AttachmentDisposition,
 } from '../../util/getLocalAttachmentUrl.std.ts';
-import {
-  deleteTempFile,
-  copyAttachmentIntoTempDirectory,
-  getAbsoluteAttachmentPath,
-} from '../../util/migrations.preload.ts';
+import { deleteTempFile } from '../../util/migrations.preload.ts';
 import {
   isTapToView,
   getPropsForAttachment,
@@ -187,9 +183,12 @@ function showLightboxForViewOnceMedia(
       );
     }
 
-    const absolutePath = getAbsoluteAttachmentPath(firstAttachment.path);
-    const { path: tempPath } =
-      await copyAttachmentIntoTempDirectory(absolutePath);
+    const tempPath = await window.IPC.copyAttachment({
+      path: firstAttachment.path,
+      from: 'attachment',
+      to: 'temporary',
+    });
+
     const hasMediaBackups = getHasMediaBackups(getState());
     const tempAttachment = {
       ...getPropsForAttachment(

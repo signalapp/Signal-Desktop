@@ -5,7 +5,7 @@ import { assert } from 'chai';
 import fsExtra from 'fs-extra';
 import { v4 as generateUuid } from 'uuid';
 import { readdirSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { join, dirname } from 'node:path';
 
 import { missingCaseError } from '../util/missingCaseError.std.ts';
 import {
@@ -19,9 +19,9 @@ import type { AttachmentType } from '../types/Attachment.std.ts';
 import {
   getAbsoluteAttachmentPath,
   getAbsoluteDownloadsPath,
-  getAbsoluteDraftPath,
   maybeDeleteAttachmentFile,
 } from '../util/migrations.preload.ts';
+import { getDraftPath } from '../../app/attachments.node.ts';
 import { strictAssert } from '../util/assert.std.ts';
 import {
   cleanupAllMessageAttachmentFiles,
@@ -47,7 +47,7 @@ function getAbsolutePath(
     case 'download':
       return getAbsoluteDownloadsPath(path);
     case 'draft':
-      return getAbsoluteDraftPath(path);
+      return join(getDraftPath(window.SignalContext.config.userDataPath), path);
     default:
       throw missingCaseError(type);
   }

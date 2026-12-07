@@ -47,11 +47,6 @@ import { getEmptyState as usernameEmptyState } from './ducks/username.preload.ts
 
 import OS from '../util/os/osPreload.dom.ts';
 import { makeLookup } from '../util/makeLookup.std.ts';
-import {
-  ATTACHMENTS_PATH,
-  STICKERS_PATH,
-  TEMP_PATH,
-} from '../util/basePaths.preload.ts';
 
 import type { StateType } from './reducer.preload.ts';
 import type { MainWindowStatsType } from '../windows/context.sandbox.ts';
@@ -234,7 +229,6 @@ function generateUserState({
 
   return {
     ...userEmptyState(),
-    attachmentsPath: ATTACHMENTS_PATH,
     i18n: window.SignalContext.i18n,
     isMainWindowFullScreen: mainWindowStats.isFullScreen,
     isMainWindowMaximized: mainWindowStats.isMaximized,
@@ -248,8 +242,6 @@ function generateUserState({
     ourPni,
     platform: window.platform,
     regionCode: itemStorage.get('regionCode'),
-    stickersPath: STICKERS_PATH,
-    tempPath: TEMP_PATH,
     theme,
     version: window.getVersion(),
   };

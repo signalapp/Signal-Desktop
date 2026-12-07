@@ -12,7 +12,6 @@ import { missingCaseError } from '../util/missingCaseError.std.ts';
 import {
   getAbsoluteAttachmentPath,
   getAbsoluteDownloadsPath,
-  getAbsoluteDraftPath,
 } from '../util/migrations.preload.ts';
 import {
   getDownloadsPath,
@@ -36,7 +35,7 @@ function getAbsolutePath(path: string, type: TestAttachmentTypes) {
     case 'download':
       return getAbsoluteDownloadsPath(path);
     case 'draft':
-      return getAbsoluteDraftPath(path);
+      return join(getDraftPath(window.SignalContext.config.userDataPath), path);
     case 'megaphone':
       return join(
         getMegaphonesPath(window.SignalContext.config.userDataPath),

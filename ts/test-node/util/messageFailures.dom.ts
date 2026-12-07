@@ -137,7 +137,7 @@ export function notifyStorySendFailed(message: MessageModel): void {
     sentAt: timestamp,
     type: NotificationType.Message,
     iconUrl: null,
-    iconAbsolutePath: null,
+    iconTempPath: null,
   });
 }
 

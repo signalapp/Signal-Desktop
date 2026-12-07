@@ -17,7 +17,6 @@ import { useBoundActions } from '../../hooks/useBoundActions.std.ts';
 
 // oxlint-disable-next-line signal-desktop/enforce-type-alias-readonlydeep
 export type UserStateType = Readonly<{
-  attachmentsPath: string;
   i18n: LocalizerType;
   isMainWindowFullScreen: boolean;
   isMainWindowMaximized: boolean;
@@ -31,8 +30,6 @@ export type UserStateType = Readonly<{
   ourPni: PniString | undefined;
   platform: string;
   regionCode: string | undefined;
-  stickersPath: string;
-  tempPath: string;
   theme: ThemeType;
   version: string;
 }>;
@@ -124,7 +121,6 @@ export function getEmptyState(): UserStateType {
   }
 
   return {
-    attachmentsPath: 'missing',
     i18n: Object.assign(intlNotSetup, {
       getLocale: intlNotSetup,
       getIntl: intlNotSetup,
@@ -153,8 +149,6 @@ export function getEmptyState(): UserStateType {
     ourPni: undefined,
     platform: 'missing',
     regionCode: 'missing',
-    stickersPath: 'missing',
-    tempPath: 'missing',
     theme: ThemeType.light,
     version: '0.0.0',
   };
