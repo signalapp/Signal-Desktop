@@ -23,7 +23,13 @@ import {
 } from '@signalapp/libsignal-client';
 import { AccountAttributes } from '@signalapp/libsignal-client/dist/net.js';
 import type {
+  AccountEntitlements,
   BackupAuth,
+  FetchedProfile,
+  Profile as LibsignalProfile,
+  ProfileDataHash,
+  TaggedBadges,
+  UnauthProfileAuthorization,
   BadgeVisibility,
   LinkedDevice,
   CopyBackupMediaItem,
@@ -39,7 +45,9 @@ import {
   type DonationPermit,
   type DonationPermitRequestContext,
   type ExpiringProfileKeyCredential,
+  type ProfileKey,
   type ProfileKeyCredentialRequestContext,
+  type ProfileKeyVersion,
   type ReceiptCredentialPresentation,
   type ServerPublicParams,
 } from '@signalapp/libsignal-client/zkgroup.js';
@@ -53,6 +61,11 @@ import type {
 
 import { assertDev, strictAssert } from '../util/assert.std.ts';
 import { parseIntOrThrow } from '../util/parseIntOrThrow.std.ts';
+import {
+  getAvatarCdnUrlPrefixes,
+  getAvatarCdnUrlValidationConfig,
+  getProfileAvatarUrl,
+} from '../util/profileAvatarUrl.preload.ts';
 import * as durations from '../util/durations/index.std.ts';
 import type { ExplodePromiseResultType } from '../util/explodePromise.std.ts';
 import { explodePromise } from '../util/explodePromise.std.ts';
@@ -2787,11 +2800,17 @@ export async function getSubscriptionConfiguration(): Promise<SubscriptionConfig
 }
 
 export async function getAvatar(
-  path: string
+  storedAvatar: string
 ): Promise<Uint8Array<ArrayBuffer>> {
+  const url = getProfileAvatarUrl(storedAvatar);
+  const isOnKnownCdn = getAvatarCdnUrlPrefixes().some(prefix => {
+    return url.startsWith(prefix);
+  });
+  strictAssert(isOnKnownCdn, 'getAvatar: avatar is not on a known CDN');
+
   // Using _outerAJAX, since it's not hardcoded to the Signal Server. Unlike our
   //   attachment CDN, it uses our self-signed certificate, so we pass it in.
-  return _outerAjax(`${cdnUrlObject['0']}/${path}`, {
+  return _outerAjax(url, {
     certificateAuthority,
     contentType: 'application/octet-stream',
     proxyUrl,
@@ -2799,8 +2818,8 @@ export async function getAvatar(
     timeout: 90 * SECOND,
     type: 'GET',
     redactUrl: (href: string) => {
-      const pattern = RegExp(escapeRegExp(path), 'g');
-      return href.replace(pattern, `[REDACTED]${path.slice(-3)}`);
+      const pattern = RegExp(escapeRegExp(storedAvatar), 'g');
+      return href.replace(pattern, `[REDACTED]${storedAvatar.slice(-3)}`);
     },
     version,
   });
@@ -3020,6 +3039,99 @@ export async function getProfileKeyCredential(
   return _retry(async () => {
     const chat = await socketManager.getUnauthenticatedApi();
     return chat.getProfileKeyCredential({ requestContext, serverParams });
+  });
+}
+
+type GetProfileV2Options = Readonly<{
+  aci: AciString;
+  profileKey: ProfileKey;
+  auth: UnauthProfileAuthorization | null;
+}>;
+
+export async function getProfileV2({
+  aci,
+  profileKey,
+  auth,
+}: GetProfileV2Options): Promise<FetchedProfile> {
+  const fetched = await _retry(async () => {
+    const request = {
+      aci: Aci.parseFromServiceIdString(aci),
+      profileKey,
+      etag: null,
+      avatarCdnUrlValidationConfig: getAvatarCdnUrlValidationConfig(),
+    };
+    if (auth != null) {
+      const chat = await socketManager.getUnauthenticatedApi();
+      return chat.getProfile({ ...request, auth });
+    }
+    const chat = await socketManager.getAuthenticatedApi();
+    return chat.getProfile(request);
+  });
+  strictAssert(fetched != null, 'getProfileV2: got null without an etag');
+  return fetched;
+}
+
+type SetProfileV2Options = Readonly<{
+  aci: AciString;
+  profileKey: ProfileKey;
+  profile: LibsignalProfile;
+  expectedCurrentDataHash: ProfileDataHash | null;
+  expectedCurrentProfileKeyVersion: ProfileKeyVersion | null;
+}>;
+
+export async function setProfileV2(
+  options: SetProfileV2Options
+): Promise<ProfileDataHash> {
+  const chat = await socketManager.getAuthenticatedApi();
+  return chat.setProfile({
+    aci: Aci.parseFromServiceIdString(options.aci),
+    profileKey: options.profileKey,
+    profile: options.profile,
+    expectedCurrentDataHash: options.expectedCurrentDataHash,
+    expectedCurrentProfileKeyVersion: options.expectedCurrentProfileKeyVersion,
+    avatarCdnUrlValidationConfig: getAvatarCdnUrlValidationConfig(),
+  });
+}
+
+/**
+ * Gets a CDN0 form for our avatar under `profileKey`'s version. The server
+ * deletes that version's current avatar as soon as it hands out the form.
+ */
+export async function getAvatarUploadFormLegacy(
+  aci: AciString,
+  profileKey: ProfileKey
+): Promise<UploadAvatarHeadersType> {
+  return _retry(async () => {
+    const chat = await socketManager.getAuthenticatedApi();
+    return chat.getAvatarUploadFormLegacy({
+      aci: Aci.parseFromServiceIdString(aci),
+      profileKey,
+    });
+  });
+}
+
+export async function getBadgeConfiguration(
+  etag: Uint8Array<ArrayBuffer> | null
+): Promise<TaggedBadges | null> {
+  return _retry(async () => {
+    const chat = await socketManager.getAuthenticatedApi();
+    return chat.getBadges({ etag });
+  });
+}
+
+export async function getAccountEntitlements(): Promise<AccountEntitlements> {
+  return _retry(async () => {
+    const chat = await socketManager.getAuthenticatedApi();
+    return chat.getAccountEntitlements({});
+  });
+}
+
+export async function getAccountCapabilities(): Promise<
+  ReadonlySet<DeviceCapability>
+> {
+  return _retry(async () => {
+    const chat = await socketManager.getAuthenticatedApi();
+    return chat.getAccountCapabilities({});
   });
 }
 

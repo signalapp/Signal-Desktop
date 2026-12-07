@@ -11,4 +11,6 @@ export type VersionedProfile = Readonly<{
   aboutEmoji: Buffer<ArrayBuffer> | undefined;
   paymentAddress: Buffer<ArrayBuffer> | undefined;
   phoneNumberSharing: Buffer<ArrayBuffer> | undefined;
+  /** CDN0 path of the v1 avatar */
+  avatar?: string;
 }>;

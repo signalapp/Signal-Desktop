@@ -27,6 +27,7 @@ import { createDonationsRoutes } from './grpc/donations';
 import { createKeysRoutes } from './grpc/keys';
 import { createMessagesRoutes } from './grpc/messages';
 import { createProfilesRoutes } from './grpc/profiles';
+import { createRemoteConfigurationRoutes } from './grpc/remoteConfiguration';
 import { GRPC_STATUS_UNIMPLEMENTED } from './grpc/utils/errors';
 import { sendGrpcResponse } from './grpc/utils/route';
 
@@ -55,6 +56,7 @@ export const createHandler = (server: Server): RequestHandler => {
     ...createKeysRoutes(server),
     ...createMessagesRoutes(server),
     ...createProfilesRoutes(server),
+    ...createRemoteConfigurationRoutes(server),
 
     // Any other method responds with UNIMPLEMENTED
     ...ALL_METHODS.map((method) => method('/*', unimplemented)),

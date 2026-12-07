@@ -192,12 +192,8 @@ export class Connection extends Service {
           return [400, { error: 'missing device!' }];
         }
 
-        // Accounts with profiles v2 must write profiles with gRPC SetProfile
-        if (this.server.hasAccountCapability(device.aci, 'profiles_v2')) {
-          return [412, {}];
-        }
-
         const { data } = parsedResult;
+        this.server.deleteProfileData(device.aci);
         this.server.setProfile(device.aci, {
           version: data.version,
           commitment: new ProfileKeyCommitment(fromBase64(data.commitment)),
