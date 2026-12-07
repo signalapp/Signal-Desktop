@@ -22,6 +22,15 @@ import GrpcDeviceCapability = Protos.org.signal.chat.common.DeviceCapability;
 export function createAccountsRoutes(
   server: Server,
 ): ReadonlyArray<RequestHandler> {
+  const onGetEntitlements = authenticatedGrpcRoute(
+    server,
+    'org.signal.chat.account.Accounts/GetEntitlements',
+    async () => {
+      // TODO: Track badge and backup entitlements
+      return { badges: [], backup: null };
+    },
+  );
+
   const onDeleteAccount = authenticatedGrpcRoute(
     server,
     'org.signal.chat.account.Accounts/DeleteAccount',
@@ -211,6 +220,7 @@ export function createAccountsRoutes(
   );
 
   return [
+    onGetEntitlements,
     onDeleteAccount,
     onSetRegistrationLock,
     onClearRegistrationLock,

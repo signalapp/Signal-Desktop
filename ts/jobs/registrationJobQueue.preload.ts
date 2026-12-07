@@ -662,7 +662,11 @@ async function rotateProfileKey(
 
     log.info(`${logId}: Uploading profile...`);
     const meProps = getConversation(me);
-    await writeProfile(meProps, { keepAvatar: true, reupload: true });
+    await writeProfile(
+      meProps,
+      { keepAvatar: true, reupload: true },
+      { previousProfileKey: oldProfileKeyBase64 }
+    );
 
     log.info(`${logId}: Fetching profile...`);
     await me.getProfiles();

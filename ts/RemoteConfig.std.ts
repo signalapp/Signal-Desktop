@@ -44,6 +44,8 @@ const SemverKeys = [
   'desktop.pollSend1to1.prod',
   'desktop.privateReply.send.beta',
   'desktop.privateReply.send.prod',
+  'desktop.profilesV2.beta',
+  'desktop.profilesV2.prod',
   'desktop.remoteMute.send.beta',
   'desktop.remoteMute.send.prod',
   'desktop.sendMessageViaLibsignal.beta',

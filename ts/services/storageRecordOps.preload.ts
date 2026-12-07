@@ -132,6 +132,7 @@ import {
 } from '../types/NotificationProfile-node.node.ts';
 import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { onHasStoriesDisabledChange } from '../textsecure/WebAPI.preload.ts';
+import { getProfileAvatarPath } from '../util/profileAvatarUrl.preload.ts';
 import { keyTransparency } from './keyTransparency.preload.ts';
 import { toNumber } from '../util/toNumber.std.ts';
 import { isKnownProtoEnumMember } from '../util/isKnownProtoEnumMember.std.ts';
@@ -614,11 +615,14 @@ export function toAccountRecord({
     ? itemStorage.blocked.whenWasReleaseNotesChatBlocked()
     : undefined;
 
+  const avatar = itemStorage.get('avatarUrl') || null;
+  const avatarUrlPath = avatar != null ? getProfileAvatarPath(avatar) : null;
+
   return {
     profileKey: profileKey ? Bytes.fromBase64(profileKey) : null,
     givenName: ourConversation.get('profileName') || null,
     familyName: ourConversation.get('profileFamilyName') || null,
-    avatarUrlPath: itemStorage.get('avatarUrl') || null,
+    avatarUrlPath,
     username: ourConversation.get('username') || null,
     noteToSelfArchived: Boolean(ourConversation.get('isArchived')),
     noteToSelfMarkedUnread: Boolean(ourConversation.get('markedUnread')),

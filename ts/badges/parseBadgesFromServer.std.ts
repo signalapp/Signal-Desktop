@@ -3,6 +3,10 @@
 
 import * as z from 'zod';
 import lodash from 'lodash';
+import type {
+  Badge as LibsignalBadge,
+  BadgeEntitlement,
+} from '@signalapp/libsignal-client/dist/net.js';
 import { isRecord } from '../util/isRecord.std.ts';
 import { isNormalNumber } from '../util/isNormalNumber.std.ts';
 import { createLogger } from '../logging/log.std.ts';
@@ -120,6 +124,34 @@ function parseBadgeFromServer(
         }
       : {}),
   };
+}
+
+/**
+ * Parses a badge from libsignal's badge configuration. `entitlement` adds the
+ * expiration and visibility that only our own badges have.
+ */
+export function parseBadgeFromLibsignal(
+  badge: LibsignalBadge,
+  entitlement: BadgeEntitlement | null,
+  updatesUrl: string
+): BadgeType | undefined {
+  return parseBadgeFromServer(
+    {
+      category: badge.category,
+      description: badge.description,
+      id: badge.id,
+      name: badge.name,
+      svg: badge.svg,
+      svgs: badge.svgs,
+      ...(entitlement != null
+        ? {
+            expiration: Math.floor(entitlement.expiration.getTime() / 1000),
+            visible: entitlement.visible,
+          }
+        : {}),
+    },
+    updatesUrl
+  );
 }
 
 export function parseBadgesFromServer(

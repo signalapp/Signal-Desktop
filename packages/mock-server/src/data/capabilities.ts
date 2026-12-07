@@ -16,7 +16,6 @@ export type DeviceCapability =
   | 'transfer'
   | 'attachmentBackfill'
   | 'spqr'
-  | 'profiles_v2'
   | 'usernameChangeSyncMessage'
   | 'optionalPhoneNumber';
 
@@ -57,11 +56,6 @@ const DEVICE_CAPABILITIES: Readonly<
     grpc: GrpcDeviceCapability.DEVICE_CAPABILITY_SPARSE_POST_QUANTUM_RATCHET,
     accountCapabilityMode: 'allDevices',
     accountCapabilityVisibility: 'public',
-  },
-  profiles_v2: {
-    grpc: GrpcDeviceCapability.DEVICE_CAPABILITY_PROFILES_V2,
-    accountCapabilityMode: 'allDevices',
-    accountCapabilityVisibility: 'self',
   },
   usernameChangeSyncMessage: {
     grpc: GrpcDeviceCapability.DEVICE_CAPABILITY_USERNAME_CHANGE_SYNC_MESSAGE,

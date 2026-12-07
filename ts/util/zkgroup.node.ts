@@ -1,7 +1,10 @@
 // Copyright 2020 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import type { ProfileKeyCredentialRequestContext } from '@signalapp/libsignal-client/zkgroup.js';
+import type {
+  ProfileKeyCredentialRequestContext,
+  ProfileKeyVersion,
+} from '@signalapp/libsignal-client/zkgroup.js';
 import {
   AuthCredentialWithPni,
   ClientZkAuthOperations,
@@ -123,6 +126,13 @@ export function deriveProfileKeyVersion(
   );
 
   return profileKeyVersion.toString();
+}
+
+export function isSameProfileKeyVersion(
+  a: ProfileKeyVersion,
+  b: ProfileKeyVersion
+): boolean {
+  return Bytes.areEqual(a.getContents(), b.getContents());
 }
 
 export function deriveAccessKeyFromProfileKey(

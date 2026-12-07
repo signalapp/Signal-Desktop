@@ -68,6 +68,7 @@ import {
   cdsLookup,
   checkAccountExistence,
 } from '../textsecure/WebAPI.preload.ts';
+import { getProfileAvatarUrl } from '../util/profileAvatarUrl.preload.ts';
 import { runTaskWithTimeout } from '../textsecure/TaskWithTimeout.std.ts';
 import { MessageSender } from '../textsecure/SendMessage.preload.ts';
 import type {
@@ -5451,13 +5452,19 @@ export class ConversationModel {
     // decrypt
     const { given, family } = decryptProfileName(encryptedName, decryptionKey);
 
-    // encode
-    const profileName = normalizeProfileName(
-      given ? Bytes.toString(given) : undefined
-    );
-    const profileFamilyName = normalizeProfileName(
+    await this.setProfileName(
+      given ? Bytes.toString(given) : undefined,
       family ? Bytes.toString(family) : undefined
     );
+  }
+
+  /** Sets a decrypted profile name and records a name change notice */
+  async setProfileName(
+    givenName: string | undefined,
+    familyName: string | undefined
+  ): Promise<void> {
+    const profileName = normalizeProfileName(givenName);
+    const profileFamilyName = normalizeProfileName(familyName);
 
     // set then check for changes
     const oldName = this.getProfileName();
@@ -5524,10 +5531,13 @@ export class ConversationModel {
 
     const existingProfileAvatar = this.get('profileAvatar');
 
+    // Storage service and REST give CDN0 paths, profiles v2 gives full URLs
     if (
       existingProfileAvatar?.path &&
       (await doesAttachmentExist(existingProfileAvatar.path)) &&
-      existingProfileAvatar.url === avatarUrl
+      existingProfileAvatar.url != null &&
+      getProfileAvatarUrl(existingProfileAvatar.url) ===
+        getProfileAvatarUrl(avatarUrl)
     ) {
       return;
     }

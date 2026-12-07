@@ -994,6 +994,12 @@ export const createHandler = (
     return send(res, 404, { error: 'Not supported yet' });
   };
 
+  // TODO: Store CDN0 profile avatars and serve them
+  const uploadProfileAvatar = post('/', async (req, res) => {
+    await buffer(req, { limit: '10mb' });
+    return send(res, 204);
+  });
+
   const routes = router(
     getAttachment,
     getStickerPack,
@@ -1036,6 +1042,7 @@ export const createHandler = (
       }),
     ),
 
+    uploadProfileAvatar,
     getCdn3Attachment,
     getResourcesAttachment,
     headResourcesAttachment,

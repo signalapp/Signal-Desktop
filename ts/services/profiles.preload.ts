@@ -15,15 +15,25 @@ import {
 import type { ReadonlyDeep } from 'type-fest';
 import type { ConversationModel } from '../models/conversations.preload.ts';
 import type { CapabilitiesType } from '../types/Capabilities.d.ts';
+import type { BadgeType } from '../badges/types.std.ts';
+import { getBadgesFromConfiguration } from '../badges/badgeConfiguration.preload.ts';
+import type {
+  DeviceCapability,
+  FetchedProfile,
+} from '@signalapp/libsignal-client/dist/net.js';
+import { ProfileKey } from '@signalapp/libsignal-client/zkgroup.js';
 import type { ProfileType } from '../textsecure/WebAPI.preload.ts';
 import {
   checkAccountExistence,
+  getAccountCapabilities,
+  getAccountEntitlements,
   getProfile,
   getProfileKeyCredential,
   getProfileUnauth,
+  getProfileV2,
 } from '../textsecure/WebAPI.preload.ts';
 import { MessageSender } from '../textsecure/SendMessage.preload.ts';
-import type { ServiceIdString } from '../types/ServiceId.std.ts';
+import type { AciString, ServiceIdString } from '../types/ServiceId.std.ts';
 import { DataWriter } from '../sql/Client.dom.ts';
 import { createLogger } from '../logging/log.std.ts';
 import * as Errors from '../types/errors.std.ts';
@@ -63,6 +73,8 @@ import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { runMegaphoneCheck } from './megaphone.preload.ts';
 import { Emoji } from '@signalapp/emoji';
 import { isAciString } from '../util/isAciString.std.ts';
+import { isFeaturedEnabledNoRedux } from '../util/isFeatureEnabled.dom.ts';
+import { isProfileFieldTooLong } from '../util/profileFieldLimits.node.ts';
 
 const log = createLogger('profiles');
 
@@ -598,9 +610,11 @@ async function doGetProfile(
   {
     ignoreProfileKey,
     ignoreGroupSendToken,
+    ignoreLastProfile = false,
   }: {
     ignoreProfileKey: boolean;
     ignoreGroupSendToken: boolean;
+    ignoreLastProfile?: boolean;
   } = { ignoreProfileKey: false, ignoreGroupSendToken: false }
 ): Promise<void> {
   const logId = groupId
@@ -625,11 +639,12 @@ async function doGetProfile(
   // Step #: Grab the profile key and version we last were successful decrypting with.
   // We'll use it in case we've failed to fetch with our `profileKey`.
   const lastProfile = c.get('lastProfile');
+  const usableLastProfile = ignoreLastProfile ? null : (lastProfile ?? null);
 
   // Step #: Build the request options we will use for fetching and decrypting the profile
   const options = await buildProfileFetchOptions({
     conversation: c,
-    lastProfile: lastProfile ?? null,
+    lastProfile: usableLastProfile,
     clientZkProfileCipher,
     groupId,
     options: {
@@ -638,6 +653,35 @@ async function doGetProfile(
     },
   });
   const { request } = options;
+
+  // routineProfileRefresh refetches us until a fetch renews our credential
+  const needsOwnCredential =
+    isMe(c.attributes) && options.profileCredentialRequestContext != null;
+
+  if (
+    isProfilesV2Enabled() &&
+    isAciString(serviceId) &&
+    options.profileKey != null &&
+    request.profileKeyVersion != null &&
+    request.groupSendToken == null &&
+    !needsOwnCredential
+  ) {
+    log.info(
+      `${logId}: Fetching profile (${getFetchOptionsLabel(options)}, v2)`
+    );
+    return doGetProfileV2(
+      c,
+      groupId,
+      {
+        aci: serviceId,
+        profileKey: options.profileKey,
+        profileKeyVersion: request.profileKeyVersion,
+        accessKey: request.accessKey,
+      },
+      { ignoreProfileKey, ignoreGroupSendToken },
+      logId
+    );
+  }
 
   log.info(`${logId}: Fetching profile (${getFetchOptionsLabel(options)})`);
 
@@ -716,44 +760,12 @@ async function doGetProfile(
   }
 
   // Step #: Updating `sealedSender` based on the successful response
-  {
-    // Use the most up to date `accessKey` to prevent race conditions.
-    // Since we run asynchronous requests above - it is possible that someone
-    // updates or erases the profile key from under us.
-    const accessKey = c.get('accessKey');
-    let sealedSender: SEALED_SENDER;
-
-    if (isFieldDefined(profile.unidentifiedAccess)) {
-      if (profile.unrestrictedUnidentifiedAccess) {
-        sealedSender = SEALED_SENDER.UNRESTRICTED;
-      } else if (accessKey != null) {
-        const haveCorrectKey = verifyAccessKey(
-          Bytes.fromBase64(accessKey),
-          Bytes.fromBase64(profile.unidentifiedAccess)
-        );
-        if (haveCorrectKey) {
-          sealedSender = SEALED_SENDER.ENABLED;
-        } else {
-          log.info(
-            `${logId}: Access key mismatch with profile.unidentifiedAccess`
-          );
-        }
-      }
-    }
-    // Default to disabled if we don't have unrestricted access or the correct access key
-    sealedSender ??= SEALED_SENDER.DISABLED;
-    log.info(
-      `${logId}: setting sealedSender to ${SEALED_SENDER[sealedSender]} ` +
-        `(unidentifiedAccess: ${isFieldDefined(profile.unidentifiedAccess)}, ` +
-        `unrestrictedUnidentifiedAccess: ${Boolean(profile.unrestrictedUnidentifiedAccess)}, ` +
-        `accessKey: ${accessKey != null})`
-    );
-    c.set({ sealedSender });
-  }
+  updateSealedSender(c, profile, logId);
 
   // Step #: Grab the current `profileKey` (which may have updated) or the last
   // profile key we successfully decrypted from.
-  const rawRequestDecryptionKey = options.profileKey ?? lastProfile?.profileKey;
+  const rawRequestDecryptionKey =
+    options.profileKey ?? usableLastProfile?.profileKey;
   const rawUpdatedDecryptionKey =
     c.get('profileKey') ?? lastProfile?.profileKey;
 
@@ -810,74 +822,11 @@ async function doGetProfile(
   }
 
   // Step #: Save profile `capabilities` to conversation
-  const pastCapabilities = c.get('capabilities');
-  if (profile.capabilities != null) {
-    c.set({ capabilities: profile.capabilities });
-  } else {
-    c.set({ capabilities: undefined });
-  }
-
-  // Step #: Save our own `observedCapabilities` to Storage and trigger sync if changed
-  if (isMe(c.attributes)) {
-    const newCapabilities = c.get('capabilities');
-
-    let hasChanged = false;
-    const observedCapabilities = {
-      ...itemStorage.get('observedCapabilities'),
-    };
-    const newKeys = new Array<string>();
-    for (const key of OBSERVED_CAPABILITY_KEYS) {
-      // Already reported
-      if (observedCapabilities[key]) {
-        continue;
-      }
-
-      if (newCapabilities?.[key]) {
-        if (!pastCapabilities?.[key]) {
-          hasChanged = true;
-          newKeys.push(key);
-        }
-        observedCapabilities[key] = true;
-      }
-    }
-
-    await itemStorage.put('observedCapabilities', observedCapabilities);
-    if (hasChanged && !window.ConversationController.doWeHaveOtherDevices()) {
-      log.info(`${logId}: We have no other devices; not sending fetch profile`);
-    } else if (hasChanged) {
-      log.info(
-        'getProfile: detected a capability flip, sending fetch profile',
-        newKeys
-      );
-      await singleProtoJobQueue.add(
-        MessageSender.getFetchLocalProfileSyncMessage()
-      );
-    }
-  }
+  await updateCapabilities(c, profile, logId);
 
   // Step #: Save profile `badges` to conversation and update redux
   const badges = parseBadgesFromServer(profile.badges, updatesUrl);
-  if (badges.length) {
-    window.reduxActions.badges.updateOrCreate(badges);
-    c.set({
-      badges: badges.map(badge => ({
-        id: badge.id,
-        ...('expiresAt' in badge
-          ? {
-              expiresAt: badge.expiresAt,
-              isVisible: badge.isVisible,
-            }
-          : {}),
-      })),
-    });
-
-    // Refresh visible megaphones, since badges may affect conditionals
-    if (isMe(c.attributes)) {
-      drop(runMegaphoneCheck());
-    }
-  } else {
-    c.set({ badges: undefined });
-  }
+  updateBadges(c, badges);
 
   // Step #: Save updated (or clear if missing) profile `credential` to conversation
   if (options.profileCredentialRequestContext != null) {
@@ -956,6 +905,397 @@ async function doGetProfile(
     await c.updateLastProfile(lastProfile, {
       profileKey: options.profileKey,
       profileKeyVersion: request.profileKeyVersion,
+    });
+  }
+
+  await DataWriter.updateConversation(c.attributes);
+}
+
+function updateSealedSender(
+  c: ConversationModel,
+  profile: Pick<
+    ProfileType,
+    'unidentifiedAccess' | 'unrestrictedUnidentifiedAccess'
+  >,
+  logId: string
+): void {
+  // Use the most up to date `accessKey` to prevent race conditions.
+  // Since we run asynchronous requests above - it is possible that someone
+  // updates or erases the profile key from under us.
+  const accessKey = c.get('accessKey');
+  let sealedSender: SEALED_SENDER;
+
+  if (profile.unrestrictedUnidentifiedAccess) {
+    sealedSender = SEALED_SENDER.UNRESTRICTED;
+  } else if (isFieldDefined(profile.unidentifiedAccess)) {
+    if (accessKey != null) {
+      const haveCorrectKey = verifyAccessKey(
+        Bytes.fromBase64(accessKey),
+        Bytes.fromBase64(profile.unidentifiedAccess)
+      );
+      if (haveCorrectKey) {
+        sealedSender = SEALED_SENDER.ENABLED;
+      } else {
+        log.info(
+          `${logId}: Access key mismatch with profile.unidentifiedAccess`
+        );
+      }
+    }
+  }
+  // Default to disabled if we don't have unrestricted access or the correct access key
+  sealedSender ??= SEALED_SENDER.DISABLED;
+  log.info(
+    `${logId}: setting sealedSender to ${SEALED_SENDER[sealedSender]} ` +
+      `(unidentifiedAccess: ${isFieldDefined(profile.unidentifiedAccess)}, ` +
+      `unrestrictedUnidentifiedAccess: ${Boolean(profile.unrestrictedUnidentifiedAccess)}, ` +
+      `accessKey: ${accessKey != null})`
+  );
+  c.set({ sealedSender });
+}
+
+async function updateCapabilities(
+  c: ConversationModel,
+  profile: Pick<ProfileType, 'capabilities'>,
+  logId: string
+): Promise<void> {
+  const pastCapabilities = c.get('capabilities');
+  if (profile.capabilities != null) {
+    c.set({ capabilities: profile.capabilities });
+  } else {
+    c.set({ capabilities: undefined });
+  }
+
+  // Step #: Save our own `observedCapabilities` to Storage and trigger sync if changed
+  if (isMe(c.attributes)) {
+    const newCapabilities = c.get('capabilities');
+
+    let hasChanged = false;
+    const observedCapabilities = {
+      ...itemStorage.get('observedCapabilities'),
+    };
+    const newKeys = new Array<string>();
+    for (const key of OBSERVED_CAPABILITY_KEYS) {
+      // Already reported
+      if (observedCapabilities[key]) {
+        continue;
+      }
+
+      if (newCapabilities?.[key]) {
+        if (!pastCapabilities?.[key]) {
+          hasChanged = true;
+          newKeys.push(key);
+        }
+        observedCapabilities[key] = true;
+      }
+    }
+
+    await itemStorage.put('observedCapabilities', observedCapabilities);
+    if (hasChanged && !window.ConversationController.doWeHaveOtherDevices()) {
+      log.info(`${logId}: We have no other devices; not sending fetch profile`);
+    } else if (hasChanged) {
+      log.info(
+        'getProfile: detected a capability flip, sending fetch profile',
+        newKeys
+      );
+      await singleProtoJobQueue.add(
+        MessageSender.getFetchLocalProfileSyncMessage()
+      );
+    }
+  }
+}
+
+function updateBadges(
+  c: ConversationModel,
+  badges: ReadonlyArray<BadgeType>
+): void {
+  if (badges.length) {
+    window.reduxActions.badges.updateOrCreate(badges);
+    c.set({
+      badges: badges.map(badge => ({
+        id: badge.id,
+        ...('expiresAt' in badge
+          ? {
+              expiresAt: badge.expiresAt,
+              isVisible: badge.isVisible,
+            }
+          : {}),
+      })),
+    });
+
+    // Refresh visible megaphones, since badges may affect conditionals
+    if (isMe(c.attributes)) {
+      drop(runMegaphoneCheck());
+    }
+  } else {
+    c.set({ badges: undefined });
+  }
+}
+
+export function isProfilesV2Enabled(): boolean {
+  return isFeaturedEnabledNoRedux({
+    betaKey: 'desktop.profilesV2.beta',
+    prodKey: 'desktop.profilesV2.prod',
+  });
+}
+
+function toCapabilities(
+  capabilities: ReadonlySet<DeviceCapability>
+): CapabilitiesType {
+  return {
+    attachmentBackfill: capabilities.has('attachmentBackfill'),
+    replyPrivately: capabilities.has('replyPrivately'),
+    usernameChangeSyncMessage: capabilities.has('usernameChangeSyncMessage'),
+    adminRemoveAndDelete: capabilities.has('adminRemoveAndDelete'),
+  };
+}
+
+function mapProfileV2Error(error: unknown): unknown {
+  if (
+    error instanceof LibSignalErrorBase &&
+    (error.is(ErrorCode.IoError) || error.is(ErrorCode.ChatServiceInactive))
+  ) {
+    // HTTPError turns code 0 into -1, which makes the queue stop when offline
+    return new HTTPError(`getProfileV2: ${error.message}`, {
+      code: 0,
+      headers: {},
+    });
+  }
+  if (
+    error instanceof LibSignalErrorBase &&
+    error.is(ErrorCode.RateLimitedError)
+  ) {
+    return new HTTPError('getProfileV2: libsignal threw RateLimitedError', {
+      code: 429,
+      headers: { 'retry-after': error.retryAfterSecs.toString() },
+    });
+  }
+  return error;
+}
+
+/** Only for requests with a profile key and an ACI; everything else stays on REST */
+async function doGetProfileV2(
+  c: ConversationModel,
+  groupId: string | null,
+  {
+    aci,
+    profileKey: profileKeyBase64,
+    profileKeyVersion,
+    accessKey,
+  }: {
+    aci: AciString;
+    profileKey: string;
+    profileKeyVersion: string;
+    accessKey: string | null;
+  },
+  {
+    ignoreProfileKey,
+    ignoreGroupSendToken,
+  }: { ignoreProfileKey: boolean; ignoreGroupSendToken: boolean },
+  logId: string
+): Promise<void> {
+  const { updatesUrl } = window.SignalContext.config;
+  strictAssert(
+    typeof updatesUrl === 'string',
+    `${logId}: expected updatesUrl to be a defined string`
+  );
+
+  const profileKeyBytes = Bytes.fromBase64(profileKeyBase64);
+  const lastProfile = c.get('lastProfile');
+
+  let fetched: FetchedProfile;
+  try {
+    fetched = await getProfileV2({
+      aci,
+      profileKey: new ProfileKey(profileKeyBytes),
+      auth:
+        accessKey != null ? { accessKey: Bytes.fromBase64(accessKey) } : null,
+    });
+  } catch (error) {
+    if (
+      error instanceof LibSignalErrorBase &&
+      error.is(ErrorCode.RequestUnauthorized)
+    ) {
+      log.warn(`${logId}: Unauthorized (v2)`);
+      if (accessKey != null && !isMe(c.attributes)) {
+        if (c.get('sealedSender') !== SEALED_SENDER.DISABLED) {
+          c.set({ sealedSender: SEALED_SENDER.DISABLED });
+        }
+        return doGetProfile(c, groupId, {
+          ignoreProfileKey: true,
+          ignoreGroupSendToken,
+        });
+      }
+      return;
+    }
+
+    if (
+      error instanceof LibSignalErrorBase &&
+      error.is(ErrorCode.ProfileNotFound)
+    ) {
+      // Covers both a missing account and a missing version (stale key).
+      log.info(`${logId}: Profile not found (v2); checking account existence`);
+      const doesAccountExist = await checkAccountExistence(aci);
+      if (!doesAccountExist) {
+        c.setUnregistered();
+        c.set({ profileLastFetchedAt: Date.now() });
+        return;
+      }
+      c.set({ profileLastFetchedAt: Date.now() });
+      if (isMe(c.attributes)) {
+        return;
+      }
+      if (ignoreProfileKey) {
+        // Versions are only deleted when the account re-registers, so the last
+        // working key won't work again.
+        c.set({ lastProfile: undefined });
+      }
+      // An older key or an unversioned fetch still refreshes the identity key
+      return doGetProfile(c, groupId, {
+        ignoreProfileKey: true,
+        ignoreGroupSendToken,
+      });
+    }
+
+    if (
+      error instanceof LibSignalErrorBase &&
+      error.is(ErrorCode.ProfileCantBeDecoded)
+    ) {
+      if (isMe(c.attributes)) {
+        throw new ProfileDecryptError(error.message);
+      }
+      // A malformed field fails the whole profile, but an unversioned fetch
+      // still refreshes the identity key and sealed sender
+      log.warn(`${logId}: Profile can't be decoded (v2)`);
+      return doGetProfile(c, groupId, {
+        ignoreProfileKey: true,
+        ignoreGroupSendToken,
+        ignoreLastProfile: true,
+      });
+    }
+
+    throw mapProfileV2Error(error);
+  }
+
+  const { profile } = fetched;
+
+  // Step #: Save `identityKey` to SignalProtocolStore
+  await updateIdentityKey(fetched.identityKey.serialize(), aci);
+
+  // Step #: Updating `sealedSender` based on the successful response
+  const fingerprint = fetched.unidentifiedAccessKeyFingerprint;
+  updateSealedSender(
+    c,
+    {
+      unidentifiedAccess:
+        fingerprint != null ? Bytes.toBase64(fingerprint) : undefined,
+      unrestrictedUnidentifiedAccess: fetched.unrestrictedUnidentifiedAccess,
+    },
+    logId
+  );
+
+  // Step #: Save `about`, `aboutEmoji` and `phoneNumberSharing`. libsignal
+  // decrypted them with the request's key, as it did the name and avatar.
+  c.set({
+    about: profile.about !== '' ? profile.about : undefined,
+    aboutEmoji:
+      profile.aboutEmoji !== ''
+        ? Emoji.unsafeCastMaybeInvalidStringToVariant(profile.aboutEmoji)
+        : undefined,
+    sharingPhoneNumber: profile.phoneNumberSharing ?? undefined,
+  });
+
+  // Step #: Our capabilities and badges come from account APIs, since v2
+  // profiles carry neither capabilities nor badge expiration and visibility.
+  if (isMe(c.attributes)) {
+    try {
+      const capabilities = await getAccountCapabilities();
+      await updateCapabilities(
+        c,
+        { capabilities: toCapabilities(capabilities) },
+        logId
+      );
+    } catch (error) {
+      log.warn(
+        `${logId}: Failed to fetch our capabilities`,
+        Errors.toLogFormat(error)
+      );
+    }
+
+    try {
+      const entitlements = await getAccountEntitlements();
+      const badges = await getBadgesFromConfiguration(
+        entitlements.badges.map(entitlement => entitlement.badgeId),
+        entitlements.badges,
+        updatesUrl
+      );
+      if (badges != null) {
+        updateBadges(c, badges);
+      }
+    } catch (error) {
+      log.warn(
+        `${logId}: Failed to fetch our badges`,
+        Errors.toLogFormat(error)
+      );
+    }
+  } else {
+    const badges = await getBadgesFromConfiguration(
+      profile.badgeIds,
+      null,
+      updatesUrl
+    );
+    if (badges != null) {
+      updateBadges(c, badges);
+    }
+  }
+
+  // Step #: Save profile name. An empty given name was either never set or
+  // failed validation, so it keeps the name we have. v1 allowed family names
+  // over the v2 limit, which libsignal blanks, so we keep one of those too.
+  const storedFamilyName = c.get('profileFamilyName') ?? '';
+  const isFamilyNameBlanked =
+    fetched.v2DataHash == null &&
+    profile.familyName === '' &&
+    isProfileFieldTooLong('familyName', storedFamilyName);
+  const familyName = isFamilyNameBlanked
+    ? storedFamilyName
+    : profile.familyName;
+  if (profile.givenName !== '') {
+    await c.setProfileName(
+      profile.givenName,
+      familyName !== '' ? familyName : undefined
+    );
+  }
+
+  let isSuccessfullyDecrypted = true;
+
+  // Step #: Save avatar
+  try {
+    await c.setAndMaybeFetchProfileAvatar({
+      avatarUrl: profile.avatar,
+      decryptionKey: profileKeyBytes,
+    });
+  } catch (error) {
+    if (error instanceof HTTPError) {
+      if (error.code === 403 || error.code === 404) {
+        log.warn(`${logId}: Profile avatar is missing (${error.code})`);
+      } else {
+        log.warn(`${logId}: Failed to fetch profile avatar (${error.code})`);
+      }
+    } else {
+      log.warn(
+        `${logId}: Failed to decrypt profile avatar`,
+        Errors.toLogFormat(error)
+      );
+      isSuccessfullyDecrypted = false;
+    }
+  }
+
+  c.set({ profileLastFetchedAt: Date.now() });
+
+  if (isSuccessfullyDecrypted) {
+    await c.updateLastProfile(lastProfile, {
+      profileKey: profileKeyBase64,
+      profileKeyVersion,
     });
   }
 
