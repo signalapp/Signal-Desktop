@@ -21,7 +21,10 @@ import type {
   DeviceCapability,
   FetchedProfile,
 } from '@signalapp/libsignal-client/dist/net.js';
-import { ProfileKey } from '@signalapp/libsignal-client/zkgroup.js';
+import {
+  GroupSendFullToken,
+  ProfileKey,
+} from '@signalapp/libsignal-client/zkgroup.js';
 import type { ProfileType } from '../textsecure/WebAPI.preload.ts';
 import {
   checkAccountExistence,
@@ -31,6 +34,8 @@ import {
   getProfileKeyCredential,
   getProfileUnauth,
   getProfileV2,
+  getPublicCapabilities,
+  type PublicCapabilitiesAuth,
 } from '../textsecure/WebAPI.preload.ts';
 import { MessageSender } from '../textsecure/SendMessage.preload.ts';
 import type { AciString, ServiceIdString } from '../types/ServiceId.std.ts';
@@ -529,17 +534,7 @@ async function buildProfileFetchOptions({
 
   // Fallback to group send tokens for unversioned profiles
   if (groupId != null && !options.ignoreGroupSendToken) {
-    log.info(`${logId}: fetching group endorsements`);
-    let result = await maybeCreateGroupSendEndorsementState(groupId, false);
-
-    if (result.state == null && result.didRefreshGroupState) {
-      result = await maybeCreateGroupSendEndorsementState(groupId, true);
-    }
-
-    const groupSendEndorsementState = result.state;
-    const groupSendToken = groupSendEndorsementState?.buildToken(
-      new Set([serviceId])
-    );
+    const groupSendToken = await getGroupSendToken(groupId, serviceId, logId);
 
     if (groupSendToken != null) {
       log.info(`${logId}: using group send token`);
@@ -1072,6 +1067,46 @@ function mapProfileV2Error(error: unknown): unknown {
   return error;
 }
 
+async function getGroupSendToken(
+  groupId: string,
+  serviceId: ServiceIdString,
+  logId: string
+): Promise<GroupSendToken | null> {
+  log.info(`${logId}: fetching group endorsements`);
+  let result = await maybeCreateGroupSendEndorsementState(groupId, false);
+
+  if (result.state == null && result.didRefreshGroupState) {
+    result = await maybeCreateGroupSendEndorsementState(groupId, true);
+  }
+
+  return result.state?.buildToken(new Set([serviceId])) ?? null;
+}
+
+/** Access key or unrestricted access, else a group send token, as REST fetches do */
+async function getCapabilitiesAuth(
+  fetched: FetchedProfile,
+  accessKey: string | null,
+  groupId: string | null,
+  ignoreGroupSendToken: boolean,
+  aci: AciString,
+  logId: string
+): Promise<PublicCapabilitiesAuth | null> {
+  if (fetched.unrestrictedUnidentifiedAccess) {
+    return 'unrestricted';
+  }
+  if (accessKey != null) {
+    return { accessKey: Bytes.fromBase64(accessKey) };
+  }
+  if (groupId == null || ignoreGroupSendToken) {
+    return null;
+  }
+  const groupSendToken = await getGroupSendToken(groupId, aci, logId);
+  if (groupSendToken == null) {
+    return null;
+  }
+  return new GroupSendFullToken(groupSendToken);
+}
+
 /** Only for requests with a profile key and an ACI; everything else stays on REST */
 async function doGetProfileV2(
   c: ConversationModel,
@@ -1204,8 +1239,8 @@ async function doGetProfileV2(
     sharingPhoneNumber: profile.phoneNumberSharing ?? undefined,
   });
 
-  // Step #: Our capabilities and badges come from account APIs, since v2
-  // profiles carry neither capabilities nor badge expiration and visibility.
+  // Step #: Capabilities come from their own APIs, since v2 profiles don't
+  // carry them. Our badges also need expiration and visibility.
   if (isMe(c.attributes)) {
     try {
       const capabilities = await getAccountCapabilities();
@@ -1238,6 +1273,30 @@ async function doGetProfileV2(
       );
     }
   } else {
+    const capabilitiesAuth = await getCapabilitiesAuth(
+      fetched,
+      accessKey,
+      groupId,
+      ignoreGroupSendToken,
+      aci,
+      logId
+    );
+    if (capabilitiesAuth != null) {
+      try {
+        const capabilities = await getPublicCapabilities(aci, capabilitiesAuth);
+        await updateCapabilities(
+          c,
+          { capabilities: toCapabilities(capabilities) },
+          logId
+        );
+      } catch (error) {
+        log.warn(
+          `${logId}: Failed to fetch capabilities`,
+          Errors.toLogFormat(error)
+        );
+      }
+    }
+
     const badges = await getBadgesFromConfiguration(
       profile.badgeIds,
       null,

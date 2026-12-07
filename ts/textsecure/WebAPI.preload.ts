@@ -3135,6 +3135,24 @@ export async function getAccountCapabilities(): Promise<
   });
 }
 
+export type PublicCapabilitiesAuth =
+  | Readonly<{ accessKey: Uint8Array<ArrayBuffer> }>
+  | GroupSendFullToken
+  | 'unrestricted';
+
+export async function getPublicCapabilities(
+  aci: AciString,
+  auth: PublicCapabilitiesAuth
+): Promise<ReadonlySet<DeviceCapability>> {
+  return _retry(async () => {
+    const chat = await socketManager.getUnauthenticatedApi();
+    return chat.getCapabilities({
+      aci: Aci.parseFromServiceIdString(aci),
+      auth,
+    });
+  });
+}
+
 export function startRegistration(): unknown {
   strictAssert(
     activeRegistration === undefined,

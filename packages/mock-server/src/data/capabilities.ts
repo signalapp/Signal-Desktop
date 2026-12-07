@@ -81,6 +81,14 @@ export const SELF_VISIBLE_CAPABILITIES = ALL_DEVICE_CAPABILITIES.filter(
   },
 );
 
+export const PUBLIC_CAPABILITIES = ALL_DEVICE_CAPABILITIES.filter(
+  (capability) => {
+    return (
+      DEVICE_CAPABILITIES[capability].accountCapabilityVisibility === 'public'
+    );
+  },
+);
+
 /** The capabilities Desktop sends */
 export const DEFAULT_DEVICE_CAPABILITIES: ReadonlySet<DeviceCapability> =
   new Set([
