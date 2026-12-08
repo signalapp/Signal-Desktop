@@ -213,7 +213,7 @@ export class Blocked {
       return;
     }
 
-    log.info(`removing group(${groupId} from blocked list`);
+    log.info(`removing group(${groupId}) from blocked list`);
 
     this.#blockedGroups.delete(groupId);
 

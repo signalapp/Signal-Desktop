@@ -596,8 +596,7 @@ export class ConversationController {
       } catch (error) {
         log.error(
           'Conversation save failed! ',
-          identifier,
-          type,
+          conversation.idForLogging(),
           'Error:',
           Errors.toLogFormat(error)
         );
@@ -1301,7 +1300,7 @@ export class ConversationController {
             ? ' (derived from a GV1 group ID)'
             : '';
           log.warn(
-            `checkForConflicts: Found conflict with group V2 ID ${groupV2Id}${logParenthetical}`
+            `checkForConflicts: Found conflict with groupv2(${groupV2Id})${logParenthetical}`
           );
 
           // Prefer the GV2 group.
