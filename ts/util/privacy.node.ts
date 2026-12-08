@@ -13,7 +13,7 @@ const { escapeRegExp, isString, isRegExp } = lodash;
 
 const { compose } = lodashFp;
 
-const PHONE_NUMBER_PATTERN = /\+\d{7,12}(\d{3})/g;
+const PHONE_NUMBER_PATTERN = /\+\d{4,12}(\d{3})/g;
 // The additional 0 in [0-8] and [089AB] are to include MY_STORY_ID
 const UUID_OR_STORY_ID_PATTERN =
   /[0-9A-F]{8}-[0-9A-F]{4}-[0-8][0-9A-F]{3}-[089AB][0-9A-F]{3}-[0-9A-F]{9}([0-9A-F]{3})/gi;

@@ -110,6 +110,31 @@ describe('Privacy', () => {
         'and another one +[REDACTED]566';
       assert.equal(actual, expected);
     });
+
+    it('should redact short phone numbers', () => {
+      const text =
+        'A nine digit number +376312345\n' +
+        'an eight digit number +50051234\n' +
+        'a seven digit number +6907290\n' +
+        'and a fifteen digit number +123456789012345';
+
+      const actual = Privacy.redactPhoneNumbers(text);
+      const expected =
+        'A nine digit number +[REDACTED]345\n' +
+        'an eight digit number +[REDACTED]234\n' +
+        'a seven digit number +[REDACTED]290\n' +
+        'and a fifteen digit number +[REDACTED]345';
+      assert.equal(actual, expected);
+    });
+
+    it('should not redact numbers that are too short or have no plus', () => {
+      const text =
+        '2026-12-04T10:11:12.123+0100 offset +0100, delta +123456\n' +
+        'id 6907290, timestamp 1764843072123';
+
+      const actual = Privacy.redactPhoneNumbers(text);
+      assert.equal(actual, text);
+    });
   });
 
   describe('redactUuids', () => {
