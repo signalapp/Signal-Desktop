@@ -18,6 +18,9 @@
 
   &__content {
     margin-inline: 24px;
+    max-width: calc(100% - 48px);
+    min-width: 0;
+    overflow-wrap: anywhere;
     padding-block: 16px;
     padding-inline: 0;
   }
