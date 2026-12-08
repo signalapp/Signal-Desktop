@@ -153,7 +153,7 @@ function _updateMedia<ItemType extends GenericMediaItemType>({
   const mediaWithout = media.filter(item => item.message.id !== message.id);
   const difference = media.length - mediaWithout.length;
 
-  if (message.deletedForEveryone || message.isErased) {
+  if (message.deletedForEveryone || message.isErased || message.isViewOnce) {
     // If message is erased and there was media from this message - update state
     if (difference > 0) {
       return [mediaWithout, haveOldest];
