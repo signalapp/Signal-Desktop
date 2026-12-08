@@ -724,11 +724,14 @@ function transitionCallHistory(
     `transitionCallHistory: Transitioned call history timestamp (before: ${callHistory?.timestamp}, after: ${timestamp})`
   );
 
+  const nextRingerId = ringerId ?? callHistory?.ringerId ?? null;
+  const nextStartedById = startedById ?? callHistory?.startedById ?? null;
+
   return parseStrict(callHistoryDetailsSchema, {
     callId,
     peerId,
-    ringerId,
-    startedById,
+    ringerId: nextRingerId,
+    startedById: nextStartedById,
     mode,
     type,
     direction,
