@@ -143,4 +143,27 @@ describe('renderWindowsToast', () => {
 
     assert.strictEqual(xml, expected);
   });
+
+  it('removes characters that XML does not allow', () => {
+    const xml = renderWindowsToast({
+      body: 'Hi\u0000 there',
+      heading: 'Alice\uFFFF',
+      token: 'token',
+      type: NotificationType.Message,
+    });
+
+    const expected = [
+      '<toast launch="sgnl://show-conversation?token=token" activationType="protocol">',
+      '<visual>',
+      '<binding template="ToastText02">',
+      '<text id="1">Alice</text>',
+      '<text id="2">Hi there</text>',
+      '</binding>',
+      '</visual>',
+      '<audio src="ms-winsoundevent:Notification.IM"></audio>',
+      '</toast>',
+    ].join('');
+
+    assert.strictEqual(xml, expected);
+  });
 });
