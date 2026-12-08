@@ -2860,6 +2860,8 @@ export class ConversationModel {
           usingCredentialsFrom: [ourConversation],
           inviteLinkPassword,
           createGroupChange: () => this.addPendingApprovalRequest(),
+          // Our saved member list may be stale
+          syncMessageOnly: true,
         });
       } else {
         await this.modifyGroupV2({
@@ -2949,6 +2951,7 @@ export class ConversationModel {
       usingCredentialsFrom: [],
       inviteLinkPassword,
       createGroupChange: () => this.#denyPendingApprovalRequest(ourAci),
+      syncMessageOnly: true,
     });
   }
 
