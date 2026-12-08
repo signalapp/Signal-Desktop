@@ -377,7 +377,10 @@ export function processBodyRangesForSearchResult({
 
   let startOfSnippet = body.indexOf(withNoEndTruncation);
   if (startOfSnippet === -1) {
-    assertDev(false, `No match found for "${snippet}" inside "${body}"`);
+    assertDev(
+      false,
+      `No match found for snippet (length ${snippet.length}) inside body (length ${body.length})`
+    );
     startOfSnippet = 0;
   }
 
