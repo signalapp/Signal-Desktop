@@ -191,6 +191,15 @@ const parseContentLength = (headerValue: string | null): number => {
 const emptyHtmlDocument = (): HTMLDocument =>
   new DOMParser().parseFromString('', 'text/html');
 
+const isCharsetSupported = (charset: string): boolean => {
+  try {
+    new TextDecoder(charset);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
 // The charset behavior here follows the [W3 guidelines][0]. The priority is BOM, HTTP
 //   header, `http-equiv` meta tag, `charset` meta tag, and finally a UTF-8 fallback.
 //   (This fallback could, perhaps, be smarter based on user locale.)
@@ -239,7 +248,7 @@ const parseHtmlBytes = (
       ?.getAttribute('content');
     if (httpEquiv) {
       const httpEquivCharset = parseContentType(httpEquiv).charset;
-      if (httpEquivCharset) {
+      if (httpEquivCharset && isCharsetSupported(httpEquivCharset)) {
         return parseHtmlBytes(bytes, httpEquivCharset);
       }
     }
@@ -247,7 +256,7 @@ const parseHtmlBytes = (
     const metaCharset = document
       .querySelector('meta[charset]')
       ?.getAttribute('charset');
-    if (metaCharset) {
+    if (metaCharset && isCharsetSupported(metaCharset)) {
       return parseHtmlBytes(bytes, metaCharset);
     }
   }

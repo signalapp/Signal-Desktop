@@ -797,6 +797,54 @@ describe('link preview fetching', () => {
       );
     });
 
+    it('ignores an unsupported <meta charset> and falls back to UTF-8', async () => {
+      const fakeFetch = stub().resolves(
+        makeResponse({
+          headers: {
+            'Content-Type': 'text/html',
+          },
+          body: makeHtml([
+            '<meta charset="no-such-charset">',
+            '<title>\u{1F389}</title>',
+          ]),
+        })
+      );
+
+      assert.propertyVal(
+        await fetchLinkPreviewMetadata(
+          fakeFetch,
+          'https://signal.org',
+          new AbortController().signal
+        ),
+        'title',
+        '🎉'
+      );
+    });
+
+    it('ignores an unsupported charset in the Content-Type http-equiv and falls back to UTF-8', async () => {
+      const fakeFetch = stub().resolves(
+        makeResponse({
+          headers: {
+            'Content-Type': 'text/html',
+          },
+          body: makeHtml([
+            '<meta http-equiv="content-type" content="text/html; charset=no-such-charset">',
+            '<title>\u{1F389}</title>',
+          ]),
+        })
+      );
+
+      assert.propertyVal(
+        await fetchLinkPreviewMetadata(
+          fakeFetch,
+          'https://signal.org',
+          new AbortController().signal
+        ),
+        'title',
+        '🎉'
+      );
+    });
+
     it('parses non-UTF8 encodings', async () => {
       const titleBytes = new Uint8Array([0x61, 0x71, 0x75, 0xed]);
       assert.notDeepEqual(
