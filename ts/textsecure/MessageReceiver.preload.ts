@@ -2364,7 +2364,7 @@ export default class MessageReceiver
               destinationServiceId => ({
                 destinationServiceId,
                 isAllowedToReplyToStory:
-                  isAllowedToReply.has(destinationServiceId),
+                  isAllowedToReply.get(destinationServiceId),
                 unidentified: false,
               })
             ),
