@@ -122,6 +122,7 @@ import {
   getCallLinksByRoomId,
   getPresentingSource,
 } from '../selectors/calling.std.ts';
+import { getSelectedConversationId } from '../selectors/nav.std.ts';
 import { runStorageServiceUploadJob } from '../../services/storage.preload.ts';
 import { callLinkRefreshJobQueue } from '../../jobs/callLinkRefreshJobQueue.preload.ts';
 import {
@@ -1161,7 +1162,9 @@ function acceptCall(
       return;
     }
 
-    dispatch(saveDraftRecordingIfNeeded(conversationId));
+    // Keep the recording in the open chat, not the call's chat
+    const selectedConversationId = getSelectedConversationId(getState());
+    dispatch(saveDraftRecordingIfNeeded(selectedConversationId));
 
     switch (call.callMode) {
       case CallMode.Direct:
