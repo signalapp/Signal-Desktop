@@ -9,7 +9,5 @@ export async function deleteAllMyStories(): Promise<void> {
     Boolean(story.sendStateByConversationId)
   );
 
-  await Promise.all(
-    myStories.map(story => deleteStoryForEveryone(stories, story))
-  );
+  await Promise.all(myStories.map(story => deleteStoryForEveryone([], story)));
 }
