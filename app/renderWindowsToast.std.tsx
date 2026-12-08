@@ -8,6 +8,7 @@ import type { WindowsNotificationData } from '../ts/services/notifications.dom.t
 
 import { NotificationType } from '../ts/types/notifications.std.ts';
 import { missingCaseError } from '../ts/util/missingCaseError.std.ts';
+import { removeInvalidXmlCharacters } from '../ts/util/removeInvalidXmlCharacters.std.ts';
 import {
   cancelPresentingRoute,
   showConversationRoute,
@@ -91,8 +92,8 @@ export function renderWindowsToast({
       <Visual>
         <Binding template={template}>
           {image}
-          <Text id="1">{heading}</Text>
-          <Text id="2">{body}</Text>
+          <Text id="1">{removeInvalidXmlCharacters(heading)}</Text>
+          <Text id="2">{removeInvalidXmlCharacters(body)}</Text>
         </Binding>
       </Visual>
       {audio}
