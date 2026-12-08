@@ -126,9 +126,7 @@ export const replaceUnicodeOrderOverrides = async (
 // \u061C is ALM
 const V2_UNWANTED_UNICODE = /[\u202A-\u202E\u2066-\u2069\u200E\u200F\u061C]/g;
 
-export async function replaceUnicodeV2(
-  attachment: AttachmentType
-): Promise<AttachmentType> {
+export function replaceUnicodeV2(attachment: AttachmentType): AttachmentType {
   if (!isString(attachment.fileName)) {
     return attachment;
   }

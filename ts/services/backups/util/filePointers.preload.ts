@@ -38,6 +38,7 @@ import {
 import { missingCaseError } from '../../../util/missingCaseError.std.ts';
 import { bytesToUuid } from '../../../util/uuidToBytes.std.ts';
 import { createName } from '../../../util/attachmentPath.node.ts';
+import { replaceUnicodeV2 } from '../../../util/Attachment.std.ts';
 import { generateAttachmentKeys } from '../../../AttachmentCrypto.node.ts';
 import { getAttachmentLocalBackupPathFromSnapshotDir } from './localBackup.node.ts';
 import {
@@ -71,7 +72,7 @@ export function convertFilePointerToAttachment(
   } = filePointer;
   const doCreateName = testDependencies?._createName ?? createName;
 
-  const commonProps: AttachmentType = {
+  const commonProps: AttachmentType = replaceUnicodeV2({
     size: 0,
     contentType: contentType
       ? stringToMIMEType(contentType)
@@ -91,7 +92,7 @@ export function convertFilePointerToAttachment(
         ? undefined
         : DurationInSeconds.fromSeconds(audioDurationSeconds),
     downloadPath: doCreateName(),
-  };
+  });
 
   if (Bytes.isNotEmpty(incrementalMac) && incrementalMacChunkSize) {
     commonProps.incrementalMac = Bytes.toBase64(incrementalMac);

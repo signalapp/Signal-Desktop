@@ -492,7 +492,7 @@ const toVersion8 = _withSchemaVersion({
 
 const toVersion9 = _withSchemaVersion({
   schemaVersion: 9,
-  upgrade: _mapAttachments(replaceUnicodeV2),
+  upgrade: _mapAttachments(async attachment => replaceUnicodeV2(attachment)),
 });
 const toVersion10 = _withSchemaVersion({
   schemaVersion: 10,
