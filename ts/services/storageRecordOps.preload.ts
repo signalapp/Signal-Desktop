@@ -347,12 +347,24 @@ export async function toContactRecord(
 
   const profileKey = conversation.get('profileKey');
   const serviceId = aci ?? pni;
-  const verified = conversation.get('verified');
   const nicknameGivenName = conversation.get('nicknameGivenName');
   const nicknameFamilyName = conversation.get('nicknameFamilyName');
   const sharedGivenName = conversation.get('sharedGivenName');
   const sharedFamilyName = conversation.get('sharedFamilyName');
   const hideStory = conversation.get('hideStory');
+
+  let identityKey: Uint8Array<ArrayBuffer> | null = null;
+  let identityState: Proto.ContactRecord.IdentityState | null = null;
+  if (serviceId != null) {
+    const identityRecord =
+      await signalProtocolStore.getOrMigrateIdentityRecord(serviceId);
+    if (identityRecord != null) {
+      identityKey = identityRecord.publicKey;
+      if (identityRecord.verified) {
+        identityState = toRecordVerified(identityRecord.verified);
+      }
+    }
+  }
 
   const blockedServiceId = serviceId
     ? itemStorage.blocked.getBlockedServiceIds().get(serviceId)
@@ -371,10 +383,8 @@ export async function toContactRecord(
       username && canHaveUsername(conversation.attributes, ourID)
         ? username
         : null,
-    identityKey: serviceId
-      ? ((await signalProtocolStore.loadIdentityKey(serviceId)) ?? null)
-      : null,
-    identityState: verified ? toRecordVerified(verified) : null,
+    identityKey,
+    identityState,
     pniSignatureVerified: conversation.get('pniSignatureVerified') ?? false,
     profileKey: profileKey ? Bytes.fromBase64(profileKey) : null,
     givenName: conversation.get('profileName') || null,
