@@ -26,7 +26,7 @@ import {
 import { isAciString } from './isAciString.std.ts';
 import { getMessageIdForLogging } from './idForLogging.dom.ts';
 import { hasErrors } from '../state/selectors/message.preload.ts';
-import { isIncoming, isOutgoing } from '../messages/helpers.std.ts';
+import { isIncoming, isOutgoing, isStory } from '../messages/helpers.std.ts';
 import { isDirectConversation } from './whatTypeOfConversation.dom.ts';
 import { isTooOldToEditMessage } from './isTooOldToEditMessage.std.ts';
 import { queueAttachmentDownloads } from './queueAttachmentDownloads.preload.ts';
@@ -73,6 +73,11 @@ export async function handleEditMessage(
   }
 
   // Verify that we can safely apply an edit to this type of message
+  if (isStory(mainMessage)) {
+    log.warn(`${idLog}: Cannot edit a story`);
+    return;
+  }
+
   if (mainMessage.deletedForEveryone) {
     log.warn(`${idLog}: Cannot edit a DOE message`);
     return;
