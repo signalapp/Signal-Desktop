@@ -343,7 +343,7 @@ export abstract class JobManager<CoreJobType> {
           throw missingCaseError(status);
       }
     } catch (e) {
-      log.error(`${logId}: error when running job`, e);
+      log.error(`${logId}: error when running job`, Errors.toLogFormat(e));
       if (isLastAttempt) {
         await this.params.removeJob(job);
       } else {
