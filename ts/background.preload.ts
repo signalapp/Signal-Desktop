@@ -2855,6 +2855,7 @@ async function startApp(): Promise<void> {
         targetTimestamp: validatedVote.targetTimestamp,
         optionIndexes: validatedVote.optionIndexes,
         voteCount: validatedVote.voteCount,
+        receivedAtCounter: data.receivedAtCounter,
         receivedAtDate: data.receivedAtDate,
         timestamp,
       };
@@ -3435,6 +3436,7 @@ async function startApp(): Promise<void> {
         targetTimestamp: validatedVote.targetTimestamp,
         optionIndexes: validatedVote.optionIndexes,
         voteCount: validatedVote.voteCount,
+        receivedAtCounter: data.receivedAtCounter,
         receivedAtDate: data.receivedAtDate,
         timestamp,
       };

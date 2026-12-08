@@ -44,6 +44,7 @@ export type PollVoteAttributesType = {
   optionIndexes: ReadonlyArray<number>;
   voteCount: number;
   timestamp: number;
+  receivedAtCounter: number;
   receivedAtDate: number;
 };
 
@@ -630,7 +631,16 @@ export function drainCachedTerminatesForMessage(
   message: ReadonlyMessageAttributesType
 ): Array<PollTerminateAttributesType> {
   const matching = Array.from(pollTerminateCache.values()).filter(term => {
-    return message.poll && message.sent_at === term.targetTimestamp;
+    if (!message.poll) {
+      return false;
+    }
+
+    return doesVoteModifierMatchMessage({
+      message,
+      targetTimestamp: term.targetTimestamp,
+      targetAuthorId: term.fromConversationId,
+      voteSenderConversationId: term.fromConversationId,
+    });
   });
 
   matching.forEach(term => removeTerminate(term));

@@ -49,7 +49,7 @@ import {
 } from '../messageModifiers/Polls.preload.ts';
 import { itemStorage } from '../textsecure/Storage.dom.ts';
 
-const { isEqual } = lodash;
+const { isEqual, sortBy } = lodash;
 
 const log = createLogger('modifyTargetMessage');
 
@@ -327,26 +327,24 @@ export async function modifyTargetMessage(
     })
   );
 
-  const pollVotes = drainCachedPollVotesForMessage(message.attributes);
-  if (pollVotes.length) {
-    changed = true;
-    await Promise.all(
-      pollVotes.map(vote =>
-        handlePollVote(message, vote, { shouldPersist: false })
-      )
-    );
-  }
-
-  const pollTerminates = drainCachedPollTerminatesForMessage(
-    message.attributes
+  // Replay in received order so a vote after the poll end is dropped
+  const pollModifiers = [
+    ...drainCachedPollVotesForMessage(message.attributes),
+    ...drainCachedPollTerminatesForMessage(message.attributes),
+  ];
+  const sortedPollModifiers = sortBy(
+    pollModifiers,
+    modifier => modifier.receivedAtCounter
   );
-  if (pollTerminates.length) {
+  for (const modifier of sortedPollModifiers) {
     changed = true;
-    await Promise.all(
-      pollTerminates.map(term =>
-        handlePollTerminate(message, term, { shouldPersist: false })
-      )
-    );
+    if ('voteCount' in modifier) {
+      // oxlint-disable-next-line no-await-in-loop
+      await handlePollVote(message, modifier, { shouldPersist: false });
+    } else {
+      // oxlint-disable-next-line no-await-in-loop
+      await handlePollTerminate(message, modifier, { shouldPersist: false });
+    }
   }
 
   // Does message message have any pending, previously-received associated
