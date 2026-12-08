@@ -105,8 +105,10 @@ export async function addAttachmentToMessage(
         let handledInEditHistory = false;
 
         const newEditHistory = editHistory.map(edit => {
-          // We've already downloaded a bodyAttachment for this edit
           if (!edit.bodyAttachment) {
+            return edit;
+          }
+          if (isDownloaded(edit.bodyAttachment)) {
             return edit;
           }
           // This attachment isn't destined for this edit
@@ -145,6 +147,9 @@ export async function addAttachmentToMessage(
       const existingBodyAttachment = message.get('bodyAttachment');
       // A bodyAttachment download might apply only to an edit, and not the top-level
       if (!existingBodyAttachment) {
+        return;
+      }
+      if (isDownloaded(existingBodyAttachment)) {
         return;
       }
       if (
