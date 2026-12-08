@@ -420,7 +420,7 @@ async function getFetchOptions<Type extends ResponseType, OutputShape>(
   const { timestamp } = agents[cacheKey] || { timestamp: null };
   if (!timestamp || timestamp + FIVE_MINUTES < Date.now()) {
     if (timestamp) {
-      log.info(`Cycling agent for type ${cacheKey}`);
+      log.info(`Cycling agent for type ${agentType}`);
     }
     agents[cacheKey] = {
       agent: proxyUrl
