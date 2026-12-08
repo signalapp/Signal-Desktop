@@ -522,7 +522,7 @@ function scrollToPollMessage(
 }
 
 export function saveDraftRecordingIfNeeded(
-  conversationId: string
+  conversationId: string | undefined
 ): SyncStateThunk {
   return (dispatch, getState) => {
     const state = getState();
