@@ -352,7 +352,7 @@ describe('Attachment', () => {
         size: 1111,
       };
 
-      const actual = await Attachment.replaceUnicodeV2(input);
+      const actual = Attachment.replaceUnicodeV2(input);
       assert.deepEqual(actual, expected);
     });
 
@@ -368,7 +368,7 @@ describe('Attachment', () => {
         size: 1111,
       };
 
-      const actual = await Attachment.replaceUnicodeV2(input);
+      const actual = Attachment.replaceUnicodeV2(input);
       assert.deepEqual(actual, expected);
     });
 
@@ -382,7 +382,7 @@ describe('Attachment', () => {
         contentType: MIME.IMAGE_JPEG,
       };
 
-      const actual = await Attachment.replaceUnicodeV2(input);
+      const actual = Attachment.replaceUnicodeV2(input);
       assert.deepEqual(actual, expected);
     });
   });
