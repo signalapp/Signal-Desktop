@@ -52,6 +52,11 @@ export async function doubleCheckMissingQuoteReference(
       return;
     }
 
+    if (matchingMessage.get('deletedForEveryone')) {
+      log.info(`${logId}: Match for ${sentAt} was deleted for everyone.`);
+      return;
+    }
+
     const existingThumbnailPath = quote.attachments[0]?.thumbnail?.path;
 
     message.set({
