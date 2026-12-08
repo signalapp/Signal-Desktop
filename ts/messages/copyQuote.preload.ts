@@ -119,6 +119,8 @@ export const copyQuoteContentFromOriginal = async (
   // We should copy things that contribute to the type of message,
   // but not copy any of the contents of the message.
   if (message.attributes.deletedForEveryone) {
+    // oxlint-disable-next-line no-param-reassign
+    quote.referencedMessageNotFound = true;
     return;
   }
 
