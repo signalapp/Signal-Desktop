@@ -1916,6 +1916,10 @@ async function _ajax<Type extends AjaxResponseType, OutputShape>(
   }
   const useWebSocketForEndpoint = param.host === 'chatService';
 
+  // Account credentials are for the chat service only
+  const defaultUsername = param.host === 'chatService' ? username : undefined;
+  const defaultPassword = param.host === 'chatService' ? password : undefined;
+
   const outerParams: PromiseAjaxOptionsType<Type, OutputShape> = {
     socketManager: useWebSocketForEndpoint ? socketManager : undefined,
     basicAuth: 'basicAuth' in param ? param.basicAuth : undefined,
@@ -1927,13 +1931,13 @@ async function _ajax<Type extends AjaxResponseType, OutputShape>(
       (param.jsonData ? JSON.stringify(param.jsonData) : undefined),
     headers: param.headers,
     host,
-    password: 'password' in param ? param.password : password,
+    password: 'password' in param ? param.password : defaultPassword,
     path: path + param.urlParameters,
     proxyUrl,
     responseType: param.responseType ?? ('raw' as Type),
     timeout: param.timeout,
     type: param.httpType,
-    user: 'username' in param ? param.username : username,
+    user: 'username' in param ? param.username : defaultUsername,
     redactUrl: param.redactUrl,
     storageUrl,
     validateResponse: param.validateResponse,
