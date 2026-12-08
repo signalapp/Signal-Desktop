@@ -80,6 +80,8 @@ import { Emoji } from '@signalapp/emoji';
 import { isAciString } from '../util/isAciString.std.ts';
 import { isFeaturedEnabledNoRedux } from '../util/isFeatureEnabled.dom.ts';
 import { isProfileFieldTooLong } from '../util/profileFieldLimits.node.ts';
+import { getConversation } from '../util/getConversation.preload.ts';
+import { writeProfile } from './writeProfile.preload.ts';
 
 const log = createLogger('profiles');
 
@@ -1033,6 +1035,54 @@ export function isProfilesV2Enabled(): boolean {
   });
 }
 
+/** Whether to re-upload our own profile as v2 */
+function isProfilesV2MigrationEnabled(): boolean {
+  return (
+    isProfilesV2Enabled() &&
+    isFeaturedEnabledNoRedux({
+      betaKey: 'desktop.profilesV2.migration.beta',
+      prodKey: 'desktop.profilesV2.migration.prod',
+    })
+  );
+}
+
+let ownProfileReupload: Promise<void> | null = null;
+
+/**
+ * Once a fetch shows our profile has no v2 data, write it again so it's
+ * stored as v2. Contacts only get etags for v2 profiles.
+ */
+function maybeReuploadOwnProfileAsV2(
+  c: ConversationModel,
+  fetched: FetchedProfile,
+  logId: string
+): void {
+  if (
+    fetched.v2DataHash != null ||
+    ownProfileReupload != null ||
+    !isProfilesV2MigrationEnabled()
+  ) {
+    return;
+  }
+
+  log.info(`${logId}: our profile has no v2 data, writing it again`);
+  ownProfileReupload = (async () => {
+    try {
+      await writeProfile(getConversation(c), {
+        keepAvatar: true,
+        reupload: false,
+      });
+    } catch (error) {
+      log.warn(
+        `${logId}: failed to write our profile as v2`,
+        Errors.toLogFormat(error)
+      );
+    } finally {
+      ownProfileReupload = null;
+    }
+  })();
+}
+
 function toCapabilities(
   capabilities: ReadonlySet<DeviceCapability>
 ): CapabilitiesType {
@@ -1359,6 +1409,10 @@ async function doGetProfileV2(
   }
 
   await DataWriter.updateConversation(c.attributes);
+
+  if (isMe(c.attributes)) {
+    maybeReuploadOwnProfileAsV2(c, fetched, logId);
+  }
 }
 
 export type UpdateIdentityKeyOptionsType = Readonly<{
