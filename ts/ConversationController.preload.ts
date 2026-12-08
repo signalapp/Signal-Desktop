@@ -2012,10 +2012,19 @@ export class ConversationController {
       return;
     }
 
+    // Usernames are case-insensitive
+    const normalizedUsername = username.toLowerCase();
     const otherConversationsWithThisUsername = this.getAll().filter(
-      conversation =>
-        conversation !== conversationModel &&
-        conversation.get('username') === username
+      conversation => {
+        if (conversation === conversationModel) {
+          return false;
+        }
+        const otherUsername = conversation.get('username');
+        if (otherUsername == null) {
+          return false;
+        }
+        return otherUsername.toLowerCase() === normalizedUsername;
+      }
     );
 
     if (otherConversationsWithThisUsername.length === 0) {
