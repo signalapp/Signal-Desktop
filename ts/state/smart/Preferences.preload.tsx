@@ -879,7 +879,7 @@ export function SmartPreferences(): JSX.Element | null {
       const account = window.ConversationController.getOurConversationOrThrow();
       account.captureChange('hasStoriesDisabled');
       onHasStoriesDisabledChange(value);
-      if (!value) {
+      if (value) {
         await deleteAllMyStories();
       }
     }
