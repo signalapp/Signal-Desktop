@@ -624,6 +624,7 @@ export function Lightbox({
                 alt={i18n('icu:lightboxImageAlt')}
                 className="Lightbox__object"
                 data-testid={attachment.cdnKey}
+                draggable={isViewOnce ? false : undefined}
                 onContextMenu={(ev: ReactMouseEvent<HTMLImageElement>) => {
                   // These are the only image types supported by Electron's NativeImage
                   if (
