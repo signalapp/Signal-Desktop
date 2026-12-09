@@ -3753,10 +3753,16 @@ export class BackupExportStream {
       'bodyAttachment' | 'body' | 'bodyRanges' | 'received_at'
     >
   ): Promise<Backups.DirectStoryReplyMessage.TextReply.Params> {
+    // Body ranges and long text are only valid together with a body
+    if (!message.body) {
+      return { longText: null, text: null };
+    }
+
     const includeLongTextAttachment =
       message.bodyAttachment && !isDownloaded(message.bodyAttachment);
-    const bodyRanges = this.#toBodyRanges(message.bodyRanges);
-    const includeText = Boolean(message.body) || Boolean(bodyRanges?.length);
+    const maxBodyLength = includeLongTextAttachment
+      ? MAX_MESSAGE_BODY_BYTE_LENGTH
+      : MAX_BACKUP_MESSAGE_BODY_BYTE_LENGTH;
 
     return {
       longText:
@@ -3768,19 +3774,10 @@ export class BackupExportStream {
               messageReceivedAt: message.received_at,
             })
           : null,
-      text: includeText
-        ? {
-            body: message.body
-              ? trimBody(
-                  message.body,
-                  includeLongTextAttachment
-                    ? MAX_MESSAGE_BODY_BYTE_LENGTH
-                    : MAX_BACKUP_MESSAGE_BODY_BYTE_LENGTH
-                )
-              : null,
-            bodyRanges,
-          }
-        : null,
+      text: {
+        body: trimBody(message.body, maxBodyLength),
+        bodyRanges: this.#toBodyRanges(message.bodyRanges),
+      },
     };
   }
 
