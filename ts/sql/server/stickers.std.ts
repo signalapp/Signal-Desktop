@@ -19,7 +19,8 @@ import { Emoji } from '@signalapp/emoji';
 export type StickerRow = Readonly<{
   id: number;
   packId: string;
-  emoji: string | null;
+  // TODO: Make this column TEXT, STRING coerces emoji to numbers
+  emoji: string | number | null;
   height: number;
   isCoverOnly: number;
   lastUsed: number;
@@ -114,14 +115,18 @@ function rowToHiddenStickerPack(
   };
 }
 
+function getEmoji(row: StickerRow): Emoji.Variant | undefined {
+  if (row.emoji == null) {
+    return undefined;
+  }
+  return Emoji.unsafeCastMaybeInvalidStringToVariant(String(row.emoji));
+}
+
 export function rowToSticker(row: StickerRow): StickerType {
   return {
     ...row,
     isCoverOnly: Boolean(row.isCoverOnly),
-    emoji:
-      row.emoji != null
-        ? Emoji.unsafeCastMaybeInvalidStringToVariant(row.emoji)
-        : undefined,
+    emoji: getEmoji(row),
     version: row.version || 1,
     localKey: dropNull(row.localKey),
     size: dropNull(row.size),
