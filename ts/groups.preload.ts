@@ -6072,8 +6072,9 @@ export async function applyNewAvatar(
       }
 ): Promise<Pick<ConversationAttributesType, 'avatar' | 'remoteAvatarUrl'>> {
   const { newAvatarUrl, attributes, logId, forceDownload } = options;
+  // Always track the current url so a deferred download can't restore an old avatar
   const result: Pick<ConversationAttributesType, 'avatar' | 'remoteAvatarUrl'> =
-    {};
+    { remoteAvatarUrl: newAvatarUrl || undefined };
   try {
     // Avatar has been dropped
     if (!newAvatarUrl && attributes.avatar) {
@@ -6083,16 +6084,10 @@ export async function applyNewAvatar(
       result.avatar = undefined;
     }
 
-    const avatarUrlToUse =
-      newAvatarUrl ||
-      ('remoteAvatarUrl' in attributes
-        ? attributes.remoteAvatarUrl
-        : undefined);
-
     // Group has avatar; has it changed?
     if (
-      avatarUrlToUse &&
-      (!attributes.avatar?.path || attributes.avatar.url !== avatarUrlToUse)
+      newAvatarUrl &&
+      (!attributes.avatar?.path || attributes.avatar.url !== newAvatarUrl)
     ) {
       if (!attributes.secretParams) {
         throw new Error('applyNewAvatar: group was missing secretParams!');
@@ -6102,12 +6097,11 @@ export async function applyNewAvatar(
         !forceDownload &&
         (areWePending(attributes) || !isConversationAccepted(attributes))
       ) {
-        result.remoteAvatarUrl = avatarUrlToUse;
         return result;
       }
 
       const data: Uint8Array<ArrayBuffer> = await decryptGroupAvatar(
-        avatarUrlToUse,
+        newAvatarUrl,
         attributes.secretParams
       );
 
@@ -6119,7 +6113,7 @@ export async function applyNewAvatar(
         );
         result.avatar = {
           ...attributes.avatar,
-          url: avatarUrlToUse,
+          url: newAvatarUrl,
         };
         return result;
       }
@@ -6129,7 +6123,7 @@ export async function applyNewAvatar(
       }
       const local = await writeNewAttachmentData(data);
       result.avatar = {
-        url: avatarUrlToUse,
+        url: newAvatarUrl,
         ...local,
         hash,
       };
