@@ -232,6 +232,25 @@ export const getReceivedStickerPacks = createSelector(
   }
 );
 
+export const getHiddenStickerPacks = createSelector(
+  getPacks,
+  getBlessedPacks,
+  getHiddenPackIds,
+  (
+    packs: Dictionary<StickerPackDBType>,
+    blessedPacks: Dictionary<boolean>,
+    hiddenPackIds: ReadonlyArray<string>
+  ): Array<StickerPackType> => {
+    const hiddenPacksSet = new Set<string>(hiddenPackIds);
+    return filterAndTransformPacks(
+      packs,
+      pack => !blessedPacks[pack.id] && hiddenPacksSet.has(pack.id),
+      pack => pack.createdAt,
+      blessedPacks
+    );
+  }
+);
+
 export const getBlessedStickerPacks = createSelector(
   getPacks,
   getBlessedPacks,

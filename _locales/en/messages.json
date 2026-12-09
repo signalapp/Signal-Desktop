@@ -3838,6 +3838,18 @@
     "messageformat": "When you receive a sticker from someone, the sticker pack will appear here.",
     "description": "Section description shown in the sticker pack manager above sticker packs which you have received in messages."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Hidden sticker packs",
+    "description": "Shown in the sticker pack manager for sticker packs which you have received in messages but hidden from the received list."
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Show hidden sticker packs",
+    "description": "Accesibility label in the sticker pack manager for the button controlling visibility to show of the hidden sticker packs list."
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Hide hidden sticker packs",
+    "description": "Accesibility label in the sticker pack manager for the button controlling visibility to hide of the hidden sticker packs list."
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Install",
     "description": "Shown in the sticker pack manager next to sticker packs which can be installed."
@@ -3882,6 +3894,10 @@
     "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message.",
     "description": "Body text of confirmation dialog in the sticker pack manager when hiding a received sticker pack."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "This will hide the sticker pack from your available packs.",
+    "description": "Body text of confirmation dialog in the sticker pack manager when hiding a received sticker pack."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "Hide",
     "description": "Button in confirmation dialog in the sticker pack manager when hiding a received sticker pack. This button confirms the hide action."
@@ -3897,6 +3913,10 @@
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "Hide",
     "description": "Context menu item to hide a sticker pack. Shown in the sticker pack manager when right clicking a received sticker pack."
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "Unhide",
+    "description": "Context menu item to unhide a sticker pack. Shown in the sticker pack manager when right clicking a hidden sticker pack."
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Drag to reorder sticker pack",

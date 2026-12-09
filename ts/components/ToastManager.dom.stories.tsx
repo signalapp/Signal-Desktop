@@ -273,8 +273,6 @@ function getToast(toastType: ToastType): AnyToast {
         toastType: ToastType.StickerPackHidden,
         parameters: { packId: 'abc' },
       };
-    case ToastType.StickerPackUnhidden:
-      return { toastType: ToastType.StickerPackUnhidden };
     case ToastType.StickerPackInstallFailed:
       return { toastType: ToastType.StickerPackInstallFailed };
     case ToastType.StoryMuted:
