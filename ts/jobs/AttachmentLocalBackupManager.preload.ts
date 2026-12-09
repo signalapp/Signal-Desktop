@@ -21,6 +21,7 @@ import {
 } from '../services/backups/util/localBackup.node.ts';
 import { redactGenericText } from '../util/privacy.node.ts';
 import { getRandomBytes } from '../Crypto.node.ts';
+import { isFileDangerous } from '../util/isFileDangerous.std.ts';
 import * as Bytes from '../Bytes.std.ts';
 
 import type { CoreAttachmentLocalBackupJobType } from '../types/AttachmentBackup.std.ts';
@@ -159,7 +160,11 @@ export function getExtension(
 const VALID_EXTENSION_REGEXP = /^[A-Za-z\d](?:[\w+.-]{0,30}[A-Za-z\d])?$/;
 
 function isValidExtension(extension: string): boolean {
-  return VALID_EXTENSION_REGEXP.test(extension);
+  if (!VALID_EXTENSION_REGEXP.test(extension)) {
+    return false;
+  }
+  // Same check as saving an attachment
+  return !isFileDangerous(`.${extension}`);
 }
 
 function normalizeExtension(extension: string): string | undefined {
