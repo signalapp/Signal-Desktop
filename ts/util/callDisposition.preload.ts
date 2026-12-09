@@ -1106,6 +1106,9 @@ async function updateLocalCallHistory({
         serverGuid,
         eventTimestamp: callEvent.eventTimestamp,
       });
+      if (updatedCallHistory == null) {
+        return null;
+      }
       return { prevCallHistory, updatedCallHistory };
     }
   );
@@ -1173,7 +1176,14 @@ async function updateLocalAdhocCallHistory(
       'updateAdhocCallHistory: Saving call history:',
       formatCallHistory(callHistory)
     );
-    await DataWriter.saveCallHistory(callHistory);
+    const saved = await DataWriter.saveCallHistory(callHistory);
+    if (!saved) {
+      log.warn(
+        'updateAdhocCallHistory: callId belongs to another peer, skipping:',
+        formatCallHistory(callHistory)
+      );
+      return null;
+    }
 
     /*
       If we're not a call link admin and this is the first call history for this link,
@@ -1219,7 +1229,7 @@ async function saveCallHistory({
   receivedAtMS: number | null;
   serverGuid: string | null;
   eventTimestamp: number | null;
-}): Promise<CallHistoryDetails> {
+}): Promise<CallHistoryDetails | null> {
   log.info(
     'saveCallHistory: Saving call history:',
     formatCallHistory(callHistory)
@@ -1229,7 +1239,14 @@ async function saveCallHistory({
     callHistory.status === DirectCallStatus.Deleted ||
     callHistory.status === GroupCallStatus.Deleted;
 
-  await DataWriter.saveCallHistory(callHistory);
+  const saved = await DataWriter.saveCallHistory(callHistory);
+  if (!saved) {
+    log.warn(
+      'saveCallHistory: callId belongs to another peer, skipping:',
+      formatCallHistory(callHistory)
+    );
+    return null;
+  }
 
   if (isDeleted) {
     window.reduxActions.callHistory.removeCallHistory(callHistory.callId);

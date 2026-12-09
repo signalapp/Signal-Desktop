@@ -1356,7 +1356,7 @@ type WritableInterface = {
     readAt: number,
     activeCallIds: Set<string>
   ) => ReadonlyArray<GetUnreadCallMessagesAndMarkReadResult>;
-  saveCallHistory: (callHistory: CallHistoryDetails) => void;
+  saveCallHistory: (callHistory: CallHistoryDetails) => boolean;
   markCallHistoryMissed: (callIds: ReadonlyArray<string>) => void;
   getRecentStaleRingsAndMarkOlderMissed: () => ReadonlyArray<MaybeStaleCallHistory>;
   insertCallLink: (callLink: CallLinkType) => void;

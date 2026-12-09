@@ -731,7 +731,7 @@ export const DataWriter: ServerWritableInterface = {
   getUnreadCallMessageAndMarkRead,
   getUnreadCallMessagesAndMarkRead,
   getUnreadCallMessagesInConversationAndMarkRead,
-  saveCallHistory,
+  saveCallHistory: _saveCallHistory,
   markCallHistoryMissed,
   insertCallLink,
   insertOrUpdateCallLinkFromSync,
@@ -5632,12 +5632,20 @@ function getCallHistoryGroups(
     .reverse();
 }
 
-function saveCallHistory(
+/**
+ * Inserts the call history, or updates the one with the same callId. A callId
+ * stays with the peer it was first saved for.
+ *
+ * Returns false if the callId belongs to another peer and nothing was saved.
+ *
+ * @testexport
+ */
+export function _saveCallHistory(
   db: WritableDB,
   callHistory: CallHistoryDetails
-): void {
+): boolean {
   const [insertQuery, insertParams] = sql`
-    INSERT OR REPLACE INTO callsHistory (
+    INSERT INTO callsHistory (
       callId,
       peerId,
       ringerId,
@@ -5659,10 +5667,21 @@ function saveCallHistory(
       ${callHistory.status},
       ${callHistory.timestamp},
       ${callHistory.endedTimestamp}
-    );
+    )
+    ON CONFLICT (callId) DO UPDATE SET
+      ringerId = excluded.ringerId,
+      startedById = excluded.startedById,
+      mode = excluded.mode,
+      type = excluded.type,
+      direction = excluded.direction,
+      status = excluded.status,
+      timestamp = excluded.timestamp,
+      endedTimestamp = excluded.endedTimestamp
+    WHERE callsHistory.peerId IS excluded.peerId;
   `;
 
-  db.prepare(insertQuery).run(insertParams);
+  const result = db.prepare(insertQuery).run(insertParams);
+  return result.changes > 0;
 }
 
 function hasGroupCallHistoryMessage(
