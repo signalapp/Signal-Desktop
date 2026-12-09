@@ -25,6 +25,7 @@ import { useComputePeaks } from '../../hooks/useComputePeaks.dom.ts';
 import { durationToPlaybackText } from '../../util/durationToPlaybackText.std.ts';
 import { shouldNeverBeCalled } from '../../util/shouldNeverBeCalled.std.ts';
 import { formatFileSize } from '../../util/formatFileSize.std.ts';
+import { isValidDuration } from '../../util/isValidDuration.std.ts';
 
 const { noop } = lodash;
 
@@ -339,7 +340,10 @@ export function MessageAudio(props: Props): JSX.Element {
 
   const countDown = Math.max(0, duration - (active?.currentTime ?? 0));
   const fileSizeOrDuration =
-    state === State.NotDownloaded || state === State.Pending || duration < 1
+    state === State.NotDownloaded ||
+    state === State.Pending ||
+    duration < 1 ||
+    !isValidDuration(duration)
       ? formatFileSize(attachment.size)
       : durationToPlaybackText(countDown);
 
