@@ -5474,10 +5474,16 @@ async function applyGroupChange({
     }
 
     if (added.profileKey) {
-      newProfileKeys.push({
-        profileKey: added.profileKey,
-        aci: added.userId,
-      });
+      if (canAcceptProfileKey({ userId: added.userId, sourceServiceId })) {
+        newProfileKeys.push({
+          profileKey: added.profileKey,
+          aci: added.userId,
+        });
+      } else if (profileKeyHasChanged(added.userId, added.profileKey)) {
+        log.warn(
+          `applyGroupChange/${logId}: Ignoring different profileKey for added member ${added.userId}`
+        );
+      }
     }
 
     // If readded to a group from which we were super removed, unset the flag
@@ -5861,10 +5867,16 @@ async function applyGroupChange({
       };
 
       if (added.profileKey) {
-        newProfileKeys.push({
-          profileKey: added.profileKey,
-          aci: added.userId,
-        });
+        if (canAcceptProfileKey({ userId: added.userId, sourceServiceId })) {
+          newProfileKeys.push({
+            profileKey: added.profileKey,
+            aci: added.userId,
+          });
+        } else if (profileKeyHasChanged(added.userId, added.profileKey)) {
+          log.warn(
+            `applyGroupChange/${logId}: Ignoring different profileKey for join request from ${added.userId}`
+          );
+        }
       }
     }
   );
@@ -6152,6 +6164,19 @@ function profileKeyHasChanged(
   const newBase64 = Bytes.toBase64(newProfileKey);
 
   return newBase64 !== existingBase64;
+}
+
+export function canAcceptProfileKey({
+  userId,
+  sourceServiceId,
+}: {
+  userId: ServiceIdString;
+  sourceServiceId: ServiceIdString;
+}): boolean {
+  if (userId === sourceServiceId) {
+    return true;
+  }
+  return !hasProfileKey(userId);
 }
 
 function hasProfileKey(userId: ServiceIdString) {
