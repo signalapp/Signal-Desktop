@@ -21,6 +21,7 @@ import { isPathInside } from '../../util/isPathInside.node.ts';
 import { writeWindowsZoneIdentifier } from '../../util/windowsZoneIdentifier.node.ts';
 import OS from '../../util/os/osPreload.dom.ts';
 import { getRelativePath, createName } from '../../util/attachmentPath.node.ts';
+import { replaceLeadingDotsInFileName } from '../../util/replaceLeadingDotsInFileName.std.ts';
 import { toHex } from '../../Bytes.std.ts';
 import { getRandomBytes } from '../../Crypto.node.ts';
 import { createLogger } from '../../logging/log.std.ts';
@@ -276,7 +277,11 @@ export const getUnusedFilename = ({
   filename: string;
   baseDir?: string;
 }): string => {
-  const { ext, name: mainFilename, base } = pathParse(filename);
+  let visibleFilename = filename;
+  if (baseDir != null) {
+    visibleFilename = replaceLeadingDotsInFileName(pathParse(filename).base);
+  }
+  const { ext, name: mainFilename, base } = pathParse(visibleFilename);
 
   if (baseDir == null || !existsSync(join(baseDir, base))) {
     return base;

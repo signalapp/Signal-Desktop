@@ -161,6 +161,25 @@ describe('Attachments', () => {
     });
   });
 
+  describe('getUnusedFilename', () => {
+    it('replaces leading dots when saving into baseDir', () => {
+      const baseDir = fs.mkdtempSync(path.join(tempRootDirectory, 'unused'));
+      fs.writeFileSync(path.join(baseDir, '_dog.jpg'), '');
+
+      assert.strictEqual(
+        Attachments.getUnusedFilename({ filename: '.dog.jpg', baseDir }),
+        '_dog-1.jpg'
+      );
+    });
+
+    it('keeps leading dots without baseDir', () => {
+      assert.strictEqual(
+        Attachments.getUnusedFilename({ filename: '.gitignore' }),
+        '.gitignore'
+      );
+    });
+  });
+
   describe('createName', () => {
     it('should return random file name with correct length', () => {
       assert.lengthOf(createName(), NAME_LENGTH);
