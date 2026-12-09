@@ -5569,6 +5569,7 @@ export class ConversationModel {
         url: avatarUrl,
         ...newAttachment,
       },
+      remoteAvatarUrl: undefined,
     });
 
     if (existingProfileAvatar?.path) {
