@@ -201,3 +201,21 @@ export function isNonSharedUint8Array(
 ): value is Uint8Array<ArrayBuffer> {
   return value instanceof Uint8Array && value.buffer instanceof ArrayBuffer;
 }
+
+/** No unused bytes in `value.buffer` */
+export function isExactSizeBuffer(value: Uint8Array<ArrayBuffer>): boolean {
+  return value.byteLength === value.buffer.byteLength;
+}
+
+/**
+ * Copies `value` if it's a view into a larger buffer, e.g. a pooled Node Buffer.
+ * Structured clone (IPC, workers) copies the whole buffer.
+ */
+export function toExactSizeBuffer(
+  value: Uint8Array<ArrayBuffer>
+): Uint8Array<ArrayBuffer> {
+  if (isExactSizeBuffer(value)) {
+    return value;
+  }
+  return new Uint8Array(value);
+}

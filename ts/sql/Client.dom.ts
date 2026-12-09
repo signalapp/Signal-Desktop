@@ -31,6 +31,7 @@ import type {
   AdjacentMessagesByConversationOptionsType,
   AllItemsType,
   ServerReadableDirectInterface,
+  SentProtoType,
   ServerWritableDirectInterface,
   ClientReadableInterface,
   ClientWritableInterface,
@@ -143,6 +144,7 @@ type ClientOverridesType = ClientOnlyWritableInterface &
     | 'removeAttachmentDownloadJob'
     | 'removeAttachmentDownloadJobsForMessage'
     | 'updateConversations'
+    | 'insertSentProto'
   >;
 
 const clientOnlyWritableOverrides: ClientOverridesType = {
@@ -153,6 +155,7 @@ const clientOnlyWritableOverrides: ClientOverridesType = {
   removeAttachmentDownloadJob,
   removeAttachmentDownloadJobsForMessage,
   updateConversations,
+  insertSentProto,
 };
 
 type ReadableChannelInterface =
@@ -573,6 +576,17 @@ async function updateConversations(
     `Paths were cleaned: ${JSON.stringify(pathsChanged)}`
   );
   await writableChannel.updateConversations(cleaned);
+}
+
+async function insertSentProto(
+  proto: SentProtoType,
+  options: Parameters<ServerWritableDirectInterface['insertSentProto']>[1]
+): Promise<number> {
+  const exactSizeProto = Bytes.toExactSizeBuffer(proto.proto);
+  return writableChannel.insertSentProto(
+    { ...proto, proto: exactSizeProto },
+    options
+  );
 }
 
 function handleSearchMessageJSON(
