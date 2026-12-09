@@ -49,7 +49,7 @@
   "homepage": "https://github.com/signalapp/Mock-Signal-Server#readme",
   "dependencies": {
     "@indutny/protopiler": "4.0.0",
-    "@signalapp/libsignal-client": "0.109.0",
+    "@signalapp/libsignal-client": "0.109.2",
     "@signalapp/types": "workspace:*",
     "@tus/file-store": "^1.5.1",
     "@tus/server": "^1.10.2",

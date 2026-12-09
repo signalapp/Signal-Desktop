@@ -285,8 +285,8 @@ importers:
         specifier: workspace:*
         version: link:packages/clonefile
       '@signalapp/libsignal-client':
-        specifier: 0.109.0
-        version: 0.109.0
+        specifier: 0.109.2
+        version: 0.109.2
       '@signalapp/mute-state-change':
         specifier: workspace:*
         version: link:packages/mute-state-change
@@ -1063,8 +1063,8 @@ importers:
         specifier: 4.0.0
         version: 4.0.0
       '@signalapp/libsignal-client':
-        specifier: 0.109.0
-        version: 0.109.0
+        specifier: 0.109.2
+        version: 0.109.2
       '@signalapp/types':
         specifier: workspace:*
         version: link:../types
@@ -5028,20 +5028,20 @@ packages:
   '@sideway/pinpoint@2.0.0':
     resolution: {integrity: sha512-RNiOoTPkptFtSVzQevY/yWtZwf/RxyVnPy/OcA9HBM3MlGDnBEYL5B41H0MTn0Uec8Hi+2qUtTfG2WWZBmMejQ==, tarball: https://registry.npmjs.org/@sideway/pinpoint/-/pinpoint-2.0.0.tgz}
 
-  '@signalapp/libsignal-client-darwin@0.109.0':
-    resolution: {integrity: sha512-5V2SApQ+MT7pBchzlD7WvufA8BJ8NZNluBYxRIinRfIq4q6T0GR0hcCMvFQaJB2rM/7+31Vgm6caY2LIqWg2mw==, tarball: https://registry.npmjs.org/@signalapp/libsignal-client-darwin/-/libsignal-client-darwin-0.109.0.tgz}
+  '@signalapp/libsignal-client-darwin@0.109.2':
+    resolution: {integrity: sha512-UoChy6/rISAQCHJT4wSmyJkhQtUB2vyi/hpkiZidmUA5tM2zHVIG7e4ZqbwU801/k/JT4xoyHCyhnaMF1qtEcw==, tarball: https://registry.npmjs.org/@signalapp/libsignal-client-darwin/-/libsignal-client-darwin-0.109.2.tgz}
     os: [darwin]
 
-  '@signalapp/libsignal-client-linux@0.109.0':
-    resolution: {integrity: sha512-CV1sI9pEJLpPWaNCzcop+rKoabOYkRYcOubE3OgL3bJjvZfFqCRmwXKsd+JD/EM5aHKys/6Qca/1JsAG1l7+Qg==, tarball: https://registry.npmjs.org/@signalapp/libsignal-client-linux/-/libsignal-client-linux-0.109.0.tgz}
+  '@signalapp/libsignal-client-linux@0.109.2':
+    resolution: {integrity: sha512-QqgzI2TTZkZeJfrXzziP8DJMagoRQCeVCzT6ImPg5XqQC2HyQ8uWfIRv8qC7QJZNt9UYQNMpjDhFrx8cO0u3Xw==, tarball: https://registry.npmjs.org/@signalapp/libsignal-client-linux/-/libsignal-client-linux-0.109.2.tgz}
     os: [linux]
 
-  '@signalapp/libsignal-client-win32@0.109.0':
-    resolution: {integrity: sha512-BhSDFNxNzaEFtl4kLLD9gDq6ZeBCpbMo4HZBOm0EGK1afBDHIYTEIBH5NuShWIVgIpc6l92Cvwhk9gFMnG0qVA==, tarball: https://registry.npmjs.org/@signalapp/libsignal-client-win32/-/libsignal-client-win32-0.109.0.tgz}
+  '@signalapp/libsignal-client-win32@0.109.2':
+    resolution: {integrity: sha512-HfsW/Vrs6p18zZAObSu4TpcPzMaMyIrD2UIgF+Vaa5SsLQh19HzzHDJxW54i14bcA4nH47fUolTOcliOpRT5UQ==, tarball: https://registry.npmjs.org/@signalapp/libsignal-client-win32/-/libsignal-client-win32-0.109.2.tgz}
     os: [win32]
 
-  '@signalapp/libsignal-client@0.109.0':
-    resolution: {integrity: sha512-Y+JhzFSZvITSwIAnQnmiRb172r2gOIz0ubrSusC7/NgKlOJOpG4f/xClKLDJQlJuedKW37tWXa5g8ufqZDebRw==, tarball: https://registry.npmjs.org/@signalapp/libsignal-client/-/libsignal-client-0.109.0.tgz}
+  '@signalapp/libsignal-client@0.109.2':
+    resolution: {integrity: sha512-Kyvu5PKbaisVFaJcYS2VcmvNpwRVx5VwIkAWypUCZzoRYJWZzJPmTjNNZZoGKXZnPRS+uyS5JWrnP633lFh1Vg==, tarball: https://registry.npmjs.org/@signalapp/libsignal-client/-/libsignal-client-0.109.2.tgz}
 
   '@signalapp/minimask@1.0.1':
     resolution: {integrity: sha512-QAwo0joA60urTNbW9RIz6vLKQjy+jdVtH7cvY0wD9PVooD46MAjE40MLssp4xUJrph91n2XvtJ3pbEUDrmT2AA==, tarball: https://registry.npmjs.org/@signalapp/minimask/-/minimask-1.0.1.tgz}
@@ -15897,31 +15897,31 @@ snapshots:
 
   '@sideway/pinpoint@2.0.0': {}
 
-  '@signalapp/libsignal-client-darwin@0.109.0':
+  '@signalapp/libsignal-client-darwin@0.109.2':
     dependencies:
       node-gyp-build: 4.8.4
     optional: true
 
-  '@signalapp/libsignal-client-linux@0.109.0':
+  '@signalapp/libsignal-client-linux@0.109.2':
     dependencies:
       node-gyp-build: 4.8.4
     optional: true
 
-  '@signalapp/libsignal-client-win32@0.109.0':
+  '@signalapp/libsignal-client-win32@0.109.2':
     dependencies:
       node-gyp-build: 4.8.4
     optional: true
 
-  '@signalapp/libsignal-client@0.109.0':
+  '@signalapp/libsignal-client@0.109.2':
     dependencies:
       '@signalapp/types': link:packages/types
       node-gyp-build: 4.8.4
       type-fest: 5.5.0
       zod: 4.6.6(patch_hash=871d870e3c3b2e00947d8726adbbab5d6ec555b0982dd73afa2e69f28ce204f8)
     optionalDependencies:
-      '@signalapp/libsignal-client-darwin': 0.109.0
-      '@signalapp/libsignal-client-linux': 0.109.0
-      '@signalapp/libsignal-client-win32': 0.109.0
+      '@signalapp/libsignal-client-darwin': 0.109.2
+      '@signalapp/libsignal-client-linux': 0.109.2
+      '@signalapp/libsignal-client-win32': 0.109.2
 
   '@signalapp/minimask@1.0.1': {}
 
