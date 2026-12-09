@@ -544,4 +544,28 @@ describe('addAttachmentToMessage', () => {
     // the attachment that was not needed is deleted from disk
     assert.deepEqual(await listAttachmentsOnDisk(), []);
   });
+
+  it('drops link previews whose url is not in the downloaded body', async () => {
+    await writeAttachmentToDisk('bodyAttachmentPath', 'long text, no links');
+    const attachment = composeAttachment({
+      digest: randomBytes(32).toString('base64'),
+    });
+
+    const { id: messageId } = await saveMessage({
+      body: 'long text https://signal.org/blog',
+      bodyAttachment: attachment,
+      preview: [{ url: 'https://signal.org/blog', title: 'Signal' }],
+    });
+
+    await addAttachmentToMessage(
+      messageId,
+      { ...attachment, path: 'bodyAttachmentPath' },
+      'logid',
+      { type: 'long-message' }
+    );
+
+    const message = await getMessageById(messageId);
+    assert.deepStrictEqual(message?.attributes.body, 'long text, no links');
+    assert.deepStrictEqual(message?.attributes.preview, []);
+  });
 });
