@@ -160,7 +160,7 @@ export function getNotificationDataForMessage(
     );
 
     const areWeAdmin = Boolean(
-      window.ConversationController.get(attributes.conversationId)?.areWeAdmin
+      window.ConversationController.get(attributes.conversationId)?.areWeAdmin()
     );
 
     const changes = GroupChange.renderChange<string>(change, {
