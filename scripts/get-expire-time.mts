@@ -13,7 +13,13 @@ const isNotUpdatable = !parseVersion(packageJson.version).isUpdatable;
 
 // NB: Build expirations are also determined via users' auto-update settings; see
 // getExpirationTimestamp
-const validDuration = isNotUpdatable ? DAY * 30 : DAY * 90;
+// Must stay in sync with ts/util/buildExpiration.std.ts
+const UPDATABLE_BUILD_VALID_DURATION = 60 * DAY;
+const NOT_UPDATABLE_BUILD_VALID_DURATION = 30 * DAY;
+
+const validDuration = isNotUpdatable
+  ? NOT_UPDATABLE_BUILD_VALID_DURATION
+  : UPDATABLE_BUILD_VALID_DURATION;
 const buildExpiration = buildCreation + validDuration;
 
 const localProductionPath = join(
