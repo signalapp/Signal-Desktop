@@ -45,6 +45,8 @@ const SemverKeys = [
   'desktop.privateReply.send.beta',
   'desktop.privateReply.send.prod',
   'desktop.profilesV2.beta',
+  'desktop.profilesV2.migration.beta',
+  'desktop.profilesV2.migration.prod',
   'desktop.profilesV2.prod',
   'desktop.remoteMute.send.beta',
   'desktop.remoteMute.send.prod',

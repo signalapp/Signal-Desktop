@@ -183,9 +183,12 @@ async function writeProfileV2(
       avatar = uploadedAvatarUrl;
     } else if (avatarChange.type === 'clear') {
       avatar = null;
-    } else if (current != null) {
+    } else if (current?.profile.avatar != null) {
       avatar = current.profile.avatar;
+    } else if (current?.v2DataHash != null) {
+      avatar = null;
     } else {
+      // No profile yet, or a v1 avatar that libsignal blanked
       const localAvatar = itemStorage.get('avatarUrl');
       avatar = localAvatar != null ? getProfileAvatarUrl(localAvatar) : null;
     }
