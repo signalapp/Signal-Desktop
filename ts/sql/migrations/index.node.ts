@@ -166,6 +166,7 @@ import updateToSchemaVersion1860 from './1860-favorite-stickers.std.ts';
 import updateToSchemaVersion1870 from './1870-account-and-chat-colors.std.ts';
 import updateToSchemaVersion1880 from './1880-linked-devices.std.ts';
 import updateToSchemaVersion1890 from './1890-hidden-sticker-packs.std.ts';
+import updateToSchemaVersion1900 from './1900-profile-avatar-urls.std.ts';
 
 import { DataWriter } from '../Server.node.ts';
 import { strictAssert } from '../../util/assert.std.ts';
@@ -1476,13 +1477,23 @@ function updateToSchemaVersion40(db: Database): void {
   );
 }
 
+/** What migrations get from the app besides the database */
+export type SchemaUpdateData = Readonly<{
+  userDataPath: string;
+  /** Stored profile avatar paths were relative to this CDN */
+  cdn0Url: string;
+}>;
+
+/** For tests, which don't load the app's config */
+export const TEST_CDN0_URL = 'https://cdn.example.org';
+
 export type SchemaUpdateType = Readonly<{
   version: number;
   update: (
     db: WritableDB,
     logger: LoggerType,
     startingVersion: number,
-    data: { userDataPath: string }
+    data: SchemaUpdateData
   ) => void | 'vacuum';
 }>;
 
@@ -1697,6 +1708,7 @@ export const SCHEMA_VERSIONS: ReadonlyArray<SchemaUpdateType> = [
   { version: 1870, update: updateToSchemaVersion1870 },
   { version: 1880, update: updateToSchemaVersion1880 },
   { version: 1890, update: updateToSchemaVersion1890 },
+  { version: 1900, update: updateToSchemaVersion1900 },
 ];
 
 class DBVersionFromFutureError extends Error {
@@ -1731,7 +1743,7 @@ function enableFTS5SecureDelete(db: Database, logger: LoggerType): void {
 export function updateSchema(
   db: WritableDB,
   logger: LoggerType,
-  data: { userDataPath: string }
+  data: SchemaUpdateData
 ): void {
   const sqliteVersion = getSQLiteVersion(db);
   const sqlcipherVersion = getSQLCipherVersion(db);

@@ -130,9 +130,14 @@ import {
   generateNotificationProfileId,
   normalizeNotificationProfileId,
 } from '../types/NotificationProfile-node.node.ts';
+import * as Errors from '../types/errors.std.ts';
 import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { onHasStoriesDisabledChange } from '../textsecure/WebAPI.preload.ts';
-import { getProfileAvatarPath } from '../util/profileAvatarUrl.preload.ts';
+import {
+  getProfileAvatarPath,
+  getProfileAvatarUrl,
+  getProfileAvatarUrlFromRecord,
+} from '../util/profileAvatarUrl.preload.ts';
 import { keyTransparency } from './keyTransparency.preload.ts';
 import { toNumber } from '../util/toNumber.std.ts';
 import { isKnownProtoEnumMember } from '../util/isKnownProtoEnumMember.std.ts';
@@ -626,6 +631,7 @@ export function toAccountRecord({
     : undefined;
 
   const avatar = itemStorage.get('avatarUrl') || null;
+  const avatarUrl = avatar != null ? getProfileAvatarUrl(avatar) : null;
   const avatarUrlPath = avatar != null ? getProfileAvatarPath(avatar) : null;
 
   return {
@@ -633,6 +639,7 @@ export function toAccountRecord({
     givenName: ourConversation.get('profileName') || null,
     familyName: ourConversation.get('profileFamilyName') || null,
     avatarUrlPath,
+    avatarUrl,
     username: ourConversation.get('username') || null,
     noteToSelfArchived: Boolean(ourConversation.get('isArchived')),
     noteToSelfMarkedUnread: Boolean(ourConversation.get('markedUnread')),
@@ -2414,12 +2421,22 @@ export async function mergeAccountRecord(
     fromStorageService: true,
   });
 
-  const avatarUrl = dropNull(accountRecord.avatarUrlPath || null);
-  await ourConversation.setAndMaybeFetchProfileAvatar({
-    avatarUrl,
-    decryptionKey: profileKey,
-  });
-  await itemStorage.put('avatarUrl', avatarUrl);
+  const avatarUrl = getProfileAvatarUrlFromRecord(
+    accountRecord.avatarUrl,
+    accountRecord.avatarUrlPath
+  );
+  try {
+    await ourConversation.setAndMaybeFetchProfileAvatar({
+      avatarUrl,
+      decryptionKey: profileKey,
+    });
+  } catch (error) {
+    // e.g. a URL on a CDN this version doesn't know; keep the current avatar
+    log.warn(
+      'mergeAccountRecord: Failed to fetch avatar',
+      Errors.toLogFormat(error)
+    );
+  }
 
   applyAvatarColor(ourConversation, accountRecord.avatarColor);
 

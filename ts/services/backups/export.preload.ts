@@ -172,7 +172,10 @@ import {
 } from '../../util/Settings.dom.ts';
 import { KIBIBYTE } from '../../types/AttachmentSize.std.ts';
 import { itemStorage } from '../../textsecure/Storage.dom.ts';
-import { getProfileAvatarPath } from '../../util/profileAvatarUrl.preload.ts';
+import {
+  getProfileAvatarPath,
+  getProfileAvatarUrl,
+} from '../../util/profileAvatarUrl.preload.ts';
 import { ChatFolderType } from '../../types/ChatFolder.std.ts';
 import { canIncludeExpiringMessageInBackup } from './util/expiration.std.ts';
 import type { PinnedMessage } from '../../types/PinnedMessage.std.ts';
@@ -992,6 +995,7 @@ export class BackupExportStream {
     const appTheme = toAppTheme(themeSetting);
 
     const avatar = itemStorage.get('avatarUrl');
+    const avatarUrl = avatar != null ? getProfileAvatarUrl(avatar) : null;
     const avatarUrlPath = avatar != null ? getProfileAvatarPath(avatar) : null;
 
     return {
@@ -1008,6 +1012,7 @@ export class BackupExportStream {
       givenName: me.get('profileName') ?? null,
       familyName: me.get('profileFamilyName') ?? null,
       avatarUrlPath,
+      avatarUrl,
       backupsSubscriberData,
       donationSubscriberData:
         Bytes.isNotEmpty(subscriberId) && currencyCode

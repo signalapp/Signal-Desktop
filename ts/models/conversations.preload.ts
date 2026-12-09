@@ -5496,7 +5496,10 @@ export class ConversationModel {
     decryptionKey?: Uint8Array<ArrayBuffer> | null | undefined;
     forceFetch?: boolean;
   }): Promise<void> {
-    const { avatarUrl, decryptionKey, forceFetch } = options;
+    const { decryptionKey, forceFetch } = options;
+    const avatarUrl = options.avatarUrl
+      ? getProfileAvatarUrl(options.avatarUrl)
+      : options.avatarUrl;
     if (isMe(this.attributes)) {
       if (avatarUrl) {
         await itemStorage.put('avatarUrl', avatarUrl);

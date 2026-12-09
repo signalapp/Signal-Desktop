@@ -355,7 +355,7 @@ export async function writeProfile(
       };
     }
 
-    await itemStorage.put('avatarUrl', uploadedAvatar);
+    await itemStorage.put('avatarUrl', getProfileAvatarUrl(uploadedAvatar));
   } else if (rawAvatarPath) {
     log.info('removing avatar');
     await Promise.all([

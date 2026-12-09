@@ -165,6 +165,7 @@ function* createRecords({
       username: null,
       usernameLink: null,
       avatarUrlPath: null,
+      avatarUrl: null,
       donationSubscriberData: null,
       backupsSubscriberData: null,
       svrPin: null,
