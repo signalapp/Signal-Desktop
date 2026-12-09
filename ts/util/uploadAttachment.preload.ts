@@ -31,6 +31,7 @@ import {
 } from '../AttachmentCrypto.node.ts';
 import { missingCaseError } from './missingCaseError.std.ts';
 import { uuidToBytes } from './uuidToBytes.std.ts';
+import { isValidDuration } from './isValidDuration.std.ts';
 import { DAY, HOUR } from './durations/index.std.ts';
 import { isImageAttachment, isVideoAttachment } from './Attachment.std.ts';
 import { getAbsoluteAttachmentPath } from './migrations.preload.ts';
@@ -223,9 +224,10 @@ function getAttachmentPointer(
     caption: caption || null,
     blurHash: blurHash || null,
     audioWaveform: audioWaveform?.length ? new Uint8Array(audioWaveform) : null,
-    audioDurationSeconds: isAudio(attachment.contentType)
-      ? duration || null
-      : null,
+    audioDurationSeconds:
+      isAudio(attachment.contentType) && isValidDuration(duration)
+        ? duration
+        : null,
 
     thumbnail: null,
   };

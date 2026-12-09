@@ -26,6 +26,7 @@ import {
   stringToMIMEType,
 } from '../types/MIME.std.ts';
 import { strictAssert } from '../util/assert.std.ts';
+import { isValidDuration } from '../util/isValidDuration.std.ts';
 import type { MessageAttributesType } from '../model-types.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 
@@ -378,7 +379,7 @@ export function convertAttachmentDBFieldsToAttachmentType(
   const result: AttachmentType = {
     clientUuid,
     size,
-    duration,
+    duration: isValidDuration(duration) ? duration : undefined,
     contentType: stringToMIMEType(contentType),
     plaintextHash,
     path,

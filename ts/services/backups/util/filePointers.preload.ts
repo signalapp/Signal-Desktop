@@ -51,6 +51,7 @@ import type { BackupContentPolicy } from '../policy.std.ts';
 import { isTestOrMockEnvironment } from '../../../environment.std.ts';
 import { toNumber } from '../../../util/toNumber.std.ts';
 import { isKnownProtoEnumMember } from '../../../util/isKnownProtoEnumMember.std.ts';
+import { isValidDuration } from '../../../util/isValidDuration.std.ts';
 
 export function convertFilePointerToAttachment(
   filePointer: Backups.FilePointer,
@@ -87,10 +88,9 @@ export function convertFilePointerToAttachment(
     audioWaveform: Bytes.isNotEmpty(audioWaveform)
       ? Array.from(audioWaveform)
       : undefined,
-    duration:
-      audioDurationSeconds == null
-        ? undefined
-        : DurationInSeconds.fromSeconds(audioDurationSeconds),
+    duration: isValidDuration(audioDurationSeconds)
+      ? DurationInSeconds.fromSeconds(audioDurationSeconds)
+      : undefined,
     downloadPath: doCreateName(),
   });
 
@@ -247,9 +247,10 @@ export async function getFilePointerForAttachment({
     audioWaveform: attachment.audioWaveform?.length
       ? new Uint8Array(attachment.audioWaveform)
       : null,
-    audioDurationSeconds: isAudio(attachment.contentType)
-      ? (attachment.duration ?? null)
-      : null,
+    audioDurationSeconds:
+      isAudio(attachment.contentType) && isValidDuration(attachment.duration)
+        ? attachment.duration
+        : null,
     locatorInfo: null,
   };
 

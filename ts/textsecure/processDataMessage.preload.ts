@@ -12,6 +12,7 @@ import {
 } from '../util/ServiceId.node.ts';
 import { getTimestampFromLong } from '../util/timestampLongUtils.std.ts';
 import { isKnownProtoEnumMember } from '../util/isKnownProtoEnumMember.std.ts';
+import { isValidDuration } from '../util/isValidDuration.std.ts';
 import { SignalService as Proto } from '../protobuf/index.std.ts';
 import { deriveGroupFields } from '../groups.preload.ts';
 import * as Bytes from '../Bytes.std.ts';
@@ -151,7 +152,9 @@ export function processAttachment(
     audioWaveform: Bytes.isNotEmpty(audioWaveform)
       ? Array.from(audioWaveform.subarray(0, MAX_WAVEFORM_LENGTH))
       : undefined,
-    duration: audioDurationSeconds ?? undefined,
+    duration: isValidDuration(audioDurationSeconds)
+      ? audioDurationSeconds
+      : undefined,
   };
 }
 

@@ -5,6 +5,7 @@ import type { AttachmentType } from '../types/Attachment.std.ts';
 import type { LoggerType } from '../types/Logging.std.ts';
 import { getLocalAttachmentUrl } from './getLocalAttachmentUrl.std.ts';
 import { toLogFormat } from '../types/errors.std.ts';
+import { isValidDuration } from './isValidDuration.std.ts';
 
 export async function captureAudioDuration(
   attachment: AttachmentType,
@@ -40,7 +41,7 @@ export async function captureAudioDuration(
     return attachment;
   }
 
-  if (!Number.isNaN(audio.duration)) {
+  if (isValidDuration(audio.duration)) {
     return {
       ...attachment,
       duration: audio.duration,
