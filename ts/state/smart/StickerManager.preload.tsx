@@ -7,6 +7,7 @@ import { StickerManager } from '../../components/stickers/StickerManager.dom.tsx
 import { getIntl } from '../selectors/user.std.ts';
 import {
   getBlessedStickerPacks,
+  getHiddenStickerPacks,
   getInstalledFavoriteStickers,
   getInstalledStickerPacks,
   getKnownStickerPacks,
@@ -26,6 +27,7 @@ export const SmartStickerManager = memo(function SmartStickerManager() {
   const i18n = useSelector(getIntl);
   const blessedPacks = useSelector(getBlessedStickerPacks);
   const receivedPacks = useSelector(getReceivedStickerPacks);
+  const hiddenPacks = useSelector(getHiddenStickerPacks);
   const installedPacks = useSelector(getInstalledStickerPacks);
   const knownPacks = useSelector(getKnownStickerPacks);
   const tab = useSelector(getStickerManagerTab);
@@ -53,6 +55,13 @@ export const SmartStickerManager = memo(function SmartStickerManager() {
     [markStickerPackAsHidden]
   );
 
+  const unhideStickerPack = useCallback(
+    (packId: string) => {
+      drop(markStickerPackAsHidden(packId, false));
+    },
+    [markStickerPackAsHidden]
+  );
+
   return (
     <StickerManager
       blessedPacks={blessedPacks}
@@ -68,6 +77,8 @@ export const SmartStickerManager = memo(function SmartStickerManager() {
       knownPacks={knownPacks}
       markStickerAsFavorite={markStickerAsFavorite}
       receivedPacks={receivedPacks}
+      hiddenPacks={hiddenPacks}
+      unhideStickerPack={unhideStickerPack}
       uninstallStickerPack={uninstallStickerPack}
       updateStickerPacksPositions={updateStickerPacksPositions}
       showToast={showToast}

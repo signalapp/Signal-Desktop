@@ -7595,6 +7595,44 @@ function deleteStickerPackReference(
       return undefined;
     }
 
+    const [hiddenPackSelect, hiddenPackParams] = sql`
+      SELECT EXISTS (
+        SELECT 1 FROM hidden_sticker_packs
+        WHERE
+          packId = ${packId} AND
+          (
+            unhiddenAtTimestampMs IS NULL OR
+            unhiddenAtTimestampMs IS 0
+          )
+      )
+    `;
+    const hiddenPackExists =
+      db
+        .prepare(hiddenPackSelect, { pluck: true })
+        .get<number>(hiddenPackParams) === 1;
+    if (hiddenPackExists) {
+      return undefined;
+    }
+
+    const [favoriteSelect, favoriteSelectParams] = sql`
+      SELECT EXISTS (
+        SELECT 1 FROM favorite_stickers
+        WHERE
+          packId = ${packId} AND
+          (
+            deletedAtTimestampMs IS NULL OR
+            deletedAtTimestampMs IS 0
+          )
+      )
+    `;
+    const favoriteInPackExists =
+      db
+        .prepare(favoriteSelect, { pluck: true })
+        .get<number>(favoriteSelectParams) === 1;
+    if (favoriteInPackExists) {
+      return undefined;
+    }
+
     const stickerPathRows: Array<{ path: string }> = db
       .prepare(
         `

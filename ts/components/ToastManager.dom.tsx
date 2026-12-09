@@ -983,14 +983,6 @@ function renderToast({
     );
   }
 
-  if (toastType === ToastType.StickerPackUnhidden) {
-    return (
-      <Toast onClose={hideToast}>
-        {i18n('icu:stickers--Toast--StickerPackUnhidden')}
-      </Toast>
-    );
-  }
-
   if (toastType === ToastType.StickerPackInstallFailed) {
     return (
       <Toast onClose={hideToast}>
