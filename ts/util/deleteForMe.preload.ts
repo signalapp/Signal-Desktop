@@ -6,7 +6,10 @@ import lodash from 'lodash';
 import { createLogger } from '../logging/log.std.ts';
 import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 
-import type { MessageAttributesType } from '../model-types.std.ts';
+import type {
+  EditHistoryType,
+  MessageAttributesType,
+} from '../model-types.std.ts';
 import type { ConversationModel } from '../models/conversations.preload.ts';
 import type { AddressableMessage } from '../textsecure/messageReceiverEvents.std.ts';
 import type { AttachmentType } from '../types/Attachment.std.ts';
@@ -90,6 +93,37 @@ export async function deleteAttachmentFromMessage(
   });
 }
 
+function removeFromEditHistory(
+  editHistory: ReadonlyArray<EditHistoryType> | undefined,
+  isTarget: (item: AttachmentType) => boolean
+): {
+  editHistory: ReadonlyArray<EditHistoryType> | undefined;
+  removed: ReadonlyArray<AttachmentType>;
+} {
+  if (editHistory == null) {
+    return { editHistory, removed: [] };
+  }
+
+  const removed: Array<AttachmentType> = [];
+  const result: Array<EditHistoryType> = [];
+  for (const edit of editHistory) {
+    const kept: Array<AttachmentType> = [];
+    for (const item of edit.attachments ?? []) {
+      if (isTarget(item)) {
+        removed.push(item);
+      } else {
+        kept.push(item);
+      }
+    }
+    if (edit.attachments == null) {
+      result.push(edit);
+    } else {
+      result.push({ ...edit, attachments: kept });
+    }
+  }
+  return { editHistory: result, removed };
+}
+
 export async function applyDeleteAttachmentFromMessage(
   message: MessageModel,
   {
@@ -132,17 +166,27 @@ export async function applyDeleteAttachmentFromMessage(
     fieldName: keyof AttachmentType
   ): Promise<boolean> {
     if (value) {
-      const attachment = attachments?.find(
-        item => item.digest && item[fieldName] === value
-      );
+      const isTarget = (item: AttachmentType): boolean => {
+        return Boolean(item.digest) && item[fieldName] === value;
+      };
+      const attachment = attachments?.find(isTarget);
       if (attachment) {
+        const edited = removeFromEditHistory(
+          message.get('editHistory'),
+          isTarget
+        );
         message.set({
           attachments: attachments?.filter(item => item !== attachment),
+          editHistory: edited.editHistory,
         });
         if (shouldSave) {
           await saveMessage(message.attributes, { ourAci, postSaveUpdates });
         }
         await cleanupAttachmentFiles(attachment);
+        for (const copy of edited.removed) {
+          // oxlint-disable-next-line no-await-in-loop
+          await cleanupAttachmentFiles(copy);
+        }
 
         return true;
       }
