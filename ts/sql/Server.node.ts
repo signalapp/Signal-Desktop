@@ -314,6 +314,7 @@ import {
   getUnremindedUnreadMessageTimeRanges,
   getUnreadReminderSummaryData,
 } from './server/unreadReminders.std.ts';
+import { getProfileEtag, setProfileEtag } from './server/profiles.std.ts';
 import { INITIAL_EXPIRE_TIMER_VERSION } from '../util/expirationTimer.std.ts';
 import type { GifType } from '../components/fun/panels/FunPanelGifs.dom.tsx';
 import type { NotificationProfileType } from '../types/NotificationProfile.std.ts';
@@ -600,6 +601,7 @@ export const DataReader: ServerReadableInterface = {
   getAllHiddenStickerPacksActive,
   getHiddenStickerPack,
   getKeyFromStickerPack,
+  getProfileEtag,
   getRecentStickers,
   getRecentEmojis,
   getRecentGifs,
@@ -823,6 +825,8 @@ export const DataWriter: ServerWritableInterface = {
   updateHiddenStickerPack,
   markHiddenStickerPackDeleted,
   deleteHiddenStickerPack,
+
+  setProfileEtag,
 
   updateEmojiUsage,
 
@@ -8937,6 +8941,7 @@ function removeAll(db: WritableDB): void {
       DELETE FROM notificationProfiles;
       DELETE FROM pinnedMessages;
       DELETE FROM preKeys;
+      DELETE FROM profiles;
       DELETE FROM reactions;
       DELETE FROM recentEmojis;
       DELETE FROM recentGifs;

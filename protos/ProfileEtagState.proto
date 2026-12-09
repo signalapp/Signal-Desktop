@@ -1,0 +1,17 @@
+// Copyright 2026 Signal Messenger, LLC
+// SPDX-License-Identifier: AGPL-3.0-only
+
+package signaldesktop;
+
+// Local only: hashed to decide whether a stored profile etag can be sent
+message ProfileEtagState {
+  optional string profileName = 1;
+  optional string profileFamilyName = 2;
+  optional string about = 3;
+  optional string aboutEmoji = 4;
+  optional bool sharingPhoneNumber = 5;
+  optional string remoteAvatarUrl = 6;
+  optional uint32 sealedSender = 7;
+  repeated string badgeIds = 8;
+  repeated string avatarCdnUrlPrefixes = 9;
+}
