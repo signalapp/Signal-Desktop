@@ -49,7 +49,7 @@ import {
 import { isNormalNumber } from '../util/isNormalNumber.std.ts';
 import { isNotNil } from '../util/isNotNil.std.ts';
 import { parseIntOrThrow } from '../util/parseIntOrThrow.std.ts';
-import { updateSchema } from './migrations/index.node.ts';
+import { TEST_CDN0_URL, updateSchema } from './migrations/index.node.ts';
 import type { JSONRows, QueryTemplate, QueryFragment } from './util.std.ts';
 import {
   batchMultiVarQuery,
@@ -1082,11 +1082,13 @@ setSqliteLogger((code, message) => {
 });
 
 export function initialize({
+  cdn0Url,
   configDir,
   key,
   isPrimary,
 }: {
   appVersion: string;
+  cdn0Url: string;
   configDir: string;
   key: string;
   isPrimary: boolean;
@@ -1117,7 +1119,7 @@ export function initialize({
 
     // Only the first worker gets to upgrade the schema. The rest just folow.
     if (isPrimary) {
-      updateSchema(db, logger, { userDataPath: configDir });
+      updateSchema(db, logger, { userDataPath: configDir, cdn0Url });
       WalCheckpoints.setupDeleteTriggers(db, logger);
     }
 
@@ -1146,7 +1148,7 @@ export function setupTests(
   };
   logger = silentLogger;
 
-  updateSchema(db, logger, data);
+  updateSchema(db, logger, { ...data, cdn0Url: TEST_CDN0_URL });
 }
 
 function closeReadable(db: ReadableDB): void {

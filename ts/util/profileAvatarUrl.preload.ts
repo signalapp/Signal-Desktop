@@ -9,10 +9,7 @@ function isFullUrl(value: string): boolean {
   return value.startsWith('https://') || value.startsWith('http://');
 }
 
-/**
- * Stored profile avatars are full URLs (from profiles v2) or CDN0 paths (from
- * v1, storage service and backups). Returns the URL.
- */
+/** Expands a CDN0 avatar path (from REST v1 or older clients) into a full URL */
 export function getProfileAvatarUrl(storedAvatar: string): string {
   if (isFullUrl(storedAvatar)) {
     return storedAvatar;
@@ -20,16 +17,36 @@ export function getProfileAvatarUrl(storedAvatar: string): string {
   return `${cdnUrl0}/${storedAvatar}`;
 }
 
+/** Avatar objects are named `profiles/<id>` on every CDN */
+const PROFILE_AVATAR_URL_PATTERN = /^https?:\/\/[^/]+\/(profiles\/.+)$/;
+
 /**
- * Storage service and backups still carry CDN0 paths, which other clients
- * expect. Avatars on another CDN are kept as they are.
+ * For the deprecated `avatarUrlPath` in storage service and backups: the
+ * `profiles/<id>` part of the URL. Other values are kept as they are.
  */
 export function getProfileAvatarPath(storedAvatar: string): string {
-  const prefix = `${cdnUrl0}/`;
-  if (!storedAvatar.startsWith(prefix)) {
-    return storedAvatar;
+  const match = PROFILE_AVATAR_URL_PATTERN.exec(storedAvatar);
+  return match?.[1] ?? storedAvatar;
+}
+
+/**
+ * Reads the avatar from a storage service or backup account record. Older
+ * clients only update `avatarUrlPath`, so it wins unless the URL ends with it.
+ */
+export function getProfileAvatarUrlFromRecord(
+  avatarUrl: string | null,
+  avatarUrlPath: string | null
+): string | null {
+  if (avatarUrlPath == null || avatarUrlPath === '') {
+    return null;
   }
-  return storedAvatar.slice(prefix.length);
+  if (
+    avatarUrl != null &&
+    (avatarUrl === avatarUrlPath || avatarUrl.endsWith(`/${avatarUrlPath}`))
+  ) {
+    return avatarUrl;
+  }
+  return getProfileAvatarUrl(avatarUrlPath);
 }
 
 export function getAvatarCdnUrlPrefixes(): ReadonlyArray<string> {

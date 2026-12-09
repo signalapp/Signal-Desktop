@@ -1950,6 +1950,7 @@ async function initializeSQL(
       // Initialize with *some* key to setup paths
       await sql.initialize({
         appVersion: app.getVersion(),
+        cdn0Url: config.get<string>('cdn.0'),
         configDir: userDataPath,
         key: 'abcd',
         logger: log,
@@ -1974,6 +1975,7 @@ async function initializeSQL(
     // init to finish.
     await sql.initialize({
       appVersion: app.getVersion(),
+      cdn0Url: config.get<string>('cdn.0'),
       configDir: userDataPath,
       key,
       logger: log,

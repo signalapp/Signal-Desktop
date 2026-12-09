@@ -272,7 +272,8 @@ message AccountRecord {
   bytes profileKey = 1;
   string givenName = 2;
   string familyName = 3;
-  string avatarUrlPath = 4;
+  string avatarUrlPath = 4; // Deprecated: will eventually be fully replaced by avatarUrl
+  string avatarUrl = 61;
   bool noteToSelfArchived = 5;
   bool readReceipts = 6;
   bool sealedSenderIndicators = 7;

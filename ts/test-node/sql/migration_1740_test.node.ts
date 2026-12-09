@@ -13,6 +13,7 @@ import {
 } from './helpers.node.ts';
 
 import type { WritableDB } from '../../sql/Interface.std.ts';
+import { TEST_CDN0_URL } from '../../sql/migrations/index.node.ts';
 import {
   createAbsolutePathGetter,
   type ConversationAttributesType,
@@ -38,7 +39,10 @@ describe('SQL/updateToSchemaVersion1740', () => {
   beforeEach(() => {
     tempDir = mkdtempSync(join(tmpdir(), 'Signal'));
     db = createDB();
-    updateToVersion(db, 1730, { userDataPath: tempDir });
+    updateToVersion(db, 1730, {
+      userDataPath: tempDir,
+      cdn0Url: TEST_CDN0_URL,
+    });
   });
 
   afterEach(async () => {
@@ -293,7 +297,10 @@ describe('SQL/updateToSchemaVersion1740', () => {
 
     insertData(db, 'conversations', initialData);
 
-    updateToVersion(db, 1740, { userDataPath: tempDir });
+    updateToVersion(db, 1740, {
+      userDataPath: tempDir,
+      cdn0Url: TEST_CDN0_URL,
+    });
 
     assert.deepStrictEqual(getTableData(db, 'conversations'), [
       initialData[0],

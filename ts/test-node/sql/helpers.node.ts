@@ -8,7 +8,11 @@ import SQL from '@signalapp/sqlcipher';
 
 import type { ReadableDB, WritableDB } from '../../sql/Interface.std.ts';
 import type { QueryTemplate } from '../../sql/util.std.ts';
-import { SCHEMA_VERSIONS } from '../../sql/migrations/index.node.ts';
+import {
+  SCHEMA_VERSIONS,
+  TEST_CDN0_URL,
+  type SchemaUpdateData,
+} from '../../sql/migrations/index.node.ts';
 import { consoleLogger } from '../../util/consoleLogger.std.ts';
 
 const { noop } = lodash;
@@ -22,7 +26,7 @@ export function createDB(): WritableDB {
 export function updateToVersion(
   db: WritableDB,
   version: number,
-  data: { userDataPath: string } = { userDataPath: cwd() }
+  data: SchemaUpdateData = { userDataPath: cwd(), cdn0Url: TEST_CDN0_URL }
 ): void {
   const startVersion = db.pragma('user_version', { simple: true }) as number;
   if (startVersion === version) {

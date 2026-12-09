@@ -164,6 +164,7 @@ import {
 import { normalizeNotificationProfileId } from '../../types/NotificationProfile-node.node.ts';
 import { updateBackupMediaDownloadProgress } from '../../util/updateBackupMediaDownloadProgress.dom.ts';
 import { itemStorage } from '../../textsecure/Storage.dom.ts';
+import { getProfileAvatarUrlFromRecord } from '../../util/profileAvatarUrl.preload.ts';
 import { ChatFolderType } from '../../types/ChatFolder.std.ts';
 import type { ChatFolderId, ChatFolder } from '../../types/ChatFolder.std.ts';
 import { getPinnedMessagesLimit } from '../../util/pinnedMessages.std.ts';
@@ -819,6 +820,7 @@ export class BackupImportStream extends Writable {
     givenName,
     familyName,
     avatarUrlPath,
+    avatarUrl,
     backupsSubscriberData,
     donationSubscriberData,
     accountSettings,
@@ -875,8 +877,9 @@ export class BackupImportStream extends Writable {
     if (bioEmoji != null) {
       me.aboutEmoji = Emoji.unsafeCastMaybeInvalidStringToVariant(bioEmoji);
     }
-    if (avatarUrlPath != null) {
-      await itemStorage.put('avatarUrl', avatarUrlPath);
+    const avatar = getProfileAvatarUrlFromRecord(avatarUrl, avatarUrlPath);
+    if (avatar != null) {
+      await itemStorage.put('avatarUrl', avatar);
     }
     if (donationSubscriberData != null) {
       const { subscriberId, currencyCode, manuallyCancelled } =
