@@ -1266,7 +1266,7 @@ export class BackupImportStream extends Writable {
     }
 
     if (contact.blocked) {
-      if (serviceId) {
+      if (isAciString(serviceId)) {
         await itemStorage.blocked.addBlockedServiceId(
           serviceId,
           contact.blockedAtTimestamp

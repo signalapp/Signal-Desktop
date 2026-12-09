@@ -114,7 +114,7 @@ export class Blocked {
   }
 
   public async addBlockedServiceId(
-    serviceId: ServiceIdString,
+    serviceId: AciString,
     blockedAt: number | undefined
   ): Promise<void> {
     if (isReservedServiceId(serviceId)) {
@@ -135,9 +135,7 @@ export class Blocked {
     await this.#storage.put(BLOCKED_UUIDS_ID, (array || []).concat(data));
   }
 
-  public async removeBlockedServiceId(
-    serviceId: ServiceIdString
-  ): Promise<void> {
+  public async removeBlockedServiceId(serviceId: AciString): Promise<void> {
     if (isReservedServiceId(serviceId)) {
       log.error('Attempting to unblock release notes chat by serviceId');
       return;

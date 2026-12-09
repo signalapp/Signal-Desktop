@@ -1312,9 +1312,13 @@ export class BackupExportStream {
 
       strictAssert(recipientId != null, 'recipientId must exist');
 
-      const blockedItem = convo.serviceId
+      const blockedServiceId = convo.serviceId
         ? itemStorage.blocked.getBlockedServiceIds().get(convo.serviceId)
         : undefined;
+      const blockedE164 = convo.e164
+        ? itemStorage.blocked.getBlockedNumbers().get(convo.e164)
+        : undefined;
+      const blockedItem = blockedServiceId ?? blockedE164;
 
       return {
         id: recipientId,
