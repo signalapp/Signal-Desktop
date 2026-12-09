@@ -5951,7 +5951,7 @@
     "description": "Shown in timeline or conversation preview when v2 group changes"
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and erased the group messages on their device.",
+    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device.",
     "description": "Shown in timeline or conversation preview when v2 group changes"
   },
   "icu:GroupV2--member-remove--other--self": {
@@ -5963,7 +5963,7 @@
     "description": "Shown in timeline or conversation preview when v2 group changes"
   },
   "icu:GroupV2--member-remove-super--other--you": {
-    "messageformat": "You removed {memberName} and erased the group messages on their device.",
+    "messageformat": "You removed {memberName} and deleted the group messages on their device.",
     "description": "Shown in timeline or conversation preview when v2 group changes"
   },
   "icu:GroupV2--member-remove--other--unknown": {
@@ -5975,7 +5975,7 @@
     "description": "Shown in timeline or conversation preview when v2 group changes"
   },
   "icu:GroupV2--member-remove-super--you--other": {
-    "messageformat": "{adminName} removed you and erased the group messages on your device.",
+    "messageformat": "{adminName} removed you and deleted the group messages on your device.",
     "description": "Shown in timeline or conversation preview when v2 group changes"
   },
   "icu:GroupV2--member-remove--you--you": {
