@@ -20,6 +20,10 @@ import {
   handleMultipleSendErrors,
   maybeExpandErrors,
 } from './handleMultipleSendErrors.std.ts';
+import {
+  shouldSendToConversation,
+  shouldSendToDirectConversation,
+} from './shouldSendToConversation.dom.ts';
 
 export type SendMessageJobOptions<Data> = Readonly<{
   sendName: string; // ex: 'sendExampleMessage'
@@ -139,6 +143,12 @@ export function createSendMessageJob<Data>(
           }
         );
       } else if (isDirectConversation(conversation.attributes)) {
+        const [ok, refusal] = shouldSendToDirectConversation(conversation);
+        if (!ok) {
+          log.info(refusal.logLine);
+          return;
+        }
+
         const recipientServiceId = recipientServiceIdsWithoutMe.at(0);
 
         if (recipientServiceId == null) {
@@ -173,6 +183,10 @@ export function createSendMessageJob<Data>(
           }
         );
       } else if (isGroupV2(conversation.attributes)) {
+        if (!shouldSendToConversation(conversation, { log })) {
+          return;
+        }
+
         await conversation.queueJob(
           `conversationQueue/${sendName}/group`,
           async abortSignal => {

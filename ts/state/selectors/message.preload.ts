@@ -2861,6 +2861,9 @@ export function canPinMessages(conversation: ConversationType): boolean {
   if (isReservedConversation(conversation)) {
     return false;
   }
+  if (!conversation.acceptedMessageRequest) {
+    return false;
+  }
   return (
     conversation.type === 'direct' ||
     (conversation.canEditGroupInfo === true && !conversation.terminated)
