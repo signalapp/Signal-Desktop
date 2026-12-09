@@ -36,6 +36,11 @@ describe('AttachmentLocalBackupManager', () => {
       assert.strictEqual(getExtension('image/jpeg.', undefined), undefined);
     });
 
+    it('ignores dangerous extensions', () => {
+      assert.strictEqual(getExtension(IMAGE_JPEG, 'holiday.HTA'), 'jpeg');
+      assert.strictEqual(getExtension(undefined, 'setup.exe'), undefined);
+    });
+
     it('uses txt for signal plain text attachments', () => {
       assert.strictEqual(getExtension('text/x-signal-plain', undefined), 'txt');
     });
