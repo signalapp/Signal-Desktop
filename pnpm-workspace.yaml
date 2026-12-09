@@ -80,6 +80,11 @@ auditConfig:
     - GHSA-ph3c-p786-j4rp # tar (dev scenarios only)
     - GHSA-xm6h-2993-3ch9 # tar (dev scenarios only)
     - GHSA-9hmx-4f52-v64x # tar (dev scenarios only)
+    - GHSA-9239-v992-p74f # tar (dev scenarios only)
+    - GHSA-5qxq-cgm8-6j7r # tar (dev scenarios only)
+    - GHSA-343g-5v7x-x325 # tar (dev scenarios only)
+    - GHSA-p96f-8xj2-g85p # tar (dev scenarios only)
+    - GHSA-c6wh-w8c3-cv3g # glob 7 (jest, nyc, rimraf, @electron/asar; no fix below 14)
 
 overrides:
   '@electron/rebuild>node-gyp': '13.1.0'
