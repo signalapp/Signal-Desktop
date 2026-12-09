@@ -31,7 +31,7 @@ import { VIDEO_MP4 } from '../types/MIME.std.ts';
 import { TRANSCODABLE_VIDEO_FORMATS } from '../types/VisualAttachment.dom.ts';
 import { DataWriter } from '../sql/Client.dom.ts';
 import { getValue as getRemoteConfigValue } from '../RemoteConfig.std.ts';
-import { NodeInputStream } from './NodeInputStream.node.ts';
+import { WebInputStream } from './WebInputStream.node.ts';
 import {
   maybeDeleteAttachmentFile,
   getAbsoluteTempPath,
@@ -67,10 +67,7 @@ async function streamMP4Sanitize(
   const preprocess = new TransformStream();
 
   const [result] = await Promise.all([
-    sanitize(
-      new NodeInputStream(Readable.from(preprocess.readable)),
-      BigInt(attachment.size)
-    ),
+    sanitize(new WebInputStream(preprocess.readable), BigInt(attachment.size)),
     readAttachment({
       size: attachment.size,
       path: attachment.path,
