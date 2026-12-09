@@ -53,6 +53,13 @@ const PLACEHOLDER_ATTACHMENT: AttachmentType = {
   size: 0,
 };
 
+function isMessageErased(message: MessageModel): boolean {
+  if (message.get('isErased')) {
+    return true;
+  }
+  return message.get('deletedForEveryone') === true;
+}
+
 function isBackfillEnabled(): boolean {
   if (window.ConversationController.areWePrimaryDevice()) {
     return false;
@@ -158,6 +165,12 @@ export class AttachmentBackfill {
       } else {
         throw missingCaseError(response.error);
       }
+      return;
+    }
+
+    if (isMessageErased(message)) {
+      log.warn(`${logId}: message was erased, ignoring response`);
+      this.#pendingRequests.delete(message.id);
       return;
     }
 
@@ -408,6 +421,11 @@ export class AttachmentBackfill {
 
     const logId = `attachmentBackfill.onTimeout(${message.get('sent_at')})`;
     log.info(`${logId}: onTimeout`);
+
+    if (isMessageErased(message)) {
+      log.warn(`${logId}: message was erased, ignoring timeout`);
+      return;
+    }
 
     const bodyAttachment = message.get('bodyAttachment');
     if (bodyAttachment != null && isDownloading(bodyAttachment)) {
