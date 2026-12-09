@@ -2,8 +2,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { join, normalize, basename, parse as pathParse } from 'node:path';
-import { existsSync, createWriteStream } from 'node:fs';
-import { unlink } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { open, unlink } from 'node:fs/promises';
+import type { FileHandle } from 'node:fs/promises';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { v4 as getGuid } from 'uuid';
@@ -31,12 +32,24 @@ export const createAbsolutePathGetter =
     return normalized;
   };
 
+async function openForWriting(target: string): Promise<FileHandle> {
+  try {
+    return await open(target, 'w');
+  } catch (error) {
+    // The original error message has the full path
+    throw new Error(`Failed to open file for writing: ${error.code}`);
+  }
+}
+
 async function writeWithAttributes(
   target: string,
   data: Readable
 ): Promise<void> {
+  // Open before piping so the error doesn't destroy `data` with the path in it
+  const fileHandle = await openForWriting(target);
+
   try {
-    await using outStream = createWriteStream(target);
+    await using outStream = fileHandle.createWriteStream();
     await pipeline(data, outStream);
   } catch (error) {
     log.error('Failed to write data to disk, unlinking');
