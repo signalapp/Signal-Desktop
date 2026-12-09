@@ -145,6 +145,7 @@ import { registrationJobQueue } from './jobs/registrationJobQueue.preload.ts';
 import Actions = Proto.GroupChange.Actions;
 import AccessRequired = Proto.AccessControl.AccessRequired;
 import MemberRole = Proto.Member.Role;
+import { maybeNotify } from './messages/maybeNotify.preload.ts';
 
 const { compact, difference, flatten, fromPairs, isNumber, omit, values } =
   lodash;
@@ -3693,6 +3694,15 @@ async function appendChangeMessages(
 
     const model = window.MessageCache.register(new MessageModel(changeMessage));
     drop(conversation.onNewMessage(model));
+
+    drop(
+      maybeNotify({
+        kind: 'groupUpdate',
+        message: model.attributes,
+        conversation,
+      })
+    );
+
     newMessages += 1;
   }
 

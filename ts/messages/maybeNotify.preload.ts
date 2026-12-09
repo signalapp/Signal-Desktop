@@ -26,6 +26,7 @@ import { shouldStoryReplyNotifyUser } from '../util/shouldStoryReplyNotifyUser.d
 import { ReactionSource } from '../reactions/ReactionSource.std.ts';
 import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { missingCaseError } from '../util/missingCaseError.std.ts';
+import { strictAssert } from '../util/assert.std.ts';
 
 const log = createLogger('maybeNotify');
 
@@ -58,12 +59,18 @@ type NormalMessageNotifyData = Readonly<{
   message: Readonly<MessageAttributesType>;
 }>;
 
+type GroupUpdateNotifyData = Readonly<{
+  kind: 'groupUpdate';
+  message: Readonly<MessageAttributesType>;
+}>;
+
 type NotifyData =
   | ReactionNotifyData
   | PollVoteNotifyData
   | PollTerminateNotifyData
   | DeliveryIssueNotifyData
-  | NormalMessageNotifyData;
+  | NormalMessageNotifyData
+  | GroupUpdateNotifyData;
 
 type MaybeNotifyArgs = {
   conversation: ConversationModel;
@@ -126,6 +133,10 @@ export async function maybeNotify(args: MaybeNotifyArgs): Promise<void> {
       message: args.message,
       conversation,
     });
+  } else if (args.kind === 'groupUpdate') {
+    warrantsNotification = doesGroupUpdateWarrantNotification({
+      message: args.message,
+    });
   } else {
     throw missingCaseError(args);
   }
@@ -176,6 +187,9 @@ export async function maybeNotify(args: MaybeNotifyArgs): Promise<void> {
     sender = getAuthor(args.message);
     messageForNotification = args.message;
   } else if (args.kind === 'normalMessage') {
+    sender = getAuthor(args.message);
+    messageForNotification = args.message;
+  } else if (args.kind === 'groupUpdate') {
     sender = getAuthor(args.message);
     messageForNotification = args.message;
   } else {
@@ -283,6 +297,43 @@ async function doesMessageWarrantNotification({
   }
 
   return true;
+}
+
+function doesGroupUpdateWarrantNotification({
+  message,
+}: {
+  message: MessageAttributesType;
+}): boolean {
+  if (message.type !== 'group-v2-change') {
+    return false;
+  }
+
+  const ourAci = itemStorage.user.getCheckedAci();
+  if (message.sourceServiceId === ourAci) {
+    return false;
+  }
+
+  const { groupV2Change } = message;
+  if (!groupV2Change) {
+    return false;
+  }
+
+  if (groupV2Change.details.length !== 1) {
+    return false;
+  }
+
+  const [first] = groupV2Change.details;
+  strictAssert(first, 'Missing first');
+
+  if (first.type === 'member-remove') {
+    return first.aci === ourAci;
+  }
+
+  if (first.type === 'terminated') {
+    return true;
+  }
+
+  return false;
 }
 
 function isAllowedByConversation(args: MaybeNotifyArgs): boolean {
