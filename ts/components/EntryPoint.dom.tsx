@@ -92,7 +92,7 @@ export function EntryPoint({
                 {i18n('icu:EntryPoint--Title--Line2')}
               </div>
               <Spacer className={tw('h-12')} />
-              <InputContainer className={tw('w-43.75')}>
+              <InputContainer className={tw('min-w-43.75')}>
                 <AxoButton.Root
                   variant="strong-primary"
                   size="lg"

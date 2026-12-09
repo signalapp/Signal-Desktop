@@ -10018,6 +10018,7 @@
   },
   "icu:EntryPoint--link-button": {
     "messageformat": "Link your account",
+    "limit": 32,
     "description": "Button on the first screen shown in the app, which takes you to the 'link device' flow"
   },
   "icu:EntryPoint--more-options-button": {
