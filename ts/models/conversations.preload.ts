@@ -6365,6 +6365,10 @@ export class ConversationModel {
     if (!this.get('shareMyPhoneNumber')) {
       return undefined;
     }
+    // Messages sent before the user accepts a request must not carry it
+    if (!this.getAccepted({ ignoreEmptyConvo: true })) {
+      return undefined;
+    }
     return signalProtocolStore.signAlternateIdentity();
   }
 
