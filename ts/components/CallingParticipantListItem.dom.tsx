@@ -20,6 +20,7 @@ export type ParticipantType = ConversationType & {
   demuxId?: number;
   hasRemoteAudio?: boolean;
   hasRemoteVideo?: boolean;
+  isAudioMutedLocally?: boolean;
   isHandRaised?: boolean;
   presenting?: boolean;
 };
@@ -49,6 +50,7 @@ export function CallingParticipantListItem({
     demuxId,
     hasRemoteAudio,
     id: participantConversationId,
+    isAudioMutedLocally,
     isMe,
   } = participant;
 
@@ -163,6 +165,17 @@ export function CallingParticipantListItem({
           </div>
         )}
       </div>
+      {isAudioMutedLocally && (
+        <span
+          className={classNames(
+            'module-calling-participants-list__status-icon',
+            'module-calling-participants-list__muted--locally'
+          )}
+          role="img"
+          aria-label={i18n('icu:CallingAudioIndicator__MutedForMe')}
+          title={i18n('icu:CallingAudioIndicator__MutedForMe')}
+        />
+      )}
       <span
         className={classNames(
           'module-calling-participants-list__status-icon',

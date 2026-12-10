@@ -20,6 +20,7 @@ import { isCallLinkAdmin } from '../../types/CallLink.std.ts';
 import { isFeaturedEnabledSelector } from '../../util/isFeatureEnabled.dom.ts';
 import { getMe } from '../selectors/conversations.dom.ts';
 import { CallingParticipantMenu } from '../../components/CallingParticipantMenu.dom.tsx';
+import { calling } from '../../services/calling.preload.ts';
 import type { AxoMenuBuilder } from '../../axo/menus/AxoMenuBuilder.dom.tsx';
 
 export type PropsType = {
@@ -74,8 +75,14 @@ export const SmartCallingParticipantMenu = memo(
 
     const { showContactModal } = useGlobalModalActions();
     const { showConversation } = useConversationsActions();
-    const { blockClient, setLocalAudio, removeClient, sendRemoteMute } =
-      useCallingActions();
+    const {
+      blockClient,
+      setLocalAudio,
+      removeClient,
+      sendRemoteMute,
+      setParticipantAudioMutedLocally,
+      setParticipantAudioVolumeLocally,
+    } = useCallingActions();
 
     let participantTitle: string | undefined;
     let onMuteAudio: (() => void) | null;
@@ -122,6 +129,41 @@ export const SmartCallingParticipantMenu = memo(
       }
     }
 
+    // "Mute for me" silences a participant and the volume slider makes them
+    // louder or quieter, on this device only. Each needs a RingRTC build with
+    // support for it.
+    let onMuteForMe: (() => void) | null = null;
+    let onUnmuteForMe: (() => void) | null = null;
+    let volume: number | null = null;
+    let onVolumeChange: ((newVolume: number) => void) | null = null;
+    const remoteParticipant =
+      activeCall &&
+      'localDemuxId' in activeCall &&
+      demuxId !== undefined &&
+      demuxId !== localDemuxId
+        ? activeCall.remoteParticipants.find(
+            participant => participant.demuxId === demuxId
+          )
+        : undefined;
+    if (remoteParticipant && calling.isLocalAudioMuteSupported()) {
+      const { aci } = remoteParticipant;
+      const isMutedForMe =
+        activeCallState?.locallyMutedAcis?.includes(aci) ?? false;
+      if (isMutedForMe) {
+        onUnmuteForMe = () =>
+          setParticipantAudioMutedLocally({ aci, muted: false });
+      } else {
+        onMuteForMe = () =>
+          setParticipantAudioMutedLocally({ aci, muted: true });
+      }
+    }
+    if (remoteParticipant && calling.isLocalAudioVolumeSupported()) {
+      const { aci } = remoteParticipant;
+      volume = activeCallState?.localAudioVolumes?.[aci] ?? 1;
+      onVolumeChange = newVolume =>
+        setParticipantAudioVolumeLocally({ aci, volume: newVolume });
+    }
+
     let onBlockFromCall: (() => void) | null = null;
     let onRemoveFromCall: (() => void) | null = null;
     if (activeCallState?.callMode === CallMode.Adhoc) {
@@ -145,9 +187,13 @@ export const SmartCallingParticipantMenu = memo(
         i18n={i18n}
         isMuteAudioDisabled={!hasAudio}
         participantTitle={participantTitle}
+        volume={volume}
         onBlockFromCall={onBlockFromCall}
         onMuteAudio={onMuteAudio}
         onUnmuteAudio={onUnmuteAudio}
+        onMuteForMe={onMuteForMe}
+        onUnmuteForMe={onUnmuteForMe}
+        onVolumeChange={onVolumeChange}
         onGoToChat={onGoToChat}
         onRemoveFromCall={onRemoveFromCall}
         onViewProfile={onViewProfile}

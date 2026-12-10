@@ -75,3 +75,56 @@ export function Random(args: Props): JSX.Element {
     />
   );
 }
+
+export function MutedForMe(args: Props): JSX.Element {
+  return (
+    <CallingAudioIndicator
+      hasAudio={args.hasAudio}
+      audioLevel={0}
+      shouldShowSpeaking={false}
+      isMutedLocally
+      mutedLocallyLabel="Muted for you"
+    />
+  );
+}
+
+export function MutedForMeAndSelfMuted(): JSX.Element {
+  return (
+    <CallingAudioIndicator
+      hasAudio={false}
+      audioLevel={0}
+      shouldShowSpeaking={false}
+      isMutedLocally
+      mutedLocallyLabel="Muted for you"
+    />
+  );
+}
+
+export function MutedForMeTalking(args: Props): JSX.Element {
+  const [isTalking, setIsTalking] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsTalking(!isTalking);
+    }, 1500);
+
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [isTalking, setIsTalking]);
+
+  const audioLevel = isTalking ? 0.75 : 0;
+  const isSpeaking = useValueAtFixedRate(audioLevel > 0, SPEAKING_LINGER_MS);
+
+  return (
+    <CallingAudioIndicator
+      hasAudio={args.hasAudio}
+      audioLevel={audioLevel}
+      shouldShowSpeaking={isSpeaking}
+      isMutedLocally
+      mutedLocallyLabel={
+        isSpeaking ? 'Muted for you (talking)' : 'Muted for you'
+      }
+    />
+  );
+}

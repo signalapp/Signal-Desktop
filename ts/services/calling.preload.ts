@@ -594,6 +594,37 @@ export type SetLocalPreviewContainerType = {
   sizeCallback: SizeCallbackType | undefined;
 };
 
+type GroupCallWithIncomingAudioMute = GroupCall & {
+  setIncomingAudioMuted(demuxId: number, muted: boolean): void;
+};
+
+// Muting a participant on this device only needs a RingRTC build that has
+// GroupCall#setIncomingAudioMuted. The published @signalapp/ringrtc doesn't,
+// so check before using it.
+function supportsIncomingAudioMute(
+  groupCall: GroupCall
+): groupCall is GroupCallWithIncomingAudioMute {
+  return (
+    typeof (groupCall as Partial<GroupCallWithIncomingAudioMute>)
+      .setIncomingAudioMuted === 'function'
+  );
+}
+
+type GroupCallWithIncomingAudioVolume = GroupCall & {
+  setIncomingAudioVolume(demuxId: number, volume: number): void;
+};
+
+// Same for changing a participant's volume on this device only, with
+// GroupCall#setIncomingAudioVolume.
+function supportsIncomingAudioVolume(
+  groupCall: GroupCall
+): groupCall is GroupCallWithIncomingAudioVolume {
+  return (
+    typeof (groupCall as Partial<GroupCallWithIncomingAudioVolume>)
+      .setIncomingAudioVolume === 'function'
+  );
+}
+
 class CallingClass {
   readonly #videoCapturer: GumVideoCapturer;
   readonly videoRenderer: CanvasVideoRenderer;
@@ -626,6 +657,20 @@ class CallingClass {
   // Send our profile key to other participants in call link calls to ensure they
   // can see our profile info. Only send once per aci until the next app start.
   readonly #sendProfileKeysForAdhocCallCache: Set<AciString>;
+
+  // Participants whose audio is muted on this device only, by call. Keyed by
+  // ACI so the mute survives a participant rejoining with a new demux ID.
+  readonly #locallyMutedAcisByCall = new Map<string, Set<AciString>>();
+  // The demux IDs that RingRTC currently has muted locally, by call.
+  readonly #appliedLocalAudioMutesByCall = new Map<string, Set<number>>();
+  // Participants whose volume is changed on this device only, by call. Also
+  // keyed by ACI. 1 is the original volume.
+  readonly #localAudioVolumesByCall = new Map<string, Map<AciString, number>>();
+  // The volumes that RingRTC currently has, by demux ID, by call.
+  readonly #appliedLocalAudioVolumesByCall = new Map<
+    string,
+    Map<number, number>
+  >();
 
   constructor() {
     this.#videoCapturer = new GumVideoCapturer();
@@ -1759,6 +1804,10 @@ class CallingClass {
           this.disableLocalVideo();
 
           delete this.#callsLookup[conversationId];
+          this.#locallyMutedAcisByCall.delete(conversationId);
+          this.#appliedLocalAudioMutesByCall.delete(conversationId);
+          this.#localAudioVolumesByCall.delete(conversationId);
+          this.#appliedLocalAudioVolumesByCall.delete(conversationId);
 
           if (
             updateMessageState === GroupCallUpdateMessageState.SentJoin &&
@@ -2183,6 +2232,150 @@ class CallingClass {
     groupCall.sendRemoteMuteRequest(demuxId);
   }
 
+  public isLocalAudioMuteSupported(): boolean {
+    return supportsIncomingAudioMute(GroupCall.prototype);
+  }
+
+  // Mutes or unmutes every device of one participant on this device only.
+  // Nothing is sent to the participant or to the calling server.
+  public setParticipantAudioMutedLocally(
+    conversationId: string,
+    aci: AciString,
+    muted: boolean
+  ): void {
+    const groupCall = this.#getGroupCall(conversationId);
+    if (!groupCall) {
+      throw new Error('Could not find matching call');
+    }
+
+    let mutedAcis = this.#locallyMutedAcisByCall.get(conversationId);
+    if (!mutedAcis) {
+      mutedAcis = new Set();
+      this.#locallyMutedAcisByCall.set(conversationId, mutedAcis);
+    }
+    if (muted) {
+      mutedAcis.add(aci);
+    } else {
+      mutedAcis.delete(aci);
+    }
+
+    this.#applyLocalAudioMutes(conversationId, groupCall);
+  }
+
+  // Brings RingRTC's locally muted demux IDs in line with the muted ACIs.
+  // Runs on every group call state change, so a muted participant who
+  // rejoins (with a new demux ID) is muted again.
+  #applyLocalAudioMutes(conversationId: string, groupCall: GroupCall): void {
+    const mutedAcis = this.#locallyMutedAcisByCall.get(conversationId);
+    const appliedDemuxIds =
+      this.#appliedLocalAudioMutesByCall.get(conversationId) ??
+      new Set<number>();
+    if (!mutedAcis?.size && !appliedDemuxIds.size) {
+      return;
+    }
+
+    if (!supportsIncomingAudioMute(groupCall)) {
+      log.warn(
+        'applyLocalAudioMutes: this RingRTC build cannot mute participants locally'
+      );
+      return;
+    }
+
+    const demuxIdsToMute = new Set<number>();
+    for (const remoteDeviceState of groupCall.getRemoteDeviceStates() ?? []) {
+      const userIdBytes: Uint8Array<ArrayBuffer> = remoteDeviceState.userId;
+      const aci = bytesToUuid(userIdBytes);
+      if (aci && isAciString(aci) && mutedAcis?.has(aci)) {
+        demuxIdsToMute.add(remoteDeviceState.demuxId);
+      }
+    }
+
+    for (const demuxId of demuxIdsToMute) {
+      if (!appliedDemuxIds.has(demuxId)) {
+        groupCall.setIncomingAudioMuted(demuxId, true);
+      }
+    }
+    for (const demuxId of appliedDemuxIds) {
+      if (!demuxIdsToMute.has(demuxId)) {
+        groupCall.setIncomingAudioMuted(demuxId, false);
+      }
+    }
+
+    this.#appliedLocalAudioMutesByCall.set(conversationId, demuxIdsToMute);
+  }
+
+  public isLocalAudioVolumeSupported(): boolean {
+    return supportsIncomingAudioVolume(GroupCall.prototype);
+  }
+
+  // Changes the volume of every device of one participant on this device only.
+  // Nothing is sent to the participant or to the calling server.
+  public setParticipantAudioVolumeLocally(
+    conversationId: string,
+    aci: AciString,
+    volume: number
+  ): void {
+    const groupCall = this.#getGroupCall(conversationId);
+    if (!groupCall) {
+      throw new Error('Could not find matching call');
+    }
+
+    let volumes = this.#localAudioVolumesByCall.get(conversationId);
+    if (!volumes) {
+      volumes = new Map();
+      this.#localAudioVolumesByCall.set(conversationId, volumes);
+    }
+    if (volume === 1) {
+      volumes.delete(aci);
+    } else {
+      volumes.set(aci, volume);
+    }
+
+    this.#applyLocalAudioVolumes(conversationId, groupCall);
+  }
+
+  // Brings RingRTC's volumes by demux ID in line with the volumes by ACI, like
+  // #applyLocalAudioMutes.
+  #applyLocalAudioVolumes(conversationId: string, groupCall: GroupCall): void {
+    const volumes = this.#localAudioVolumesByCall.get(conversationId);
+    const appliedVolumes =
+      this.#appliedLocalAudioVolumesByCall.get(conversationId) ??
+      new Map<number, number>();
+    if (!volumes?.size && !appliedVolumes.size) {
+      return;
+    }
+
+    if (!supportsIncomingAudioVolume(groupCall)) {
+      log.warn(
+        'applyLocalAudioVolumes: this RingRTC build cannot change volumes locally'
+      );
+      return;
+    }
+
+    const volumesToApply = new Map<number, number>();
+    for (const remoteDeviceState of groupCall.getRemoteDeviceStates() ?? []) {
+      const userIdBytes: Uint8Array<ArrayBuffer> = remoteDeviceState.userId;
+      const aci = bytesToUuid(userIdBytes);
+      const volume = aci && isAciString(aci) ? volumes?.get(aci) : undefined;
+      if (volume !== undefined) {
+        volumesToApply.set(remoteDeviceState.demuxId, volume);
+      }
+    }
+
+    for (const [demuxId, volume] of volumesToApply) {
+      if (appliedVolumes.get(demuxId) !== volume) {
+        groupCall.setIncomingAudioVolume(demuxId, volume);
+      }
+    }
+    for (const demuxId of appliedVolumes.keys()) {
+      if (!volumesToApply.has(demuxId)) {
+        groupCall.setIncomingAudioVolume(demuxId, 1);
+      }
+    }
+
+    this.#appliedLocalAudioVolumesByCall.set(conversationId, volumesToApply);
+  }
+
   // See the comment in types/Calling.ts to explain why we have to do this conversion.
   #convertRingRtcConnectionState(
     connectionState: ConnectionState
@@ -2449,6 +2642,8 @@ class CallingClass {
     groupCall: GroupCall,
     callMode: CallMode.Group | CallMode.Adhoc
   ): void {
+    this.#applyLocalAudioMutes(conversationId, groupCall);
+    this.#applyLocalAudioVolumes(conversationId, groupCall);
     this.#reduxInterface?.groupCallStateChange({
       conversationId,
       callMode,

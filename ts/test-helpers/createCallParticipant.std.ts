@@ -18,6 +18,7 @@ export function createCallParticipant(
     demuxId: 2,
     hasRemoteAudio: Boolean(participantProps.hasRemoteAudio),
     hasRemoteVideo: Boolean(participantProps.hasRemoteVideo),
+    isAudioMutedLocally: participantProps.isAudioMutedLocally,
     isOnlyHandRaised: Boolean(participantProps.isOnlyHandRaised),
     mediaKeysReceived: Boolean(participantProps.mediaKeysReceived),
     presenting: Boolean(participantProps.presenting),

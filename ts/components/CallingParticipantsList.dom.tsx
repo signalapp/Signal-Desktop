@@ -16,6 +16,7 @@ export type CallingParticipantType = ConversationType & {
   demuxId?: number;
   hasRemoteAudio?: boolean;
   hasRemoteVideo?: boolean;
+  isAudioMutedLocally?: boolean;
   isHandRaised?: boolean;
   presenting?: boolean;
 };

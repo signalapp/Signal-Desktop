@@ -3874,6 +3874,17 @@ button.module-image__border-overlay:focus-visible {
         variables.$color-white
       );
     }
+
+    &--locally {
+      @include mixins.color-svg(
+        '../images/icons/v3/speaker/speaker-slash.svg',
+        variables.$color-white
+      );
+
+      & {
+        margin-inline-end: 0;
+      }
+    }
   }
 
   &__presenting {

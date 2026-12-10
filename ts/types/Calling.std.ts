@@ -186,6 +186,7 @@ export type GroupCallRemoteParticipantType = ConversationType & {
   demuxId: number;
   hasRemoteAudio: boolean;
   hasRemoteVideo: boolean;
+  isAudioMutedLocally?: boolean;
   isOnlyHandRaised: boolean;
   mediaKeysReceived: boolean;
   presenting: boolean;

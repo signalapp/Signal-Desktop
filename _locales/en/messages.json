@@ -2697,6 +2697,10 @@
     "messageformat": "More options",
     "description": "Tooltip label for button in the calling screen that opens a menu with other call actions such as React or Raise Hand."
   },
+  "icu:CallingParticipantMenu__Volume": {
+    "messageformat": "Volume",
+    "description": "Label of the slider at the top of the drop-down menu for another participant in a group call. Makes their audio louder or quieter on this device only; nothing changes for them or anyone else."
+  },
   "icu:CallingParticipantMenu__MuteAudio": {
     "messageformat": "Mute audio",
     "description": "Shown on the drop-down menu for a participant in a group call. Mutes their audio."
@@ -2704,6 +2708,22 @@
   "icu:CallingParticipantMenu__UnmuteAudio": {
     "messageformat": "Unmute audio",
     "description": "Shown on the drop-down menu for yourself in a group call. Unmutes your audio."
+  },
+  "icu:CallingParticipantMenu__MuteForMe": {
+    "messageformat": "Mute for me",
+    "description": "Shown on the drop-down menu for another participant in a group call. Silences their audio on this device only; nothing changes for them or anyone else."
+  },
+  "icu:CallingParticipantMenu__UnmuteForMe": {
+    "messageformat": "Unmute for me",
+    "description": "Shown on the drop-down menu for a participant you muted for yourself in a group call. Lets you hear them again on this device."
+  },
+  "icu:CallingAudioIndicator__MutedForMe": {
+    "messageformat": "Muted for you",
+    "description": "Tooltip on the crossed-out speaker shown for a group call participant whose audio you muted for yourself."
+  },
+  "icu:CallingAudioIndicator__MutedForMeTalking": {
+    "messageformat": "Muted for you (talking)",
+    "description": "Tooltip on the crossed-out speaker shown for a group call participant whose audio you muted for yourself, while they are talking."
   },
   "icu:CallingParticipantMenu__ViewProfile": {
     "messageformat": "View profile",

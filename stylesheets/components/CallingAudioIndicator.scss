@@ -20,6 +20,13 @@
     background: rgba(variables.$color-gray-80, 0.7);
   }
 
+  &--muted-locally {
+    width: auto;
+    min-width: 0;
+    padding-inline: 6px;
+    gap: 2px;
+  }
+
   &__content {
     $size: 16px;
     width: $size;
@@ -32,6 +39,13 @@
     &--muted {
       @include mixins.color-svg(
         '../images/icons/v3/mic/mic-slash-fill-compact-light.svg',
+        variables.$color-white
+      );
+    }
+
+    &--muted-locally {
+      @include mixins.color-svg(
+        '../images/icons/v3/speaker/speaker-slash.svg',
         variables.$color-white
       );
     }

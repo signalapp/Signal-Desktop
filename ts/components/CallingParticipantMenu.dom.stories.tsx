@@ -27,10 +27,14 @@ const defaultProps: CallingParticipantMenuProps = {
   onBlockFromCall: action('on-block-from-call'),
   onMuteAudio: action('on-mute-audio'),
   onUnmuteAudio: null,
+  onMuteForMe: action('on-mute-for-me'),
+  onUnmuteForMe: null,
+  onVolumeChange: action('on-volume-change'),
   onViewProfile: action('on-view-profile'),
   onGoToChat: action('on-go-to-chat'),
   onRemoveFromCall: action('on-remove-from-call'),
   participantTitle: 'Participant Name',
+  volume: 1,
   children: <div>Menu</div>,
 };
 

@@ -113,6 +113,7 @@ export const GroupCallRemoteParticipant: FC<PropsType> = memo(
       hasAvatar,
       hasRemoteAudio,
       hasRemoteVideo,
+      isAudioMutedLocally,
       isOnlyHandRaised,
       isBlocked,
       mediaKeysReceived,
@@ -653,6 +654,12 @@ export const GroupCallRemoteParticipant: FC<PropsType> = memo(
                   hasAudio={hasRemoteAudio}
                   audioLevel={props.audioLevel}
                   shouldShowSpeaking={isSpeaking}
+                  isMutedLocally={isAudioMutedLocally}
+                  mutedLocallyLabel={
+                    isSpeaking && hasRemoteAudio
+                      ? i18n('icu:CallingAudioIndicator__MutedForMeTalking')
+                      : i18n('icu:CallingAudioIndicator__MutedForMe')
+                  }
                 />
                 <div className="module-ongoing-call__group-call-remote-participant__footer">
                   {footerInfoElement}

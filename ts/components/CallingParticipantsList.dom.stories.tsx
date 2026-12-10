@@ -59,6 +59,7 @@ export function ManyParticipants(): JSX.Element {
       }),
       createCallParticipant({
         hasRemoteAudio: true,
+        isAudioMutedLocally: true,
         title: 'Prince Vegeta',
       }),
       createCallParticipant({

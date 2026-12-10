@@ -271,6 +271,9 @@ const mapStateToActiveCallProp = (
           demuxId,
           hasRemoteAudio: remoteParticipant.hasRemoteAudio,
           hasRemoteVideo: remoteParticipant.hasRemoteVideo,
+          isAudioMutedLocally:
+            activeCallState.locallyMutedAcis?.includes(remoteParticipant.aci) ??
+            false,
           isOnlyHandRaised,
           mediaKeysReceived: remoteParticipant.mediaKeysReceived,
           presenting: remoteParticipant.presenting,

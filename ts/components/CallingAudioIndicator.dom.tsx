@@ -97,17 +97,68 @@ function Bars({ audioLevel }: { audioLevel: number }): ReactElement {
   );
 }
 
+function SpeakingBars({ audioLevel }: { audioLevel: number }): ReactElement {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className="CallingAudioIndicator__content"
+      viewBox={`0 0 ${CONTENT_WIDTH} ${CONTENT_HEIGHT}`}
+      width={CONTENT_WIDTH}
+      height={CONTENT_HEIGHT}
+      style={{ transform: 'translate3d(0px, 0px, 0px)' }}
+    >
+      <Bars audioLevel={audioLevel} />
+    </svg>
+  );
+}
+
 export type Props = Readonly<{
   hasAudio: boolean;
   audioLevel: number;
   shouldShowSpeaking: boolean;
+  isMutedLocally?: boolean;
+  mutedLocallyLabel?: string;
 }>;
 
 export function CallingAudioIndicator({
   hasAudio,
   audioLevel,
   shouldShowSpeaking,
+  isMutedLocally = false,
+  mutedLocallyLabel,
 }: Props): ReactElement {
+  if (isMutedLocally) {
+    const isMakingSound = hasAudio && shouldShowSpeaking;
+    return (
+      <div
+        className={classNames(
+          'CallingAudioIndicator',
+          'CallingAudioIndicator--with-content',
+          'CallingAudioIndicator--muted-locally'
+        )}
+        role="img"
+        aria-label={mutedLocallyLabel}
+        title={mutedLocallyLabel}
+      >
+        <div
+          className={classNames(
+            'CallingAudioIndicator__content',
+            'CallingAudioIndicator__content--muted-locally'
+          )}
+        />
+        {!hasAudio && (
+          <div
+            className={classNames(
+              'CallingAudioIndicator__content',
+              'CallingAudioIndicator__content--muted'
+            )}
+          />
+        )}
+        {isMakingSound && <SpeakingBars audioLevel={audioLevel} />}
+      </div>
+    );
+  }
+
   if (!hasAudio) {
     return (
       <div
@@ -134,16 +185,7 @@ export function CallingAudioIndicator({
           'CallingAudioIndicator--with-content'
         )}
       >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          className="CallingAudioIndicator__content"
-          viewBox={`0 0 ${CONTENT_WIDTH} ${CONTENT_HEIGHT}`}
-          width={CONTENT_WIDTH}
-          height={CONTENT_HEIGHT}
-          style={{ transform: 'translate3d(0px, 0px, 0px)' }}
-        >
-          <Bars audioLevel={audioLevel} />
-        </svg>
+        <SpeakingBars audioLevel={audioLevel} />
       </div>
     );
   }
