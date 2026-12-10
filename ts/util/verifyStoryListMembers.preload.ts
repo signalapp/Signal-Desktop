@@ -1,57 +1,52 @@
 // Copyright 2022 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import { PublicKey } from '@signalapp/libsignal-client';
 import { createLogger } from '../logging/log.std.ts';
-import { isNotNil } from './isNotNil.std.ts';
 import { updateIdentityKey } from '../services/profiles.preload.ts';
 import type { ServiceIdString } from '../types/ServiceId.std.ts';
 import { signalProtocolStore } from '../SignalProtocolStore.preload.ts';
-import { postBatchIdentityCheck } from '../textsecure/WebAPI.preload.ts';
-import * as Bytes from '../Bytes.std.ts';
+import { checkIdentityKeys } from '../textsecure/WebAPI.preload.ts';
+import type { CheckIdentityKeysEntryType } from '../textsecure/WebAPI.preload.ts';
 
 const log = createLogger('verifyStoryListMembers');
 
+/** Saves the server's identity key for each member whose key has changed */
 export async function verifyStoryListMembers(
-  serviceIds: Array<ServiceIdString>
-): Promise<{
-  untrustedServiceIds: Set<ServiceIdString>;
-  verifiedServiceIds: Set<ServiceIdString>;
-}> {
-  const verifiedServiceIds = new Set<ServiceIdString>();
-  const untrustedServiceIds = new Set<ServiceIdString>();
-
-  const elements = await Promise.all(
+  serviceIds: ReadonlyArray<ServiceIdString>
+): Promise<void> {
+  const entries: Array<CheckIdentityKeysEntryType> = [];
+  await Promise.all(
     serviceIds.map(async serviceId => {
-      const fingerprint = await signalProtocolStore.getFingerprint(serviceId);
-
-      if (!fingerprint) {
-        log.warn('no fingerprint found for serviceId=', serviceId);
-        untrustedServiceIds.add(serviceId);
+      const identityKey = await signalProtocolStore.loadIdentityKey(serviceId);
+      if (identityKey == null) {
+        log.warn('no identity key found for serviceId=', serviceId);
         return;
       }
-
-      verifiedServiceIds.add(serviceId);
-      return { uuid: serviceId, fingerprint };
+      entries.push({
+        target: serviceId,
+        identityKey: PublicKey.deserialize(identityKey),
+      });
     })
   );
 
-  const { elements: unverifiedServiceId } = await postBatchIdentityCheck(
-    elements.filter(isNotNil)
-  );
+  if (entries.length === 0) {
+    return;
+  }
+
+  const results = await checkIdentityKeys(entries);
 
   await Promise.all(
-    unverifiedServiceId.map(async ({ uuid: serviceId, identityKey }) => {
-      untrustedServiceIds.add(serviceId);
-      verifiedServiceIds.delete(serviceId);
-
-      if (identityKey) {
-        const identityKeyBytes = Bytes.fromBase64(identityKey);
-        await updateIdentityKey(identityKeyBytes, serviceId);
-      } else {
-        await window.ConversationController.get(serviceId)?.getProfiles();
+    results.map(async result => {
+      const { target, newKey } = result;
+      if (newKey == null) {
+        return;
       }
+      if (newKey === 'notFound') {
+        log.warn('account not found for serviceId=', target);
+        return;
+      }
+      await updateIdentityKey(newKey.serialize(), target);
     })
   );
-
-  return { untrustedServiceIds, verifiedServiceIds };
 }

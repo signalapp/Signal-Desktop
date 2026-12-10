@@ -3,13 +3,18 @@
 
 import assert from 'assert';
 import { Buffer } from 'buffer';
+import crypto from 'crypto';
 import { RequestHandler } from 'micro';
 import { PublicKey, KEMPublicKey } from '@signalapp/libsignal-client';
 import { DeviceId, ServiceIdKind } from '../../types';
 import { org } from '../../../protos/compiled';
 import { Server } from '../base';
 import { fromServiceIdentifier, toServiceIdKind } from './utils/serviceId';
-import { grpcRoute, authenticatedGrpcRoute } from './utils/route';
+import {
+  grpcRoute,
+  grpcStreamRoute,
+  authenticatedGrpcRoute,
+} from './utils/route';
 
 type DevicePreKeyBundleParams = org.signal.chat.keys.DevicePreKeyBundle.Params;
 
@@ -70,7 +75,7 @@ export function createKeysRoutes(
                 publicKey: preKey.publicKey.serialize(),
               }
             : null,
-          kemOneTimePreKey: {
+          kemPreKey: {
             keyId: pqPreKey.keyId,
             publicKey: pqPreKey.publicKey.serialize(),
             signature: pqPreKey.signature,
@@ -173,6 +178,36 @@ export function createKeysRoutes(
     },
   );
 
+  const onCheckIdentityKeys = grpcStreamRoute(
+    server,
+    'org.signal.chat.keys.KeysAnonymous/CheckIdentityKeys',
+    async function* (requests) {
+      for (const request of requests) {
+        const serviceId = fromServiceIdentifier(request.targetIdentifier);
+        const target = await server.getDeviceByServiceId(serviceId);
+        if (target == null || server.isUnregistered(serviceId)) {
+          yield { response: { targetNotFound: {} } };
+          continue;
+        }
+
+        const identityKey = await target.getIdentityKey(
+          target.getServiceIdKind(serviceId),
+        );
+        const serializedKey = identityKey.serialize();
+        const fingerprint = crypto
+          .createHash('sha256')
+          .update(serializedKey)
+          .digest()
+          .subarray(0, 4);
+        if (fingerprint.equals(request.fingerprint)) {
+          yield { response: { matched: {} } };
+          continue;
+        }
+        yield { response: { identityKey: serializedKey } };
+      }
+    },
+  );
+
   return [
     onGetPreKeyCount,
     onGetPreKeys,
@@ -181,5 +216,6 @@ export function createKeysRoutes(
     onSetEcSignedPreKey,
     onSetKemLastResortPreKey,
     onGetPreKeysAnonymous,
+    onCheckIdentityKeys,
   ];
 }

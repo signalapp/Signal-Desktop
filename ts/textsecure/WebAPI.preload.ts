@@ -833,7 +833,6 @@ const CHAT_CALLS = {
   attestation: 'v1/attestation',
   backupAuth: 'v2/backup/auth',
   backupMediaDelete: 'v1/archives/media/delete',
-  batchIdentityCheck: 'v1/profile/identity_check/batch',
   boostReceiptCredentials: 'v1/subscription/boost/receipt_credentials',
   callLinkCreateAuth: 'v1/call-link/create-auth',
   configV2: 'v2/config',
@@ -1070,22 +1069,15 @@ export type GetGroupCredentialsResultType = Readonly<{
   callLinkAuthCredentials: ReadonlyArray<GroupCredentialType>;
 }>;
 
-const verifyServiceIdResponse = z.object({
-  elements: z.array(
-    z.object({
-      uuid: serviceIdSchema,
-      identityKey: z.string(),
-    })
-  ),
-});
-
-export type VerifyServiceIdRequestType = Array<{
-  uuid: ServiceIdString;
-  fingerprint: string;
+export type CheckIdentityKeysEntryType = Readonly<{
+  target: ServiceIdString;
+  identityKey: PublicKey;
 }>;
-export type VerifyServiceIdResponseType = z.infer<
-  typeof verifyServiceIdResponse
->;
+
+export type CheckIdentityKeysResultType = Readonly<{
+  target: ServiceIdString;
+  newKey: PublicKey | null | 'notFound';
+}>;
 
 export type ConfirmUsernameOptionsType = Readonly<{
   username: string;
@@ -2315,34 +2307,30 @@ export async function registerCapabilities(
   });
 }
 
-export async function postBatchIdentityCheck(
-  elements: VerifyServiceIdRequestType
-): Promise<VerifyServiceIdResponseType> {
-  const result = await _ajax({
-    host: 'chatService',
-    data: JSON.stringify({ elements }),
-    call: 'batchIdentityCheck',
-    httpType: 'POST',
-    unauthenticated: true,
-    responseType: 'json',
-    zodSchema: verifyServiceIdResponse,
+export async function checkIdentityKeys(
+  entries: ReadonlyArray<CheckIdentityKeysEntryType>
+): Promise<ReadonlyArray<CheckIdentityKeysResultType>> {
+  return _retry(async () => {
+    const chat = await socketManager.getUnauthenticatedApi();
+    const items = chat.checkIdentityKeys({
+      entries: entries.map(entry => {
+        return {
+          target: ServiceId.parseFromServiceIdString(entry.target),
+          identityKey: entry.identityKey,
+        };
+      }),
+    });
+
+    // The stream errors on failure, so read all of it before returning
+    const results = new Array<CheckIdentityKeysResultType>();
+    for await (const item of items) {
+      results.push({
+        target: fromServiceIdObject(item.target),
+        newKey: item.newKey,
+      });
+    }
+    return results;
   });
-
-  // Guard against server returning keys for uuids that we did not request
-  const submittedUuids = new Set(elements.map(el => el.uuid));
-
-  const filtered = result.elements.filter(uuidAndKeyHash =>
-    submittedUuids.has(uuidAndKeyHash.uuid)
-  );
-
-  if (filtered.length !== result.elements.length) {
-    log.error(
-      'postBatchIdentityCheck: server returned ' +
-        `${result.elements.length - filtered.length} unrequested uuids`
-    );
-  }
-
-  return { elements: filtered };
 }
 
 function getProfileUrl(
