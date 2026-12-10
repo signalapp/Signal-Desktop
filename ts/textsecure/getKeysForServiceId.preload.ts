@@ -3,12 +3,10 @@
 
 import {
   ErrorCode,
-  KEMPublicKey,
   LibSignalErrorBase,
-  PreKeyBundle,
+  type PreKeyBundle,
   processPreKeyBundle,
   ProtocolAddress,
-  PublicKey,
 } from '@signalapp/libsignal-client';
 import { GroupSendFullToken } from '@signalapp/libsignal-client/zkgroup.js';
 
@@ -24,13 +22,11 @@ import type {
   getKeysForServiceId as doGetKeysForServiceId,
   getKeysForServiceIdUnauth,
   PreKeysAuthType,
-  ServerKeysType,
 } from './WebAPI.preload.ts';
 import { createLogger } from '../logging/log.std.ts';
 import * as Bytes from '../Bytes.std.ts';
 import type { GroupSendToken } from '../types/GroupSendEndorsements.std.ts';
 import { ZERO_ACCESS_KEY } from '../types/SealedSender.std.ts';
-import { HTTPError } from '../types/HTTPError.std.ts';
 import { signalProtocolStore } from '../SignalProtocolStore.preload.ts';
 import { itemStorage } from './Storage.dom.ts';
 
@@ -52,7 +48,6 @@ export async function getKeysForServiceId(
     const { preKeyBundles, accessKeyFailed } = await getServerKeys(
       serviceId,
       server,
-      devicesToUpdate,
       accessKey,
       groupSendToken
     );
@@ -64,9 +59,8 @@ export async function getKeysForServiceId(
     };
   } catch (error) {
     if (
-      (error instanceof HTTPError && error.code === 404) ||
-      (error instanceof LibSignalErrorBase &&
-        error.is(ErrorCode.ServiceIdNotFound))
+      error instanceof LibSignalErrorBase &&
+      error.is(ErrorCode.ServiceIdNotFound)
     ) {
       await signalProtocolStore.archiveAllSessions(serviceId);
 
@@ -101,7 +95,6 @@ function shouldUpdateDevice(
 async function getServerKeys(
   serviceId: ServiceIdString,
   server: ServerType,
-  devicesToUpdate: ReadonlyArray<number> | null,
   accessKey: string | null,
   groupSendToken: GroupSendToken | null
 ): Promise<{
@@ -141,50 +134,8 @@ async function getServerKeys(
     }
   }
 
-  const keys = await server.getKeysForServiceId(serviceId);
-  return {
-    preKeyBundles: toPreKeyBundles(serviceId, keys, devicesToUpdate),
-    accessKeyFailed,
-  };
-}
-
-function toPreKeyBundles(
-  serviceId: ServiceIdString,
-  response: ServerKeysType,
-  devicesToUpdate: ReadonlyArray<number> | null
-): ReadonlyArray<PreKeyBundle> {
-  const identityKey = PublicKey.deserialize(response.identityKey);
-
-  return response.devices
-    .filter(device => shouldUpdateDevice(device.deviceId, devicesToUpdate))
-    .map(device => {
-      const { deviceId, registrationId, pqPreKey, preKey, signedPreKey } =
-        device;
-      if (signedPreKey == null) {
-        throw new Error(
-          `getKeysForIdentifier/${serviceId}: Missing signed prekey for deviceId ${deviceId}`
-        );
-      }
-      if (pqPreKey == null) {
-        throw new Error(
-          `getKeysForIdentifier/${serviceId}: Missing signed PQ prekey for deviceId ${deviceId}`
-        );
-      }
-
-      return PreKeyBundle.new(
-        registrationId,
-        deviceId,
-        preKey?.keyId || null,
-        preKey ? PublicKey.deserialize(preKey.publicKey) : null,
-        signedPreKey.keyId,
-        PublicKey.deserialize(signedPreKey.publicKey),
-        signedPreKey.signature,
-        identityKey,
-        pqPreKey.keyId,
-        KEMPublicKey.deserialize(pqPreKey.publicKey),
-        pqPreKey.signature
-      );
-    });
+  const { preKeyBundles } = await server.getKeysForServiceId(serviceId);
+  return { preKeyBundles, accessKeyFailed };
 }
 
 async function handleServerKeys(

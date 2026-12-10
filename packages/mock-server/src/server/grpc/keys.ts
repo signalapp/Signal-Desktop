@@ -4,11 +4,11 @@
 import assert from 'assert';
 import { Buffer } from 'buffer';
 import { RequestHandler } from 'micro';
-import { Aci, Pni, PublicKey, KEMPublicKey } from '@signalapp/libsignal-client';
-import { DeviceId, ServiceIdKind, ServiceIdString } from '../../types';
+import { PublicKey, KEMPublicKey } from '@signalapp/libsignal-client';
+import { DeviceId, ServiceIdKind } from '../../types';
 import { org } from '../../../protos/compiled';
 import { Server } from '../base';
-import { toServiceIdKind } from './utils/serviceId';
+import { fromServiceIdentifier, toServiceIdKind } from './utils/serviceId';
 import { grpcRoute, authenticatedGrpcRoute } from './utils/route';
 
 type DevicePreKeyBundleParams = org.signal.chat.keys.DevicePreKeyBundle.Params;
@@ -30,6 +30,75 @@ export function createKeysRoutes(
         pniEcPreKeyCount: await device.getPreKeyCount(ServiceIdKind.PNI),
         pniKemPreKeyCount: await device.getKyberPreKeyCount(ServiceIdKind.PNI),
       };
+    },
+  );
+
+  async function getPreKeys(
+    request: org.signal.chat.keys.GetPreKeysRequest,
+  ): Promise<org.signal.chat.keys.GetPreKeysResponse.Params> {
+    const serviceId = fromServiceIdentifier(request.targetIdentifier);
+
+    const allDevices = await server.getAllDevicesByServiceId(serviceId);
+    const matchingDevices = allDevices.filter((device) => {
+      return request.deviceId == null || device.deviceId === request.deviceId;
+    });
+
+    const [primary] = matchingDevices;
+    if (primary == null) {
+      return { response: { targetNotFound: {} } };
+    }
+
+    const serviceIdKind = primary.getServiceIdKind(serviceId);
+    const identityKey = await primary.getIdentityKey(serviceIdKind);
+
+    const devicePreKeys = new Map<DeviceId, DevicePreKeyBundleParams>();
+
+    await Promise.all(
+      matchingDevices.map(async (device) => {
+        const { signedPreKey, preKey, pqPreKey } =
+          await device.popSingleUseKey(serviceIdKind);
+
+        const bundle: DevicePreKeyBundleParams = {
+          ecSignedPreKey: {
+            keyId: signedPreKey.keyId,
+            publicKey: signedPreKey.publicKey.serialize(),
+            signature: signedPreKey.signature,
+          },
+          ecOneTimePreKey: preKey
+            ? {
+                keyId: preKey.keyId,
+                publicKey: preKey.publicKey.serialize(),
+              }
+            : null,
+          kemOneTimePreKey: {
+            keyId: pqPreKey.keyId,
+            publicKey: pqPreKey.publicKey.serialize(),
+            signature: pqPreKey.signature,
+          },
+          registrationId: device.getCheckedRegistrationId(serviceIdKind),
+        };
+
+        devicePreKeys.set(device.deviceId, bundle);
+      }),
+    );
+
+    return {
+      response: {
+        preKeys: {
+          identityKey: identityKey.serialize(),
+          devicePreKeys,
+          unrestrictedUnidentifiedAccess: false,
+          unidentifiedAccessKeyFingerprint: null,
+        },
+      },
+    };
+  }
+
+  const onGetPreKeys = authenticatedGrpcRoute(
+    server,
+    'org.signal.chat.keys.Keys/GetPreKeys',
+    async (request) => {
+      return getPreKeys(request);
     },
   );
 
@@ -98,74 +167,15 @@ export function createKeysRoutes(
     server,
     'org.signal.chat.keys.KeysAnonymous/GetPreKeys',
     async ({ request }) => {
-      assert(request?.targetIdentifier != null, 'Missing targetIdentifier');
-      const { identityType, uuid } = request.targetIdentifier;
-      const target =
-        identityType === org.signal.chat.common.IdentityType.IDENTITY_TYPE_PNI
-          ? Pni.fromUuidBytes(Buffer.from(uuid))
-          : Aci.fromUuidBytes(Buffer.from(uuid));
-      const serviceId = target.getServiceIdString() as ServiceIdString;
-
+      assert(request != null, 'Missing request');
       // TODO: Check the unidentified access key or group send token
-      const allDevices = await server.getAllDevicesByServiceId(serviceId);
-      const matchingDevices = allDevices.filter((device) => {
-        return request.deviceId == null || device.deviceId === request.deviceId;
-      });
-
-      const [primary] = matchingDevices;
-      if (primary == null) {
-        return { response: { targetNotFound: {} } };
-      }
-
-      const serviceIdKind = primary.getServiceIdKind(serviceId);
-      const identityKey = await primary.getIdentityKey(serviceIdKind);
-
-      const devicePreKeys = new Map<DeviceId, DevicePreKeyBundleParams>();
-
-      await Promise.all(
-        matchingDevices.map(async (device) => {
-          const { signedPreKey, preKey, pqPreKey } =
-            await device.popSingleUseKey(serviceIdKind);
-
-          const bundle: DevicePreKeyBundleParams = {
-            ecSignedPreKey: {
-              keyId: signedPreKey.keyId,
-              publicKey: signedPreKey.publicKey.serialize(),
-              signature: signedPreKey.signature,
-            },
-            ecOneTimePreKey: preKey
-              ? {
-                  keyId: preKey.keyId,
-                  publicKey: preKey.publicKey.serialize(),
-                }
-              : null,
-            kemOneTimePreKey: {
-              keyId: pqPreKey.keyId,
-              publicKey: pqPreKey.publicKey.serialize(),
-              signature: pqPreKey.signature,
-            },
-            registrationId: device.getCheckedRegistrationId(serviceIdKind),
-          };
-
-          devicePreKeys.set(device.deviceId, bundle);
-        }),
-      );
-
-      return {
-        response: {
-          preKeys: {
-            identityKey: identityKey.serialize(),
-            devicePreKeys,
-            unrestrictedUnidentifiedAccess: false,
-            unidentifiedAccessKeyFingerprint: null,
-          },
-        },
-      };
+      return getPreKeys(request);
     },
   );
 
   return [
     onGetPreKeyCount,
+    onGetPreKeys,
     onSetOneTimeEcPreKeys,
     onSetOneTimeKemSignedPreKeys,
     onSetEcSignedPreKey,
