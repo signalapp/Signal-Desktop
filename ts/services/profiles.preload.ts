@@ -25,7 +25,10 @@ import {
   GroupSendFullToken,
   ProfileKey,
 } from '@signalapp/libsignal-client/zkgroup.js';
-import type { ProfileType } from '../textsecure/WebAPI.preload.ts';
+import type {
+  ProfileType,
+  ProfileV2Result,
+} from '../textsecure/WebAPI.preload.ts';
 import {
   checkAccountExistence,
   getAccountCapabilities,
@@ -33,13 +36,15 @@ import {
   getProfile,
   getProfileKeyCredential,
   getProfileUnauth,
-  getProfileV2,
+  getProfileV2IfChanged,
   getPublicCapabilities,
   type PublicCapabilitiesAuth,
 } from '../textsecure/WebAPI.preload.ts';
 import { MessageSender } from '../textsecure/SendMessage.preload.ts';
+import { getAvatarCdnUrlPrefixes } from '../util/profileAvatarUrl.preload.ts';
 import type { AciString, ServiceIdString } from '../types/ServiceId.std.ts';
-import { DataWriter } from '../sql/Client.dom.ts';
+import { ProfileEtagState } from '../types/ProfileEtagState.std.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import { createLogger } from '../logging/log.std.ts';
 import * as Errors from '../types/errors.std.ts';
 import * as Bytes from '../Bytes.std.ts';
@@ -68,6 +73,7 @@ import {
   trimForDisplay,
   verifyAccessKey,
   decryptProfile,
+  sha256,
 } from '../Crypto.node.ts';
 import type { ConversationLastProfileType } from '../model-types.std.ts';
 import type { GroupSendToken } from '../types/GroupSendEndorsements.std.ts';
@@ -909,7 +915,7 @@ async function doGetProfile(
 }
 
 function updateSealedSender(
-  c: ConversationModel,
+  conversation: ConversationModel,
   profile: Pick<
     ProfileType,
     'unidentifiedAccess' | 'unrestrictedUnidentifiedAccess'
@@ -919,7 +925,7 @@ function updateSealedSender(
   // Use the most up to date `accessKey` to prevent race conditions.
   // Since we run asynchronous requests above - it is possible that someone
   // updates or erases the profile key from under us.
-  const accessKey = c.get('accessKey');
+  const accessKey = conversation.get('accessKey');
   let sealedSender: SEALED_SENDER;
 
   if (profile.unrestrictedUnidentifiedAccess) {
@@ -947,24 +953,24 @@ function updateSealedSender(
       `unrestrictedUnidentifiedAccess: ${Boolean(profile.unrestrictedUnidentifiedAccess)}, ` +
       `accessKey: ${accessKey != null})`
   );
-  c.set({ sealedSender });
+  conversation.set({ sealedSender });
 }
 
 async function updateCapabilities(
-  c: ConversationModel,
+  conversation: ConversationModel,
   profile: Pick<ProfileType, 'capabilities'>,
   logId: string
 ): Promise<void> {
-  const pastCapabilities = c.get('capabilities');
+  const pastCapabilities = conversation.get('capabilities');
   if (profile.capabilities != null) {
-    c.set({ capabilities: profile.capabilities });
+    conversation.set({ capabilities: profile.capabilities });
   } else {
-    c.set({ capabilities: undefined });
+    conversation.set({ capabilities: undefined });
   }
 
   // Step #: Save our own `observedCapabilities` to Storage and trigger sync if changed
-  if (isMe(c.attributes)) {
-    const newCapabilities = c.get('capabilities');
+  if (isMe(conversation.attributes)) {
+    const newCapabilities = conversation.get('capabilities');
 
     let hasChanged = false;
     const observedCapabilities = {
@@ -1002,12 +1008,12 @@ async function updateCapabilities(
 }
 
 function updateBadges(
-  c: ConversationModel,
+  conversation: ConversationModel,
   badges: ReadonlyArray<BadgeType>
 ): void {
   if (badges.length) {
     window.reduxActions.badges.updateOrCreate(badges);
-    c.set({
+    conversation.set({
       badges: badges.map(badge => ({
         id: badge.id,
         ...('expiresAt' in badge
@@ -1020,11 +1026,11 @@ function updateBadges(
     });
 
     // Refresh visible megaphones, since badges may affect conditionals
-    if (isMe(c.attributes)) {
+    if (isMe(conversation.attributes)) {
       drop(runMegaphoneCheck());
     }
   } else {
-    c.set({ badges: undefined });
+    conversation.set({ badges: undefined });
   }
 }
 
@@ -1053,7 +1059,7 @@ let ownProfileReupload: Promise<void> | null = null;
  * stored as v2. Contacts only get etags for v2 profiles.
  */
 function maybeReuploadOwnProfileAsV2(
-  c: ConversationModel,
+  conversation: ConversationModel,
   fetched: FetchedProfile,
   logId: string
 ): void {
@@ -1068,7 +1074,7 @@ function maybeReuploadOwnProfileAsV2(
   log.info(`${logId}: our profile has no v2 data, writing it again`);
   ownProfileReupload = (async () => {
     try {
-      await writeProfile(getConversation(c), {
+      await writeProfile(getConversation(conversation), {
         keepAvatar: true,
         reupload: false,
       });
@@ -1134,14 +1140,14 @@ async function getGroupSendToken(
 
 /** Access key or unrestricted access, else a group send token, as REST fetches do */
 async function getCapabilitiesAuth(
-  fetched: FetchedProfile,
+  unrestrictedUnidentifiedAccess: boolean,
   accessKey: string | null,
   groupId: string | null,
   ignoreGroupSendToken: boolean,
   aci: AciString,
   logId: string
 ): Promise<PublicCapabilitiesAuth | null> {
-  if (fetched.unrestrictedUnidentifiedAccess) {
+  if (unrestrictedUnidentifiedAccess) {
     return 'unrestricted';
   }
   if (accessKey != null) {
@@ -1157,9 +1163,95 @@ async function getCapabilitiesAuth(
   return new GroupSendFullToken(groupSendToken);
 }
 
+function getProfileStateHash(
+  conversation: ConversationModel
+): Uint8Array<ArrayBuffer> {
+  const state = ProfileEtagState.fromAttributes(
+    conversation.attributes,
+    getAvatarCdnUrlPrefixes()
+  );
+  return sha256(ProfileEtagState.encode(state));
+}
+
+async function getUsableProfileEtag(
+  conversation: ConversationModel,
+  profileKeyVersion: string
+): Promise<Uint8Array<ArrayBuffer> | null> {
+  const profileEtag = await DataReader.getProfileEtag(conversation.id);
+  if (
+    profileEtag == null ||
+    !ProfileEtagState.isEtagUsable(
+      profileEtag,
+      profileKeyVersion,
+      getProfileStateHash(conversation)
+    )
+  ) {
+    return null;
+  }
+  return profileEtag.etag;
+}
+
+async function updateOwnCapabilitiesAndBadges(
+  conversation: ConversationModel,
+  updatesUrl: string,
+  logId: string
+): Promise<void> {
+  try {
+    const capabilities = await getAccountCapabilities();
+    await updateCapabilities(
+      conversation,
+      { capabilities: toCapabilities(capabilities) },
+      logId
+    );
+  } catch (error) {
+    log.warn(
+      `${logId}: Failed to fetch our capabilities`,
+      Errors.toLogFormat(error)
+    );
+  }
+
+  try {
+    const entitlements = await getAccountEntitlements();
+    const badges = await getBadgesFromConfiguration(
+      entitlements.badges.map(entitlement => entitlement.badgeId),
+      entitlements.badges,
+      updatesUrl
+    );
+    if (badges != null) {
+      updateBadges(conversation, badges);
+    }
+  } catch (error) {
+    log.warn(`${logId}: Failed to fetch our badges`, Errors.toLogFormat(error));
+  }
+}
+
+async function updatePublicCapabilities(
+  conversation: ConversationModel,
+  aci: AciString,
+  capabilitiesAuth: PublicCapabilitiesAuth | null,
+  logId: string
+): Promise<void> {
+  if (capabilitiesAuth == null) {
+    return;
+  }
+  try {
+    const capabilities = await getPublicCapabilities(aci, capabilitiesAuth);
+    await updateCapabilities(
+      conversation,
+      { capabilities: toCapabilities(capabilities) },
+      logId
+    );
+  } catch (error) {
+    log.warn(
+      `${logId}: Failed to fetch capabilities`,
+      Errors.toLogFormat(error)
+    );
+  }
+}
+
 /** Only for requests with a profile key and an ACI; everything else stays on REST */
 async function doGetProfileV2(
-  c: ConversationModel,
+  conversation: ConversationModel,
   groupId: string | null,
   {
     aci,
@@ -1185,15 +1277,16 @@ async function doGetProfileV2(
   );
 
   const profileKeyBytes = Bytes.fromBase64(profileKeyBase64);
-  const lastProfile = c.get('lastProfile');
+  const lastProfile = conversation.get('lastProfile');
 
-  let fetched: FetchedProfile;
+  let result: ProfileV2Result;
   try {
-    fetched = await getProfileV2({
+    result = await getProfileV2IfChanged({
       aci,
       profileKey: new ProfileKey(profileKeyBytes),
       auth:
         accessKey != null ? { accessKey: Bytes.fromBase64(accessKey) } : null,
+      etag: await getUsableProfileEtag(conversation, profileKeyVersion),
     });
   } catch (error) {
     if (
@@ -1201,11 +1294,11 @@ async function doGetProfileV2(
       error.is(ErrorCode.RequestUnauthorized)
     ) {
       log.warn(`${logId}: Unauthorized (v2)`);
-      if (accessKey != null && !isMe(c.attributes)) {
-        if (c.get('sealedSender') !== SEALED_SENDER.DISABLED) {
-          c.set({ sealedSender: SEALED_SENDER.DISABLED });
+      if (accessKey != null && !isMe(conversation.attributes)) {
+        if (conversation.get('sealedSender') !== SEALED_SENDER.DISABLED) {
+          conversation.set({ sealedSender: SEALED_SENDER.DISABLED });
         }
-        return doGetProfile(c, groupId, {
+        return doGetProfile(conversation, groupId, {
           ignoreProfileKey: true,
           ignoreGroupSendToken,
         });
@@ -1221,21 +1314,21 @@ async function doGetProfileV2(
       log.info(`${logId}: Profile not found (v2); checking account existence`);
       const doesAccountExist = await checkAccountExistence(aci);
       if (!doesAccountExist) {
-        c.setUnregistered();
-        c.set({ profileLastFetchedAt: Date.now() });
+        conversation.setUnregistered();
+        conversation.set({ profileLastFetchedAt: Date.now() });
         return;
       }
-      c.set({ profileLastFetchedAt: Date.now() });
-      if (isMe(c.attributes)) {
+      conversation.set({ profileLastFetchedAt: Date.now() });
+      if (isMe(conversation.attributes)) {
         return;
       }
       if (ignoreProfileKey) {
         // Versions are only deleted when the account re-registers, so the last
         // working key won't work again.
-        c.set({ lastProfile: undefined });
+        conversation.set({ lastProfile: undefined });
       }
       // An older key or an unversioned fetch still refreshes the identity key
-      return doGetProfile(c, groupId, {
+      return doGetProfile(conversation, groupId, {
         ignoreProfileKey: true,
         ignoreGroupSendToken,
       });
@@ -1245,13 +1338,13 @@ async function doGetProfileV2(
       error instanceof LibSignalErrorBase &&
       error.is(ErrorCode.ProfileCantBeDecoded)
     ) {
-      if (isMe(c.attributes)) {
+      if (isMe(conversation.attributes)) {
         throw new ProfileDecryptError(error.message);
       }
       // A malformed field fails the whole profile, but an unversioned fetch
       // still refreshes the identity key and sealed sender
       log.warn(`${logId}: Profile can't be decoded (v2)`);
-      return doGetProfile(c, groupId, {
+      return doGetProfile(conversation, groupId, {
         ignoreProfileKey: true,
         ignoreGroupSendToken,
         ignoreLastProfile: true,
@@ -1261,6 +1354,87 @@ async function doGetProfileV2(
     throw mapProfileV2Error(error);
   }
 
+  let isSuccessfullyDecrypted: boolean;
+  if (result.type === 'unchanged') {
+    log.info(`${logId}: Profile unchanged (v2)`);
+    // Retries a deferred or failed avatar download
+    const remoteAvatarUrl = conversation.get('remoteAvatarUrl');
+    isSuccessfullyDecrypted =
+      remoteAvatarUrl == null ||
+      (await updateProfileAvatarV2(
+        conversation,
+        remoteAvatarUrl,
+        profileKeyBytes,
+        logId
+      ));
+  } else {
+    isSuccessfullyDecrypted = await updateFromFetchedProfileV2(
+      conversation,
+      aci,
+      result.profile,
+      profileKeyBytes,
+      updatesUrl,
+      logId
+    );
+  }
+
+  // Step #: Capabilities come from their own APIs, since v2 profiles don't
+  // carry them. Our badges also need expiration and visibility.
+  if (isMe(conversation.attributes)) {
+    await updateOwnCapabilitiesAndBadges(conversation, updatesUrl, logId);
+  } else {
+    const capabilitiesAuth = await getCapabilitiesAuth(
+      conversation.get('sealedSender') === SEALED_SENDER.UNRESTRICTED,
+      accessKey,
+      groupId,
+      ignoreGroupSendToken,
+      aci,
+      logId
+    );
+    await updatePublicCapabilities(conversation, aci, capabilitiesAuth, logId);
+  }
+
+  conversation.set({ profileLastFetchedAt: Date.now() });
+
+  if (isSuccessfullyDecrypted) {
+    await conversation.updateLastProfile(lastProfile, {
+      profileKey: profileKeyBase64,
+      profileKeyVersion,
+    });
+  }
+
+  await DataWriter.updateConversation(conversation.attributes);
+
+  if (result.type === 'unchanged') {
+    return;
+  }
+
+  const { etag } = result.profile;
+  await DataWriter.setProfileEtag(
+    conversation.id,
+    etag != null
+      ? {
+          etag,
+          profileKeyVersion,
+          stateHash: getProfileStateHash(conversation),
+        }
+      : null
+  );
+
+  if (isMe(conversation.attributes)) {
+    maybeReuploadOwnProfileAsV2(conversation, result.profile, logId);
+  }
+}
+
+/** Returns false if the avatar couldn't be decrypted */
+async function updateFromFetchedProfileV2(
+  conversation: ConversationModel,
+  aci: AciString,
+  fetched: FetchedProfile,
+  profileKeyBytes: Uint8Array<ArrayBuffer>,
+  updatesUrl: string,
+  logId: string
+): Promise<boolean> {
   const { profile } = fetched;
 
   // Step #: Save `identityKey` to SignalProtocolStore
@@ -1269,7 +1443,7 @@ async function doGetProfileV2(
   // Step #: Updating `sealedSender` based on the successful response
   const fingerprint = fetched.unidentifiedAccessKeyFingerprint;
   updateSealedSender(
-    c,
+    conversation,
     {
       unidentifiedAccess:
         fingerprint != null ? Bytes.toBase64(fingerprint) : undefined,
@@ -1280,7 +1454,7 @@ async function doGetProfileV2(
 
   // Step #: Save `about`, `aboutEmoji` and `phoneNumberSharing`. libsignal
   // decrypted them with the request's key, as it did the name and avatar.
-  c.set({
+  conversation.set({
     about: profile.about !== '' ? profile.about : undefined,
     aboutEmoji:
       profile.aboutEmoji !== ''
@@ -1289,78 +1463,22 @@ async function doGetProfileV2(
     sharingPhoneNumber: profile.phoneNumberSharing ?? undefined,
   });
 
-  // Step #: Capabilities come from their own APIs, since v2 profiles don't
-  // carry them. Our badges also need expiration and visibility.
-  if (isMe(c.attributes)) {
-    try {
-      const capabilities = await getAccountCapabilities();
-      await updateCapabilities(
-        c,
-        { capabilities: toCapabilities(capabilities) },
-        logId
-      );
-    } catch (error) {
-      log.warn(
-        `${logId}: Failed to fetch our capabilities`,
-        Errors.toLogFormat(error)
-      );
-    }
-
-    try {
-      const entitlements = await getAccountEntitlements();
-      const badges = await getBadgesFromConfiguration(
-        entitlements.badges.map(entitlement => entitlement.badgeId),
-        entitlements.badges,
-        updatesUrl
-      );
-      if (badges != null) {
-        updateBadges(c, badges);
-      }
-    } catch (error) {
-      log.warn(
-        `${logId}: Failed to fetch our badges`,
-        Errors.toLogFormat(error)
-      );
-    }
-  } else {
-    const capabilitiesAuth = await getCapabilitiesAuth(
-      fetched,
-      accessKey,
-      groupId,
-      ignoreGroupSendToken,
-      aci,
-      logId
-    );
-    if (capabilitiesAuth != null) {
-      try {
-        const capabilities = await getPublicCapabilities(aci, capabilitiesAuth);
-        await updateCapabilities(
-          c,
-          { capabilities: toCapabilities(capabilities) },
-          logId
-        );
-      } catch (error) {
-        log.warn(
-          `${logId}: Failed to fetch capabilities`,
-          Errors.toLogFormat(error)
-        );
-      }
-    }
-
+  // Step #: Our own badges come from our entitlements instead
+  if (!isMe(conversation.attributes)) {
     const badges = await getBadgesFromConfiguration(
       profile.badgeIds,
       null,
       updatesUrl
     );
     if (badges != null) {
-      updateBadges(c, badges);
+      updateBadges(conversation, badges);
     }
   }
 
   // Step #: Save profile name. An empty given name was either never set or
   // failed validation, so it keeps the name we have. v1 allowed family names
   // over the v2 limit, which libsignal blanks, so we keep one of those too.
-  const storedFamilyName = c.get('profileFamilyName') ?? '';
+  const storedFamilyName = conversation.get('profileFamilyName') ?? '';
   const isFamilyNameBlanked =
     fetched.v2DataHash == null &&
     profile.familyName === '' &&
@@ -1369,18 +1487,31 @@ async function doGetProfileV2(
     ? storedFamilyName
     : profile.familyName;
   if (profile.givenName !== '') {
-    await c.setProfileName(
+    await conversation.setProfileName(
       profile.givenName,
       familyName !== '' ? familyName : undefined
     );
   }
 
-  let isSuccessfullyDecrypted = true;
-
   // Step #: Save avatar
+  return updateProfileAvatarV2(
+    conversation,
+    profile.avatar,
+    profileKeyBytes,
+    logId
+  );
+}
+
+/** Returns false if the avatar couldn't be decrypted */
+async function updateProfileAvatarV2(
+  conversation: ConversationModel,
+  avatarUrl: string | null,
+  profileKeyBytes: Uint8Array<ArrayBuffer>,
+  logId: string
+): Promise<boolean> {
   try {
-    await c.setAndMaybeFetchProfileAvatar({
-      avatarUrl: profile.avatar,
+    await conversation.setAndMaybeFetchProfileAvatar({
+      avatarUrl,
       decryptionKey: profileKeyBytes,
     });
   } catch (error) {
@@ -1390,29 +1521,15 @@ async function doGetProfileV2(
       } else {
         log.warn(`${logId}: Failed to fetch profile avatar (${error.code})`);
       }
-    } else {
-      log.warn(
-        `${logId}: Failed to decrypt profile avatar`,
-        Errors.toLogFormat(error)
-      );
-      isSuccessfullyDecrypted = false;
+      return true;
     }
+    log.warn(
+      `${logId}: Failed to decrypt profile avatar`,
+      Errors.toLogFormat(error)
+    );
+    return false;
   }
-
-  c.set({ profileLastFetchedAt: Date.now() });
-
-  if (isSuccessfullyDecrypted) {
-    await c.updateLastProfile(lastProfile, {
-      profileKey: profileKeyBase64,
-      profileKeyVersion,
-    });
-  }
-
-  await DataWriter.updateConversation(c.attributes);
-
-  if (isMe(c.attributes)) {
-    maybeReuploadOwnProfileAsV2(c, fetched, logId);
-  }
+  return true;
 }
 
 export type UpdateIdentityKeyOptionsType = Readonly<{

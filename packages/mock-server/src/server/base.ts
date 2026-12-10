@@ -161,6 +161,13 @@ export type ProvisionDeviceOptions = Readonly<{
   capabilities: ReadonlySet<DeviceCapability>;
 }>;
 
+/** A v2 `GetProfile` request and how it was answered */
+export type ProfileFetch = Readonly<{
+  aci: AciString;
+  sentEtag: boolean;
+  result: 'profile' | 'legacyProfile';
+}>;
+
 export type RegisterDeviceOptions = Readonly<
   (
     | {
@@ -1363,6 +1370,8 @@ export abstract class Server {
     aci: AciString,
     version: bigint,
   ): Promise<void>;
+
+  public abstract onProfileFetch(fetch: ProfileFetch): void;
 
   //
   // Calls

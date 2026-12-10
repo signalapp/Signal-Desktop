@@ -5513,6 +5513,9 @@ export class ConversationModel {
       return;
     }
 
+    // Set even if the download is deferred or fails, so a later fetch can retry it
+    this.set({ remoteAvatarUrl: avatarUrl });
+
     const ourAci = itemStorage.user.getAci();
     const theirAci = this.getAci();
     const shouldDownload =
@@ -5531,7 +5534,6 @@ export class ConversationModel {
             c.isMember(ourAci)
         ));
     if (!shouldDownload) {
-      this.set({ remoteAvatarUrl: avatarUrl });
       return;
     }
 

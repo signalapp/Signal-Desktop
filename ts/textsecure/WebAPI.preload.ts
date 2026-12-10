@@ -28,6 +28,7 @@ import type {
   FetchedProfile,
   Profile as LibsignalProfile,
   ProfileDataHash,
+  ProfileEtag,
   TaggedBadges,
   UnauthProfileAuthorization,
   BadgeVisibility,
@@ -3052,16 +3053,25 @@ type GetProfileV2Options = Readonly<{
   auth: UnauthProfileAuthorization | null;
 }>;
 
-export async function getProfileV2({
+type GetProfileV2IfChangedOptions = GetProfileV2Options &
+  Readonly<{ etag: ProfileEtag | null }>;
+
+/** `unchanged` when the server accepted the etag */
+export type ProfileV2Result =
+  | Readonly<{ type: 'unchanged' }>
+  | Readonly<{ type: 'fetched'; profile: FetchedProfile }>;
+
+export async function getProfileV2IfChanged({
   aci,
   profileKey,
   auth,
-}: GetProfileV2Options): Promise<FetchedProfile> {
-  const fetched = await _retry(async () => {
+  etag,
+}: GetProfileV2IfChangedOptions): Promise<ProfileV2Result> {
+  const profile = await _retry(async () => {
     const request = {
       aci: Aci.parseFromServiceIdString(aci),
       profileKey,
-      etag: null,
+      etag,
       avatarCdnUrlValidationConfig: getAvatarCdnUrlValidationConfig(),
     };
     if (auth != null) {
@@ -3071,8 +3081,21 @@ export async function getProfileV2({
     const chat = await socketManager.getAuthenticatedApi();
     return chat.getProfile(request);
   });
-  strictAssert(fetched != null, 'getProfileV2: got null without an etag');
-  return fetched;
+  if (profile == null) {
+    return { type: 'unchanged' };
+  }
+  return { type: 'fetched', profile };
+}
+
+export async function getProfileV2(
+  options: GetProfileV2Options
+): Promise<FetchedProfile> {
+  const result = await getProfileV2IfChanged({ ...options, etag: null });
+  strictAssert(
+    result.type === 'fetched',
+    'getProfileV2: unchanged without an etag'
+  );
+  return result.profile;
 }
 
 type SetProfileV2Options = Readonly<{

@@ -103,6 +103,7 @@ export function createProfilesRoutes(
     if (data != null) {
       return {
         type: 'profile',
+        // TODO: Return an etag once libsignal exposes its etag hash
         result: { data, paymentAddress, accountInfo, etag: null },
       };
     }
@@ -238,6 +239,11 @@ export function createProfilesRoutes(
       if (lookup == null) {
         return { response: { notFound: {} } };
       }
+      server.onProfileFetch({
+        aci: target.aci,
+        sentEtag: request.etag.length > 0,
+        result: lookup.type,
+      });
       if (lookup.type === 'profile') {
         return { response: { profile: lookup.result } };
       }
@@ -311,6 +317,11 @@ export function createProfilesRoutes(
       if (lookup == null) {
         return { response: { notFound: {} } };
       }
+      server.onProfileFetch({
+        aci: target.aci,
+        sentEtag: request.etag.length > 0,
+        result: lookup.type,
+      });
       if (lookup.type === 'profile') {
         return { response: { profile: lookup.result } };
       }

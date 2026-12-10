@@ -18,7 +18,7 @@ export {
 export { DeviceCapability } from './data/capabilities';
 export { Device, SingleUseKey } from './data/device';
 export { VersionedProfile } from './data/profile';
-export { EnvelopeType } from './server/base';
+export { EnvelopeType, ProfileFetch } from './server/base';
 export {
   signalservice as Proto,
   signaling as SignalingProto,

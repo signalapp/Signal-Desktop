@@ -2488,6 +2488,32 @@ CREATE INDEX preKeys_ourServiceId ON preKeys (ourServiceId)
 </details>
 
 <details>
+<summary>Table: profiles</summary>
+
+```sql
+CREATE TABLE profiles (
+  conversationId TEXT NOT NULL REFERENCES conversations (id) ON DELETE CASCADE,
+  etag BLOB,
+  etagProfileKeyVersion TEXT,
+  etagStateHash BLOB,
+  PRIMARY KEY (conversationId)
+) STRICT
+```
+
+<details>
+<summary>Index: profiles → sqlite_autoindex_profiles_1</summary>
+
+```text
+(404: SQL Not Found)
+```
+
+</details>
+
+---
+
+</details>
+
+<details>
 <summary>Table: reactions</summary>
 
 ```sql

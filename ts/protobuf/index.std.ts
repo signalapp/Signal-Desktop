@@ -6,6 +6,7 @@ import {
   signalbackups as Backups,
   signalservice as SignalService,
   migrations as Migrations,
+  signaldesktop as SignalDesktop,
 } from './compiled.std.js';
 
-export { Backups, SignalService, Signal, Migrations };
+export { Backups, SignalService, Signal, Migrations, SignalDesktop };

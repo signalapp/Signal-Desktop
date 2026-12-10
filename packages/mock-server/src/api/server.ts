@@ -58,6 +58,7 @@ import {
   IsSendRateLimitedOptions,
   ModifyGroupOptions,
   ModifyGroupResult,
+  ProfileFetch,
   ProvisionDeviceOptions,
   ProvisioningResponse,
   TransferArchiveResponse,
@@ -192,6 +193,10 @@ export class Server extends BaseServer {
   >();
   private provisionResultQueueByKey = new Map<string, ProvisionResultQueue>();
   private manifestQueueByAci = new Map<AciString, PromiseQueue<bigint>>();
+  private profileFetchQueueByAci = new Map<
+    AciString,
+    PromiseQueue<ProfileFetch>
+  >();
   private groupQueueById = new Map<string, PromiseQueue<number>>();
   private transferArchiveByDevice = new Map<Device, TransferArchiveResponse>();
   private transferCallbacksByDevice = new Map<
@@ -349,6 +354,14 @@ export class Server extends BaseServer {
     do {
       version = await queue.shift(timeout);
     } while (afterVersion !== undefined && version <= afterVersion);
+  }
+
+  /** The next v2 `GetProfile` for `aci`, in the order they arrived */
+  public async waitForProfileFetch(
+    aci: AciString,
+    timeout?: number,
+  ): Promise<ProfileFetch> {
+    return this.getProfileFetchQueue(aci).shift(timeout);
   }
 
   public async waitForGroupUpdate(group: GroupData): Promise<void> {
@@ -1222,6 +1235,20 @@ export class Server extends BaseServer {
     }
 
     return super.getStorageItems(aci, keys);
+  }
+
+  public override onProfileFetch(fetch: ProfileFetch): void {
+    debug('onProfileFetch', fetch);
+    this.getProfileFetchQueue(fetch.aci).push(fetch);
+  }
+
+  private getProfileFetchQueue(aci: AciString): PromiseQueue<ProfileFetch> {
+    let queue = this.profileFetchQueueByAci.get(aci);
+    if (!queue) {
+      queue = this.createQueue('api/Server/waitForProfileFetch');
+      this.profileFetchQueueByAci.set(aci, queue);
+    }
+    return queue;
   }
 
   protected override async onStorageManifestUpdate(
