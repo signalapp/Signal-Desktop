@@ -50,6 +50,8 @@ const SemverKeys = [
   'desktop.profilesV2.prod',
   'desktop.remoteMute.send.beta',
   'desktop.remoteMute.send.prod',
+  'desktop.rotateDevicePassword.beta',
+  'desktop.rotateDevicePassword.prod',
   'desktop.sendMessageViaLibsignal.beta',
   'desktop.sendMessageViaLibsignal.prod',
   'desktop.shareContact.beta',

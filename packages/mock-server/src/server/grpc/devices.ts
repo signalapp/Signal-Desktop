@@ -61,6 +61,16 @@ export function createDevicesRoutes(
     },
   );
 
+  const onChangeDevicePassword = authenticatedGrpcRoute(
+    server,
+    'org.signal.chat.device.Devices/ChangeDevicePassword',
+    async ({ newPassword }, device) => {
+      server.setDeviceAuthPassword(device, newPassword);
+
+      return {};
+    },
+  );
+
   const onSetCapabilities = authenticatedGrpcRoute(
     server,
     'org.signal.chat.device.Devices/SetCapabilities',
@@ -70,5 +80,10 @@ export function createDevicesRoutes(
     },
   );
 
-  return [onGetDevices, onRemoveDevice, onSetCapabilities];
+  return [
+    onGetDevices,
+    onRemoveDevice,
+    onChangeDevicePassword,
+    onSetCapabilities,
+  ];
 }

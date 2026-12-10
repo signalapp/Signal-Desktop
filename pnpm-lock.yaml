@@ -283,8 +283,8 @@ importers:
         specifier: workspace:*
         version: link:packages/clonefile
       '@signalapp/libsignal-client':
-        specifier: 0.109.2
-        version: 0.109.2
+        specifier: 0.109.3
+        version: 0.109.3
       '@signalapp/mute-state-change':
         specifier: workspace:*
         version: link:packages/mute-state-change
@@ -338,8 +338,8 @@ importers:
         specifier: 0.3.2
         version: 0.3.2
       '@indutny/protopiler':
-        specifier: 4.0.2
-        version: 4.0.2
+        specifier: 4.1.1
+        version: 4.1.1
       '@indutny/range-finder':
         specifier: 1.3.4
         version: 1.3.4
@@ -1064,23 +1064,23 @@ importers:
         specifier: ^3.0.0
         version: 3.0.0(prettier@3.8.3)
       '@indutny/protopiler':
-        specifier: 4.0.0
-        version: 4.0.0
+        specifier: 4.1.1
+        version: 4.1.1
       '@signalapp/libsignal-client':
-        specifier: 0.109.2
-        version: 0.109.2
+        specifier: 0.109.3
+        version: 0.109.3
       '@signalapp/types':
         specifier: workspace:*
         version: link:../types
       '@tus/file-store':
         specifier: ^1.5.1
-        version: 1.5.1(supports-color@10.2.2)
+        version: 1.5.1(supports-color@8.1.1)
       '@tus/server':
         specifier: ^1.10.2
-        version: 1.10.2(supports-color@10.2.2)
+        version: 1.10.2(supports-color@8.1.1)
       debug:
         specifier: ^4.4.3
-        version: 4.4.3(supports-color@10.2.2)
+        version: 4.4.3(supports-color@8.1.1)
       is-plain-obj:
         specifier: 3.0.0
         version: 3.0.0
@@ -2233,8 +2233,8 @@ packages:
     resolution: {integrity: sha512-QGVXaIBNXb0QwGHeWsbIdhwph72hYpYeE2M753Y91LGUTvBumFUMDEGBT8HQk1y4c2l80nvFAMGFFCWCCtk5gw==, tarball: https://registry.npmjs.org/@indutny/protopiler/-/protopiler-4.0.0.tgz}
     hasBin: true
 
-  '@indutny/protopiler@4.0.2':
-    resolution: {integrity: sha512-+8CrVCNnSniupC7vmjgyRnBmXO3Pi3uFHp2yUGyqWVtq7KCRQWstAURHL807nWoUfOrdeO2PFq01XLy/bMyNZQ==, tarball: https://registry.npmjs.org/@indutny/protopiler/-/protopiler-4.0.2.tgz}
+  '@indutny/protopiler@4.1.1':
+    resolution: {integrity: sha512-nArQOjXmvxKmVOPrBskgf1AlAoiz/pTQJV5lY3Do7/BzEGNmc6EY6Inz5+5pMh/KYsrdFJXmtniXieW4QYO9mw==, tarball: https://registry.npmjs.org/@indutny/protopiler/-/protopiler-4.1.1.tgz}
     hasBin: true
 
   '@indutny/range-finder@1.3.4':
@@ -4919,20 +4919,20 @@ packages:
   '@sideway/pinpoint@2.0.0':
     resolution: {integrity: sha512-RNiOoTPkptFtSVzQevY/yWtZwf/RxyVnPy/OcA9HBM3MlGDnBEYL5B41H0MTn0Uec8Hi+2qUtTfG2WWZBmMejQ==, tarball: https://registry.npmjs.org/@sideway/pinpoint/-/pinpoint-2.0.0.tgz}
 
-  '@signalapp/libsignal-client-darwin@0.109.2':
-    resolution: {integrity: sha512-UoChy6/rISAQCHJT4wSmyJkhQtUB2vyi/hpkiZidmUA5tM2zHVIG7e4ZqbwU801/k/JT4xoyHCyhnaMF1qtEcw==, tarball: https://registry.npmjs.org/@signalapp/libsignal-client-darwin/-/libsignal-client-darwin-0.109.2.tgz}
+  '@signalapp/libsignal-client-darwin@0.109.3':
+    resolution: {integrity: sha512-2GJN75LA6mDJI28CXzSTdSovtrYnfsFA9mmF7jnjc1ReyE9GB9D3LaS82f/6DDLyzcOLUBPw8mJ5nAoNbljI5Q==, tarball: https://registry.npmjs.org/@signalapp/libsignal-client-darwin/-/libsignal-client-darwin-0.109.3.tgz}
     os: [darwin]
 
-  '@signalapp/libsignal-client-linux@0.109.2':
-    resolution: {integrity: sha512-QqgzI2TTZkZeJfrXzziP8DJMagoRQCeVCzT6ImPg5XqQC2HyQ8uWfIRv8qC7QJZNt9UYQNMpjDhFrx8cO0u3Xw==, tarball: https://registry.npmjs.org/@signalapp/libsignal-client-linux/-/libsignal-client-linux-0.109.2.tgz}
+  '@signalapp/libsignal-client-linux@0.109.3':
+    resolution: {integrity: sha512-J9C4ckfMU0UPrSRkfxJX8Ydq4YmBZp7YTu5cMDEtT+nBpkwFOVUi0Kx8mRhYkhmerL3ANIw+lEAstHuEs7JpXQ==, tarball: https://registry.npmjs.org/@signalapp/libsignal-client-linux/-/libsignal-client-linux-0.109.3.tgz}
     os: [linux]
 
-  '@signalapp/libsignal-client-win32@0.109.2':
-    resolution: {integrity: sha512-HfsW/Vrs6p18zZAObSu4TpcPzMaMyIrD2UIgF+Vaa5SsLQh19HzzHDJxW54i14bcA4nH47fUolTOcliOpRT5UQ==, tarball: https://registry.npmjs.org/@signalapp/libsignal-client-win32/-/libsignal-client-win32-0.109.2.tgz}
+  '@signalapp/libsignal-client-win32@0.109.3':
+    resolution: {integrity: sha512-Cpmvc/WMAj/PWDCsnREF9bamzEVOMy0UVo6hIaGAqBZz22d/l3Q6nd6II6+LPtA9bj1od1hiYPeGOPt6NYUa9w==, tarball: https://registry.npmjs.org/@signalapp/libsignal-client-win32/-/libsignal-client-win32-0.109.3.tgz}
     os: [win32]
 
-  '@signalapp/libsignal-client@0.109.2':
-    resolution: {integrity: sha512-Kyvu5PKbaisVFaJcYS2VcmvNpwRVx5VwIkAWypUCZzoRYJWZzJPmTjNNZZoGKXZnPRS+uyS5JWrnP633lFh1Vg==, tarball: https://registry.npmjs.org/@signalapp/libsignal-client/-/libsignal-client-0.109.2.tgz}
+  '@signalapp/libsignal-client@0.109.3':
+    resolution: {integrity: sha512-Cm8WA03ktLVCn33sjqxc6Cpb/9t+sqKgCTgWvppcalrKi7pfHWoCiHIk5qpiowZ34DKYl3faq1MDdBFSOnNBlg==, tarball: https://registry.npmjs.org/@signalapp/libsignal-client/-/libsignal-client-0.109.3.tgz}
 
   '@signalapp/minimask@1.0.1':
     resolution: {integrity: sha512-QAwo0joA60urTNbW9RIz6vLKQjy+jdVtH7cvY0wD9PVooD46MAjE40MLssp4xUJrph91n2XvtJ3pbEUDrmT2AA==, tarball: https://registry.npmjs.org/@signalapp/minimask/-/minimask-1.0.1.tgz}
@@ -12898,7 +12898,7 @@ snapshots:
 
   '@indutny/protopiler@4.0.0': {}
 
-  '@indutny/protopiler@4.0.2': {}
+  '@indutny/protopiler@4.1.1': {}
 
   '@indutny/range-finder@1.3.4':
     dependencies:
@@ -15840,31 +15840,31 @@ snapshots:
 
   '@sideway/pinpoint@2.0.0': {}
 
-  '@signalapp/libsignal-client-darwin@0.109.2':
+  '@signalapp/libsignal-client-darwin@0.109.3':
     dependencies:
       node-gyp-build: 4.8.4
     optional: true
 
-  '@signalapp/libsignal-client-linux@0.109.2':
+  '@signalapp/libsignal-client-linux@0.109.3':
     dependencies:
       node-gyp-build: 4.8.4
     optional: true
 
-  '@signalapp/libsignal-client-win32@0.109.2':
+  '@signalapp/libsignal-client-win32@0.109.3':
     dependencies:
       node-gyp-build: 4.8.4
     optional: true
 
-  '@signalapp/libsignal-client@0.109.2':
+  '@signalapp/libsignal-client@0.109.3':
     dependencies:
       '@signalapp/types': link:packages/types
       node-gyp-build: 4.8.4
       type-fest: 5.5.0
       zod: 4.6.6(patch_hash=871d870e3c3b2e00947d8726adbbab5d6ec555b0982dd73afa2e69f28ce204f8)
     optionalDependencies:
-      '@signalapp/libsignal-client-darwin': 0.109.2
-      '@signalapp/libsignal-client-linux': 0.109.2
-      '@signalapp/libsignal-client-win32': 0.109.2
+      '@signalapp/libsignal-client-darwin': 0.109.3
+      '@signalapp/libsignal-client-linux': 0.109.3
+      '@signalapp/libsignal-client-win32': 0.109.3
 
   '@signalapp/minimask@1.0.1': {}
 
@@ -16464,23 +16464,23 @@ snapshots:
   '@tsconfig/node16@1.0.4':
     optional: true
 
-  '@tus/file-store@1.5.1(supports-color@10.2.2)':
+  '@tus/file-store@1.5.1(supports-color@8.1.1)':
     dependencies:
       '@tus/utils': 0.5.1
-      debug: 4.4.3(supports-color@10.2.2)
+      debug: 4.4.3(supports-color@8.1.1)
     optionalDependencies:
       '@redis/client': 1.6.1
     transitivePeerDependencies:
       - supports-color
 
-  '@tus/server@1.10.2(supports-color@10.2.2)':
+  '@tus/server@1.10.2(supports-color@8.1.1)':
     dependencies:
       '@tus/utils': 0.5.1
-      debug: 4.4.3(supports-color@10.2.2)
+      debug: 4.4.3(supports-color@8.1.1)
       lodash.throttle: 4.1.1
     optionalDependencies:
       '@redis/client': 1.6.1
-      ioredis: 5.11.1(supports-color@10.2.2)
+      ioredis: 5.11.1(supports-color@8.1.1)
     transitivePeerDependencies:
       - supports-color
 
@@ -19848,11 +19848,11 @@ snapshots:
       '@formatjs/fast-memoize': 3.1.1
       '@formatjs/icu-messageformat-parser': 3.5.3
 
-  ioredis@5.11.1(supports-color@10.2.2):
+  ioredis@5.11.1(supports-color@8.1.1):
     dependencies:
       '@ioredis/commands': 1.10.0
       cluster-key-slot: 1.1.1
-      debug: 4.4.3(supports-color@10.2.2)
+      debug: 4.4.3(supports-color@8.1.1)
       denque: 2.1.0
       redis-errors: 1.2.0
       redis-parser: 3.0.0

@@ -78,7 +78,8 @@ export type SocketStatuses = Record<
 
 export type SocketExpirationReason = 'remote' | 'build';
 
-export type AuthErrorListener = () => void;
+export type AuthSuccessListener = (credentials: WebAPICredentials) => void;
+export type AuthErrorListener = (credentials: WebAPICredentials) => void;
 export type StatusChangeListener = () => void;
 export type OnlineListener = () => void;
 export type OfflineListener = () => void;
@@ -104,6 +105,7 @@ export type Unsubscribe = () => void;
 // Incoming requests on unauthenticated resource are not currently supported.
 // IChatConnection is responsible for their immediate termination.
 export class SocketManager {
+  readonly #authSuccessListeners = new Set<AuthSuccessListener>();
   readonly #authErrorListeners = new Set<AuthErrorListener>();
   readonly #statusChangeListeners = new Set<StatusChangeListener>();
   readonly #onlineListeners = new Set<OnlineListener>();
@@ -248,10 +250,11 @@ export class SocketManager {
       window.SignalContext.getResolvedMessagesLocale()
     );
 
+    const usedCredentials = this.#credentials;
     const process = connectAuthenticated({
       libsignalNet: this.#libsignalNet,
       name: AUTHENTICATED_CHANNEL_NAME,
-      credentials: this.#credentials,
+      credentials: usedCredentials,
       handler: (req: IncomingWebSocketRequest): void => {
         this.#queueOrHandleRequest(req);
       },
@@ -335,7 +338,7 @@ export class SocketManager {
         const { code } = error;
 
         if (code === 401 || code === 403) {
-          this.#emitAuthError();
+          this.#emitAuthError(usedCredentials);
           return;
         }
 
@@ -353,7 +356,7 @@ export class SocketManager {
         error instanceof LibSignalErrorBase &&
         error.code === ErrorCode.DeviceDelinked
       ) {
-        this.#emitAuthError();
+        this.#emitAuthError(usedCredentials);
         return;
       } else if (
         error instanceof LibSignalErrorBase &&
@@ -385,6 +388,7 @@ export class SocketManager {
     log.info(
       `connected authenticated socket (localPort: ${authenticated.localPort()})`
     );
+    this.#emitAuthSuccess(usedCredentials);
 
     window.logAuthenticatedConnect?.();
     this.#envelopeCount = 0;
@@ -995,6 +999,13 @@ export class SocketManager {
 
   // Listeners
 
+  public onAuthSuccess(listener: AuthSuccessListener): Unsubscribe {
+    this.#authSuccessListeners.add(listener);
+    return () => {
+      this.#authSuccessListeners.delete(listener);
+    };
+  }
+
   public onAuthError(listener: AuthErrorListener): Unsubscribe {
     this.#authErrorListeners.add(listener);
     return () => {
@@ -1046,9 +1057,15 @@ export class SocketManager {
     };
   }
 
-  #emitAuthError(): void {
+  #emitAuthSuccess(credentials: WebAPICredentials): void {
+    for (const listener of this.#authSuccessListeners) {
+      listener(credentials);
+    }
+  }
+
+  #emitAuthError(credentials: WebAPICredentials): void {
     for (const listener of this.#authErrorListeners) {
-      listener();
+      listener(credentials);
     }
   }
 

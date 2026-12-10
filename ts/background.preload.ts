@@ -136,6 +136,7 @@ import type {
   ViewSyncEvent,
 } from './textsecure/messageReceiverEvents.std.ts';
 import {
+  authenticate as authenticateWebAPI,
   cancelInflightRequests,
   checkSockets,
   connect as connectWebAPI,
@@ -162,6 +163,7 @@ import {
   onOnline as onWebAPIOnline,
   onRemoteBuildExpiration,
   onSocketStatusChange,
+  onAuthSuccess,
   onUnlinkRequested,
   reconnect as reconnectWebAPI,
   registerRequestHandler,
@@ -316,6 +318,7 @@ import {
 import { PhoneNumberDiscoverability } from './util/phoneNumberDiscoverability.std.ts';
 import { getProfileData } from './state/ducks/standaloneInstaller.preload.ts';
 import { pinReminderService } from './services/pinReminder.dom.ts';
+import { passwordRotationService } from './services/passwordRotation.preload.ts';
 import { updateCapabilities } from './util/updateCapabilities.preload.ts';
 import { onContactSyncRequest } from './util/syncRequests/onContactSyncRequest.preload.ts';
 import { onConfigurationRequest } from './util/syncRequests/onConfigurationRequest.preload.ts';
@@ -507,6 +510,7 @@ async function startApp(): Promise<void> {
     drop(itemStorage.put('postRegistrationSyncsStatus', 'incomplete'));
     registrationCompleted?.resolve();
     drop(keyTransparency.onRegistrationDone());
+    drop(passwordRotationService.onRegistrationDone());
 
     if (window.ConversationController.areWePrimaryDevice()) {
       drop(
@@ -1449,8 +1453,40 @@ async function startApp(): Promise<void> {
     }
   });
 
-  onUnlinkRequested(() => {
-    drop(unlinkAndDisconnect());
+  onAuthSuccess(async credentials => {
+    if (itemStorage.get('password') !== credentials.password) {
+      return;
+    }
+
+    if (itemStorage.get('fallbackPassword') == null) {
+      return;
+    }
+
+    // Successfully connected, don't keep old password around anymore
+    log.info('dropping fallback password');
+    await itemStorage.remove('fallbackPassword');
+  });
+
+  onUnlinkRequested(async credentials => {
+    // Password has been changed (or we got unlinked already)
+    const fallbackPassword = itemStorage.get('fallbackPassword');
+    if (
+      credentials != null &&
+      itemStorage.get('password') !== credentials.password
+    ) {
+      log.warn('out-of-date password, retrying');
+    } else if (fallbackPassword == null) {
+      drop(unlinkAndDisconnect());
+      return;
+    } else {
+      log.error('falling back to old password');
+      await Promise.all([
+        itemStorage.put('password', fallbackPassword),
+        itemStorage.remove('fallbackPassword'),
+      ]);
+    }
+
+    await authenticateWebAPI(itemStorage.user.getWebAPICredentials());
   });
 
   onRemoteBuildExpiration(() => {
@@ -1489,6 +1525,8 @@ async function startApp(): Promise<void> {
 
     strictAssert(challengeHandler, 'start: challengeHandler');
     await challengeHandler.load();
+
+    passwordRotationService.start();
 
     if (!itemStorage.user.getOptionalNumber()) {
       const ourConversation =

@@ -1624,7 +1624,9 @@ const PARSE_GROUP_LOG_RANGE_HEADER =
 
 const mightBeUnlinkedListeners = new Set<() => void>();
 const remoteBuildExpirationListeners = new Set<RemoteBuildExpirationListener>();
-const unlinkRequestedListeners = new Set<() => void>();
+const unlinkRequestedListeners = new Set<
+  (credentials: WebAPICredentials | undefined) => void
+>();
 const manualConnectListeners = new Set<() => void>();
 
 export function onMightBeUnlinked(listener: () => void): Unsubscribe {
@@ -1649,16 +1651,24 @@ function emitRemoteBuildExpiration(): void {
   }
 }
 
-export function onUnlinkRequested(listener: () => void): Unsubscribe {
+export function onAuthSuccess(
+  listener: (credentials: WebAPICredentials) => void
+): Unsubscribe {
+  return socketManager.onAuthSuccess(listener);
+}
+
+export function onUnlinkRequested(
+  listener: (credentials: WebAPICredentials | undefined) => void
+): Unsubscribe {
   unlinkRequestedListeners.add(listener);
   return () => {
     unlinkRequestedListeners.delete(listener);
   };
 }
 
-export function requestUnlink(): void {
+export function requestUnlink(credentials?: WebAPICredentials): void {
   for (const listener of unlinkRequestedListeners) {
-    listener();
+    listener(credentials);
   }
 }
 
@@ -3356,6 +3366,21 @@ export async function updateDeviceName({
     const chat = await socketManager.getAuthenticatedApi();
     await chat.setDeviceName({ deviceId, encryptedName });
   });
+}
+
+export async function changeDevicePassword(newPassword: string): Promise<void> {
+  await _retry(async () => {
+    const chat = await socketManager.getAuthenticatedApi();
+
+    await chat.changeDevicePassword({ newPassword });
+  });
+
+  password = newPassword;
+
+  // Re-authenticate!
+  if (username != null) {
+    await socketManager.authenticate({ username, password });
+  }
 }
 
 export async function getIceServers(): Promise<GetIceServersResultType> {

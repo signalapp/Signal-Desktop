@@ -8,6 +8,7 @@ import { missingCaseError } from './util/missingCaseError.std.ts';
 import { backupsService } from './services/backups/index.preload.ts';
 import { notificationService } from './services/notifications.dom.ts';
 import { challengeHandler } from './services/challengeHandler.preload.ts';
+import { passwordRotationService } from './services/passwordRotation.preload.ts';
 import { AttachmentBackupManager } from './jobs/AttachmentBackupManager.preload.ts';
 import { migrateAllMessages } from './messages/migrateMessageData.preload.ts';
 import { SECOND } from './util/durations/index.std.ts';
@@ -91,6 +92,7 @@ export type CIType = {
   fetchManifestForPrimary: () => void;
   pauseStorageService: () => Promise<void>;
   resumeStorageService: () => void;
+  rotatePassword: () => Promise<void>;
 };
 
 /** Answers for each standalone registration screen. */
@@ -548,6 +550,10 @@ export function getCI({
     resumePausedStorageService = undefined;
   }
 
+  function rotatePassword(): Promise<void> {
+    return passwordRotationService._force();
+  }
+
   return {
     deviceName,
     getConversationId,
@@ -580,5 +586,6 @@ export function getCI({
     fetchManifestForPrimary,
     pauseStorageService,
     resumeStorageService,
+    rotatePassword,
   };
 }
