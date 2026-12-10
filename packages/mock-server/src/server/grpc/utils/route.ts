@@ -7,6 +7,7 @@ import createDebug from 'debug';
 import { buffer, type RequestHandler } from 'micro';
 import { post, type ServerRequest } from 'microrouter';
 import type { ServerResponse } from 'http';
+import type { ConditionalKeys } from 'type-fest';
 import type { Device } from '../../../data/device';
 import { $services } from '../../../../protos/compiled';
 import { Server } from '../../base';
@@ -64,9 +65,78 @@ export function sendGrpcResponse(
       Buffer.from(details).toString('base64');
   }
 
-  res.writeHead(200, { 'content-type': 'application/grpc' });
+  writeGrpcHeaders(res);
   res.addTrailers(trailers);
   res.end(body);
+}
+
+function writeGrpcHeaders(res: ServerResponse): void {
+  if (res.headersSent) {
+    return;
+  }
+  res.writeHead(200, { 'content-type': 'application/grpc' });
+}
+
+function sendGrpcError(
+  res: ServerResponse,
+  endpoint: keyof typeof $services,
+  error: unknown,
+): void {
+  debug('gRPC handler error for %s', endpoint, error);
+  let status: number;
+  let details: Uint8Array<ArrayBuffer> | null;
+  if (error instanceof GrpcStatusError) {
+    status = error.code;
+    details = error.details;
+  } else if (error instanceof GrpcAuthError) {
+    status = GRPC_STATUS_UNAUTHENTICATED;
+    details = null;
+  } else {
+    status = GRPC_STATUS_UNKNOWN;
+    details = null;
+  }
+  sendGrpcResponse(
+    res,
+    Buffer.alloc(0),
+    status,
+    error instanceof Error ? error.message : String(error),
+    details,
+  );
+}
+
+/** Prefixes a message with its uncompressed gRPC length header */
+function encodeGrpcMessage(data: Uint8Array<ArrayBuffer>): Buffer {
+  const header = Buffer.alloc(5);
+  header.writeUint32BE(data.length, 1);
+  return Buffer.concat([header, data]);
+}
+
+/** Splits a gRPC body into its length-prefixed messages */
+function decodeGrpcMessages(
+  body: Buffer,
+): ReadonlyArray<Uint8Array<ArrayBuffer>> {
+  assert(body.buffer instanceof ArrayBuffer);
+
+  const messages: Array<Uint8Array<ArrayBuffer>> = [];
+  let offset = 0;
+  while (offset < body.length) {
+    if (body.length - offset < 5) {
+      throw new Error('gRPC message header is too short');
+    }
+    if (body[offset] !== 0) {
+      throw new Error('Unsupported request compression');
+    }
+
+    const start = offset + 5;
+    const end = start + body.readUint32BE(offset + 1);
+    if (end > body.length) {
+      throw new Error('Invalid gRPC message size');
+    }
+
+    messages.push(body.subarray(start, end) as Uint8Array<ArrayBuffer>);
+    offset = end;
+  }
+  return messages;
 }
 
 export type GrpcRequest<Endpoint extends keyof typeof $services> = ReturnType<
@@ -77,7 +147,15 @@ export type GrpcResponse<Endpoint extends keyof typeof $services> = Parameters<
   (typeof $services)[Endpoint]['Response']['encode']
 >[0];
 
-export function grpcRoute<Endpoint extends keyof typeof $services>(
+type GrpcUnaryEndpoint = ConditionalKeys<
+  typeof $services,
+  { isRequestStream: false; isResponseStream: false }
+>;
+
+type GrpcStreamEndpoint = Exclude<keyof typeof $services, GrpcUnaryEndpoint>;
+
+/** Route for a unary RPC. Streaming RPCs use `grpcStreamRoute` */
+export function grpcRoute<Endpoint extends GrpcUnaryEndpoint>(
   server: Server,
   endpoint: Endpoint,
   handler: (
@@ -86,10 +164,6 @@ export function grpcRoute<Endpoint extends keyof typeof $services>(
   ) => Promise<GrpcResponse<Endpoint>>,
 ): RequestHandler {
   const definition = $services[endpoint];
-  // TODO(indutny): enforce on type level, and support true response streams
-  if (definition.isRequestStream) {
-    throw new Error(`Request stream is not supported`);
-  }
   return post(`/${endpoint}`, async (httpReq, res) => {
     try {
       const raw = await buffer(httpReq);
@@ -125,35 +199,53 @@ export function grpcRoute<Endpoint extends keyof typeof $services>(
           params: unknown,
         ) => Uint8Array<ArrayBuffer>
       )(response);
-      const header = Buffer.alloc(5);
-      header.writeUint32BE(data.length, 1);
-      sendGrpcResponse(res, Buffer.concat([header, data]), GRPC_STATUS_OK);
+      sendGrpcResponse(res, encodeGrpcMessage(data), GRPC_STATUS_OK);
     } catch (error) {
-      debug('gRPC handler error for %s', endpoint, error);
-      let status: number;
-      let details: Uint8Array<ArrayBuffer> | null;
-      if (error instanceof GrpcStatusError) {
-        status = error.code;
-        details = error.details;
-      } else if (error instanceof GrpcAuthError) {
-        status = GRPC_STATUS_UNAUTHENTICATED;
-        details = null;
-      } else {
-        status = GRPC_STATUS_UNKNOWN;
-        details = null;
-      }
-      sendGrpcResponse(
-        res,
-        Buffer.alloc(0),
-        status,
-        error instanceof Error ? error.message : String(error),
-        details,
-      );
+      sendGrpcError(res, endpoint, error);
     }
   });
 }
 
-export function authenticatedGrpcRoute<Endpoint extends keyof typeof $services>(
+/**
+ * Route for an RPC that streams requests, responses, or both. Each response
+ * the handler yields is sent right away.
+ */
+export function grpcStreamRoute<Endpoint extends GrpcStreamEndpoint>(
+  server: Server,
+  endpoint: Endpoint,
+  handler: (
+    requests: ReadonlyArray<GrpcRequest<Endpoint>>,
+    device: Device | undefined,
+  ) => AsyncIterable<GrpcResponse<Endpoint>>,
+): RequestHandler {
+  const definition = $services[endpoint];
+  const Response = definition.Response as {
+    encode: (params: unknown) => Uint8Array<ArrayBuffer>;
+  };
+  return post(`/${endpoint}`, async (httpReq, res) => {
+    try {
+      const raw = await buffer(httpReq);
+      assert(Buffer.isBuffer(raw));
+
+      const requests = decodeGrpcMessages(raw).map((message) => {
+        return definition.Request.decode(message) as GrpcRequest<Endpoint>;
+      });
+
+      const device = await auth(server, httpReq);
+
+      for await (const response of handler(requests, device)) {
+        const data = Response.encode(response);
+        writeGrpcHeaders(res);
+        res.write(encodeGrpcMessage(data));
+      }
+      sendGrpcResponse(res, Buffer.alloc(0), GRPC_STATUS_OK);
+    } catch (error) {
+      sendGrpcError(res, endpoint, error);
+    }
+  });
+}
+
+export function authenticatedGrpcRoute<Endpoint extends GrpcUnaryEndpoint>(
   server: Server,
   endpoint: Endpoint,
   handler: (

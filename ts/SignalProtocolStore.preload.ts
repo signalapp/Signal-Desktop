@@ -22,7 +22,7 @@ import {
 import { DataReader, DataWriter } from './sql/Client.dom.ts';
 import type { ItemType, KyberPreKeyTripleType } from './sql/Interface.std.ts';
 import * as Bytes from './Bytes.std.ts';
-import { constantTimeEqual, sha256 } from './Crypto.node.ts';
+import { constantTimeEqual } from './Crypto.node.ts';
 import { assertDev, strictAssert } from './util/assert.std.ts';
 import { isNotNil } from './util/isNotNil.std.ts';
 import { drop } from './util/drop.std.ts';
@@ -2051,25 +2051,6 @@ export class SignalProtocolStore {
     }
 
     return undefined;
-  }
-
-  async getFingerprint(
-    serviceId: ServiceIdString
-  ): Promise<string | undefined> {
-    if (serviceId == null) {
-      throw new Error('loadIdentityKey: serviceId was undefined/null');
-    }
-
-    const pubKey = await this.loadIdentityKey(serviceId);
-
-    if (!pubKey) {
-      return;
-    }
-
-    const hash = sha256(pubKey);
-    const fingerprint = hash.subarray(0, 4);
-
-    return Bytes.toBase64(fingerprint);
   }
 
   async #_saveIdentityKey(data: IdentityKeyType): Promise<void> {

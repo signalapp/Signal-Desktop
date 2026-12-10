@@ -20,7 +20,7 @@ import {
   packAny,
   signalStatusError,
 } from './utils/errors';
-import { grpcRoute } from './utils/route';
+import { grpcRoute, grpcStreamRoute } from './utils/route';
 
 // For BackupsAnonymous/ListMedia
 const DEFAULT_LIST_MEDIA_LIMIT = 1000;
@@ -216,63 +216,64 @@ export function createBackupsRoutes(
     },
   );
 
-  const onCopyBackupMedia = grpcRoute(
+  const onCopyBackupMedia = grpcStreamRoute(
     server,
     'org.signal.chat.backup.BackupsAnonymous/CopyMedia',
-    async ({ signedPresentation, items }) => {
+    async function* (requests) {
+      const [request] = requests;
+      assert(request != null && requests.length === 1, 'Expected 1 request');
+      const { signedPresentation, items } = request;
       assert(signedPresentation != null);
-      // DESKTOP-10466: Mock server does not support streaming multiple responses yet
-      assert.strictEqual(
-        items.length,
-        1,
-        'Can copy only one media object at a time',
-      );
-      const [item] = items;
-      assert(item !== undefined);
 
-      let batchResult: BackupMediaBatchResult;
-      try {
-        batchResult = await server.backupMediaBatch(signedPresentation, {
-          items: [
-            {
-              sourceAttachment: {
-                cdn: item.sourceAttachmentCdn,
-                key: item.sourceKey,
+      for (const item of items) {
+        let batchResult: BackupMediaBatchResult;
+        try {
+          batchResult = await server.backupMediaBatch(signedPresentation, {
+            items: [
+              {
+                sourceAttachment: {
+                  cdn: item.sourceAttachmentCdn,
+                  key: item.sourceKey,
+                },
+                // Casting from bigint since we need to send this as JSON later
+                objectLength: Number(item.objectLength),
+                mediaId: toURLSafeBase64(item.mediaId),
+                hmacKey: Buffer.from(item.hmacKey),
+                encryptionKey: Buffer.from(item.encryptionKey),
               },
-              // Casting from bigint since we need to send this as JSON later
-              objectLength: Number(item.objectLength),
-              mediaId: toURLSafeBase64(item.mediaId),
-              hmacKey: Buffer.from(item.hmacKey),
-              encryptionKey: Buffer.from(item.encryptionKey),
-            },
-          ],
-        });
-      } catch (error) {
-        if (error instanceof BackupAuthError) {
-          throw backupStreamClosedAuthError(error.message);
+            ],
+          });
+        } catch (error) {
+          if (error instanceof BackupAuthError) {
+            throw backupStreamClosedAuthError(error.message);
+          }
+          throw error;
         }
-        throw error;
-      }
 
-      const [copied] = batchResult.responses;
-      assert(copied !== undefined, 'Missing copy response');
+        const [copied] = batchResult.responses;
+        assert(copied !== undefined, 'Missing copy response');
 
-      const { mediaId } = item;
-      const { result } = copied;
+        const { mediaId } = item;
+        const { result } = copied;
 
-      if (typeof result === 'object') {
-        return { mediaId, response: { success: { cdn: result.cdn } } };
-      }
+        if (typeof result === 'object') {
+          yield { mediaId, response: { success: { cdn: result.cdn } } };
+          continue;
+        }
 
-      switch (result) {
-        case 'sourceNotFound':
-          return { mediaId, response: { sourceNotFound: {} } };
-        case 'wrongSourceLength':
-          return { mediaId, response: { wrongSourceLength: {} } };
-        case 'outOfSpace':
-          return { mediaId, response: { outOfSpace: {} } };
-        default:
-          throw new Error(`Unsupported copy result: ${result}`);
+        switch (result) {
+          case 'sourceNotFound':
+            yield { mediaId, response: { sourceNotFound: {} } };
+            break;
+          case 'wrongSourceLength':
+            yield { mediaId, response: { wrongSourceLength: {} } };
+            break;
+          case 'outOfSpace':
+            yield { mediaId, response: { outOfSpace: {} } };
+            break;
+          default:
+            throw new Error(`Unsupported copy result: ${result}`);
+        }
       }
     },
   );
