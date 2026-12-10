@@ -1041,7 +1041,7 @@
     "messageformat": "Pre videohovory musíte programu Signal Desktop povoliť prístup ku kamere."
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Allow Signal Desktop to access your camera."
+    "messageformat": "Povoľte aplikácii Signal Desktop prístup k vašej kamere."
   },
   "icu:allowAccess": {
     "messageformat": "Povoliť prístup"
@@ -2498,6 +2498,9 @@
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "Táto skupina bola ukončená"
   },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "You’re no longer a member of this group"
+  },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Zobraziť bezpečnostné číslo"
   },
@@ -2891,6 +2894,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "Keď od niekoho dostanete nálepku, daný balíček nálepiek sa zobrazí tu."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Show hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Hide hidden sticker packs"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Inštalovať"
   },
@@ -2924,6 +2936,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "Týmto sa odstráni balíček nálepiek. Bez odkazu alebo správy s nálepkou ho už nebudete môcť znova pridať."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "Týmto sa balíček nálepiek skryje z dostupných balíčkov."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "Skryť"
   },
@@ -2935,6 +2950,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "Skryť"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "Odkryť"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Potiahnutím usporiadajte balíček nálepiek"
@@ -3468,7 +3486,7 @@
     "messageformat": "Spoiler"
   },
   "icu:FormatMenu__ToolbarLabel": {
-    "messageformat": "Text formatting"
+    "messageformat": "Formátovanie textu"
   },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Posunie na začiatok konverzácie"
@@ -3552,7 +3570,7 @@
     "messageformat": "Všetko"
   },
   "icu:ReactionViewer__Label": {
-    "messageformat": "Reactions"
+    "messageformat": "Reakcie"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Bezpečnostné tipy"
@@ -4020,7 +4038,7 @@
     "messageformat": "Hovor na celú obrazovku"
   },
   "icu:CallingPip__RegionLabel": {
-    "messageformat": "Call with {conversationTitle}"
+    "messageformat": "Hovor s „{conversationTitle}“"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Maximalizovať náhľad"
@@ -4463,17 +4481,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} odstránil/a používateľa {memberName}."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} opustil/a skupinu."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "Odstránili ste používateľa {memberName}."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "Odstránili ste používateľa {memberName} a vymazali ste skupinové správy na jeho zariadení."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "Člen odstránil používateľa {memberName}."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "Používateľ {adminName} vás odstránil."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "Používateľ {adminName} vás odstránil a vymazal skupinové správy na vašom zariadení."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "Opustili ste skupinu."
@@ -4712,8 +4739,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "Ukončili ste skupinu"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "Ukončili ste skupinu a vymazali ste skupinové správy."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "Používateľ {memberName} ukončil skupinu"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "Používateľ {memberName} ukončil skupinu a vymazal skupinové správy."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "Táto skupina bola ukončená"
@@ -4857,7 +4890,7 @@
     "messageformat": "Synchronizácia bola pozastavená"
   },
   "icu:BackupMediaDownloadProgress__title-paused-for-call": {
-    "messageformat": "Syncing paused during call"
+    "messageformat": "Synchronizácia bola počas hovoru pozastavená"
   },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "Obnovené: {currentSize} z {totalSize}"
@@ -4905,7 +4938,7 @@
     "messageformat": "Ak chcete obnoviť synchronizáciu, kliknite na „{resumeButtonText}“"
   },
   "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
-    "messageformat": "Syncing will resume after your call"
+    "messageformat": "Synchronizácia sa obnoví po vašom hovore"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Pokračovať"
@@ -5035,6 +5068,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "Nemôžete posielať správy, pretože skupina bola ukončená."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "You can’t send messages because you’re no longer a member of this group."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Pozrieť raz"
@@ -5238,13 +5274,31 @@
     "messageformat": "Opustiť"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "Ukončiť „{groupName}“?"
+    "messageformat": "Zrušiť „{groupName}“?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "Členovia už nebudú môcť v skupine posielať správy ani uskutočňovať hovory. Dostanú upozornenie, že ste skupinu ukončili, a stále budú mať prístup k histórii správ."
+    "messageformat": "Členovia už nebudú môcť v skupine posielať správy ani uskutočňovať hovory. Dostanú upozornenie, že ste skupinu ukončili."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "Ukončiť skupinu"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "Ukončiť skupinu a vymazať správy"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "Ukončiť „{groupName}“ a vymazať skupinové správy pre všetkých?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "Niektorí členovia nemôžu mazať správy"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "Vymazanie správ nie je pre niektorých členov skupiny dostupné. Vymazať správy pre všetkých ostatných?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "Správy aj tak vymazať"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "Týmto sa skupina natrvalo ukončí. Naozaj chcete pokračovať?"
@@ -5773,13 +5827,34 @@
     "messageformat": "{oldName} nedávno zmenil/a názov svojho profilu na {newName}"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "Odstrániť zo skupiny"
+    "messageformat": "Odstrániť"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "Odstrániť a vymazať správy"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "Vymazanie správ nie je pre tohto používateľa k dispozícii."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "Odstrániť používateľa \"{name}\" zo skupiny?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "Odstrániť používateľa „{name}“ zo skupiny? Nebude sa môcť znova pripojiť prostredníctvom odkazu na skupinu."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Remove “{name}” from the group?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "Odstrániť používateľa „{name}“ a vymazať skupinové správy z jeho zariadenia?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "Dostane upozornenie, že ste ho odstránili zo skupiny."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "Dostane upozornenie, že ste ho odstránili zo skupiny. Nebude sa môcť znova pripojiť prostredníctvom odkazu na skupinu."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "Týmto sa vymažú všetky správy, záznamy hovorov, príbehy a zoznam členov zo skupiny „{groupName}“ na jeho zariadení. Názov skupiny a kto používateľa odstránil, zostanú."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Pre pokračovanie v zasielaní správ overte"
@@ -6401,10 +6476,10 @@
     "messageformat": "Upraviť názov zariadenia"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t change device name"
+    "messageformat": "Názov zariadenia sa nepodarilo zmeniť"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
-    "messageformat": "Unable to change device name. Check your connection and try again."
+    "messageformat": "Nepodarilo sa zmeniť názov zariadenia. Skontrolujte svoje pripojenie a skúste to znova."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "Odpojiť „{name}“"
@@ -6416,10 +6491,10 @@
     "messageformat": "Odpojiť"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t unlink device"
+    "messageformat": "Zariadenie sa nepodarilo odpojiť"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
-    "messageformat": "Unable to unlink device. Check your connection and try again."
+    "messageformat": "Zariadenie sa nepodarilo odpojiť. Skontrolujte svoje pripojenie a skúste to znova."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "Naskenujte QR kód"
@@ -7472,7 +7547,8 @@
     "messageformat": "Buďte sami sebou v každej správe."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "Prepojte svoj účet"
+    "messageformat": "Prepojte svoj účet",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "Viac možností"
@@ -9072,19 +9148,19 @@
     "messageformat": "Adresa"
   },
   "icu:Quote__unknown-group": {
-    "messageformat": "Unknown group"
+    "messageformat": "Neznáma skupina"
   },
   "icu:Quote__original-message-and-group-not-found": {
-    "messageformat": "Original message and group not found"
+    "messageformat": "Pôvodná správa a skupina sa nenašli"
   },
   "icu:MessageContextMenu__reply-privately": {
-    "messageformat": "Reply privately"
+    "messageformat": "Odpovedať súkromne"
   },
   "icu:Toast--PrivateReplyNotSupported": {
-    "messageformat": "This person is on a version of Signal that does not support direct replies"
+    "messageformat": "Táto osoba používa verziu Signal, ktorá nepodporuje priame odpovede"
   },
   "icu:MessageContextMenu__reply-directly": {
-    "messageformat": "Reply directly"
+    "messageformat": "Odpovedať priamo"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Čo je nové"
@@ -9563,12 +9639,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "Malé úpravy, opravy chýb a vylepšenia výkonu. Ďakujeme, že používate Signal!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Podpora zdieľania kontaktov."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "Vylepšené správanie a výkon pripojených audio zariadení."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

@@ -1041,7 +1041,7 @@
     "messageformat": "Ili uweze kupiga simu za video, sharti uiruhusu Signal Desktop ifikie kamera yako."
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Allow Signal Desktop to access your camera."
+    "messageformat": "Ruhusu Signal Desktop itumie kamera yako."
   },
   "icu:allowAccess": {
     "messageformat": "Ruhusu Ufikiaji"
@@ -2498,6 +2498,9 @@
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "Kikundi hiki kimefungwa"
   },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "You’re no longer a member of this group"
+  },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Tazama Nambari za Usalama"
   },
@@ -2891,6 +2894,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "Ukipokea kibandiko kutoka kwa mtu mwingine, pakiti ya vibandiko kitaonekana hapa."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Show hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Hide hidden sticker packs"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Simika"
   },
@@ -2924,6 +2936,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "Hii itaondoa pakiti ya vibandiko. Huwezi kuiweka tena bila kutumia kiungo au kibandiko cha ujumbe."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "Hii itaficha pakiti ya vibandiko mbali na pakiti zilizopo."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "Ficha"
   },
@@ -2935,6 +2950,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "Ficha"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "Fichua"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Buruta kisha upange tena pakiti ya vibandiko"
@@ -3468,7 +3486,7 @@
     "messageformat": "Muundo fiche"
   },
   "icu:FormatMenu__ToolbarLabel": {
-    "messageformat": "Text formatting"
+    "messageformat": "Uumbizaji wa maandishi"
   },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Biringiza hadi kwneye mwanzo wa orodha"
@@ -4020,7 +4038,7 @@
     "messageformat": "Mazungumzo ya simu ya skrini nzima"
   },
   "icu:CallingPip__RegionLabel": {
-    "messageformat": "Call with {conversationTitle}"
+    "messageformat": "Unazungumza na {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Panua onyesho"
@@ -4463,17 +4481,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} amemwondoa {memberName}."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} ameondoka kwenye kikundi."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "Umemwondoa {memberName}."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "Umemwondoa {memberName} na kufuta jumbe za kikundi kwenye kifaa chake."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "Mwanachama amemwondoa {memberName}."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} amekuondoa."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName} amekuondoa na kufuta jumbe za kikundi kwenye kifaa chako."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "Umeondoka kwenye kikundi."
@@ -4712,8 +4739,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "Umefunga kikundi"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "Umefunga kikundi na kufuta jumbe za kikundi."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName} amefunga kikundi"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName} amefunga kikundi na kufuta jumbe za kikundi."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "Kikundi hiki kimefungwa"
@@ -4857,7 +4890,7 @@
     "messageformat": "Usawazishaji umesitishwa"
   },
   "icu:BackupMediaDownloadProgress__title-paused-for-call": {
-    "messageformat": "Syncing paused during call"
+    "messageformat": "Usawazishaji wakati wa kupiga simu umesitishwa"
   },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{currentSize} ya {totalSize} zimerejeshwa"
@@ -4905,7 +4938,7 @@
     "messageformat": "Bofya “{resumeButtonText}” kuendelea kusawazisha"
   },
   "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
-    "messageformat": "Syncing will resume after your call"
+    "messageformat": "Usawazishaji utaendelea baada ya simu yako"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Endelea"
@@ -5035,6 +5068,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "Huwezi kutuma jumbe kwa sababu kikundi kimefungwa."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "You can’t send messages because you’re no longer a member of this group."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Angalia mara moja"
@@ -5238,13 +5274,31 @@
     "messageformat": "Ondoka"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "Ungependa kufunga \"{groupName}\"?"
+    "messageformat": "End “{groupName}”?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "Wanakikundi hawataweza tena kutuma ujumbe au kupiga simu kwenye kikundi hiki. Wataarifiwa kuwa umefunga kikundi na bado wataweza kufikia historia ya jumbe."
+    "messageformat": "Wanakikundi hawataweza tena kutuma ujumbe au kupiga simu kwenye kikundi hiki. Watataarifiwa kuwa umefunga kikundi."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "Funga kikundi"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "Funga kikundi na ufute jumbe"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "End “{groupName}” and delete the group messages for everybody?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "Baadhi ya wanakikundi hawawezi kufuta jumbe"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "Huduma ya kufuta jumbe haipatikani kwa baadhi ya wanakikundi. Ungependa kufuta ujumbe kwa kila mtu?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "Futa jumbe licha ya hayo"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "Kitendo hiki kitafunga kabisa kikundi. Una uhakika unataka kuendelea?"
@@ -5773,13 +5827,34 @@
     "messageformat": "Hivi majuzi alibadilisha jina la wasifu wake kutoka {oldName} hadi {newName}."
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "Ondoa kwenye kikundi"
+    "messageformat": "Ondoa"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "Ondoa na ufute jumbe"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "Jumbe zilizofutwa hazipatikani kwa mtumiaji huyu."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "Ungependa kumwondoa \"{name}\" kwenye kikundi?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "Ondoa \"{name}\" kutoka kwa kikundi? Hawataweza kujiunga tena kupitia kwa kiungo cha kikundi."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Remove “{name}” from the group?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "Remove “{name}” and delete group messages from their device?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "Atataarifiwa kuwa umemwondoa kwenye kikundi."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "Atataarifiwa kuwa umemwondoa kwenye kikundi. Hataweza kujiunga upya kupitia kiungo cha kikundi."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "This will delete all messages, call logs, stories, and the member list from “{groupName}” on their device. The group name and who removed them will remain."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Thibitisha ili uendelee kutuma ujumbe"
@@ -6401,10 +6476,10 @@
     "messageformat": "Hariri jina la kifaa"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t change device name"
+    "messageformat": "Imeshindwa kubadili jina la kifaa"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
-    "messageformat": "Unable to change device name. Check your connection and try again."
+    "messageformat": "Imeshindwa kubadili jina la kifaa. Angalia muunganisho wako wa mtandao kisha ujaribu tena."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "Tenganisha \"{name}\"?"
@@ -6416,10 +6491,10 @@
     "messageformat": "Ondoa unganisho"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t unlink device"
+    "messageformat": "Imeshindwa kuondoa unganisho la kifaa"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
-    "messageformat": "Unable to unlink device. Check your connection and try again."
+    "messageformat": "Haijaweza kuondoa unganisho la kifaa. Angalia muunganisho wako wa mtandao kisha ujaribu tena."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "Skani code ya QR"
@@ -7472,7 +7547,8 @@
     "messageformat": "Jieleze katika kila ujumbe."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "Unganisha akaunti yako"
+    "messageformat": "Unganisha akaunti yako",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "Chaguzi zaidi"
@@ -9072,19 +9148,19 @@
     "messageformat": "Anwani"
   },
   "icu:Quote__unknown-group": {
-    "messageformat": "Unknown group"
+    "messageformat": "Kikundi kisichojulikana"
   },
   "icu:Quote__original-message-and-group-not-found": {
-    "messageformat": "Original message and group not found"
+    "messageformat": "Ujumbe halisi na kikundi havipatikani"
   },
   "icu:MessageContextMenu__reply-privately": {
-    "messageformat": "Reply privately"
+    "messageformat": "Jibu kwa faragha"
   },
   "icu:Toast--PrivateReplyNotSupported": {
-    "messageformat": "This person is on a version of Signal that does not support direct replies"
+    "messageformat": "Mtu huyu anatumia toleo la Signal lisilotumia majibu ya moja kwa moja"
   },
   "icu:MessageContextMenu__reply-directly": {
-    "messageformat": "Reply directly"
+    "messageformat": "Jibu moja kwa moja"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Kuna Lipi Jipya?"
@@ -9563,12 +9639,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "Mabadiliko madogo, marekebisho ya bugs na uboreshaji wa utendaji. Asante kwa kutumia Signal!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Signal Desktop sasa inaegemeza utumaji wa anwani pia, ili uweze kutazama skrini ya kompyuta yako bila kutazama simu mahiri yako moja kwa moja."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "Ushughulikiaji na utendaji ulioboreshwa kwa vifaa vya sauti vilivyounganishwa."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

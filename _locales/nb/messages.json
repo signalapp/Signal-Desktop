@@ -1041,7 +1041,7 @@
     "messageformat": "For å gjøre videosamtaler må du gi Signal desktop tilgang til ditt kamera."
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Allow Signal Desktop to access your camera."
+    "messageformat": "Gi Signal Desktop tilgang til kameraet."
   },
   "icu:allowAccess": {
     "messageformat": "Tillat Tilgang"
@@ -2498,6 +2498,9 @@
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "Gruppen er stengt"
   },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "You’re no longer a member of this group"
+  },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Vis sikkerhetsnummer"
   },
@@ -2891,6 +2894,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "Når du får tilsendt et klistremerke, dukker klistremerkepakken opp her."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Show hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Hide hidden sticker packs"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Installer"
   },
@@ -2924,6 +2936,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "Klistremerkepakken fjernes. Du kan legge den til igjen via en lenke eller en melding med et klistremerke."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "Klistremerkepakken skjules fra pakkene dine."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "Skjul"
   },
@@ -2935,6 +2950,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "Skjul"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "Vis"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Dra for å endre rekkefølgen på klistremerkepakkene"
@@ -3468,7 +3486,7 @@
     "messageformat": "Spoiler"
   },
   "icu:FormatMenu__ToolbarLabel": {
-    "messageformat": "Text formatting"
+    "messageformat": "Tekstformatering"
   },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Skroll til toppen av listen"
@@ -3552,7 +3570,7 @@
     "messageformat": "Alle"
   },
   "icu:ReactionViewer__Label": {
-    "messageformat": "Reactions"
+    "messageformat": "Reaksjoner"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Sikkerhetstips"
@@ -4020,7 +4038,7 @@
     "messageformat": "Fullskjerm samtale"
   },
   "icu:CallingPip__RegionLabel": {
-    "messageformat": "Call with {conversationTitle}"
+    "messageformat": "Samtale med {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Se forhåndsvisning i fullskjerm"
@@ -4463,17 +4481,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} fjernet {memberName}."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} forlot gruppen"
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "Du fjernet {memberName}."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "Du fjernet og slettet gruppemeldingene fra enheten til {memberName}."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "Et medlem fjernet {memberName}."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} fjernet deg."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName} fjernet deg og slettet gruppemeldingene fra enheten din."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "Du forlot gruppen."
@@ -4712,8 +4739,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "Du stengte gruppen"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "Du stengte gruppen og slettet gruppemeldingene."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName} stengte gruppen"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName} stengte gruppen og slettet gruppemeldingene."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "Gruppen er stengt"
@@ -4857,7 +4890,7 @@
     "messageformat": "Synkronisering satt på pause"
   },
   "icu:BackupMediaDownloadProgress__title-paused-for-call": {
-    "messageformat": "Syncing paused during call"
+    "messageformat": "Synkroniseringen er satt på pause under samtalen"
   },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{currentSize} av {totalSize} gjenopprettet"
@@ -4905,7 +4938,7 @@
     "messageformat": "Klikk på «{resumeButtonText}» for å fortsette synkroniseringen."
   },
   "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
-    "messageformat": "Syncing will resume after your call"
+    "messageformat": "Synkroniseringen gjenopptas etter samtalen"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Fortsett"
@@ -5035,6 +5068,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "Gruppen er stengt, så du kan ikke sende meldinger."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "You can’t send messages because you’re no longer a member of this group."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Flyktig melding"
@@ -5241,10 +5277,28 @@
     "messageformat": "Vil du stenge «{groupName}»?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "Medlemmene mister muligheten til å sende meldinger og foreta anrop i denne gruppen. De får beskjed om at du stengte gruppen, og har fremdeles tilgang til meldingsloggen."
+    "messageformat": "Medlemmene mister muligheten til å sende meldinger og foreta anrop i denne gruppen. De får beskjed om at du har stengt gruppen."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "Steng gruppen"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "Steng gruppen og slett meldingene"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "Vil du stenge «{groupName}» og slette gruppemeldingene for alle?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "Meldingene kan ikke slettes for enkelte medlemmer"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "Sletting av meldinger er ikke tilgjengelig for alle gruppemedlemmene. Vil du slette meldingene for alle andre?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "Ja, slett meldingene"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "Dette stenger gruppen for godt. Er du sikker på at du vil gå videre?"
@@ -5773,13 +5827,34 @@
     "messageformat": "Endret nylig profilnavnet fra {oldName} til {newName}"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "Fjern fra gruppen"
+    "messageformat": "Fjern"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "Fjern og slett meldingene"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "Sletting av meldinger er ikke tilgjengelig for denne brukeren."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "Vil du fjerne «{name}» fra gruppen?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "Vil du fjerne {name} fra gruppen? Vedkommende vil ikke kunne spørre om å bli med i gruppen via gruppelenken igjen."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Remove “{name}” from the group?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "Vil du fjerne og slette gruppemeldingene fra enheten til {name}?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "Vedkommende får beskjed om at du fjernet hen fra gruppen."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "Vedkommende får beskjed om at du fjernet hen fra gruppen, og personen kan ikke bli med igjen via gruppelenken."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "Dette sletter alle meldinger, anropslogger, storyer og medlemslisten fra enheten til {groupName}. Alle vil fremdeles kunne se gruppenavnet og hvem som fjernet dem."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Verifiser for å fortsette å sende meldinger"
@@ -6401,10 +6476,10 @@
     "messageformat": "Rediger navnet på enheten"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t change device name"
+    "messageformat": "Navnet på enheten kunne ikke endres"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
-    "messageformat": "Unable to change device name. Check your connection and try again."
+    "messageformat": "Kan ikke endre navnet på enheten. Sjekk internettilkoblingen, og prøv på nytt."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "Koble fra «{name}»"
@@ -6416,10 +6491,10 @@
     "messageformat": "Koble fra"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t unlink device"
+    "messageformat": "Enheten kunne ikke kobles fra"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
-    "messageformat": "Unable to unlink device. Check your connection and try again."
+    "messageformat": "Enheten kunne ikke kobles fra. Sjekk internettilkoblingen, og prøv på nytt."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "Skann QR-kode"
@@ -7472,7 +7547,8 @@
     "messageformat": "Med personvern i hånden."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "Koble til kontoen din"
+    "messageformat": "Koble til kontoen din",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "Flere muligheter"
@@ -9072,19 +9148,19 @@
     "messageformat": "Adresse"
   },
   "icu:Quote__unknown-group": {
-    "messageformat": "Unknown group"
+    "messageformat": "Ukjent gruppe"
   },
   "icu:Quote__original-message-and-group-not-found": {
-    "messageformat": "Original message and group not found"
+    "messageformat": "Fant ikke den opprinnelige meldingen og gruppen"
   },
   "icu:MessageContextMenu__reply-privately": {
-    "messageformat": "Reply privately"
+    "messageformat": "Svar privat"
   },
   "icu:Toast--PrivateReplyNotSupported": {
-    "messageformat": "This person is on a version of Signal that does not support direct replies"
+    "messageformat": "Denne personen bruker en versjon av Signal som ikke støtter direktesvar"
   },
   "icu:MessageContextMenu__reply-directly": {
-    "messageformat": "Reply directly"
+    "messageformat": "Svar direkte"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Siste nytt"
@@ -9563,12 +9639,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "Noen små justeringer, feilrettinger og ytelsesforbedringer. Takk for at du bruker Signal!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Støtte for deling av kontakter."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "Bedre ytelse og håndtering av tilkoblede lydenheter."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

@@ -1041,7 +1041,7 @@
     "messageformat": "你一定要允許咗 Signal 桌面版存取你個咪，先用到視像通話㗎。"
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Allow Signal Desktop to access your camera."
+    "messageformat": "允許 Signal 桌面版存取你個相機。"
   },
   "icu:allowAccess": {
     "messageformat": "允許存取"
@@ -2498,6 +2498,9 @@
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "呢個谷已經解散咗"
   },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "You’re no longer a member of this group"
+  },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "檢視安全碼"
   },
@@ -2891,6 +2894,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "當你收到其他人送嘅貼圖，嗰啲貼圖包會顯示喺呢度。"
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Show hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Hide hidden sticker packs"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "安裝"
   },
@@ -2924,6 +2936,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "咁樣會移除貼圖包。日後如果想加返，就要有連結或者貼圖訊息先加到架啦。"
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "咁樣會喺你可以用嘅貼圖包度收埋貼圖包。"
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "隱藏"
   },
@@ -2935,6 +2950,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "隱藏"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "取消隱藏"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "拖放去重新排過啲貼圖包"
@@ -3468,7 +3486,7 @@
     "messageformat": "劇透文字"
   },
   "icu:FormatMenu__ToolbarLabel": {
-    "messageformat": "Text formatting"
+    "messageformat": "文字格式"
   },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "向上碌到列表頂部"
@@ -3552,7 +3570,7 @@
     "messageformat": "全部"
   },
   "icu:ReactionViewer__Label": {
-    "messageformat": "Reactions"
+    "messageformat": "心情回應"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "安全貼士"
@@ -4020,7 +4038,7 @@
     "messageformat": "全螢幕通話"
   },
   "icu:CallingPip__RegionLabel": {
-    "messageformat": "Call with {conversationTitle}"
+    "messageformat": "同 {conversationTitle} 講電話"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "放大預覽"
@@ -4463,17 +4481,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} 移除咗 {memberName}。"
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} 離開咗群組。"
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "你移除咗 {memberName}。"
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "你踢走咗{memberName}同埋刪除咗佢裝置上面個谷嘅訊息。"
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "有成員移除咗 {memberName}。"
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} 移除咗你。"
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName} 踢走咗你同埋刪除咗你裝置上面個谷嘅訊息。"
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "你離開咗群組。"
@@ -4712,8 +4739,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "你解散咗個谷"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "你解散咗個谷同埋刪除咗個谷嘅訊息。"
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName}解散咗個谷"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName}解散咗個谷同埋刪除咗個谷嘅訊息。"
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "呢個谷已經解散咗"
@@ -4857,7 +4890,7 @@
     "messageformat": "同步暫停咗"
   },
   "icu:BackupMediaDownloadProgress__title-paused-for-call": {
-    "messageformat": "Syncing paused during call"
+    "messageformat": "通話期間暫停咗同步"
   },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "還原咗 {currentSize} / {totalSize}"
@@ -4905,7 +4938,7 @@
     "messageformat": "㩒「{resumeButtonText}」繼續同步"
   },
   "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
-    "messageformat": "Syncing will resume after your call"
+    "messageformat": "通話完咗之後，同步會恢復返"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "繼續"
@@ -5035,6 +5068,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "你傳送唔到訊息，因為個谷已經解散咗。"
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "You can’t send messages because you’re no longer a member of this group."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "閱後即焚"
@@ -5241,10 +5277,28 @@
     "messageformat": "係咪要解散「{groupName}」？"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "谷友冇得再喺呢個谷度傳送訊息或者開始通話。佢哋會收到通知話你已經解散咗呢個谷，不過訊息紀錄仲會睇得返。"
+    "messageformat": "谷友冇得再喺呢個谷度傳送訊息或者開始通話。佢會收到通知，話你解散咗個谷。"
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "解散個谷"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "解散個谷同埋刪除訊息"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "係咪解散「{groupName}」同埋喺所有人部機度刪除個谷嘅訊息？"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "有啲谷友刪除唔到訊息"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "有啲谷友嘅刪除訊息功能唔受支援。使唔使喺其餘嘅人部機度刪除訊息？"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "照樣刪除訊息"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "咁樣會永久解散呢個谷。你係咪確定要繼續？"
@@ -5773,13 +5827,34 @@
     "messageformat": "最近將佢嘅個人檔名由 {oldName} 改咗做 {newName}"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "喺群組度移除"
+    "messageformat": "移除"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "移除佢同埋刪除訊息"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "呢個用戶嘅刪除訊息功能唔受支援。"
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "係咪要將「{name}」踢出群組？"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "係咪要喺群組度將「{name}」移除？係嘅話佢就冇得再用群組連結重新加入㗎喇。"
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Remove “{name}” from the group?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "係咪移除「{name}」同埋喺佢部裝置度刪除個谷嘅訊息？"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "佢會收到通知，話你喺個谷入面踢走咗佢。"
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "佢會收到通知，話你喺個谷入面踢走咗佢。佢之後就冇得再用個谷嘅連結重新加入㗎喇。"
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "咁樣會喺佢部裝置度刪除「{groupName}」嘅所有訊息、通話記錄、限時動態同埋谷友名單。而谷名同埋邊個解散咗個谷就會保留。"
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "驗證完再繼續通訊"
@@ -6401,10 +6476,10 @@
     "messageformat": "編輯裝置名稱"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t change device name"
+    "messageformat": "改唔到裝置名稱"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
-    "messageformat": "Unable to change device name. Check your connection and try again."
+    "messageformat": "改唔到裝置名稱。請檢查你嘅連線，然後再試多次。"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "解除連結「{name}」"
@@ -6416,10 +6491,10 @@
     "messageformat": "解除連結"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t unlink device"
+    "messageformat": "冇得解除連結呢部機"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
-    "messageformat": "Unable to unlink device. Check your connection and try again."
+    "messageformat": "冇得解除連結呢部機。請檢查你嘅連線，然後再試多次。"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "掃描二維碼"
@@ -7472,7 +7547,8 @@
     "messageformat": "每封訊息都做返自己、講人話。"
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "連結你嘅帳戶"
+    "messageformat": "連結你嘅帳戶",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "其他選項"
@@ -9072,19 +9148,19 @@
     "messageformat": "地址"
   },
   "icu:Quote__unknown-group": {
-    "messageformat": "Unknown group"
+    "messageformat": "不明嘅群組"
   },
   "icu:Quote__original-message-and-group-not-found": {
-    "messageformat": "Original message and group not found"
+    "messageformat": "搵唔到原本嘅訊息同邊個谷"
   },
   "icu:MessageContextMenu__reply-privately": {
-    "messageformat": "Reply privately"
+    "messageformat": "私底下回覆"
   },
   "icu:Toast--PrivateReplyNotSupported": {
-    "messageformat": "This person is on a version of Signal that does not support direct replies"
+    "messageformat": "呢個人用緊嘅 Signal 版本唔支援直接回覆"
   },
   "icu:MessageContextMenu__reply-directly": {
-    "messageformat": "Reply directly"
+    "messageformat": "直接回覆"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "最新消息"
@@ -9563,12 +9639,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "我哋做咗啲調整、修復咗一啲錯誤，同埋加強咗程式功能。多謝你使用 Signal！",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Signal 桌面版而家已經支援聯絡人共享功能，所以你只係需要𥄫住個電腦螢幕，唔使掂部手機㗎啦。"
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "為連結咗嘅音訊裝置，提升操作體驗同效能。"
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

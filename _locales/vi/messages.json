@@ -1041,7 +1041,7 @@
     "messageformat": "Để thực hiện cuộc gọi video, bạn cần phải cho phép Signal Desktop truy cập camera của bạn."
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Allow Signal Desktop to access your camera."
+    "messageformat": "Cho phép Signal Desktop truy cập camera của bạn."
   },
   "icu:allowAccess": {
     "messageformat": "Cho phép Truy cập"
@@ -2498,6 +2498,9 @@
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "Nhóm này đã kết thúc"
   },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "You’re no longer a member of this group"
+  },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Xem Số An toàn"
   },
@@ -2891,6 +2894,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "Khi bạn nhận được nhãn dán từ ai đó, gói nhãn dán sẽ xuất hiện ở đây."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Show hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Hide hidden sticker packs"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Cài đặt"
   },
@@ -2924,6 +2936,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "Thao tác này sẽ xóa gói nhãn dán. Bạn không thể thêm lại gói nhãn dán nếu không có đường dẫn hoặc tin nhắn chứa nhãn dán."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "Thao tác này sẽ ẩn gói nhãn dán đó khỏi danh sách các gói hiện có của bạn."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "Ẩn"
   },
@@ -2935,6 +2950,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "Ẩn"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "Bỏ ẩn"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Kéo để sắp xếp lại gói nhãn dán"
@@ -3468,7 +3486,7 @@
     "messageformat": "Spoiler"
   },
   "icu:FormatMenu__ToolbarLabel": {
-    "messageformat": "Text formatting"
+    "messageformat": "Định dạng văn bản"
   },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Kéo lên trên cùng"
@@ -3552,7 +3570,7 @@
     "messageformat": "Tất cả"
   },
   "icu:ReactionViewer__Label": {
-    "messageformat": "Reactions"
+    "messageformat": "Bày tỏ cảm xúc"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Lời khuyên để giữ an toàn"
@@ -4020,7 +4038,7 @@
     "messageformat": "Phóng toàn màn hình cuộc gọi"
   },
   "icu:CallingPip__RegionLabel": {
-    "messageformat": "Call with {conversationTitle}"
+    "messageformat": "Cuộc gọi với {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Phóng to khung xem trước"
@@ -4463,17 +4481,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} đã gỡ bỏ {memberName}."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} đã rời nhóm."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "Bạn đã gỡ bỏ {memberName}."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "Bạn đã xóa {memberName} và xóa tin nhắn nhóm trên thiết bị của họ."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "Một thành viên đã gỡ bỏ {memberName}."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} đã gỡ bỏ bạn."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName} đã xóa bạn và xóa tin nhắn nhóm trên thiết bị của bạn."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "Bạn đã rời nhóm."
@@ -4712,8 +4739,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "Bạn đã kết thúc nhóm"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "Bạn đã kết thúc nhóm và xóa tin nhắn nhóm."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName} đã kết thúc nhóm"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName} đã kết thúc nhóm và xóa tin nhắn nhóm."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "Nhóm này đã kết thúc"
@@ -4857,7 +4890,7 @@
     "messageformat": "Đã tạm dừng đồng bộ"
   },
   "icu:BackupMediaDownloadProgress__title-paused-for-call": {
-    "messageformat": "Syncing paused during call"
+    "messageformat": "Đã tạm dừng đồng bộ trong cuộc gọi"
   },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "Đã khôi phục {currentSize} trên tổng số {totalSize}"
@@ -4905,7 +4938,7 @@
     "messageformat": "Bấm “{resumeButtonText}” để tiếp tục đồng bộ"
   },
   "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
-    "messageformat": "Syncing will resume after your call"
+    "messageformat": "Quá trình đồng bộ sẽ tiếp tục sau cuộc gọi của bạn"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Tiếp tục"
@@ -5035,6 +5068,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "Bạn không thể gửi tin nhắn vì nhóm đã kết thúc."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "You can’t send messages because you’re no longer a member of this group."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Xem một lần"
@@ -5241,10 +5277,28 @@
     "messageformat": "Kết thúc \"{groupName}\"?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "Các thành viên sẽ không thể gửi tin nhắn hoặc bắt đầu cuộc gọi trong nhóm nữa. Họ sẽ được thông báo rằng bạn đã kết thúc nhóm, và vẫn có thể truy cập vào lịch sử tin nhắn."
+    "messageformat": "Các thành viên sẽ không thể gửi tin nhắn hoặc bắt đầu cuộc gọi trong nhóm nữa. Họ sẽ nhận được thông báo rằng bạn đã kết thúc nhóm."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "Kết thúc nhóm"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "Kết thúc nhóm và xóa tin nhắn"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "Kết thúc \"{groupName}\" và xóa tin nhắn nhóm đối với tất cả mọi người?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "Một số thành viên không thể xóa tin nhắn"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "Tính năng xóa tin nhắn không khả dụng đối với một số thành viên nhóm. Xóa tin nhắn đối với những người còn lại?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "Vẫn xóa tin nhắn"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "Thao tác này sẽ kết thúc nhóm vĩnh viễn. Bạn có chắc muốn tiếp tục?"
@@ -5773,13 +5827,34 @@
     "messageformat": "Gần đây đã đổi tên hồ sơ từ {oldName} thành {newName}"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "Xóa khỏi nhóm"
+    "messageformat": "Xóa"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "Xóa khỏi nhóm và xóa tin nhắn"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "Tính năng xóa tin nhắn không khả dụng đối với người dùng này."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "Xóa\"{name}\" khỏi nhóm?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "Xóa \"{name}\" khỏi nhóm? Người này sẽ không thể tham gia lại qua đường dẫn nhóm."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Remove “{name}” from the group?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "Xóa \"{name}\" khỏi nhóm và xóa tin nhắn nhóm khỏi thiết bị của họ?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "Họ sẽ nhận được thông báo rằng bạn đã xóa họ khỏi nhóm."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "Họ sẽ nhận được thông báo rằng bạn đã xóa họ khỏi nhóm. Họ sẽ không thể tham gia lại qua đường dẫn nhóm."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "Thao tác này sẽ xóa toàn bộ tin nhắn, nhật ký cuộc gọi, story và danh sách thành viên khỏi \"{groupName}\" trên thiết bị của họ. Tên nhóm và người đã xóa họ sẽ được giữ lại."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Hãy xác minh để tiếp tục nhắn tin."
@@ -6401,10 +6476,10 @@
     "messageformat": "Sửa tên thiết bị"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t change device name"
+    "messageformat": "Không thể đổi tên thiết bị"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
-    "messageformat": "Unable to change device name. Check your connection and try again."
+    "messageformat": "Không thể đổi tên thiết bị. Kiểm tra kết nối của bạn và thử lại."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "Hủy liên kết \"{name}\""
@@ -6416,10 +6491,10 @@
     "messageformat": "Ngừng kết nối"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t unlink device"
+    "messageformat": "Không thể hủy liên kết thiết bị"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
-    "messageformat": "Unable to unlink device. Check your connection and try again."
+    "messageformat": "Không thể hủy liên kết thiết bị. Kiểm tra kết nối của bạn và thử lại."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "Quét Mã QR"
@@ -7472,7 +7547,8 @@
     "messageformat": "Hãy là chính mình trong từng tin nhắn."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "Liên kết tài khoản của bạn"
+    "messageformat": "Liên kết tài khoản của bạn",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "Tùy chọn khác"
@@ -9072,19 +9148,19 @@
     "messageformat": "Địa chỉ"
   },
   "icu:Quote__unknown-group": {
-    "messageformat": "Unknown group"
+    "messageformat": "Nhóm chưa biết"
   },
   "icu:Quote__original-message-and-group-not-found": {
-    "messageformat": "Original message and group not found"
+    "messageformat": "Không tìm thấy tin nhắn ban đầu và nhóm"
   },
   "icu:MessageContextMenu__reply-privately": {
-    "messageformat": "Reply privately"
+    "messageformat": "Trả lời riêng"
   },
   "icu:Toast--PrivateReplyNotSupported": {
-    "messageformat": "This person is on a version of Signal that does not support direct replies"
+    "messageformat": "Người này đang dùng phiên bản Signal không hỗ trợ trả lời trực tiếp"
   },
   "icu:MessageContextMenu__reply-directly": {
-    "messageformat": "Reply directly"
+    "messageformat": "Trả lời trực tiếp"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Có gì mới"
@@ -9563,12 +9639,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "Các tinh chỉnh, sửa lỗi, và cải thiện hiệu năng. Cảm ơn bạn đã sử dụng Signal!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Hỗ trợ chia sẻ liên hệ."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "Cải thiện khả năng xử lý và hiệu suất cho các thiết bị âm thanh được kết nối."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

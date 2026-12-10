@@ -1041,7 +1041,7 @@
     "messageformat": "વિડિયો કૉલ કરવા માટે, તમારે તમારા કૅમેરાને ઍક્સેસ કરવા માટે Signal ડેસ્કટોપને મંજૂરી આપવી આવશ્યક છે."
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Allow Signal Desktop to access your camera."
+    "messageformat": "Signal ડેસ્કટોપને તમારા કૅમેરાને ઍક્સેસ કરવાની પરવાનગી આપો."
   },
   "icu:allowAccess": {
     "messageformat": "ઍક્સેસ આપો"
@@ -2498,6 +2498,9 @@
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "આ ગ્રૂપ સમાપ્ત કરવામાં આવ્યું છે"
   },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "You’re no longer a member of this group"
+  },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "સલામતી નંબર જુઓ"
   },
@@ -2891,6 +2894,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "જ્યારે તમે કોઈ પાસેથી સ્ટીકર મેળવો છો ત્યારે સ્ટીકર પેક અહીં દેખાશે."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Show hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Hide hidden sticker packs"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "ઇન્સ્ટોલ"
   },
@@ -2924,6 +2936,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "આનાથી સ્ટીકર પેક દૂર થઈ જશે. તમે તેને લિંક કે સ્ટીકર મેસેજ વગર ફરીથી ઉમેરી શકશો નહીં."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "આનાથી સ્ટીકર પેકને તમારા ઉપલબ્ધ પેકમાંથી છુપાવવામાં આવશે."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "છુપાવો"
   },
@@ -2935,6 +2950,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "છુપાવો"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "બતાવો"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "સ્ટીકર પેકનો ક્રમ બદલવા ખેંચો"
@@ -3468,7 +3486,7 @@
     "messageformat": "મેસેજ ઝાંખો કરનાર"
   },
   "icu:FormatMenu__ToolbarLabel": {
-    "messageformat": "Text formatting"
+    "messageformat": "ટેક્સ્ટ ફોર્મેટિંગ"
   },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "લિસ્ટની ટોચ પર સ્ક્રોલ કરો"
@@ -3552,7 +3570,7 @@
     "messageformat": "બધા"
   },
   "icu:ReactionViewer__Label": {
-    "messageformat": "Reactions"
+    "messageformat": "પ્રતિક્રિયાઓ"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "સલામતી ટિપ્સ"
@@ -4020,7 +4038,7 @@
     "messageformat": "પૂર્ણસ્ક્રીન કૉલ"
   },
   "icu:CallingPip__RegionLabel": {
-    "messageformat": "Call with {conversationTitle}"
+    "messageformat": "{conversationTitle} સાથે કૉલ કરો"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "પ્રિવ્યૂ મોટું કરો"
@@ -4463,17 +4481,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} એ {memberName} દૂર કરી."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} એ ગ્રુપ છોડી દીધું."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "તમે {memberName}ને દૂર કર્યા."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "તમે {memberName}ને દૂર કર્યા અને તેમના ડિવાઇસ પરથી ગ્રૂપના મેસેજ ડિલીટ કર્યા."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "કોઈ સભ્યએ {memberName}ને દૂર કર્યા."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} એ તમને દૂર કર્યા."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName}એ તમને દૂર કર્યા અને તમારા ડિવાઇસ પરથી ગ્રૂપ મેસેજ ડિલીટ કર્યા."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "તમે ગ્રુપ છોડી દીધું."
@@ -4712,8 +4739,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "તમે ગ્રૂપ સમાપ્ત કર્યું"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "તમે ગ્રૂપ સમાપ્ત કર્યું અને ગ્રૂપના મેસેજ ડિલીટ કર્યા."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName}એ ગ્રૂપ સમાપ્ત કર્યું"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName}એ ગ્રૂપ સમાપ્ત કર્યું અને ગ્રૂપના મેસેજ ડિલીટ કર્યા."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "આ ગ્રૂપ સમાપ્ત કરવામાં આવ્યું છે"
@@ -4857,7 +4890,7 @@
     "messageformat": "સિંક કરવાનું થોભાવ્યું"
   },
   "icu:BackupMediaDownloadProgress__title-paused-for-call": {
-    "messageformat": "Syncing paused during call"
+    "messageformat": "કૉલ દરમિયાન સિંક કરવાનું થોભાવ્યું"
   },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{totalSize}માંથી {currentSize} રિસ્ટોર કર્યું"
@@ -4905,7 +4938,7 @@
     "messageformat": "સિંક ચાલુ રાખવા માટે “{resumeButtonText}” પર ક્લિક કરો"
   },
   "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
-    "messageformat": "Syncing will resume after your call"
+    "messageformat": "તમારા કૉલ પછી સિંક કરવાનું ફરી શરૂ થશે"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "ફરી શરૂ કરો"
@@ -5035,6 +5068,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "તમે મેસેજ મોકલી શકતા નથી કારણ કે ગ્રૂપ સમાપ્ત કરવામાં આવ્યું છે."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "You can’t send messages because you’re no longer a member of this group."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "એકવાર જુઓ"
@@ -5238,13 +5274,31 @@
     "messageformat": "છોડો"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "\"{groupName}\" સમાપ્ત કરવું છે?"
+    "messageformat": "“{groupName}” સમાપ્ત કરવું છે?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "સભ્યો હવે ગ્રૂપમાં મેસેજ મોકલી શકશે નહીં કે કૉલ શરૂ કરી શકશે નહીં. તેમને સૂચિત કરવામાં આવશે કે તમે ગ્રૂપ સમાપ્ત કર્યું છે, અને તેમની પાસે હજી પણ મેસેજ હિસ્ટ્રી પર ઍક્સેસ હશે."
+    "messageformat": "સભ્યો હવે ગ્રૂપમાં મેસેજ મોકલી શકશે નહીં કે કૉલ શરૂ કરી શકશે નહીં. તેમને સૂચિત કરવામાં આવશે કે તમે ગ્રૂપ સમાપ્ત કર્યું."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "ગ્રૂપ સમાપ્ત કરો"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "ગ્રૂપ સમાપ્ત કરો અને મેસેજ ડિલીટ કરો"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "\"{groupName}\"ને સમાપ્ત કરી અને ગ્રૂપના મેસેજને બધા માટે ડિલીટ કરવા છે?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "કેટલાક સભ્યો મેસેજ ડિલીટ કરી શકતા નથી"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "મેસેજ ડિલીટ કરવાનું કેટલાક ગ્રૂપના સભ્યો માટે ઉપલબ્ધ નથી. બાકીના બધા માટે મેસેજ ડિલીટ કરવા છે?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "કોઈ પણ રીતે મેસેજ ડિલીટ કરો"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "આનાથી ગ્રૂપ કાયમી ધોરણે સમાપ્ત થઈ જશે. શું તમે ખરેખર આગળ વધવા માંગો છો?"
@@ -5773,13 +5827,34 @@
     "messageformat": "તાજેતરમાં તેમનું પ્રોફાઇલ નામ {oldName} થી બદલીને {newName} કર્યું"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "ગ્રુપમાંથી દૂર કરો"
+    "messageformat": "દૂર કરો"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "દૂર કરો અને મેસેજ ડિલીટ કરો"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "આ ઉપયોગકર્તા માટે મેસેજ ડિલીટ કરવાનું ઉપલબ્ધ નથી."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "ગ્રુપમાંથી \"{name}\" દૂર કરવા છે?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "\"{name}\"ને ગ્રુપમાંથી દૂર કરવા છે? તેઓ ગ્રુપ લિંક વડે ફરીથી જોડાઈ શકશે નહીં."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Remove “{name}” from the group?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "\"{name}\"ને દૂર કરી અને તેમના ડિવાઇસ પરથી ગ્રૂપના મેસેજ ડિલીટ કરવા છે?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "તેમને સૂચિત કરવામાં આવશે કે તમે તેમને ગ્રૂપમાંથી દૂર કર્યા છે."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "તેમને સૂચિત કરવામાં આવશે કે તમે તેમને ગ્રૂપમાંથી દૂર કર્યા છે. તેઓ ગ્રૂપ લિંક દ્વારા ફરીથી જોડાઈ નહીં શકે."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "આ તેમના ડિવાઇસ પર \"{groupName}\"માંથી બધા મેસેજ, કૉલ લૉગ, સ્ટોરી અને સભ્યના લિસ્ટને ડિલીટ કરશે. ગ્રૂપનું નામ અને કોણે તેમને દૂર કર્યા તે રહેશે."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "મેસેજિંગ ચાલુ રાખવા માટે ચકાસો"
@@ -6401,10 +6476,10 @@
     "messageformat": "ડિવાઇસના નામમાં ફેરફાર કરો"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t change device name"
+    "messageformat": "ડિવાઇસનું નામ બદલી ન શક્યા"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
-    "messageformat": "Unable to change device name. Check your connection and try again."
+    "messageformat": "ડિવાઇસનું નામ બદલવામાં અસમર્થ. તમારું કનેક્શન તપાસો અને ફરીથી પ્રયત્ન કરો."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "\"{name}\"ને અનલિંક કરો"
@@ -6416,10 +6491,10 @@
     "messageformat": "અનલિંક કરો"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t unlink device"
+    "messageformat": "ડિવાઇસ અનલિંક ન કરી શક્યા"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
-    "messageformat": "Unable to unlink device. Check your connection and try again."
+    "messageformat": "ડિવાઇસ અનલિંક ન કરી શક્યા. તમારું કનેક્શન તપાસો અને ફરીથી પ્રયત્ન કરો."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "QR કોડ સ્કેન કરો"
@@ -7472,7 +7547,8 @@
     "messageformat": "દરેક મેસેજમાં પોતાની અભિવ્યક્તિ જાળવી રાખો."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "તમારા એકાઉન્ટને લિંક કરો"
+    "messageformat": "તમારા એકાઉન્ટને લિંક કરો",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "વધુ વિકલ્પો"
@@ -9072,19 +9148,19 @@
     "messageformat": "સરનામું"
   },
   "icu:Quote__unknown-group": {
-    "messageformat": "Unknown group"
+    "messageformat": "અજાણ્યું ગ્રૂપ"
   },
   "icu:Quote__original-message-and-group-not-found": {
-    "messageformat": "Original message and group not found"
+    "messageformat": "મૂળ મેસેજ અને ગ્રૂપ મળ્યું નહીં"
   },
   "icu:MessageContextMenu__reply-privately": {
-    "messageformat": "Reply privately"
+    "messageformat": "ખાનગી રીતે જવાબ આપો"
   },
   "icu:Toast--PrivateReplyNotSupported": {
-    "messageformat": "This person is on a version of Signal that does not support direct replies"
+    "messageformat": "આ વ્યક્તિ પાસે Signalનું એવું વર્ઝન છે જે સીધા જવાબને સપોર્ટ કરતું નથી"
   },
   "icu:MessageContextMenu__reply-directly": {
-    "messageformat": "Reply directly"
+    "messageformat": "સીધો જવાબ આપો"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "નવું શું છે"
@@ -9563,12 +9639,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "નાના ફેરફારો, ભૂલ સુધારા અને પ્રદર્શનમાં વધારો. Signalનો ઉપયોગ કરવા બદલ આભાર!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "સંપર્ક શેર કરવા માટેનો સપોર્ટ."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "કનેક્ટ કરેલા ઓડિયો ડિવાઇસ માટે બહેતર સંચાલન અને પર્ફોર્મન્સ."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

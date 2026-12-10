@@ -1041,7 +1041,7 @@
     "messageformat": "ビデオ通話を始めるために、Signal Desktopにカメラへのアクセスを許可してください。"
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Allow Signal Desktop to access your camera."
+    "messageformat": "Signal Desktopにカメラへのアクセスを許可してください。"
   },
   "icu:allowAccess": {
     "messageformat": "アクセスを許可"
@@ -2498,6 +2498,9 @@
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "このグループは閉じられました"
   },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "You’re no longer a member of this group"
+  },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "安全番号の検証"
   },
@@ -2891,6 +2894,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "誰かからステッカーを受け取ると、ステッカーパックの内容がここに表示されます。"
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Show hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Hide hidden sticker packs"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "インストール"
   },
@@ -2924,6 +2936,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "このステッカーパックは削除されます。リンクまたはステッカーメッセージがないと、再度追加することはできません。"
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "このステッカーパックは、使用可能なパック一覧に表示されなくなります。"
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "閉じる"
   },
@@ -2935,6 +2950,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "閉じる"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "再表示"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "ドラッグしてステッカーパックを並べ替える"
@@ -3468,7 +3486,7 @@
     "messageformat": "スポイラー"
   },
   "icu:FormatMenu__ToolbarLabel": {
-    "messageformat": "Text formatting"
+    "messageformat": "テキストの書式設定"
   },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "リストの上端までスクロール"
@@ -3552,7 +3570,7 @@
     "messageformat": "すべて"
   },
   "icu:ReactionViewer__Label": {
-    "messageformat": "Reactions"
+    "messageformat": "リアクション"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "安全な使い方のヒント"
@@ -4020,7 +4038,7 @@
     "messageformat": "フルスクリーン"
   },
   "icu:CallingPip__RegionLabel": {
-    "messageformat": "Call with {conversationTitle}"
+    "messageformat": "{conversationTitle}と通話"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "プレビューを最大化する"
@@ -4463,17 +4481,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} が {memberName} を退出させました。"
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} がグループを抜けました。"
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "{memberName} を退出させました。"
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "あなたが{memberName}をグループから削除して、メンバーの端末上のグループメッセージを消去しました。"
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "メンバーが {memberName} を退出させました。"
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} があなたを退出させました。"
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName} があなたをグループから削除して、端末上のあなたのグループメッセージも消去しました。"
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "グループを抜けました。"
@@ -4712,8 +4739,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "あなたがグループを閉じました"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "グループを閉じてグループメッセージを消去しました。"
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName}がグループを閉じました"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName}がグループを閉じてグループメッセージを消去しました。"
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "このグループは閉じられました"
@@ -4857,7 +4890,7 @@
     "messageformat": "同期を一時停止しています"
   },
   "icu:BackupMediaDownloadProgress__title-paused-for-call": {
-    "messageformat": "Syncing paused during call"
+    "messageformat": "通話中のため同期を一時停止しています"
   },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{totalSize}のうち {currentSize}が復元されました"
@@ -4905,7 +4938,7 @@
     "messageformat": "同期を続けるには「{resumeButtonText}」をクリックしてください"
   },
   "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
-    "messageformat": "Syncing will resume after your call"
+    "messageformat": "通話終了後に同期が再開されます"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "再開する"
@@ -5035,6 +5068,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "グループは閉じられたのでメッセージを送信できません。"
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "You can’t send messages because you’re no longer a member of this group."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "一度きりの表示"
@@ -5241,10 +5277,28 @@
     "messageformat": "「{groupName}」を閉じますか？"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "メンバーは、グループへメッセージを送信したり通話を開始したりできなくなります。グループを閉じたことはメンバーに通知されます。メッセージ履歴には引き続きアクセスできます。"
+    "messageformat": "メンバーは、グループへメッセージを送信したり通話を開始したりできなくなります。あなたがグループを閉じたことは、メンバーに通知されます。"
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "グループを閉じる"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "グループを閉じてメッセージを消去"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "「{groupName}」を閉じて、全メンバーのグループ内メッセージを消去しますか？"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "一部のメンバーのメッセージを消去できません"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "一部のグループメンバーに対しては、メッセージを消去できません。それ以外のメンバーに対してメッセージを消去しますか？"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "それでもメッセージを消去"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "グループは完全に閉じられます。本当によろしいですか？"
@@ -5773,13 +5827,34 @@
     "messageformat": "最近、プロフィールネームを {oldName} から {newName} に変更しました。"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "グループから削除"
+    "messageformat": "削除"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "削除してメッセージを消去"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "このユーザーに対してはメッセージの消去ができません。"
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "このグループから「{name}」を削除しますか？"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "「{name}」を、グループから削除しますか？このユーザーは、グループリンクからもう一度このグループに入ることができなくなります。"
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Remove “{name}” from the group?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "「{name}」をグループから削除して、メンバーの端末からグループメッセージを消去しますか？"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "あなたがグループから削除したことは、このメンバーに通知されます。"
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "あなたがグループから削除したことは、このメンバーに通知されます。このユーザーは、グループリンクからもう一度このグループに入ることができなくなります。"
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "このメンバーの端末上の「{groupName}」の全メッセージ、通話ログ、ストーリー、メンバーリストが消去されます。グループ名と、誰がメンバーを削除したかの情報は残ります。"
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "メッセージ送受信のため認証してください"
@@ -6401,10 +6476,10 @@
     "messageformat": "端末名を編集"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t change device name"
+    "messageformat": "端末名を変更できませんでした"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
-    "messageformat": "Unable to change device name. Check your connection and try again."
+    "messageformat": "デバイス名を変更できません。インターネット接続を確認してもう一度お試しください。"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "「{name}」とのリンクを解除"
@@ -6416,10 +6491,10 @@
     "messageformat": "リンクを解除"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t unlink device"
+    "messageformat": "端末とのリンクを解除できませんでした"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
-    "messageformat": "Unable to unlink device. Check your connection and try again."
+    "messageformat": "端末とのリンクを解除できません。インターネット接続を確認してもう一度お試しください。"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "QRコードをスキャン"
@@ -7472,7 +7547,8 @@
     "messageformat": "すべてのメッセージで自分らしく。"
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "アカウントをリンクさせる"
+    "messageformat": "アカウントをリンクさせる",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "その他のオプション"
@@ -9072,19 +9148,19 @@
     "messageformat": "住所"
   },
   "icu:Quote__unknown-group": {
-    "messageformat": "Unknown group"
+    "messageformat": "不明なグループ"
   },
   "icu:Quote__original-message-and-group-not-found": {
-    "messageformat": "Original message and group not found"
+    "messageformat": "引用元のメッセージとグループが見つかりません"
   },
   "icu:MessageContextMenu__reply-privately": {
-    "messageformat": "Reply privately"
+    "messageformat": "個別返信"
   },
   "icu:Toast--PrivateReplyNotSupported": {
-    "messageformat": "This person is on a version of Signal that does not support direct replies"
+    "messageformat": "相手のSignalのバージョンが、個別返信に対応していません"
   },
   "icu:MessageContextMenu__reply-directly": {
-    "messageformat": "Reply directly"
+    "messageformat": "個別返信"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "更新情報"
@@ -9563,12 +9639,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "細かな微調整、バグ修正、パフォーマンスの向上。 Signalをご利用いただきありがとうございます。",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "連絡先の共有に対応しました。"
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "接続された音声端末の処理およびパフォーマンスを改善しました。"
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

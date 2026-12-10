@@ -1041,7 +1041,7 @@
     "messageformat": "Videopuhelun soittaminen edellyttää kameran käyttöoikeuden myöntämistä Signal Desktopille."
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Allow Signal Desktop to access your camera."
+    "messageformat": "Anna Signal Desktopille kameran käyttöoikeus."
   },
   "icu:allowAccess": {
     "messageformat": "Myönnä käyttöoikeus"
@@ -2498,6 +2498,9 @@
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "Tämä ryhmä on suljettu."
   },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "You’re no longer a member of this group"
+  },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Näytä turvanumero"
   },
@@ -2891,6 +2894,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "Kun saat tarrapaketin toiselta, paketti näkyy täällä."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Show hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Hide hidden sticker packs"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Asenna"
   },
@@ -2924,6 +2936,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "Tämä poistaa tarrapaketin. Et voi lisätä sitä uudelleen ilman linkkiä tai tarraviestiä."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "Toiminto poistaa tarrapaketin käytössä olevien pakettien joukosta."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "Piilota"
   },
@@ -2935,6 +2950,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "Piilota"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "Poista piilotus"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Järjestele tarrapakettia vetämällä"
@@ -3468,7 +3486,7 @@
     "messageformat": "Sumennus"
   },
   "icu:FormatMenu__ToolbarLabel": {
-    "messageformat": "Text formatting"
+    "messageformat": "Tekstin muotoilu"
   },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Vieritä luettelon yläosaan"
@@ -3552,7 +3570,7 @@
     "messageformat": "Kaikki"
   },
   "icu:ReactionViewer__Label": {
-    "messageformat": "Reactions"
+    "messageformat": "Reaktiot"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Turvallisuusvinkkejä"
@@ -4020,7 +4038,7 @@
     "messageformat": "Koko näytön puhelu"
   },
   "icu:CallingPip__RegionLabel": {
-    "messageformat": "Call with {conversationTitle}"
+    "messageformat": "Puhelu: {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Suurenna esikatselu"
@@ -4463,17 +4481,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} poisti käyttäjän {memberName}."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} poistui ryhmästä."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "Poistit käyttäjän {memberName}."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "Poistit käyttäjän {memberName} ja hänen laitteellaan olevat ryhmäviestit."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "Jäsen poisti käyttäjän {memberName}."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} poisti sinut."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName} poisti sinut ja laitteellasi olevat ryhmäviestit."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "Olet poistunut ryhmästä."
@@ -4712,8 +4739,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "Suljit ryhmän"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "Suljit ryhmän ja poistit ryhmäviestit."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName} sulki ryhmän"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName} sulki ryhmän ja poisti ryhmäviestit."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "Tämä ryhmä on suljettu."
@@ -4857,7 +4890,7 @@
     "messageformat": "Synkronointi keskeytetty"
   },
   "icu:BackupMediaDownloadProgress__title-paused-for-call": {
-    "messageformat": "Syncing paused during call"
+    "messageformat": "Synkronointi keskeytetty puhelun ajaksi"
   },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{currentSize} / {totalSize} palautettu"
@@ -4905,7 +4938,7 @@
     "messageformat": "Jatka synkronointia napsauttamalla {resumeButtonText}"
   },
   "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
-    "messageformat": "Syncing will resume after your call"
+    "messageformat": "Synkronointi jatkuu puhelun jälkeen"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Jatka"
@@ -5035,6 +5068,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "Et voi lähettää viestejä tälle ryhmälle, koska se on suljettu."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "You can’t send messages because you’re no longer a member of this group."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Kerran katsottava sisältö"
@@ -5241,10 +5277,28 @@
     "messageformat": "Suljetaanko {groupName}?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "Jäsenet eivät enää voi lähettää ryhmään viestejä tai aloittaa siinä puheluita. He saavat ilmoituksen, että olet sulkenut ryhmän. Pääsy ryhmän viestihistoriaan säilyy."
+    "messageformat": "Jäsenet eivät enää voi lähettää ryhmään viestejä tai aloittaa siinä puheluita. He saavat ilmoituksen, että suljit ryhmän."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "Sulje ryhmä"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "Sulje ryhmä ja poista viestit"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "Suljetaanko ryhmä {groupName} ja poistetaanko ryhmäviestit kaikilta jäseniltä?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "Jotkut ryhmän jäsenet eivät voi poistaa viestejä"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "Viestien poistaminen ei ole käytettävissä joidenkin ryhmän jäsenten osalta. Poistetaanko viestit kaikilta muilta?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "Poista viestit siitä huolimatta"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "Toiminto sulkee ryhmän pysyvästi. Haluatko varmasti jatkaa?"
@@ -5773,13 +5827,34 @@
     "messageformat": "{oldName} on äskettäin vaihtanut profiilinsa nimeksi {newName}"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "Poista ryhmästä"
+    "messageformat": "Poista"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "Poista jäsen ja viestit"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "Viestien poistaminen ei ole käytettävissä tämän ryhmän jäsenen osalta."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "Poista {name} ryhmästä?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "Poistetaanko {name} ryhmästä? He eivät voi liittyä ryhmälinkin välityksellä uudelleen."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Remove “{name}” from the group?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "Poistetaanko käyttäjä {name} ja ryhmäviestit hänen laitteeltaan?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "Hän saa ilmoituksen, että poistit hänet ryhmästä."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "Hän saa ilmoituksen, että poistit hänet ryhmästä. Hän ei voi liittyä uudelleen ryhmälinkin kautta."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "Toiminto poistaa ryhmän {groupName} viestit, puhelulokit, tarinat sekä jäsenluettelon hänen laitteeltaan. Ryhmän nimi ja poistamisen tehnyt käyttäjä jäävät jäljelle."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Vahvista jatkaaksesi viestintää"
@@ -6401,10 +6476,10 @@
     "messageformat": "Muokkaa laitteen nimeä"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t change device name"
+    "messageformat": "Laitteen nimen vaihtaminen ei onnistunut"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
-    "messageformat": "Unable to change device name. Check your connection and try again."
+    "messageformat": "Laitteen nimeä ei voi muuttaa. Tarkista verkkoyhteys ja yritä uudelleen."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "Poistetaanko {name}?"
@@ -6416,10 +6491,10 @@
     "messageformat": "Poista yhdistäminen"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t unlink device"
+    "messageformat": "Laitteen yhdistämisen poisto ei onnistunut"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
-    "messageformat": "Unable to unlink device. Check your connection and try again."
+    "messageformat": "Laitteen yhdistämistä ei voitu poistaa. Tarkista verkkoyhteys ja yritä uudelleen."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "Skannaa QR-koodi"
@@ -7472,7 +7547,8 @@
     "messageformat": "Ole itsesi joka viestissä."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "Yhdistä tili"
+    "messageformat": "Yhdistä tili",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "Lisää valintoja"
@@ -9072,19 +9148,19 @@
     "messageformat": "Osoite"
   },
   "icu:Quote__unknown-group": {
-    "messageformat": "Unknown group"
+    "messageformat": "Tuntematon ryhmä"
   },
   "icu:Quote__original-message-and-group-not-found": {
-    "messageformat": "Original message and group not found"
+    "messageformat": "Alkuperäistä viestiä tai ryhmää ei löytynyt"
   },
   "icu:MessageContextMenu__reply-privately": {
-    "messageformat": "Reply privately"
+    "messageformat": "Vastaa yksityisesti"
   },
   "icu:Toast--PrivateReplyNotSupported": {
-    "messageformat": "This person is on a version of Signal that does not support direct replies"
+    "messageformat": "Tämä henkilö käyttää Signalin versiota, joka ei tue suoria vastauksia"
   },
   "icu:MessageContextMenu__reply-directly": {
-    "messageformat": "Reply directly"
+    "messageformat": "Vastaa suoraan"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Uudet ominaisuudet"
@@ -9563,12 +9639,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "Pieniä säätöjä, virheenkorjauksia ja suorituskykyparannuksia. Kiitos, että käytät Signalia!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Tuki yhteystietojen jakamiselle."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "Yhdistettyjen audiolaitteiden parannettu käsittely ja suorituskyky."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

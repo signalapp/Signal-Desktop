@@ -1041,7 +1041,7 @@
     "messageformat": "לצורך התקשרות וידאו, אתה חייב להתיר אל Signal Desktop להשיג גישה אל המצלמה שלך."
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Allow Signal Desktop to access your camera."
+    "messageformat": "צריך לתת ל–Signal לשולחן העבודה גישה למצלמה שלך."
   },
   "icu:allowAccess": {
     "messageformat": "התר גישה"
@@ -2498,6 +2498,9 @@
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "הקבוצה הזו נסגרה"
   },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "You’re no longer a member of this group"
+  },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "הצגת מספר בטיחות"
   },
@@ -2891,6 +2894,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "כשמקבלים סטיקר ממישהו או מישהי, חבילת הסטיקרים תופיע כאן."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Show hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Hide hidden sticker packs"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "התקן"
   },
@@ -2924,6 +2936,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "זה יסיר את חבילת הסטיקרים. לא תהיה לך אפשרות להוסיף אותה שוב בלי לינק או הודעת סטיקר."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "זה יסתיר את חבילת הסטיקרים מהחבילות הזמינות שלך."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "הסתר"
   },
@@ -2935,6 +2950,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "הסתר"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "ביטול הסתרה"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "יש לגרור כדי לסדר מחדש חבילת סטיקרים"
@@ -3468,7 +3486,7 @@
     "messageformat": "ספוילר"
   },
   "icu:FormatMenu__ToolbarLabel": {
-    "messageformat": "Text formatting"
+    "messageformat": "עיצוב טקסט"
   },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "גלול אל ראש הרשימה"
@@ -3552,7 +3570,7 @@
     "messageformat": "הכל"
   },
   "icu:ReactionViewer__Label": {
-    "messageformat": "Reactions"
+    "messageformat": "תגובות"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "טיפים לבטיחות"
@@ -4020,7 +4038,7 @@
     "messageformat": "עורר שיחה במצב מלא"
   },
   "icu:CallingPip__RegionLabel": {
-    "messageformat": "Call with {conversationTitle}"
+    "messageformat": "שיחה עם {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "הגדלת תצוגה מקדימה"
@@ -4463,17 +4481,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} הסיר/ה את {memberName}."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} עזב/ה את הקבוצה."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "הסרת את {memberName}."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "הסרת את {memberName} ומחקת את ההודעות הקבוצתיות מהמכשיר שלו או שלה."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "חבר/ת קבוצה הסיר/ה את {memberName}."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} הסיר/ה אותך."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "הוסרת על ידי {adminName} וההודעות הקבוצתיות נמחקו מהמכשיר שלך."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "עזבת את הקבוצה."
@@ -4712,8 +4739,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "הקבוצה נסגרה על ידך"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "סגרת את הקבוצה ומחקת את ההודעות הקבוצתיות."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "הקבוצה נסגרה על ידי {memberName}"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "הקבוצה נסגרה על ידי {memberName} וההודעות הקבוצתיות נמחקו."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "הקבוצה הזו נסגרה"
@@ -4857,7 +4890,7 @@
     "messageformat": "הסנכרון הושהה"
   },
   "icu:BackupMediaDownloadProgress__title-paused-for-call": {
-    "messageformat": "Syncing paused during call"
+    "messageformat": "הסנכרון הושהה במהלך השיחה"
   },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{currentSize} מתוך {totalSize} שוחזרו"
@@ -4905,7 +4938,7 @@
     "messageformat": "יש ללחוץ על ״{resumeButtonText}״ כדי להמשיך בסנכרון"
   },
   "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
-    "messageformat": "Syncing will resume after your call"
+    "messageformat": "הסנכרון ימשיך אחרי השיחה שלך"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "חידוש"
@@ -5035,6 +5068,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "אי אפשר לשלוח הודעות כי הקבוצה הזו נסגרה."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "You can’t send messages because you’re no longer a member of this group."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "צפייה חד–פעמית"
@@ -5241,10 +5277,28 @@
     "messageformat": "לסגור את ״{groupName}״?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "חברי הקבוצה לא יוכלו יותר לשלוח הודעות או להתחיל שיחות בקבוצה זו. הם יעודכנו שסגרת את הקבוצה, ועדיין תהיה להם גישה להיסטוריית ההודעות."
+    "messageformat": "חברי הקבוצה לא יוכלו יותר לשלוח הודעות או להתחיל שיחות בקבוצה זו. נודיע להם שסגרת את הקבוצה."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "סגירת קבוצה"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "סגירת קבוצה ומחיקת הודעות"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "לסגור את ״{groupName}״ ולמחוק את כל ההודעות הקבוצתיות עבור כולם?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "לא ניתן למחוק הודעות עבור חלק מהחברים"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "מחיקת הודעות לא זמינה עבור חלק מחברי הקבוצה. למחוק את ההודעות עבור כל השאר?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "למחוק הודעות בכל זאת"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "זה יסגור את הקבוצה לצמיתות. בטוח שבא לך להמשיך?"
@@ -5773,13 +5827,34 @@
     "messageformat": "שינה/שינתה לאחרונה את שם הפרופיל מן {oldName} אל {newName}"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "הסרה מהקבוצה"
+    "messageformat": "הסרה"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "הסרה ומחיקת הודעות"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "מחיקת הודעות לא זמינה עבור המשתמש/ת."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "להסיר את \"{name}\" מהקבוצה?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "להסיר את \"{name}\" מהקבוצה? הוא/היא לא יוכל/תוכל להצטרף מחדש באמצעות קישור הקבוצה."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Remove “{name}” from the group?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "להסיר את ״{name}״ ולמחוק את ההודעות הקבוצתיות מהמכשיר שלו או שלה?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "נודיע לה או לו שהסרת אותם מהקבוצה."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "נודיע לה או לו שהסרת אותם מהקבוצה. לא תהיה להם אפשרות להצטרף מחדש באמצעות קישור הקבוצה."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "זה ימחק את כל ההודעות, יומני השיחות, הסטוריז ורשימת החברים של ״{groupName}״ מהמכשיר שלו או שלה. שם הקבוצה ומי שהסיר אותם יישארו."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "וודא כדי להמשיך להתכתב"
@@ -6401,10 +6476,10 @@
     "messageformat": "עריכת שם מכשיר"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t change device name"
+    "messageformat": "לא הצלחנו לשנות את שם המכשיר"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
-    "messageformat": "Unable to change device name. Check your connection and try again."
+    "messageformat": "לא ניתן לשנות את שם המכשיר. כדאי לבדוק את החיבור שלך ולנסות שוב."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "לבטל את הקישור של \"{name}\"?"
@@ -6416,10 +6491,10 @@
     "messageformat": "בטל קישור"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t unlink device"
+    "messageformat": "לא הצלחנו לבטל את קישור המכשיר"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
-    "messageformat": "Unable to unlink device. Check your connection and try again."
+    "messageformat": "לא ניתן לבטל את קישור המכשיר. כדאי לבדוק את החיבור שלך ולנסות שוב."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "סריקת קוד QR"
@@ -7472,7 +7547,8 @@
     "messageformat": "להיות עצמך בכל הודעה."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "קישור החשבון שלך"
+    "messageformat": "קישור החשבון שלך",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "עוד אפשרויות"
@@ -9072,19 +9148,19 @@
     "messageformat": "כתובת"
   },
   "icu:Quote__unknown-group": {
-    "messageformat": "Unknown group"
+    "messageformat": "קבוצה לא ידועה"
   },
   "icu:Quote__original-message-and-group-not-found": {
-    "messageformat": "Original message and group not found"
+    "messageformat": "ההודעה והקבוצה המקוריות לא נמצאו"
   },
   "icu:MessageContextMenu__reply-privately": {
-    "messageformat": "Reply privately"
+    "messageformat": "תשובה פרטית"
   },
   "icu:Toast--PrivateReplyNotSupported": {
-    "messageformat": "This person is on a version of Signal that does not support direct replies"
+    "messageformat": "האדם הזה משתמש בגרסה של Signal שלא תומכת בתשובות ישירות"
   },
   "icu:MessageContextMenu__reply-directly": {
-    "messageformat": "Reply directly"
+    "messageformat": "תשובה ישירה"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "מה חדש"
@@ -9563,12 +9639,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "התאמות קטנות, תיקוני באגים ושיפורי ביצועים. תודה על השימוש ב-Signal!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "תמיכה בשיתוף אנשי קשר."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "שיפורים בתמיכה ובביצועים עבור התקני שמע מחוברים."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."
