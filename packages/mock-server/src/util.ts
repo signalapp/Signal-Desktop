@@ -9,7 +9,7 @@ import util from 'node:util';
 import type { JsonValue } from 'type-fest';
 
 import { DAY_IN_SECONDS } from './constants';
-import { type RegistrationId, ServiceIdKind } from './types';
+import type { RegistrationId } from './types';
 import { Device } from './data/device';
 
 export function unreachable(input: never): never {
@@ -361,50 +361,4 @@ export function booleanFromQuery(
   }
 
   return single.toLowerCase() === 'true';
-}
-
-export async function getDevicesKeysResult(
-  serviceIdKind: ServiceIdKind,
-  devices: ReadonlyArray<Device>,
-): Promise<JsonValue> {
-  const [primary] = devices;
-  assert(primary !== undefined, 'Empty device list');
-
-  const identityKey = await primary.getIdentityKey(serviceIdKind);
-
-  return {
-    identityKey: Buffer.from(identityKey.serialize()).toString('base64'),
-    devices: await Promise.all(
-      devices.map(async (device) => {
-        const { signedPreKey, preKey, pqPreKey } =
-          await device.popSingleUseKey(serviceIdKind);
-        return {
-          deviceId: device.deviceId,
-          registrationId: device.getCheckedRegistrationId(serviceIdKind),
-          signedPreKey: {
-            keyId: signedPreKey.keyId,
-            publicKey: Buffer.from(signedPreKey.publicKey.serialize()).toString(
-              'base64',
-            ),
-            signature: signedPreKey.signature.toString('base64'),
-          },
-          pqPreKey: {
-            keyId: pqPreKey.keyId,
-            publicKey: Buffer.from(pqPreKey.publicKey.serialize()).toString(
-              'base64',
-            ),
-            signature: pqPreKey.signature.toString('base64'),
-          },
-          preKey: preKey
-            ? {
-                keyId: preKey.keyId,
-                publicKey: Buffer.from(preKey.publicKey.serialize()).toString(
-                  'base64',
-                ),
-              }
-            : null,
-        };
-      }),
-    ),
-  };
 }

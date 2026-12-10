@@ -42,7 +42,8 @@ export async function checkOurPniIdentityKey(): Promise<void> {
   }
 
   const { identityKey: remoteKey } = await getKeysForServiceId(ourPni);
-  if (!constantTimeEqual(localKeyPair.publicKey.serialize(), remoteKey)) {
+  const localKey = localKeyPair.publicKey;
+  if (!constantTimeEqual(localKey.serialize(), remoteKey.serialize())) {
     log.warn(`local/remote key mismatch for ${ourPni}, unlinking`);
     requestUnlink();
   }

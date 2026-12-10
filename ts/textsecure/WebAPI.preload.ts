@@ -849,7 +849,6 @@ const CHAT_CALLS = {
   getBackupCredentials: 'v1/archives/auth',
   getGroupCredentials: 'v1/certificate/auth/group',
   getIceServers: 'v2/calling/relays',
-  keys: 'v2/keys',
   linkDevice: 'v1/devices/link',
   messages: 'v1/messages',
   profile: 'v1/profile',
@@ -1594,62 +1593,6 @@ export type UploadKeysType = {
   pqPreKeys?: Array<UploadKyberPreKeyType>;
   pqLastResortPreKey?: UploadKyberPreKeyType;
   signedPreKey?: UploadSignedPreKeyType;
-};
-
-const ServerKeyResponseSchema = z.object({
-  devices: z.array(
-    z.object({
-      deviceId: z.number(),
-      registrationId: z.number(),
-      preKey: z
-        .object({
-          keyId: z.number(),
-          publicKey: z.string(),
-        })
-        .nullish(),
-      signedPreKey: z
-        .object({
-          keyId: z.number(),
-          publicKey: z.string(),
-          signature: z.string(),
-        })
-        .nullish(),
-      pqPreKey: z
-        .object({
-          keyId: z.number(),
-          publicKey: z.string(),
-          signature: z.string(),
-        })
-        .nullish(),
-    })
-  ),
-  identityKey: z.string(),
-});
-
-type ServerKeyResponseType = z.infer<typeof ServerKeyResponseSchema>;
-
-export type ServerKeysType = {
-  devices: Array<{
-    deviceId: number;
-    registrationId: number;
-
-    // We'll get a 404 if none of these keys are provided; we'll have at least one
-    preKey?: {
-      keyId: number;
-      publicKey: Uint8Array<ArrayBuffer>;
-    };
-    signedPreKey?: {
-      keyId: number;
-      publicKey: Uint8Array<ArrayBuffer>;
-      signature: Uint8Array<ArrayBuffer>;
-    };
-    pqPreKey?: {
-      keyId: number;
-      publicKey: Uint8Array<ArrayBuffer>;
-      signature: Uint8Array<ArrayBuffer>;
-    };
-  }>;
-  identityKey: Uint8Array<ArrayBuffer>;
 };
 
 export type ChallengeType = {
@@ -3864,89 +3807,28 @@ export async function getMyKeyCounts(
   throw new Error(`Unsupported ServiceIdKind: ${serviceIdKind}`);
 }
 
-function handleKeys(res: ServerKeyResponseType): ServerKeysType {
-  if (!Array.isArray(res.devices)) {
-    throw new Error('Invalid response');
-  }
-
-  const devices = res.devices.map(device => {
-    if (
-      !_validateResponse(device, { signedPreKey: 'object' }) ||
-      !_validateResponse(device.signedPreKey, {
-        publicKey: 'string',
-        signature: 'string',
-      })
-    ) {
-      throw new Error('Invalid signedPreKey');
-    }
-
-    let preKey;
-    if (device.preKey) {
-      if (
-        !_validateResponse(device, { preKey: 'object' }) ||
-        !_validateResponse(device.preKey, { publicKey: 'string' })
-      ) {
-        throw new Error('Invalid preKey');
-      }
-
-      preKey = {
-        keyId: device.preKey.keyId,
-        publicKey: Bytes.fromBase64(device.preKey.publicKey),
-      };
-    }
-
-    return {
-      deviceId: device.deviceId,
-      registrationId: device.registrationId,
-      ...(preKey ? { preKey } : null),
-      ...(device.signedPreKey
-        ? {
-            signedPreKey: {
-              keyId: device.signedPreKey.keyId,
-              publicKey: Bytes.fromBase64(device.signedPreKey.publicKey),
-              signature: Bytes.fromBase64(device.signedPreKey.signature),
-            },
-          }
-        : null),
-      ...(device.pqPreKey
-        ? {
-            pqPreKey: {
-              keyId: device.pqPreKey.keyId,
-              publicKey: Bytes.fromBase64(device.pqPreKey.publicKey),
-              signature: Bytes.fromBase64(device.pqPreKey.signature),
-            },
-          }
-        : null),
-    };
-  });
-
-  return {
-    devices,
-    identityKey: Bytes.fromBase64(res.identityKey),
-  };
-}
-
-export async function getKeysForServiceId(
-  serviceId: ServiceIdString,
-  deviceId?: number
-): Promise<ServerKeysType> {
-  const keys = await _ajax({
-    host: 'chatService',
-    call: 'keys',
-    httpType: 'GET',
-    urlParameters: `/${serviceId}/${deviceId || '*'}`,
-    responseType: 'json',
-    zodSchema: ServerKeyResponseSchema,
-  });
-  return handleKeys(keys);
-}
-
-export type PreKeysAuthType = Exclude<SealedSenderAuthType, 'story'>;
-
 export type PreKeyBundlesType = Readonly<{
   identityKey: PublicKey;
   preKeyBundles: ReadonlyArray<PreKeyBundle>;
 }>;
+
+export async function getKeysForServiceId(
+  serviceId: ServiceIdString
+): Promise<PreKeyBundlesType> {
+  try {
+    return await _retry(async () => {
+      const chat = await socketManager.getAuthenticatedApi();
+      return chat.getPreKeys({
+        target: ServiceId.parseFromServiceIdString(serviceId),
+        device: 'all',
+      });
+    });
+  } catch (error) {
+    throw mapGetPreKeysLibsignalError(error);
+  }
+}
+
+export type PreKeysAuthType = Exclude<SealedSenderAuthType, 'story'>;
 
 export async function getKeysForServiceIdUnauth(
   serviceId: ServiceIdString,
