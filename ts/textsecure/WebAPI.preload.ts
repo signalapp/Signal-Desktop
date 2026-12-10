@@ -30,6 +30,7 @@ import type {
   Profile as LibsignalProfile,
   ProfileDataHash,
   ProfileEtag,
+  PurchaseProductConfiguration,
   TaggedBadges,
   UnauthProfileAuthorization,
   BadgeVisibility,
@@ -151,12 +152,10 @@ import type { ServerAlert } from '../types/ServerAlert.std.ts';
 import { isAbortError } from '../util/isAbortError.std.ts';
 import { missingCaseError } from '../util/missingCaseError.std.ts';
 import { drop } from '../util/drop.std.ts';
-import { subscriptionConfigurationCurrencyZod } from '../types/Donations.std.ts';
 import type {
   StripeDonationAmount,
   CardDetail,
 } from '../types/Donations.std.ts';
-import { badgeFromServerSchema } from '../badges/parseBadgesFromServer.std.ts';
 import { ZERO_DECIMAL_CURRENCIES } from '../util/currency.dom.ts';
 import type { JobCancelReason } from '../jobs/types.std.ts';
 import {
@@ -858,7 +857,6 @@ const CHAT_CALLS = {
   setBackupId: 'v1/archives/backupid',
   signed: 'v2/keys/signed',
   storageToken: 'v1/storage/auth',
-  subscriptionConfiguration: 'v1/subscription/configuration',
   subscriptions: 'v1/subscription',
   transferArchive: 'v1/devices/transfer_archive',
   waitForLinkedDevice: 'v1/devices/wait_for_linked_device',
@@ -1134,19 +1132,6 @@ const linkDeviceResultZod = z.object({
   deviceId: z.number(),
 });
 export type LinkDeviceResultType = z.infer<typeof linkDeviceResultZod>;
-
-const subscriptionConfigurationResultZod = z.object({
-  currencies: z.record(z.string(), subscriptionConfigurationCurrencyZod),
-  levels: z.record(
-    z.string(),
-    z.object({
-      badge: badgeFromServerSchema,
-    })
-  ),
-});
-export type SubscriptionConfigurationResultType = z.infer<
-  typeof subscriptionConfigurationResultZod
->;
 
 export type ReportMessageOptionsType = Readonly<{
   senderAci: AciString;
@@ -2781,14 +2766,10 @@ export async function downloadOnboardingStories(
   );
 }
 
-export async function getSubscriptionConfiguration(): Promise<SubscriptionConfigurationResultType> {
-  return _ajax({
-    headers: getLocaleHeaders(),
-    host: 'chatService',
-    call: 'subscriptionConfiguration',
-    httpType: 'GET',
-    responseType: 'json',
-    zodSchema: subscriptionConfigurationResultZod,
+export async function getPurchaseProductConfiguration(): Promise<PurchaseProductConfiguration> {
+  return _retry(async () => {
+    const chat = await socketManager.getUnauthenticatedApi();
+    return chat.getPurchaseProductConfiguration({});
   });
 }
 

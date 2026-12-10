@@ -24,7 +24,7 @@ const log = createLogger('parseBadgesFromServer');
 
 const MAX_BADGES = 1000;
 
-export const badgeFromServerSchema = z.object({
+const badgeFromServerSchema = z.object({
   category: z.string(),
   description: z.string(),
   id: z.string(),
@@ -34,53 +34,6 @@ export const badgeFromServerSchema = z.object({
   expiration: z.number().optional(),
   visible: z.boolean().optional(),
 });
-
-// GET /v1/subscription/configuration
-const boostBadgesFromServerSchema = z.object({
-  levels: z.record(
-    z.string(),
-    z
-      .object({
-        badge: z.unknown(),
-      })
-      .or(z.undefined())
-  ),
-});
-
-export function parseBoostBadgeListFromServer(
-  value: unknown,
-  updatesUrl: string
-): Record<string, BadgeType> {
-  const result: Record<string, BadgeType> = {};
-
-  const parseResult = safeParseUnknown(boostBadgesFromServerSchema, value);
-  if (!parseResult.success) {
-    log.warn(
-      'parseBoostBadgeListFromServer: server response was invalid:',
-      parseResult.error.format()
-    );
-    throw new Error(
-      'parseBoostBadgeListFromServer: Failed to parse server response'
-    );
-  }
-
-  const boostBadges = parseResult.data;
-  Object.keys(boostBadges.levels).forEach(level => {
-    const item = boostBadges.levels[level];
-    if (!item) {
-      log.warn(`parseBoostBadgeListFromServer: level ${level} had no badge`);
-      return;
-    }
-
-    const parsed = parseBadgeFromServer(item.badge, updatesUrl);
-
-    if (parsed) {
-      result[level] = parsed;
-    }
-  });
-
-  return result;
-}
 
 function parseBadgeFromServer(
   value: unknown,

@@ -263,7 +263,7 @@ export const stripeDonationAmountSchema = z
 
 export type StripeDonationAmount = z.infer<typeof stripeDonationAmountSchema>;
 
-export const subscriptionConfigurationCurrencyZod = z.object({
+const subscriptionConfigurationCurrencyZod = z.object({
   minimum: humanDonationAmountSchema,
   oneTime: z.record(z.string(), humanDonationAmountSchema.array()),
   supportedPaymentMethods: z.array(z.string()),

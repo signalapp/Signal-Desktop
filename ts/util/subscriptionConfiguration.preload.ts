@@ -1,13 +1,23 @@
 // Copyright 2025 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { pickBy } from 'lodash';
-import type { SubscriptionConfigurationResultType } from '../textsecure/WebAPI.preload.ts';
-import { getSubscriptionConfiguration } from '../textsecure/WebAPI.preload.ts';
+import type {
+  PaymentMethod as LibsignalPaymentMethod,
+  PurchaseProductConfiguration,
+} from '@signalapp/libsignal-client/dist/net.js';
+import { BigUint64 } from '@signalapp/types';
+import { getPurchaseProductConfiguration } from '../textsecure/WebAPI.preload.ts';
+import { getBadgesFromConfiguration } from '../badges/badgeConfiguration.preload.ts';
+import type { BadgeType } from '../badges/types.std.ts';
 import {
   PaymentMethod,
+  type HumanDonationAmount,
   type OneTimeDonationHumanAmounts,
 } from '../types/Donations.std.ts';
+import {
+  brandStripeDonationAmount,
+  toHumanDonationAmount,
+} from './currency.dom.ts';
 import { HOUR } from './durations/index.std.ts';
 import { isInPast } from './timestamp.std.ts';
 import { createLogger } from '../logging/log.std.ts';
@@ -17,7 +27,7 @@ const log = createLogger('subscriptionConfiguration');
 
 const SUBSCRIPTION_CONFIG_CACHE_TIME = HOUR;
 
-let cachedSubscriptionConfig: SubscriptionConfigurationResultType | undefined;
+let cachedSubscriptionConfig: PurchaseProductConfiguration | undefined;
 let cachedSubscriptionConfigExpiresAt: number | undefined;
 
 function isCacheRefreshNeeded(): boolean {
@@ -28,7 +38,7 @@ function isCacheRefreshNeeded(): boolean {
   );
 }
 
-export async function getCachedSubscriptionConfiguration(): Promise<SubscriptionConfigurationResultType> {
+async function getCachedSubscriptionConfiguration(): Promise<PurchaseProductConfiguration> {
   return getCachedSubscriptionConfigurationDedup.run();
 }
 
@@ -37,7 +47,7 @@ const getCachedSubscriptionConfigurationDedup = new TaskDeduplicator(
   () => _getCachedSubscriptionConfiguration()
 );
 
-async function _getCachedSubscriptionConfiguration(): Promise<SubscriptionConfigurationResultType> {
+async function _getCachedSubscriptionConfiguration(): Promise<PurchaseProductConfiguration> {
   if (isCacheRefreshNeeded()) {
     cachedSubscriptionConfig = undefined;
   }
@@ -47,7 +57,7 @@ async function _getCachedSubscriptionConfiguration(): Promise<SubscriptionConfig
   }
 
   log.info('Refreshing config cache');
-  const response = await getSubscriptionConfiguration();
+  const response = await getPurchaseProductConfiguration();
 
   cachedSubscriptionConfig = response;
   cachedSubscriptionConfigExpiresAt =
@@ -56,15 +66,63 @@ async function _getCachedSubscriptionConfiguration(): Promise<SubscriptionConfig
   return response;
 }
 
+/** Desktop only supports card and PayPal donations */
+const PAYMENT_METHODS: Record<LibsignalPaymentMethod, PaymentMethod | null> = {
+  card: PaymentMethod.Card,
+  payPal: PaymentMethod.Paypal,
+  sepaDebit: null,
+  ideal: null,
+  googlePlayBilling: null,
+  appleAppStore: null,
+};
+
+function toHumanAmount(amount: number, currency: string): HumanDonationAmount {
+  return toHumanDonationAmount({
+    amount: brandStripeDonationAmount(amount),
+    currency,
+  });
+}
+
+function toHumanAmounts(
+  currency: string,
+  config: PurchaseProductConfiguration.CurrencyConfiguration
+): OneTimeDonationHumanAmounts[string] | null {
+  const supportedPaymentMethods: Array<PaymentMethod> = [];
+  for (const method of config.supportedPaymentMethods) {
+    const paymentMethod = PAYMENT_METHODS[method];
+    if (paymentMethod != null) {
+      supportedPaymentMethods.push(paymentMethod);
+    }
+  }
+  if (supportedPaymentMethods.length === 0) {
+    return null;
+  }
+
+  const oneTime: Record<string, Array<HumanDonationAmount>> = {};
+  for (const [level, amounts] of config.oneTimeDonationAmounts) {
+    const humanAmounts = amounts.map(amount => {
+      return toHumanAmount(amount, currency);
+    });
+    oneTime[level.toString()] = humanAmounts;
+  }
+
+  return {
+    minimum: toHumanAmount(config.minimum, currency),
+    oneTime,
+    supportedPaymentMethods,
+  };
+}
+
 async function getCachedDonationHumanAmounts(): Promise<OneTimeDonationHumanAmounts> {
   const { currencies } = await getCachedSubscriptionConfiguration();
-  // pickBy returns a Partial so we need to cast it
-  return pickBy(
-    currencies,
-    ({ supportedPaymentMethods }) =>
-      supportedPaymentMethods.includes(PaymentMethod.Card) ||
-      supportedPaymentMethods.includes(PaymentMethod.Paypal)
-  ) as unknown as OneTimeDonationHumanAmounts;
+  const result: OneTimeDonationHumanAmounts = {};
+  for (const [currency, config] of currencies) {
+    const amounts = toHumanAmounts(currency, config);
+    if (amounts != null) {
+      result[currency] = amounts;
+    }
+  }
+  return result;
 }
 
 export async function maybeHydrateDonationConfigCache(): Promise<void> {
@@ -74,4 +132,25 @@ export async function maybeHydrateDonationConfigCache(): Promise<void> {
 
   const amounts = await getCachedDonationHumanAmounts();
   window.reduxActions.donations.hydrateConfigCache(amounts);
+}
+
+export async function getBadgeForDonationLevel(
+  level: number,
+  updatesUrl: string
+): Promise<BadgeType | null> {
+  const { badgeLevels } = await getCachedSubscriptionConfiguration();
+  const levelConfig = badgeLevels.get(BigUint64.fromNumber(level));
+  if (levelConfig == null) {
+    return null;
+  }
+
+  const badges = await getBadgesFromConfiguration(
+    [levelConfig.badgeId],
+    null,
+    updatesUrl
+  );
+  if (badges == null) {
+    return null;
+  }
+  return badges[0] ?? null;
 }
