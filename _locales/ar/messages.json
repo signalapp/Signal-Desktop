@@ -1041,7 +1041,7 @@
     "messageformat": "للقيام بمكالمات الفيديو، يجب السماح لسيجنال Desktop بالوصول إلى الكاميرا."
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Allow Signal Desktop to access your camera."
+    "messageformat": "السماح لسيجنال Desktop بالوصول إلى الكاميرا الخاصة بك."
   },
   "icu:allowAccess": {
     "messageformat": "منح الصلاحية"
@@ -2498,6 +2498,9 @@
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "أُغلِقت هذه المجموعة"
   },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "You’re no longer a member of this group"
+  },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "عرض رقم اﻷمان"
   },
@@ -2891,6 +2894,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "عندما تستلم مُلصَق من شخص ما، ستظهر حزمة المُلصَقات هنا."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Show hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Hide hidden sticker packs"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "تثبيت"
   },
@@ -2924,6 +2936,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "سيؤدي هذا إلى إزالة حزمة المُلصَقات. لا يمكنك إضافتها من جديد دون رابط أو رسالة مُلصَق."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "سيؤدي هذا إلى إخفاء حزمة المُلصَقات من الحزم المتاحة لديك."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "إخفاء"
   },
@@ -2935,6 +2950,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "إخفاء"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "إظهار"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "اسحب لإعادة ترتيب حزمة المُلصَقات"
@@ -3468,7 +3486,7 @@
     "messageformat": "تنسيق سبويلر"
   },
   "icu:FormatMenu__ToolbarLabel": {
-    "messageformat": "Text formatting"
+    "messageformat": "تنسيق النص"
   },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "الانتقال إلى أعلى القائمة"
@@ -3552,7 +3570,7 @@
     "messageformat": "الجميع"
   },
   "icu:ReactionViewer__Label": {
-    "messageformat": "Reactions"
+    "messageformat": "تفاعُلات"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "نصائح السلامة"
@@ -4020,7 +4038,7 @@
     "messageformat": "تكبير المكالمة"
   },
   "icu:CallingPip__RegionLabel": {
-    "messageformat": "Call with {conversationTitle}"
+    "messageformat": "مكالمة مع {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "تكبير المعاينة"
@@ -4463,17 +4481,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "قام {adminName} بإزالة {memberName}."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "غادر {memberName} المجموعة."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "قُمتَ بإزالة {memberName}."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "أزلتَ {memberName} وحذفتَ رسائل المجموعة من جهازه(ها)."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "قام أحد الأعضاء بإزالة {memberName}."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "قام {adminName} بإزالتك."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "قام {adminName} بإزالتك وحذف رسائل المجموعة على جهازك."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "غادرتَ المجموعة."
@@ -4712,8 +4739,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "لقد أنهيتَ المجموعة."
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "قُمتَ بإنهاء المجموعة وحذفتَ رسائلها."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName} أنهى المجموعة"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName} قام بإنهاء المجموعة وحذفتَ رسائلها."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "أُغلِقت هذه المجموعة."
@@ -4857,7 +4890,7 @@
     "messageformat": "تمَّ إيقاف المزامنة مؤقتًا."
   },
   "icu:BackupMediaDownloadProgress__title-paused-for-call": {
-    "messageformat": "Syncing paused during call"
+    "messageformat": "تمَّ إيقاف المزامنة مؤقَّتًا أثناء المكالمة"
   },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "تمَّت استعادة {currentSize} من أصل {totalSize}."
@@ -4905,7 +4938,7 @@
     "messageformat": "انقر على \"{resumeButtonText}\" لمواصلة المزامنة."
   },
   "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
-    "messageformat": "Syncing will resume after your call"
+    "messageformat": "سيتم استئناف المزامنة بعد المكالمة"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "استئناف"
@@ -5035,6 +5068,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "لا يمكنك إرسال رسائل لأن المجموعة أُغلِقت."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "You can’t send messages because you’re no longer a member of this group."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "عرض لمرة واحدة"
@@ -5241,10 +5277,28 @@
     "messageformat": "هل ترغبُ بإنهاء \"{groupName}\"؟"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "لن يبقى بإمكان الأعضاء إرسال الرسائل أو بدء مكالمات في المجموعة. سَيتم إشعارهم أنك أنهيت المجموعة، وسَيبقى بإمكانهم الوصول إلى سِجل الرسائل."
+    "messageformat": "لن يبقى بإمكان الأعضاء إرسال الرسائل أو بدء مكالمات في المجموعة. سيتم إشعارهم بأنك أنهيتَ المجموعة."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "إنهاء المجموعة"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "إنهاء المجموعة وحذف الرسائل"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "هل ترغبُ بإنهاء \"{groupName}\" وحذف رسائل المجموعة للجميع؟"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "يتعذّر على بعض الأعضاء حذف الرسائل"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "ميزة حذف الرسائل غير متاحة لبعض أعضاء المجموعة. هل ترغبُ بحذف الرسائل لبقية الأعضاء؟"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "حذف الرسائل على أي حال"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "سيُنهي هذا المجموعة بصفة نهائية. هل أنت مُتأكِّد من أنك تريد المواصلة؟"
@@ -5773,13 +5827,34 @@
     "messageformat": "غيَّرَ مؤخَّرًا عضو اسم حسابه الشخصي من {oldName} إلى {newName}"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "إزالة من المجموعة"
+    "messageformat": "إزالة"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "إزالة وحذف الرسائل"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "ميزة حذف الرسائل غير متاحة لهذا المُستخدِم."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "هل ترغبُ بإزالة \"{name}\" من المجموعة؟"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "‫هل ترغبُ بإزالة \"{name}\" من المجموعة؟ لن يتمكن هذا المُستخدِم من إعادة الانضمام بواسطة رابط المجموعة."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Remove “{name}” from the group?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "هل ترغبُ بإزالة \"{name}\" وحذف رسائل المجموعة من جهازه(ها)؟"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "سيتم إشعاره(ها) بأنك أزلته من المجموعة."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "سيتم إشعاره بأنك أزلته من المجموعة. لن يتمكّن من الانضمام مُجدَّدًا عبر رابط المجموعة."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "سيؤدي هذا إلى حذف جميع الرسائل وسجلّات المكالمات والقصص وقائمة الأعضاء الخاصة بـ \"{groupName}\" من جهازه(ها). سيبقى اسم المجموعة واسم مَن أزاله."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "قُم بالتحقُّق لمواصلة المراسلة"
@@ -6401,10 +6476,10 @@
     "messageformat": "تعديل اسم الجهاز"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t change device name"
+    "messageformat": "تعذَّر تغيير اسم الجهاز"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
-    "messageformat": "Unable to change device name. Check your connection and try again."
+    "messageformat": "تعذَّر تغيير اسم الجهاز. تحقَّق من اتصالك بالشبكة ثم حاوِل مُجدَّدًا."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "فصل الارتباط بـ \"{name}\""
@@ -6416,10 +6491,10 @@
     "messageformat": "إلغاء الارتباط"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t unlink device"
+    "messageformat": "تعذَّر فصل ارتباط الجهاز"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
-    "messageformat": "Unable to unlink device. Check your connection and try again."
+    "messageformat": "يتعذَّر فصل ارتباط الجهاز. تحقَّق من اتصالك بالشبكة ثم حاوِل مُجدَّدًا."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "امسح ضوئيًا كود الـ QR"
@@ -7472,7 +7547,8 @@
     "messageformat": "كن على طبيعتك في أي رسالة."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "اربط حسابك"
+    "messageformat": "اربط حسابك",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "خيارات أكثر"
@@ -9072,19 +9148,19 @@
     "messageformat": "العنوان"
   },
   "icu:Quote__unknown-group": {
-    "messageformat": "Unknown group"
+    "messageformat": "مجموعة غير معروفة"
   },
   "icu:Quote__original-message-and-group-not-found": {
-    "messageformat": "Original message and group not found"
+    "messageformat": "لم يُعثَر على الرسالة الأصلية والمجموعة"
   },
   "icu:MessageContextMenu__reply-privately": {
-    "messageformat": "Reply privately"
+    "messageformat": "الردّ في الخاص"
   },
   "icu:Toast--PrivateReplyNotSupported": {
-    "messageformat": "This person is on a version of Signal that does not support direct replies"
+    "messageformat": "يستخدم هذا الشخص إصدارًا من سيجنال لا يدعم الردود المباشرة"
   },
   "icu:MessageContextMenu__reply-directly": {
-    "messageformat": "Reply directly"
+    "messageformat": "الردّ مباشرة"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "ما هو جديد"
@@ -9563,12 +9639,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "تعديلات صغيرة، وإصلاح أعطال، وتحسينات للأداء. شكرًا على استخدامك سيجنال!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "يدعم سيجنال Desktop الآن مشاركة جهات الاتصال، مما يتيح لك البقاء على تواصل دون الحاجة للرجوع لهاتفك الذكي."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "تحسين الأداء والتحكّم في أجهزة الصوت المتصلة."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

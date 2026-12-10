@@ -1041,7 +1041,7 @@
     "messageformat": "Да бисте могли да обављате видео позиве, дозволите Signal Desktop-у да приступи камери."
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Allow Signal Desktop to access your camera."
+    "messageformat": "Дозволите Signal Desktop-у да приступи вашој камери."
   },
   "icu:allowAccess": {
     "messageformat": "Дозволи приступ"
@@ -2498,6 +2498,9 @@
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "Ова група је угашена"
   },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "You’re no longer a member of this group"
+  },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Прикажи сигурносни број"
   },
@@ -2891,6 +2894,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "Када примите налепницу од некога, тај пакет налепница ће се појавити овде."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Show hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Hide hidden sticker packs"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Инсталирај"
   },
@@ -2924,6 +2936,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "Овиме ће пакет налепница бити уклоњен. Нећете моћи поново да га додате без линка или поруке с налепницом."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "Овиме ће пакет налепница бити скривен у односу на доступне пакете."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "Сакриј"
   },
@@ -2935,6 +2950,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "Сакриј"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "Поново прикажи"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Превуците да пресложите пакете налепница"
@@ -3468,7 +3486,7 @@
     "messageformat": "Замаскирано"
   },
   "icu:FormatMenu__ToolbarLabel": {
-    "messageformat": "Text formatting"
+    "messageformat": "Форматирање текста"
   },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Одлазак на врх листе"
@@ -3552,7 +3570,7 @@
     "messageformat": "Сви"
   },
   "icu:ReactionViewer__Label": {
-    "messageformat": "Reactions"
+    "messageformat": "Реакције"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Савети за безбедност"
@@ -4020,7 +4038,7 @@
     "messageformat": "Позив преко целог екрана"
   },
   "icu:CallingPip__RegionLabel": {
-    "messageformat": "Call with {conversationTitle}"
+    "messageformat": "Позив са: {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Максимизирај приказ"
@@ -4463,17 +4481,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} је уклонио/ла корисника {memberName}."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} је напустио/ла групу."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "Уклонили сте члана {memberName}."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "Уклонили сте члана {memberName} и избрисали групне поруке на његовом уређају."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "Члан је уклонио корисника {memberName}."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} вас је уклонио/ла."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "Корисник {adminName} вас је уклонио и избрисао групне поруке на вашем уређају."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "Напустили сте групу."
@@ -4712,8 +4739,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "Угасили сте ову групу"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "Угасили сте групу и избрисали групне поруке."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "Члан {memberName} је угасио групу"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "Корисник {memberName} је угасио групу и избрисао групне поруке."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "Ова група је угашена"
@@ -4857,7 +4890,7 @@
     "messageformat": "Синхронизација је паузирана"
   },
   "icu:BackupMediaDownloadProgress__title-paused-for-call": {
-    "messageformat": "Syncing paused during call"
+    "messageformat": "Синхронизација је паузирана док траје позив"
   },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{currentSize} од {totalSize} је враћено"
@@ -4905,7 +4938,7 @@
     "messageformat": "Кликните на „{resumeButtonText}” да бисте наставили синхронизацију"
   },
   "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
-    "messageformat": "Syncing will resume after your call"
+    "messageformat": "Синхронизација ће се наставити након позива"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Настави"
@@ -5035,6 +5068,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "Не можете да шаљете поруке у овој групи јер је група угашена."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "You can’t send messages because you’re no longer a member of this group."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Једнократни преглед"
@@ -5241,10 +5277,28 @@
     "messageformat": "Желите ли да угасите групу „{groupName}“?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "Чланови више неће моћи да шаљу поруке, нити да започињу позиве у овој групи. Биће обавештени да сте угасили групу и имаће и даље приступ историји порука."
+    "messageformat": "Чланови више неће моћи да шаљу поруке, нити да започињу позиве у овој групи. Добиће обавештење о томе да сте угасили групу."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "Угаси групу"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "Угаси групу и избриши поруке"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "Желите ли да угасите „{groupName}“ и избришете групне поруке за све?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "Неки чланови не могу да бришу поруке"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "Опција брисања порука није доступна неким члановима групе. Желите ли да избришете поруке за све?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "Свакако избриши поруке"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "Ово ће трајно угасити групу. Да ли сте сигурни да желите да наставите?"
@@ -5773,13 +5827,34 @@
     "messageformat": "Недавно је променио/ла име на профилу са {oldName} на {newName}"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "Уклони из групе"
+    "messageformat": "Уклони"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "Уклони и избриши поруке"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "Овај члан не може да брише поруке."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "Желите ли да уклоните корисника „{name}“ из групе?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "Желите ли да уклоните корисника {name} из групе? Неће моћи поново да се придружи групи преко линка."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Remove “{name}” from the group?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "Желите ли да уклоните корисника „{name}“ и избришете групне поруке с његовог уређаја?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "Добиће обавештење о томе да сте га уклонили из групе."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "Добиће обавештење о томе да сте га уклонили из групе. Неће моћи поново да се придруже преко линка за приступ групи."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "Овиме ће све поруке, историјат позива, приче и листа чланова групе „{groupName}“ бити избрисани с његовог уређаја. Остаће информације о имену групе и ономе ко га је уклонио."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Верификујте да наставите са дописивањем"
@@ -6401,10 +6476,10 @@
     "messageformat": "Промена назива уређаја"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t change device name"
+    "messageformat": "Промена назива уређаја није успела"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
-    "messageformat": "Unable to change device name. Check your connection and try again."
+    "messageformat": "Промена назива уређаја није успела. Проверите да ли сте повезани на интернет и пробајте поново."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "Прекини везу са уређајем „{name}“"
@@ -6416,10 +6491,10 @@
     "messageformat": "Прекини везу"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t unlink device"
+    "messageformat": "Прекид везе са уређајем није успео"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
-    "messageformat": "Unable to unlink device. Check your connection and try again."
+    "messageformat": "Није могуће прекинути везу са уређајем. Проверите да ли сте повезани на интернет и пробајте поново."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "Скенирајте QR кôд"
@@ -7472,7 +7547,8 @@
     "messageformat": "У свакој поруци будите искрени без бојазни."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "Повежите налог"
+    "messageformat": "Повежите налог",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "Више опција"
@@ -9072,19 +9148,19 @@
     "messageformat": "Адреса"
   },
   "icu:Quote__unknown-group": {
-    "messageformat": "Unknown group"
+    "messageformat": "Непозната група"
   },
   "icu:Quote__original-message-and-group-not-found": {
-    "messageformat": "Original message and group not found"
+    "messageformat": "Оригинална порука и група нису пронађени"
   },
   "icu:MessageContextMenu__reply-privately": {
-    "messageformat": "Reply privately"
+    "messageformat": "Приватан одговор"
   },
   "icu:Toast--PrivateReplyNotSupported": {
-    "messageformat": "This person is on a version of Signal that does not support direct replies"
+    "messageformat": "Ова особа користи нову верзију Signal-а у којој директни одговори нису подржани"
   },
   "icu:MessageContextMenu__reply-directly": {
-    "messageformat": "Reply directly"
+    "messageformat": "Директан одговор"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Шта је ново"
@@ -9563,12 +9639,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "Обавили смо мања фина прилагођавања, исправке грешака и побољшања перформанси. Хвала што користите Signal!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Подршка за дељење контаката."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "Побољшано управљање и перформансе повезаних аудио-уређаја."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

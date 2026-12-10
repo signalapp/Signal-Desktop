@@ -3892,7 +3892,7 @@
   },
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message.",
-    "description": "Body text of confirmation dialog in the sticker pack manager when hiding a received sticker pack."
+    "description": "(Deleted 2026/12/10) Body text of confirmation dialog in the sticker pack manager when hiding a received sticker pack."
   },
   "icu:stickers--StickerManagerHidePackDialog--Body-2": {
     "messageformat": "This will hide the sticker pack from your available packs.",
@@ -4012,7 +4012,7 @@
   },
   "icu:stickers--Toast--StickerPackUnhidden": {
     "messageformat": "Sticker pack unhidden",
-    "description": "Toast text shown after undoing hiding a sticker pack."
+    "description": "(Deleted 2026/12/10) Toast text shown after undoing hiding a sticker pack."
   },
   "icu:stickers--ViewPack": {
     "messageformat": "View Pack",
@@ -7757,11 +7757,11 @@
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "Remove \"{name}\" from the group?",
-    "description": "When confirming the removal of a group member, show this text in the dialog"
+    "description": "(Deleted 2026/12/10) When confirming the removal of a group member, show this text in the dialog"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "Remove \"{name}\" from the group? They will not be able to rejoin via the group link.",
-    "description": "When confirming the removal of a group member, show this text in the dialog"
+    "description": "(Deleted 2026/12/10) When confirming the removal of a group member, show this text in the dialog"
   },
   "icu:RemoveGroupMemberConfirmation__title": {
     "messageformat": "Remove “{name}” from the group?",
@@ -12821,14 +12821,6 @@
     "messageformat": "Small tweaks, bug fixes, and performance enhancements. Thanks for using Signal!",
     "description": "Release notes for releases that only include bug fixes",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Signal Desktop now supports contact sharing too, so you can maintain eye contact with your computer screen without having to make physical contact with your smartphone.",
-    "description": "(Deleted 2026/11/05) Release notes for 8.34"
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "Improved handling and performance for connected audio devices.",
-    "description": "(Deleted 2026/11/05) Release notes for 8.34"
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love.",

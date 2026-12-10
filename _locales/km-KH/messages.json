@@ -1041,7 +1041,7 @@
     "messageformat": "សម្រាប់ការហៅជាវីដេអូ អ្នកត្រូវតែអនុញ្ញាតឲ្យ Signal Desktop ចូលប្រើកាមេរ៉ារបស់អ្នក។"
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Allow Signal Desktop to access your camera."
+    "messageformat": "អនុញ្ញាតឱ្យ Signal Desktop ចូលប្រើកាមេរ៉ារបស់អ្នក។"
   },
   "icu:allowAccess": {
     "messageformat": "អនុញ្ញាតចូលប្រើប្រាស់"
@@ -2498,6 +2498,9 @@
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "ក្រុមនេះបានបញ្ចប់ហើយ"
   },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "You’re no longer a member of this group"
+  },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "មើលលេខសុវត្ថិភាព"
   },
@@ -2891,6 +2894,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "នៅពេលអ្នកទទួលបានស្ទីកគ័រពីនរណាម្នាក់ កញ្ចប់ស្ទីកគ័រនឹងបង្ហាញនៅទីនេះ។"
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Show hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Hide hidden sticker packs"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "ដំឡើង"
   },
@@ -2924,6 +2936,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "ការធ្វើបែបនេះនឹងដកកញ្ចប់ស្ទីកគ័រចេញ។ អ្នកមិនអាចបញ្ចូលវាឡើងវិញបានទេ ប្រសិនបើគ្មានតំណ ឬសារដែលមានស្ទីកគ័រនោះ។"
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "ការធ្វើបែបនេះនឹងលាក់កញ្ចប់ស្ទីកគ័រពីកញ្ចប់ដែលមានរបស់អ្នក។"
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "លាក់"
   },
@@ -2935,6 +2950,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "លាក់"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "ឈប់លាក់"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "អូសដើម្បីតម្រៀបកញ្ចប់ស្ទីកគ័រឡើងវិញ"
@@ -3468,7 +3486,7 @@
     "messageformat": "ព្រាល/បង្ហាញ"
   },
   "icu:FormatMenu__ToolbarLabel": {
-    "messageformat": "Text formatting"
+    "messageformat": "ការកំណត់ទម្រង់អក្សរ"
   },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "រំកិលទៅខាងលើនៃបញ្ជី"
@@ -3552,7 +3570,7 @@
     "messageformat": "ទាំងអស់"
   },
   "icu:ReactionViewer__Label": {
-    "messageformat": "Reactions"
+    "messageformat": "ប្រតិកម្ម"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "គន្លឹះសុវត្ថិភាព"
@@ -4020,7 +4038,7 @@
     "messageformat": "ការហៅពេញអេក្រង់"
   },
   "icu:CallingPip__RegionLabel": {
-    "messageformat": "Call with {conversationTitle}"
+    "messageformat": "ការហៅទូរសព្ទជាមួយ {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "ពង្រីកការមើលជាមុន"
@@ -4463,17 +4481,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} បានដក {memberName} ចេញ។"
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} បានចាកចេញពីក្រុម។"
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "អ្នកបានដក {memberName} ចេញ។"
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "អ្នកបានដក {memberName} ចេញ និងលុបសារជាក្រុមនៅលើឧបករណ៍របស់គាត់។"
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "សមាជិកម្នាក់បានដក {memberName} ចេញ។"
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} បានដកអ្នកចេញ។"
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName} បានដកអ្នកចេញ និងលុបសារជាក្រុមនៅលើឧបករណ៍របស់អ្នក។"
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "អ្នកបានចាកចេញពីក្រុម។"
@@ -4712,8 +4739,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "អ្នកបានបញ្ចប់ក្រុម"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "អ្នកបានបញ្ចប់ក្រុម និងលុបសារជាក្រុម។"
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName} បានបញ្ចប់ក្រុម"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName} បានបញ្ចប់ក្រុម និងលុបសារជាក្រុម។"
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "ក្រុមនេះបានបញ្ចប់ហើយ"
@@ -4857,7 +4890,7 @@
     "messageformat": "ការធ្វើសមកាលកម្មបានផ្អាក"
   },
   "icu:BackupMediaDownloadProgress__title-paused-for-call": {
-    "messageformat": "Syncing paused during call"
+    "messageformat": "ការធ្វើសមកាលកម្មត្រូវបានផ្អាកក្នុងអំឡុងពេលហៅទូរសព្ទ"
   },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "បានស្ដារ {currentSize} លើ {totalSize}"
@@ -4905,7 +4938,7 @@
     "messageformat": "ចុច “{resumeButtonText}” ដើម្បីបន្តធ្វើសមកាលកម្ម"
   },
   "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
-    "messageformat": "Syncing will resume after your call"
+    "messageformat": "ការធ្វើសមកាលកម្មនឹងបន្តឡើងវិញ បន្ទាប់ពីការហៅទូរសព្ទរបស់អ្នក"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "បន្ត"
@@ -5035,6 +5068,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "អ្នកមិនអាចផ្ញើសារបានទេ ពីព្រោះក្រុមនេះបានបញ្ចប់ហើយ។"
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "You can’t send messages because you’re no longer a member of this group."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "មើលបានតែម្តង"
@@ -5238,13 +5274,31 @@
     "messageformat": "ចាកចេញ"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "បញ្ចប់ \"{groupName}\" ឬ?"
+    "messageformat": "End “{groupName}”?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "សមាជិកនឹងលែងអាចផ្ញើសារ ឬចាប់ផ្តើមការហៅទូរសព្ទនៅក្នុងក្រុមបានទៀតហើយ។ ពួកគេនឹងត្រូវបានជូនដំណឹងថាអ្នកបានបញ្ចប់ក្រុម ហើយនឹងនៅតែអាចចូលមើលប្រវត្តិសារបាន។"
+    "messageformat": "សមាជិកនឹងលែងអាចផ្ញើសារ ឬចាប់ផ្តើមការហៅទូរសព្ទនៅក្នុងក្រុមបានទៀតហើយ។ ពួកគេនឹងត្រូវបានជូនដំណឹងថា អ្នកបានបញ្ចប់ក្រុមនេះ។"
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "បញ្ចប់ក្រុម"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "បញ្ចប់ក្រុម និងលុបសារ"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "End “{groupName}” and delete the group messages for everybody?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "សមាជិកមួយចំនួនមិនអាចលុបសារបានទេ"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "សមាជិកក្រុមមួយចំនួនមិនអាចលុបសារទេ។ លុបសារសម្រាប់អ្នកផ្សេងទៀតទាំងអស់ឬ?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "លុបសារចុះ"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "ការធ្វើបែបនេះនឹងបញ្ចប់ក្រុមជារៀងរហូត។ តើអ្នកប្រាកដថាចង់បន្តឬ?"
@@ -5773,13 +5827,34 @@
     "messageformat": "ថ្មីៗនេះបានប្តូរឈ្មោះប្រូហ្វាល់របស់គេពី {oldName} ទៅជា {newName}"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "ដកចេញពីក្រុម"
+    "messageformat": "ដកចេញ"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "ដក និងលុបសារចេញ"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "អ្នកប្រើនេះមិនអាចលុបសារបានទេ។"
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "ដក \"{name}\" ចេញពីក្រុមឬ?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "ដក \"{name}\" ចេញពីក្រុមឬ? គេនឹងមិនអាចចូលក្រុមឡើងវិញតាមរយៈតំណក្រុមទេ។"
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Remove “{name}” from the group?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "Remove “{name}” and delete group messages from their device?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "គាត់នឹងត្រូវបានជូនដំណឹងថា អ្នកបានដកគាត់ចេញពីក្រុម។"
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "គាត់នឹងត្រូវបានជូនដំណឹងថា អ្នកបានដកគាត់ចេញពីក្រុម។ គាត់នឹងមិនអាចចូលរួមឡើងវិញតាមរយៈតំណក្រុមនោះទេ។"
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "This will delete all messages, call logs, stories, and the member list from “{groupName}” on their device. The group name and who removed them will remain."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "ផ្ទៀងផ្ទាត់ដើម្បីបន្តផ្ញើសារ"
@@ -6401,10 +6476,10 @@
     "messageformat": "កែឈ្មោះឧបករណ៍"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t change device name"
+    "messageformat": "មិនអាចផ្លាស់ប្តូរឈ្មោះឧបករណ៍បានទេ"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
-    "messageformat": "Unable to change device name. Check your connection and try again."
+    "messageformat": "មិនអាចប្តូរឈ្មោះឧបករណ៍បានទេ។ សូមពិនិត្យមើលសេវាអ៊ីនធឺណិតរបស់អ្នក រួចព្យាយាមម្តងទៀត។"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "ផ្តាច់ \"{name}\""
@@ -6416,10 +6491,10 @@
     "messageformat": "ផ្តាច់"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t unlink device"
+    "messageformat": "មិនអាចផ្តាច់ឧបករណ៍បានទេ"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
-    "messageformat": "Unable to unlink device. Check your connection and try again."
+    "messageformat": "មិនអាចផ្តាច់ឧបករណ៍បានទេ។ សូមពិនិត្យមើលសេវាអ៊ីនធឺណិតរបស់អ្នក រួចព្យាយាមម្តងទៀត។"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "ស្គែនកូដ QR"
@@ -7472,7 +7547,8 @@
     "messageformat": "សូមមានភាពជាខ្លួនឯងនៅក្នុងគ្រប់សារទាំងអស់។"
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "ភ្ជាប់គណនីរបស់អ្នក"
+    "messageformat": "ភ្ជាប់គណនីរបស់អ្នក",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "ជម្រើសច្រើនទៀត"
@@ -9072,19 +9148,19 @@
     "messageformat": "អាសយដ្ឋាន"
   },
   "icu:Quote__unknown-group": {
-    "messageformat": "Unknown group"
+    "messageformat": "ក្រុមមិនស្គាល់"
   },
   "icu:Quote__original-message-and-group-not-found": {
-    "messageformat": "Original message and group not found"
+    "messageformat": "រកមិនឃើញសារដើម និងក្រុមនោះទេ"
   },
   "icu:MessageContextMenu__reply-privately": {
-    "messageformat": "Reply privately"
+    "messageformat": "ឆ្លើយតបជាលក្ខណៈឯកជន"
   },
   "icu:Toast--PrivateReplyNotSupported": {
-    "messageformat": "This person is on a version of Signal that does not support direct replies"
+    "messageformat": "ម្នាក់នេះកំពុងប្រើកំណែ Signal ដែលមិនអាចប្រើសម្រាប់ការឆ្លើយតបដោយផ្ទាល់បានទេ"
   },
   "icu:MessageContextMenu__reply-directly": {
-    "messageformat": "Reply directly"
+    "messageformat": "ឆ្លើយតបដោយផ្ទាល់"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "អ្វីដែលថ្មី"
@@ -9563,12 +9639,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "ការកែប្រែបន្តិចបន្តួច ការដោះស្រាយបញ្ហា និងការបង្កើនប្រតិបត្តិការ។ សូមអរគុណចំពោះការប្រើប្រាស់ Signal!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "ឥឡូវនេះ Signal Desktop ក៏អាចប្រើបានចំពោះការចែករំលែកទំនាក់ទំនងដែរ ដូច្នេះអ្នកអាចបន្តសម្លឹងមើលអេក្រង់កុំព្យូទ័ររបស់អ្នកបាន ដោយមិនចាំបាច់ប៉ះទូរសព្ទឆ្លាតវៃរបស់អ្នកឡើយ។"
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "ការគ្រប់គ្រង និងដំណើរការកាន់តែប្រសើរឡើងសម្រាប់ឧបករណ៍សំឡេងដែលបានតភ្ជាប់។"
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

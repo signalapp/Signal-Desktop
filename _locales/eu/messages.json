@@ -1041,7 +1041,7 @@
     "messageformat": "Bideodeietarako, baimena eman behar diozu Signal-Desktop-i zure kamera erabiltzeko."
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Allow Signal Desktop to access your camera."
+    "messageformat": "Eman Signal Desktop-i kamera erabiltzeko baimena."
   },
   "icu:allowAccess": {
     "messageformat": "Sartzeko Baimena Eman"
@@ -2498,6 +2498,9 @@
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "Talde hau amaituta dago"
   },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "You’re no longer a member of this group"
+  },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Erakutsi segurtasun-zenbakia"
   },
@@ -2891,6 +2894,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "Norbaitek eranskailu bat bidaltzen dizunean, eranskailu-paketea hemen agertuko da."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Show hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Hide hidden sticker packs"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Instalatu"
   },
@@ -2924,6 +2936,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "Eranskailu-paketea kenduko da. Esteka bat edo eranskailu-mezurik izan ezean, ezingo duzu berriro gehitu."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "Eranskailu-paketea pakete erabilgarrietatik ezkutatuko da."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "Ezkutatu"
   },
@@ -2935,6 +2950,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "Ezkutatu"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "Erakutsi"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Arrastatu eranskailu-paketea tokiz aldatzeko"
@@ -3468,7 +3486,7 @@
     "messageformat": "Spoilerra"
   },
   "icu:FormatMenu__ToolbarLabel": {
-    "messageformat": "Text formatting"
+    "messageformat": "Testuaren formatua"
   },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Korritu zerrendaren goialdera"
@@ -3552,7 +3570,7 @@
     "messageformat": "Denak"
   },
   "icu:ReactionViewer__Label": {
-    "messageformat": "Reactions"
+    "messageformat": "Erreakzioak"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Segurtasun-aholkuak"
@@ -4020,7 +4038,7 @@
     "messageformat": "Deia pantaila osoan jarri"
   },
   "icu:CallingPip__RegionLabel": {
-    "messageformat": "Call with {conversationTitle}"
+    "messageformat": "Deia {conversationTitle}(r)ekin"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Maximizatu aurrebista"
@@ -4463,17 +4481,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} erabiltzaileak {memberName} kendu du."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} erabiltzaileak utzi du."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "{memberName} kendu duzu."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "{memberName} kendu, eta haren gailuan taldeko mezuak ezabatu dituzu."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "Kide batek {memberName} kendu du."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} erabiltzaileak kendu egin zaitu."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName}(e)k, zu kendu, eta zure gailuan taldeko mezuak ezabatu ditu."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "Taldea utzi duzu."
@@ -4712,8 +4739,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "Taldea amaitu duzu"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "Taldea amaitu, eta bertako mezuak ezabatu dituzu."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName} erabiltzaileak taldea amaitu du"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName}(e)k, taldea amaitu, eta bertako mezuak ezabatu ditu."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "Talde hau amaituta dago"
@@ -4857,7 +4890,7 @@
     "messageformat": "Pausatu da sinkronizazioa"
   },
   "icu:BackupMediaDownloadProgress__title-paused-for-call": {
-    "messageformat": "Syncing paused during call"
+    "messageformat": "Sinkronizazioa pausatuta egongo da deia abian den bitartean"
   },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{currentSize}/{totalSize} leheneratuta"
@@ -4905,7 +4938,7 @@
     "messageformat": "Sinkronizatzen jarraitzeko, sakatu \"{resumeButtonText}\""
   },
   "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
-    "messageformat": "Syncing will resume after your call"
+    "messageformat": "Deiaren ondoren berrekingo zaio sinkronizazioari"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Berrekin"
@@ -5035,6 +5068,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "Ezin duzu mezurik bidali, taldea amaitu egin delako."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "You can’t send messages because you’re no longer a member of this group."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Ikusi behin"
@@ -5238,13 +5274,31 @@
     "messageformat": "Utzi"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "\"{groupName}\" amaitu nahi duzu?"
+    "messageformat": "End “{groupName}”?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "Aurrerantzean, kideek ezingo dituzte bidali mezuak taldean, ez eta deiak hasi ere. Taldea amaitu duzula jakinaraziko zaie, eta mezu-historia ikusten jarraitu ahalko dute."
+    "messageformat": "Aurrerantzean, kideek ezingo dituzte bidali mezuak taldean, ez eta deiak hasi ere. Taldea amaitu duzula jakinaraziko zaie."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "Amaitu taldea"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "Amaitu taldea eta ezabatu mezuak"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "End “{groupName}” and delete the group messages for everybody?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "Kide batzuek ezin dituzte ezabatu mezuak"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "Mezuak ezabatzeko aukera ez dago erabilgarri taldeko kide batzuentzat. Gainerako kideentzat ezabatu nahi dituzu?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "Ezabatu mezuak, hala ere"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "Taldea betiko amaituko da. Aurrera egin nahi duzu?"
@@ -5773,13 +5827,34 @@
     "messageformat": "Duela gutxi, bere profileko izena aldatu du ({oldName} > {newName})"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "Kendu taldetik"
+    "messageformat": "Kendu"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "Kendu eta ezabatu mezuak"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "Mezuak kentzeko aukera ez dago erabilgarri erabiltzaile honentzat."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "\"{name}\" taldetik kendu nahi duzu?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "\"{name}\" taldetik kendu nahi duzu? Ezin izango da berriro sartu taldearen estekaren bidez."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Remove “{name}” from the group?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "Remove “{name}” and delete group messages from their device?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "Taldetik kendu duzula jakinaraziko zaio."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "Taldetik kendu duzula jakinaraziko zaio. Ezingo dira berriro sartu talderako estekaren bidez."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "This will delete all messages, call logs, stories, and the member list from “{groupName}” on their device. The group name and who removed them will remain."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Egiaztatu mezuak bidaltzen jarraitzeko."
@@ -6401,10 +6476,10 @@
     "messageformat": "Editatu gailuaren izena"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t change device name"
+    "messageformat": "Ezin izan da aldatu gailuaren izena"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
-    "messageformat": "Unable to change device name. Check your connection and try again."
+    "messageformat": "Ezin da aldatu gailuaren izena. Egiaztatu Internetera konektatuta zaudela eta saiatu berriro."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "Kendu \"{name}\" gailuaren lotura"
@@ -6416,10 +6491,10 @@
     "messageformat": "Askatu gailuaren lotura"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t unlink device"
+    "messageformat": "Ezin izan zaio kendu lotura gailuari"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
-    "messageformat": "Unable to unlink device. Check your connection and try again."
+    "messageformat": "Ezin zaio kendu lotura gailuari. Egiaztatu Internetera konektatuta zaudela eta saiatu berriro."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "QR kodea eskaneatu"
@@ -7472,7 +7547,8 @@
     "messageformat": "Izan zaitez zu zeu mezu guztietan."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "Lotu zure kontua"
+    "messageformat": "Lotu zure kontua",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "Aukera gehiago"
@@ -9072,19 +9148,19 @@
     "messageformat": "Helbidea"
   },
   "icu:Quote__unknown-group": {
-    "messageformat": "Unknown group"
+    "messageformat": "Talde ezezaguna"
   },
   "icu:Quote__original-message-and-group-not-found": {
-    "messageformat": "Original message and group not found"
+    "messageformat": "Ez dira aurkitu jatorrizko mezua eta taldea"
   },
   "icu:MessageContextMenu__reply-privately": {
-    "messageformat": "Reply privately"
+    "messageformat": "Erantzun pribatuan"
   },
   "icu:Toast--PrivateReplyNotSupported": {
-    "messageformat": "This person is on a version of Signal that does not support direct replies"
+    "messageformat": "Zuzeneko erantzunekin bateragarria ez den Signal-en bertsio bat darabil pertsona honek"
   },
   "icu:MessageContextMenu__reply-directly": {
-    "messageformat": "Reply directly"
+    "messageformat": "Erantzun zuzenean"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Zer berri"
@@ -9563,12 +9639,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "Doikuntza txikiak, akats-konponketak eta errendimendu-hobekuntzak. Eskerrik asko Signal erabiltzeagatik!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Signal Desktop-ek orain kontaktuak partekatzea onartzen du ere, ordenagailuaren pantailara begiratu ahal izan dezazun telefonoa ukitu behar izan gabe."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "Maneiatze eta errendimendu hobetua konektatutako audio-gailuetarako."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

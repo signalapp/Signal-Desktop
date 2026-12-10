@@ -1041,7 +1041,7 @@
     "messageformat": "Pentru apeluri video, trebuie să-i permiți lui Signal Desktop să-ți acceseze camera."
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Allow Signal Desktop to access your camera."
+    "messageformat": "Permite accesul pentru Signal Desktop la camera ta foto."
   },
   "icu:allowAccess": {
     "messageformat": "Permite accesul"
@@ -2498,6 +2498,9 @@
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "Acest grup s-a încheiat"
   },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "You’re no longer a member of this group"
+  },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Afișează Numărul de Siguranță"
   },
@@ -2891,6 +2894,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "Când primești un abțibild de la cineva, pachetul de abțibilduri va apărea aici."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Show hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Hide hidden sticker packs"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Instalează"
   },
@@ -2924,6 +2936,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "Acțiunea va elimina pachetul de abțibilduri. Nu poți să le adaugi din nou fără un link sau un mesaj de abțibilduri."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "Acțiunea va ascunde pachetul de abțibilduri din pachetele disponibile."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "Ascunde"
   },
@@ -2935,6 +2950,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "Ascunde"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "Afișează din nou"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Trage pentru a reordona pachetul de abțibilduri"
@@ -3468,7 +3486,7 @@
     "messageformat": "Spoiler"
   },
   "icu:FormatMenu__ToolbarLabel": {
-    "messageformat": "Text formatting"
+    "messageformat": "Formatare de text"
   },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Scroll la începutul listei"
@@ -3552,7 +3570,7 @@
     "messageformat": "Toate"
   },
   "icu:ReactionViewer__Label": {
-    "messageformat": "Reactions"
+    "messageformat": "Reacții"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Sfaturi de siguranță"
@@ -4020,7 +4038,7 @@
     "messageformat": "Apel pe ecran complet"
   },
   "icu:CallingPip__RegionLabel": {
-    "messageformat": "Call with {conversationTitle}"
+    "messageformat": "Apelează cu {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Mărește previzualizarea"
@@ -4463,17 +4481,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} a eliminat pe {memberName}."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} a părăsit grupul."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "Ai eliminat pe {memberName}."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "Ai eliminat pe {memberName} și ai eliminat și mesajele de grup de pe dispozitivul său."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "Un membru a eliminat pe {memberName}."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} v-a eliminat."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName} te-a eliminat și a eliminat și mesajele de grup de pe dispozitivul tău."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "Ai părăsit grupul."
@@ -4712,8 +4739,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "Ai încheiat grupul"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "Ai desființat grupul și ai eliminat mesajele din grup."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName} a închis grupul"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName} a desființat grupul și a eliminat mesajele din grup."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "Acest grup s-a încheiat"
@@ -4857,7 +4890,7 @@
     "messageformat": "Sincronizarea a fost întreruptă"
   },
   "icu:BackupMediaDownloadProgress__title-paused-for-call": {
-    "messageformat": "Syncing paused during call"
+    "messageformat": "Sincronizarea a fost întreruptă în timpul apelului"
   },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{currentSize} din {totalSize} restaurat"
@@ -4905,7 +4938,7 @@
     "messageformat": "Dă clic pe „ {resumeButtonText}” pentru a continua sincronizarea"
   },
   "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
-    "messageformat": "Syncing will resume after your call"
+    "messageformat": "Sincronizarea va reveni după apel"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Reia"
@@ -5035,6 +5068,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "Nu poți trimite mesaje pentru că grupul s-a încheiat."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "You can’t send messages because you’re no longer a member of this group."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Vizualizare o singură dată"
@@ -5241,10 +5277,28 @@
     "messageformat": "Închei {groupName}?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "Membrii nu vor mai putea să trimită mesaje sau să înceapă apeluri în grup. Vor fi anunțați că ai încheiat grupul și vor avea încă acces la istoricul mesajelor."
+    "messageformat": "Membrii nu vor mai putea să trimită mesaje sau să înceapă apeluri în grup. Vor fi anunțați că ai încheiat grupul."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "Încheie grupul"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "Încheie grupul și elimină mesajele"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "Închei „{groupName}” și ștergi mesajele de grup pentru toată lumea?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "Unii membri nu pot elimina mesajele"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "Funcția de eliminare a mesajelor nu este disponibilă pentru unii membri ai grupului. Să elimin mesajele pentru toți ceilalți?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "Elimină mesajele oricum"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "Asta va încheia permanent grupul. Sigur vrei să continui?"
@@ -5773,13 +5827,34 @@
     "messageformat": "Recent și-a schimbat numele profilului din {oldName} în {newName}."
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "Elimină din grup"
+    "messageformat": "Elimină"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "Elimină mesajele și șterge-le"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "Opțiunea Elimină mesajele nu este disponibilă pentru acest utilizator."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "Elimini pe \"{name}\" din grup?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "Elimini pe \"{name}\" din grup? Nu se vor mai putea alătura din nou folosind linkul grupului."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Remove “{name}” from the group?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "Elimini pe \"{name}\" și ștergi mesajele de grup de pe dispozitiv?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "Persoana va fi informată că ai eliminat-o din grup."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "Va fi anunțat/ă că ai încheiat grupul și va avea încă acces la istoricul mesajelor. Nu se vor mai putea alătura din nou folosind linkul grupului."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "Această acțiune va șterge toate mesajele, istoricul apelurilor, povești și lista membrilor de la “{groupName}”, pe dispozitivul său. Numele grupului și numele persoanei care i-a eliminat vor rămâne."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Verifică pentru a continua conversația"
@@ -6401,10 +6476,10 @@
     "messageformat": "Editează numele dispozitivului"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t change device name"
+    "messageformat": "Nu s-a putut schimba numele dispozitivului"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
-    "messageformat": "Unable to change device name. Check your connection and try again."
+    "messageformat": "Nu se poate schimba numele dispozitivului. Verifică-ți conexiunea și încearcă din nou."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "Disociez \"{name}\""
@@ -6416,10 +6491,10 @@
     "messageformat": "Disociază"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t unlink device"
+    "messageformat": "Nu s-a putut disocia dispozitivul"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
-    "messageformat": "Unable to unlink device. Check your connection and try again."
+    "messageformat": "Nu s-a putut disocia dispozitivul. Verifică-ți conexiunea și încearcă din nou."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "Scanează codul QR"
@@ -7472,7 +7547,8 @@
     "messageformat": "Fii tu în fiecare mesaj."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "Asociază-ți contul"
+    "messageformat": "Asociază-ți contul",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "Mai multe opțiuni"
@@ -9072,19 +9148,19 @@
     "messageformat": "Adresă"
   },
   "icu:Quote__unknown-group": {
-    "messageformat": "Unknown group"
+    "messageformat": "Grup necunoscut"
   },
   "icu:Quote__original-message-and-group-not-found": {
-    "messageformat": "Original message and group not found"
+    "messageformat": "Mesajul și grupul original nu a fost găsit"
   },
   "icu:MessageContextMenu__reply-privately": {
-    "messageformat": "Reply privately"
+    "messageformat": "Răspunde în privat"
   },
   "icu:Toast--PrivateReplyNotSupported": {
-    "messageformat": "This person is on a version of Signal that does not support direct replies"
+    "messageformat": "Această persoană utilizează o versiune a aplicației Signal care nu acceptă răspunsurile directe"
   },
   "icu:MessageContextMenu__reply-directly": {
-    "messageformat": "Reply directly"
+    "messageformat": "Răspunde direct"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Ce este nou"
@@ -9563,12 +9639,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "Mici ajustări, soluționări de bug-uri și îmbunătățiri ale performanței. Mersi că folosești Signal!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Signal Desktop acceptă acum și trimiterea de contacte, așa că poți să menții contact vizual cu ecranul computerului fără să ai contact cu telefonul."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "Performanță și gestionare îmbunătățită pentru dispozitivele audio conectate."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."
