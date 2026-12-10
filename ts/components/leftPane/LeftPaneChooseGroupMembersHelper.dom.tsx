@@ -215,7 +215,7 @@ export class LeftPaneChooseGroupMembersHelper extends LeftPaneHelper<LeftPaneCho
                 key={contact.id}
                 avatarUrl={contact.avatarUrl}
                 color={contact.color}
-                firstName={contact.systemGivenName ?? contact.firstName}
+                firstName={contact.titleShortNoDefault}
                 hasAvatar={contact.hasAvatar}
                 i18n={i18n}
                 id={contact.id}

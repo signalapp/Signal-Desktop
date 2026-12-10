@@ -229,7 +229,7 @@ export function PreferencesSelectChatsDialog(
                     key={conversationId}
                     avatarUrl={conversation.avatarUrl}
                     color={conversation.color}
-                    firstName={conversation.firstName}
+                    firstName={conversation.titleShortNoDefault}
                     hasAvatar={conversation.hasAvatar}
                     i18n={i18n}
                     id={conversation.id}

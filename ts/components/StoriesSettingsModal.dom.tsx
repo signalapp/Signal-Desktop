@@ -1205,7 +1205,7 @@ export function EditDistributionListModal({
               key={contact.id}
               avatarUrl={contact.avatarUrl}
               color={contact.color}
-              firstName={contact.firstName}
+              firstName={contact.titleShortNoDefault}
               hasAvatar={contact.hasAvatar}
               i18n={i18n}
               id={contact.id}
