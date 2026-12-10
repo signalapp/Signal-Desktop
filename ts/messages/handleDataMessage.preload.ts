@@ -67,7 +67,6 @@ import {
   getMessageAuthorText,
 } from '../util/getMessageAuthorText.preload.ts';
 import { GiftBadgeStates } from '../types/GiftBadgeStates.std.ts';
-import { parseBoostBadgeListFromServer } from '../badges/parseBadgesFromServer.std.ts';
 import { SignalService as Proto } from '../protobuf/index.std.ts';
 import {
   modifyTargetMessage,
@@ -85,7 +84,7 @@ import type {
   ProcessedUnidentifiedDeliveryStatus,
 } from '../textsecure/Types.d.ts';
 import type { ServiceIdString } from '../types/ServiceId.std.ts';
-import { getCachedSubscriptionConfiguration } from '../util/subscriptionConfiguration.preload.ts';
+import { getBadgeForDonationLevel } from '../util/subscriptionConfiguration.preload.ts';
 import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { canConversationBeUnarchived } from '../util/canConversationBeUnarchived.dom.ts';
 
@@ -814,12 +813,7 @@ export async function handleDataMessage(
           typeof updatesUrl === 'string',
           'getProfile: expected updatesUrl to be a defined string'
         );
-        const response = await getCachedSubscriptionConfiguration();
-        const boostBadgesByLevel = parseBoostBadgeListFromServer(
-          response,
-          updatesUrl
-        );
-        const badge = boostBadgesByLevel[level];
+        const badge = await getBadgeForDonationLevel(level, updatesUrl);
         if (!badge) {
           log.error(
             `${idLog}: gift badge with level ${level} not found on server`

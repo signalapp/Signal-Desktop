@@ -16,7 +16,7 @@ import { useConversationsActions } from '../ducks/conversations.preload.ts';
 import { generateDonationReceiptBlob } from '../../util/generateDonationReceipt.dom.ts';
 import { useToastActions } from '../ducks/toast.dom.ts';
 import {
-  getCachedSubscriptionConfiguration,
+  getBadgeForDonationLevel,
   maybeHydrateDonationConfigCache,
 } from '../../util/subscriptionConfiguration.preload.ts';
 import { drop } from '../../util/drop.std.ts';
@@ -30,7 +30,6 @@ import {
   getPreferredBadgeSelector,
   getBadgesById,
 } from '../selectors/badges.std.ts';
-import { parseBoostBadgeListFromServer } from '../../badges/parseBadgesFromServer.std.ts';
 import { createLogger } from '../../logging/log.std.ts';
 import { useBadgesActions } from '../ducks/badges.preload.ts';
 import { getNetworkIsOnline } from '../selectors/network.dom.ts';
@@ -89,13 +88,10 @@ export const SmartPreferencesDonations = memo(
     // Function to fetch donation badge data
     const fetchBadgeData = useCallback(async () => {
       try {
-        const subscriptionConfig = await getCachedSubscriptionConfiguration();
-        const badgeData = parseBoostBadgeListFromServer(
-          subscriptionConfig,
+        const boostBadge = await getBadgeForDonationLevel(
+          Number(ONE_TIME_DONATION_CONFIG_ID),
           window.SignalContext.config.updatesUrl
         );
-
-        const boostBadge = badgeData[ONE_TIME_DONATION_CONFIG_ID];
         if (boostBadge) {
           void updateOrCreate([boostBadge]);
           return boostBadge;
