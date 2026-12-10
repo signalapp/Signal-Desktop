@@ -241,6 +241,10 @@ async function safeDecryptToSink(
       'handleAttachmentRequest: decryption error',
       Errors.toLogFormat(error)
     );
+
+    if (!sink.destroyed) {
+      sink.destroy(error instanceof Error ? error : new Error(String(error)));
+    }
   }
 }
 
@@ -795,11 +799,21 @@ export async function handleAttachmentRequest(req: Request): Promise<Response> {
       disposition === 'attachment',
       'Only attachments can have weak references'
     );
+  }
+
+  if (disposition !== 'download') {
     const fileExists = await pathExists(path);
     if (!fileExists) {
-      return new Response('Weakly referenced attachment does not exist', {
-        status: 404,
-      });
+      if (weakReferenceParam != null) {
+        return new Response('Weakly referenced attachment does not exist', {
+          status: 404,
+        });
+      }
+
+      log.warn(
+        `handleAttachmentRequest: attachment does not exist (host=${url.host}, disposition=${disposition})`
+      );
+      return new Response('Attachment does not exist', { status: 404 });
     }
   }
 
