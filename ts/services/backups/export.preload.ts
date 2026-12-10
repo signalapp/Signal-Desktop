@@ -23,7 +23,10 @@ import { GiftBadgeStates } from '../../types/GiftBadgeStates.std.ts';
 import type { ChatStyle } from '../../types/ChatStyle.std.ts';
 import { getConversationBubbleColor } from '../../util/conversationBubbleColor.std.ts';
 import { StorySendMode, MY_STORY_ID } from '../../types/Stories.std.ts';
-import { getInstalledStickerPacksForBackup } from '../../types/Stickers.preload.ts';
+import {
+  getInstalledStickerPacksForBackup,
+  isValidStickerPackIdAndKey,
+} from '../../types/Stickers.preload.ts';
 import { MAX_FAVORITE_STICKERS } from '../../util/Stickers.std.ts';
 import {
   isPniString,
@@ -1920,19 +1923,29 @@ export class BackupExportStream {
         },
       };
     } else if (sticker) {
+      const packId = Bytes.fromHex(sticker.packId);
+      const packKey = Bytes.fromBase64(sticker.packKey);
+      if (
+        sticker.data == null ||
+        !isValidStickerPackIdAndKey(packId, packKey)
+      ) {
+        log.warn(`${message.sent_at}: Dropping invalid sticker message`);
+        return undefined;
+      }
+
+      const data = await this.#processAttachment({
+        attachment: sticker.data,
+        messageReceivedAt: message.received_at,
+      });
+
       item = {
         stickerMessage: {
           sticker: {
             emoji: sticker.emoji ?? null,
-            packId: Bytes.fromHex(sticker.packId),
-            packKey: Bytes.fromBase64(sticker.packKey),
+            packId,
+            packKey,
             stickerId: sticker.stickerId,
-            data: sticker.data
-              ? await this.#processAttachment({
-                  attachment: sticker.data,
-                  messageReceivedAt: message.received_at,
-                })
-              : null,
+            data,
           },
           reactions: this.#getMessageReactions(message),
         },

@@ -63,6 +63,7 @@ import { createLogger } from '../logging/log.std.ts';
 
 import { toNumber } from '../util/toNumber.std.ts';
 import { Emoji } from '@signalapp/emoji';
+import { isValidStickerPackIdAndKey } from '../types/Stickers.preload.ts';
 import { DurationSecs, GroupId, SentTimestampMs } from '@signalapp/types';
 
 const { isNumber } = lodash;
@@ -450,6 +451,11 @@ function processSticker(
     if (sticker) {
       log.warn('Dropping sticker without packId and packKey');
     }
+    return undefined;
+  }
+
+  if (!isValidStickerPackIdAndKey(sticker.packId, sticker.packKey)) {
+    log.warn('Dropping sticker with invalid packId or packKey');
     return undefined;
   }
 
