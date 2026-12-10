@@ -15,6 +15,7 @@ import { strictAssert } from '../../util/assert.std.ts';
 import { ourProfileKeyService } from '../../services/ourProfileKey.std.ts';
 
 import type { ConversationModel } from '../../models/conversations.preload.ts';
+import type { ServiceIdString } from '../../types/ServiceId.std.ts';
 import type { GroupV2InfoType } from '../../textsecure/SendMessage.preload.ts';
 import type {
   GroupUpdateJobData,
@@ -24,6 +25,21 @@ import { getUntrustedConversationServiceIds } from './getUntrustedConversationSe
 import { sendToGroup } from '../../util/sendToGroup.preload.ts';
 import { getValidRecipients } from './getValidRecipients.dom.ts';
 import { toAciObject } from '../../util/ServiceId.node.ts';
+
+function areAllInGroup(
+  conversation: ConversationModel,
+  recipients: ReadonlyArray<ServiceIdString>
+): boolean {
+  const membersAndInvitees = new Set(
+    conversation.getRecipients({ includePendingMembers: true })
+  );
+  for (const serviceId of recipients) {
+    if (!membersAndInvitees.has(serviceId)) {
+      return false;
+    }
+  }
+  return true;
+}
 
 // Note: because we don't have a recipient map, if some sends fail, we will resend this
 //   message to folks that got it on the first go-round. This is okay, because receivers
@@ -84,8 +100,12 @@ export async function sendGroupUpdate(
     ? Bytes.fromBase64(groupChangeBase64)
     : undefined;
 
+  // Removed members, revoked invitees and denied requesters still get the update
   let profileKey: Uint8Array<ArrayBuffer> | undefined;
-  if (conversation.get('profileSharing')) {
+  if (
+    conversation.get('profileSharing') &&
+    areAllInGroup(conversation, recipients)
+  ) {
     profileKey = await ourProfileKeyService.get();
   }
 
