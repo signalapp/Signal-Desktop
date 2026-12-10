@@ -45,6 +45,7 @@ import {
 import { isDownloaded } from '../../util/Attachment.std.ts';
 import type { MessageRequestState } from '../../components/conversation/MessageRequestActionsConfirmation.dom.tsx';
 import type { MessageForwardDraft } from '../../types/ForwardDraft.std.ts';
+import type { AttachmentForUIType } from '../../types/Attachment.std.ts';
 import { hydrateRanges } from '../../util/BodyRange.node.ts';
 import {
   getConversationSelector,
@@ -1598,13 +1599,49 @@ function copyOverMessageAttributesIntoForwardMessages(
     if (messageDraft.originalMessageId !== attributes.id) {
       return messageDraft;
     }
+
+    const draftAttachments = messageDraft.attachments ?? [];
+    const sourceAttachments = attributes.attachments ?? [];
+
+    // Deduplicated attachments can share a path, each with its own token
+    const unmatched = new Map<string, Array<AttachmentForUIType>>();
+    for (const attachment of draftAttachments) {
+      if (attachment.path != null && attachment.reuseToken != null) {
+        const samePath = unmatched.get(attachment.path) ?? [];
+        unmatched.set(attachment.path, [...samePath, attachment]);
+      }
+    }
+
+    const attachments = sourceAttachments.map(attachment => {
+      const props = getPropsForAttachment(
+        attachment,
+        'attachment',
+        attributes,
+        {
+          hasMediaBackups,
+        }
+      );
+      // The message's own reuseToken isn't ours to release
+      const unprotected = { ...props, reuseToken: undefined };
+      if (attachment.path == null) {
+        return unprotected;
+      }
+      const samePath = unmatched.get(attachment.path);
+      if (samePath == null) {
+        return unprotected;
+      }
+      const match = samePath.shift();
+      if (match == null) {
+        return unprotected;
+      }
+      return { ...props, reuseToken: match.reuseToken };
+    });
+
+    // Keep attachments the message no longer has (e.g. deleted for everyone),
+    // so closing the modal still releases their protection
     return {
       ...messageDraft,
-      attachments: attributes.attachments?.map(attachment =>
-        getPropsForAttachment(attachment, 'attachment', attributes, {
-          hasMediaBackups,
-        })
-      ),
+      attachments: [...attachments, ...Array.from(unmatched.values()).flat()],
     };
   });
 }
