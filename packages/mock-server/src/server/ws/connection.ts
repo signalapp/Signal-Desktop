@@ -914,21 +914,6 @@ export class Connection extends Service {
     // Accounts
     //
 
-    this.router.get(
-      '/v1/accounts/whoami',
-      requireAuth(async () => {
-        const device = this.getDevice();
-        return [
-          200,
-          {
-            uuid: device.aci,
-            pni: device.pni ? untagPni(device.pni) : undefined,
-            number: device.number,
-          },
-        ];
-      }),
-    );
-
     this.router.put(
       '/v1/devices/capabilities',
       requireAuth(async (_params, body) => {

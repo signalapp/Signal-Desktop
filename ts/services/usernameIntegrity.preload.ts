@@ -4,7 +4,7 @@
 import pTimeout from 'p-timeout';
 import { usernames } from '@signalapp/libsignal-client';
 
-import { whoami } from '../textsecure/WebAPI.preload.ts';
+import { getAccountIdentity } from '../textsecure/WebAPI.preload.ts';
 import { isDone as isRegistrationDone } from '../util/registration.dom.ts';
 import { getConversation } from '../util/getConversation.preload.ts';
 import { MINUTE, DAY } from '../util/durations/index.std.ts';
@@ -66,11 +66,11 @@ class UsernameIntegrityService {
     }
 
     const { usernameHash: remoteHash, usernameLinkHandle: remoteLink } =
-      await whoami();
+      await getAccountIdentity();
 
     let failed = false;
 
-    if (remoteHash !== Bytes.toBase64url(usernames.hash(username))) {
+    if (!Bytes.areEqual(remoteHash, usernames.hash(username))) {
       log.error('remote username mismatch');
       await itemStorage.put('usernameCorrupted', true);
       failed = true;

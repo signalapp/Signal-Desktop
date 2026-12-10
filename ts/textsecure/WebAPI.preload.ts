@@ -24,6 +24,7 @@ import {
 import { AccountAttributes } from '@signalapp/libsignal-client/dist/net.js';
 import type {
   AccountEntitlements,
+  AccountIdentity,
   BackupAuth,
   FetchedProfile,
   Profile as LibsignalProfile,
@@ -861,7 +862,6 @@ const CHAT_CALLS = {
   subscriptions: 'v1/subscription',
   transferArchive: 'v1/devices/transfer_archive',
   waitForLinkedDevice: 'v1/devices/wait_for_linked_device',
-  whoami: 'v1/accounts/whoami',
 };
 
 const STORAGE_CALLS = {
@@ -1055,15 +1055,6 @@ export type IceServerGroupType = Readonly<{
 }>;
 
 export type GetSenderCertificateResultType = Readonly<{ certificate: string }>;
-
-const whoamiResultZod = z.object({
-  uuid: z.string(),
-  pni: untaggedPniSchema.nullish(),
-  number: z.string().nullish(),
-  usernameHash: z.string().nullish(),
-  usernameLinkHandle: z.string().nullish(),
-});
-export type WhoamiResultType = z.infer<typeof whoamiResultZod>;
 
 export type CdsLookupOptionsType = Readonly<{
   e164s: ReadonlyArray<string>;
@@ -1982,13 +1973,10 @@ function serializeSignedPreKey(
   };
 }
 
-export async function whoami(): Promise<WhoamiResultType> {
-  return _ajax({
-    host: 'chatService',
-    call: 'whoami',
-    httpType: 'GET',
-    responseType: 'json',
-    zodSchema: whoamiResultZod,
+export async function getAccountIdentity(): Promise<AccountIdentity> {
+  return _retry(async () => {
+    const chat = await socketManager.getAuthenticatedApi();
+    return chat.getAccountIdentity({});
   });
 }
 
