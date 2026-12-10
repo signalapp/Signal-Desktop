@@ -441,6 +441,11 @@ export class App extends EventEmitter {
     await window.evaluate('window.SignalCI.resumeStorageService()');
   }
 
+  public async rotatePassword(): Promise<void> {
+    const window = await this.getWindow();
+    await window.evaluate('window.SignalCI.rotatePassword()');
+  }
+
   // EventEmitter types
 
   public override on(type: 'close', callback: () => void): this;

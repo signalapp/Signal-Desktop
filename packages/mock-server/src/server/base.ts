@@ -826,19 +826,32 @@ export abstract class Server {
     return device;
   }
 
-  private setDeviceAuthPassword(device: Device, password: string) {
+  public setDeviceAuthPassword(device: Device, password: string): void {
     const username = getDeviceUsername(device);
 
-    // Add auth only after successfully registering the device
-    assert(
-      !this.devicesByAuth.has(username),
-      'Duplicate username in `provisionDevice`',
-    );
     const authEntry = {
       password,
       device,
     };
+    if (this.devicesByAuth.has(username)) {
+      const socket = this.webSockets.get(device);
+      this.webSockets.delete(device);
+      if (socket != null) {
+        debug(
+          'device id=%j aci=%j closing socket after password change',
+          device.deviceId,
+          device.aci,
+        );
+        socket.close(3000);
+      }
+    }
     this.devicesByAuth.set(username, authEntry);
+  }
+
+  public getDevicePassword(device: Device): string | undefined {
+    const username = getDeviceUsername(device);
+
+    return this.devicesByAuth.get(username)?.password;
   }
 
   public async updateDeviceKeys(

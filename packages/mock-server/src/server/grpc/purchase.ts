@@ -20,7 +20,7 @@ export function createPurchaseRoutes(
       return {
         currencies: new Map(),
         badgeLevels: new Map(),
-        backup: { levels: new Map(), freeTierMediaDays: 0n },
+        backup: { levels: new Map(), freeTierMediaDays: 0 },
         sepaMaximumEuros: 0n,
         login: {
           level: 0n,

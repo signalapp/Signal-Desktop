@@ -122,6 +122,8 @@ export type StorageAccessType = {
   maxKyberPreKeyIdPNI: number;
   number_id: string;
   password: string;
+  fallbackPassword: string;
+  passwordChangedAt: number;
   profileKey: Uint8Array<ArrayBuffer>;
   regionCode: string;
   registrationIdMap: Record<ServiceIdString, number>;
@@ -507,6 +509,8 @@ const STORAGE_KEYS_TO_REMOVE_AFTER_UNLINK = [
   'maxKyberPreKeyId',
   'maxKyberPreKeyIdPNI',
   'password',
+  'fallbackPassword',
+  'passwordChangedAt',
   'regionCode',
   'registrationIdMap',
   'registrationLock',
