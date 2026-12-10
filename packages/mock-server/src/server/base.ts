@@ -1601,6 +1601,26 @@ export abstract class Server {
     return this.usernameLinkById.get(lookupId);
   }
 
+  public async getUsernameHash(
+    aci: AciString,
+  ): Promise<Uint8Array<ArrayBuffer> | null> {
+    const hash = this.usernameByAci.get(aci);
+    if (hash == null) {
+      return null;
+    }
+    return Buffer.from(hash, 'hex');
+  }
+
+  public async getUsernameLinkHandle(
+    aci: AciString,
+  ): Promise<Uint8Array<ArrayBuffer> | null> {
+    const linkId = this.usernameLinkIdByServiceId.get(aci);
+    if (linkId == null) {
+      return null;
+    }
+    return parseUuid(linkId) as Uint8Array<ArrayBuffer>;
+  }
+
   // For easier testing
   public async lookupByUsername(
     username: string,

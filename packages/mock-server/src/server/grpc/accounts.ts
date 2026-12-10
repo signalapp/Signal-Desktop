@@ -25,6 +25,28 @@ import GrpcDeviceCapability = Protos.org.signal.chat.common.DeviceCapability;
 export function createAccountsRoutes(
   server: Server,
 ): ReadonlyArray<RequestHandler> {
+  const onGetAccountIdentity = authenticatedGrpcRoute(
+    server,
+    'org.signal.chat.account.Accounts/GetAccountIdentity',
+    async (_request, device) => {
+      const serviceIdentifiers = [toServiceIdentifier(device.aci)];
+      if (device.pni != null) {
+        serviceIdentifiers.push(toServiceIdentifier(device.pni));
+      }
+      const usernameHash = await server.getUsernameHash(device.aci);
+      const usernameLinkHandle = await server.getUsernameLinkHandle(device.aci);
+
+      return {
+        accountIdentifiers: {
+          serviceIdentifiers,
+          e164: device.number ?? null,
+          usernameHash,
+          usernameLinkHandle,
+        },
+      };
+    },
+  );
+
   const onGetEntitlements = authenticatedGrpcRoute(
     server,
     'org.signal.chat.account.Accounts/GetEntitlements',
@@ -260,6 +282,7 @@ export function createAccountsRoutes(
   );
 
   return [
+    onGetAccountIdentity,
     onGetEntitlements,
     onDeleteAccount,
     onSetRegistrationLock,
