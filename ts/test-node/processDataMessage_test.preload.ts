@@ -10,6 +10,7 @@ import {
 } from '../textsecure/processDataMessage.preload.ts';
 import type { ProcessedAttachment } from '../textsecure/Types.d.ts';
 import { SignalService as Proto } from '../protobuf/index.std.ts';
+import * as Bytes from '../Bytes.std.ts';
 import {
   APPLICATION_OCTET_STREAM,
   AUDIO_MP3,
@@ -29,6 +30,9 @@ const FLAGS = Proto.DataMessage.Flags;
 
 const TIMESTAMP = Date.now();
 const CLIENT_UUID = generateUuid();
+
+const STICKER_PACK_ID = new Uint8Array(16).fill(1);
+const STICKER_PACK_KEY = new Uint8Array(32).fill(2);
 
 const EMPTY_DATA_MESSAGE: Proto.DataMessage.Params = {
   body: null,
@@ -575,8 +579,8 @@ describe('processDataMessage', () => {
   it('should process sticker', () => {
     const out = check({
       sticker: {
-        packId: new Uint8Array([1, 2, 3]),
-        packKey: new Uint8Array([4, 5, 6]),
+        packId: STICKER_PACK_ID,
+        packKey: STICKER_PACK_KEY,
         stickerId: 1,
         emoji: '💯',
         data: UNPROCESSED_ATTACHMENT,
@@ -584,8 +588,8 @@ describe('processDataMessage', () => {
     });
 
     assert.deepStrictEqual(out.sticker, {
-      packId: '010203',
-      packKey: 'BAUG',
+      packId: Bytes.toHex(STICKER_PACK_ID),
+      packKey: Bytes.toBase64(STICKER_PACK_KEY),
       stickerId: 1,
       emoji: Emoji.ONE_HUNDRED,
       data: PROCESSED_ATTACHMENT,
@@ -596,7 +600,35 @@ describe('processDataMessage', () => {
     const out = check({
       sticker: {
         packId: null,
-        packKey: new Uint8Array([4, 5, 6]),
+        packKey: STICKER_PACK_KEY,
+        stickerId: 1,
+        emoji: '💯',
+        data: UNPROCESSED_ATTACHMENT,
+      },
+    });
+
+    assert.isUndefined(out.sticker);
+  });
+
+  it('should drop sticker with invalid packId length', () => {
+    const out = check({
+      sticker: {
+        packId: STICKER_PACK_ID.subarray(1),
+        packKey: STICKER_PACK_KEY,
+        stickerId: 1,
+        emoji: '💯',
+        data: UNPROCESSED_ATTACHMENT,
+      },
+    });
+
+    assert.isUndefined(out.sticker);
+  });
+
+  it('should drop sticker with invalid packKey length', () => {
+    const out = check({
+      sticker: {
+        packId: STICKER_PACK_ID,
+        packKey: STICKER_PACK_KEY.subarray(1),
         stickerId: 1,
         emoji: '💯',
         data: UNPROCESSED_ATTACHMENT,
