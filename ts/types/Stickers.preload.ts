@@ -137,6 +137,16 @@ export type StickerManagerTabType = 'all' | 'my-stickers';
 export const STICKERPACK_ID_BYTE_LEN = 16;
 export const STICKERPACK_KEY_BYTE_LEN = 32;
 
+export function isValidStickerPackIdAndKey(
+  packId: Uint8Array<ArrayBuffer>,
+  packKey: Uint8Array<ArrayBuffer>
+): boolean {
+  if (packId.length !== STICKERPACK_ID_BYTE_LEN) {
+    return false;
+  }
+  return packKey.length === STICKERPACK_KEY_BYTE_LEN;
+}
+
 // Number of messages loaded and saved at the same time when resolving sticker
 // pack references.
 const RESOLVE_REFERENCES_BATCH_SIZE = 1000;
