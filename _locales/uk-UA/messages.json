@@ -1041,7 +1041,7 @@
     "messageformat": "Щоб здійснювати відеовиклики, необхідно надати Signal Desktop доступ до вашої камери."
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Allow Signal Desktop to access your camera."
+    "messageformat": "Надайте Signal Desktop доступ до камери."
   },
   "icu:allowAccess": {
     "messageformat": "Надати доступ"
@@ -2498,6 +2498,9 @@
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "Групу закрито"
   },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "You’re no longer a member of this group"
+  },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Переглянути код безпеки"
   },
@@ -2891,6 +2894,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "Коли хтось надсилає вам стікер, тут з'являється відповідний набір стікерів."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Show hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Hide hidden sticker packs"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Установити"
   },
@@ -2924,6 +2936,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "Цей набір стікерів буде вилучено. Додати його повторно можна тільки через посилання або повідомлення з таким стікером."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "Цей набір стікерів буде приховано зі списку ваших наборів."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "Сховати"
   },
@@ -2935,6 +2950,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "Сховати"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "Не приховувати"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Перетягніть, щоб впорядкувати набір стікерів"
@@ -3468,7 +3486,7 @@
     "messageformat": "Спойлер"
   },
   "icu:FormatMenu__ToolbarLabel": {
-    "messageformat": "Text formatting"
+    "messageformat": "Форматування тексту"
   },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Перейти вгору списку"
@@ -3552,7 +3570,7 @@
     "messageformat": "Усі"
   },
   "icu:ReactionViewer__Label": {
-    "messageformat": "Reactions"
+    "messageformat": "Реакції"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Заходи безпеки"
@@ -4020,7 +4038,7 @@
     "messageformat": "Виклик на весь екран"
   },
   "icu:CallingPip__RegionLabel": {
-    "messageformat": "Call with {conversationTitle}"
+    "messageformat": "Виклик з користувачем {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Збільшити попередній вигляд"
@@ -4463,17 +4481,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "Користувач {adminName} видалив користувача {memberName}."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "Користувач {memberName} покинув групу."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "Ви видалили користувача {memberName}."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "Ви вилучили користувача {memberName} і видалили повідомлення групи для його пристрою."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "Один з учасників видалив користувача {memberName}."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "Користувач {adminName} видалив вас із групи."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "Користувач {adminName} вилучив вас із групи й видалив повідомлення групи для вашого пристрою."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "Ви покинули групу."
@@ -4712,8 +4739,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "Ви закрили групу"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "Ви закрили групу і видалили повідомлення групи."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "Користувач {memberName} закрив групу"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "Користувач {memberName} закрив групу і видалив повідомлення групи."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "Групу закрито"
@@ -4857,7 +4890,7 @@
     "messageformat": "Синхронізацію зупинено"
   },
   "icu:BackupMediaDownloadProgress__title-paused-for-call": {
-    "messageformat": "Syncing paused during call"
+    "messageformat": "Синхронізацію зупинено поки триває виклик"
   },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "Відновлено {currentSize} з {totalSize}"
@@ -4905,7 +4938,7 @@
     "messageformat": "Натисніть «{resumeButtonText}», щоб продовжити синхронізацію"
   },
   "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
-    "messageformat": "Syncing will resume after your call"
+    "messageformat": "Синхронізація відновиться після виклику"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Відновити"
@@ -5035,6 +5068,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "Ви не можете надсилати повідомлення, оскільки групу було закрито."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "You can’t send messages because you’re no longer a member of this group."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Одноразове повідомлення"
@@ -5241,10 +5277,28 @@
     "messageformat": "Закрити «{groupName}»?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "Учасники більше не зможуть надсилати повідомлення й здійснювати виклики в цій групі. Вони отримають сповіщення, що ви закрили групу, і надалі матимуть лише доступ до історії повідомлень."
+    "messageformat": "Учасники більше не зможуть надсилати повідомлення й здійснювати виклики в цій групі. Вони отримають сповіщення, що ви закрили групу."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "Закрити групу"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "Закрити групу і видалити повідомлення"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "Закрити «{groupName}» і видалити повідомлення групи для всіх?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "Неможливо видалити повідомлення для деяких учасників"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "Видалення повідомлень не підтримується для деяких учасників групи. Видалити повідомлення для інших користувачів?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "Все одно видалити"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "Групу буде закрито назавжди. Продовжити?"
@@ -5773,13 +5827,34 @@
     "messageformat": "Ім'я профілю недавно змінено з {oldName} на {newName}"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "Видалити з групи"
+    "messageformat": "Вилучити"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "Видалити користувача і повідомлення"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "Видалення повідомлень не підтримується для цього користувача."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "Видалити користувача {name} з групи?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "Видалити користувача {name} з групи? Цей користувач не зможе ще раз приєднатися до групи за посиланням."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Remove “{name}” from the group?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "Видалити користувача «{name}» і повідомлення групи для його пристрою?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "Користувач отримає сповіщення, що ви видалили його з групи."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "Користувач отримає сповіщення, що ви видалили його з групи. Цей користувач не зможе знову приєднатися до групи за посиланням."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "Усі повідомлення, записи про виклики, історії та список учасників «{groupName}» буде видалено для цього користувача. Залишиться інформація про назву групи й людину, яка його видалила."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Пройдіть перевірку, щоб продовжити спілкування"
@@ -6401,10 +6476,10 @@
     "messageformat": "Зміна назви пристрою"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t change device name"
+    "messageformat": "Не вдалося змінити назву пристрою"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
-    "messageformat": "Unable to change device name. Check your connection and try again."
+    "messageformat": "Не вдалося змінити назву пристрою. Перевірте з'єднання і спробуйте ще раз."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "Відв'язати «{name}»"
@@ -6416,10 +6491,10 @@
     "messageformat": "Відв'язати"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t unlink device"
+    "messageformat": "Не вдалося відв'язати пристрій"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
-    "messageformat": "Unable to unlink device. Check your connection and try again."
+    "messageformat": "Не вдається відв'язати пристрій. Перевірте з'єднання і спробуйте ще раз."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "Зісканувати QR-код"
@@ -7472,7 +7547,8 @@
     "messageformat": "Будьте собою в кожному повідомленні."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "Зв'язати акаунт"
+    "messageformat": "Зв'язати акаунт",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "Доступні дії"
@@ -9072,19 +9148,19 @@
     "messageformat": "Адреса"
   },
   "icu:Quote__unknown-group": {
-    "messageformat": "Unknown group"
+    "messageformat": "Невідома група"
   },
   "icu:Quote__original-message-and-group-not-found": {
-    "messageformat": "Original message and group not found"
+    "messageformat": "Початкове повідомлення і групу не знайдено"
   },
   "icu:MessageContextMenu__reply-privately": {
-    "messageformat": "Reply privately"
+    "messageformat": "Відповісти особисто"
   },
   "icu:Toast--PrivateReplyNotSupported": {
-    "messageformat": "This person is on a version of Signal that does not support direct replies"
+    "messageformat": "Цей користувач має версію Signal, яка не підтримує відповіді напряму"
   },
   "icu:MessageContextMenu__reply-directly": {
-    "messageformat": "Reply directly"
+    "messageformat": "Відповісти напряму"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Що нового"
@@ -9563,12 +9639,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "Дрібні поліпшення, виправлення помилок і покращення роботи застосунку. Дякуємо, що ви з Signal!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Тепер у Signal Desktop можна ділитися контактами, тож ви можете не переривати зоровий контакт із комп'ютером, щоб подивитися на смартфон."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "Покращили роботу з підключеними аудіопристроями та їхню продуктивність."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

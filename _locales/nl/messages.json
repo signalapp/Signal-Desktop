@@ -1041,7 +1041,7 @@
     "messageformat": "Signal heeft toegang tot je camera nodig om te videobellen."
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Allow Signal Desktop to access your camera."
+    "messageformat": "Geef Signal Desktop toegang tot je camera."
   },
   "icu:allowAccess": {
     "messageformat": "Toegang geven"
@@ -1512,7 +1512,7 @@
     "messageformat": "{sender} heeft diens telefoonnummer gewijzigd"
   },
   "icu:JoinedSignal--notification": {
-    "messageformat": "Nieuw persoon bereikbaar via Signal"
+    "messageformat": "Contact lid geworden van Signal"
   },
   "icu:ConversationMerge--notification": {
     "messageformat": "{obsoleteConversationTitle} en {conversationTitle} zijn hetzelfde account. Je vind hier je chatgeschiedenis voor beide chats."
@@ -2498,6 +2498,9 @@
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "Deze groep is beëindigd"
   },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "You’re no longer a member of this group"
+  },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Veiligheidsnummer weergeven"
   },
@@ -2891,6 +2894,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "Als je een sticker van iemand ontvangt, verschijnt hier het stickerpakket."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Show hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Hide hidden sticker packs"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Installeren"
   },
@@ -2924,6 +2936,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "Hiermee verwijder je het stickerpakket. Je kunt dit pakket niet opnieuw toevoegen zonder de link of een stickerbericht."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "Hierdoor is het stickerpakket niet langer zichtbaar in je beschikbare stickerpakketten."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "Verbergen"
   },
@@ -2935,6 +2950,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "Verbergen"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "Niet verbergen"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Sleep om stickerpakketten te herschikken"
@@ -3468,7 +3486,7 @@
     "messageformat": "Spoiler"
   },
   "icu:FormatMenu__ToolbarLabel": {
-    "messageformat": "Text formatting"
+    "messageformat": "Tekstopmaak"
   },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Naar het begin van de lijst scrollen"
@@ -3552,7 +3570,7 @@
     "messageformat": "Alle"
   },
   "icu:ReactionViewer__Label": {
-    "messageformat": "Reactions"
+    "messageformat": "Reacties"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Veiligheidstips"
@@ -4020,7 +4038,7 @@
     "messageformat": "Oproep in volledig scherm"
   },
   "icu:CallingPip__RegionLabel": {
-    "messageformat": "Call with {conversationTitle}"
+    "messageformat": "Oproep met {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Voorbeeld maximaliseren"
@@ -4463,17 +4481,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} heeft {memberName} verwijderd."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} heeft de groep verlaten."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "Je hebt {memberName} verwijderd."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "Je hebt {memberName} en de groepsberichten op het apparaat van deze persoon verwijderd."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "Een groepslid heeft {memberName} verwijderd."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} heeft je verwijderd."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName} heeft jou en de groepsberichten op je apparaat verwijderd."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "Je hebt de groep verlaten."
@@ -4712,8 +4739,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "Je hebt de groep beëindigd"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "Je hebt de groep beëindigd en de groepsberichten verwijderd."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName} heeft de groep beëindigd"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName} heeft de groep beëindigd en de groepsberichten verwijderd."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "Deze groep is beëindigd"
@@ -4857,7 +4890,7 @@
     "messageformat": "Synchroniseren gepauzeerd"
   },
   "icu:BackupMediaDownloadProgress__title-paused-for-call": {
-    "messageformat": "Syncing paused during call"
+    "messageformat": "Synchroniseren gepauzeerd tijdens oproep"
   },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{currentSize} van {totalSize} hersteld"
@@ -4905,7 +4938,7 @@
     "messageformat": "Klik op ‘{resumeButtonText}’ om door te gaan met synchroniseren"
   },
   "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
-    "messageformat": "Syncing will resume after your call"
+    "messageformat": "Synchroniseren wordt hervat na je oproep"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Hervatten"
@@ -5035,6 +5068,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "Je kunt geen berichten sturen omdat de groep is beëindigd."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "You can’t send messages because you’re no longer a member of this group."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Eenmalige weergave"
@@ -5241,10 +5277,28 @@
     "messageformat": "‘{groupName}’ opheffen?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "Leden kunnen in deze groep geen berichten meer verzenden of oproepen starten. Ze krijgen een melding dat je de groep hebt beëindigd en blijven toegang houden tot de chatgeschiedenis."
+    "messageformat": "Leden kunnen in deze groep geen berichten meer verzenden of oproepen starten. Ze krijgen een melding dat je de groep hebt beëindigd."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "Groep opheffen"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "Groep opheffen en berichten verwijderen"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "‘{groupName}’ opheffen en de groepsberichten voor iedereen verwijderen?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "Berichten verwijderen niet voor iedereen mogelijk "
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "Berichten verwijderen is niet beschikbaar voor sommige groepsleden. Wil je de berichten toch verwijderen voor alle anderen?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "Berichten toch verwijderen"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "Hiermee wordt de groep definitief beëindigd. Weet je zeker dat je door wilt gaan?"
@@ -5773,13 +5827,34 @@
     "messageformat": "Heeft recent diens profielnaam gewijzigd van ‘{oldName}’ naar ‘{newName}’"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "Uit de groep verwijderen"
+    "messageformat": "Verwijderen"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "Lid en berichten verwijderen"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "Berichten verwijderen is niet mogelijk voor deze gebruiker."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "{name} uit deze groep verwijderen?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "Wil je {name} verwijderen uit de groep? Als je dit doet kan deze persoon niet opnieuw via de groepslink lid worden van de groep."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Remove “{name}” from the group?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "‘{name}’ en de groepsberichten op het apparaat van dit groepslid verwijderen?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "Deze persoon krijgt een melding dat je diegene uit de groep hebt verwijderd."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "Deze persoon krijgt een melding dat je diegene uit de groep hebt verwijderd. Deze persoon kan niet opnieuw via de groepslink lid worden van de groep."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "Hiermee worden alle berichten, de oproepgeschiedenis, verhalen en de lijst met groepsleden van ‘{groupName}’ op het apparaat van dit groepslid verwijderd. De groepsnaam en de naam van degene die het groepslid heeft verwijderd, blijven behouden."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Verifieer om door te kunnen gaan met het verzenden van berichten"
@@ -6401,10 +6476,10 @@
     "messageformat": "Apparaatnaam bewerken"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t change device name"
+    "messageformat": "Kon de apparaatnaam niet wijzigen"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
-    "messageformat": "Unable to change device name. Check your connection and try again."
+    "messageformat": "Apparaatnaam kan niet worden gewijzigd. Controleer je internetverbinding en probeer het opnieuw."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "‘{name}’ ontkoppelen"
@@ -6416,10 +6491,10 @@
     "messageformat": "Ontkoppelen"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t unlink device"
+    "messageformat": "Kon het apparaat niet ontkoppelen"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
-    "messageformat": "Unable to unlink device. Check your connection and try again."
+    "messageformat": "Apparaat kan niet worden ontkoppeld. Controleer je internetverbinding en probeer het opnieuw."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "QR-code scannen"
@@ -7472,7 +7547,8 @@
     "messageformat": "Wees jezelf in elk bericht."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "Je account koppelen"
+    "messageformat": "Je account koppelen",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "Meer opties"
@@ -7532,7 +7608,7 @@
     "messageformat": "Bevestig dat je een mens bent om verder te gaan"
   },
   "icu:StandaloneRegistration--Captcha--description": {
-    "messageformat": "Om Signal te helpen spam te voorkomen is het nodig dat je verifieert dat je geen robot bent. Na de verificatie kun je doorgaan registratie."
+    "messageformat": "Om Signal te helpen spam te voorkomen is het nodig dat je verifieert dat je geen robot bent. Na de verificatie kun je doorgaan met de registratie."
   },
   "icu:StandaloneRegistration--Captcha--retry-button": {
     "messageformat": "Verificatie opnieuw proberen"
@@ -7583,7 +7659,7 @@
     "messageformat": "Verificatiecode"
   },
   "icu:StandaloneRegistration--VerificationCode--description": {
-    "messageformat": "Vul de code in die we per sms naar {phoneNumber} hebben verzonden"
+    "messageformat": "Vul de code in die we per sms naar {phoneNumber} hebben verzonden."
   },
   "icu:StandaloneRegistration--VerificationCode--button": {
     "messageformat": "Doorgaan"
@@ -9072,19 +9148,19 @@
     "messageformat": "Adres"
   },
   "icu:Quote__unknown-group": {
-    "messageformat": "Unknown group"
+    "messageformat": "Onbekende groep"
   },
   "icu:Quote__original-message-and-group-not-found": {
-    "messageformat": "Original message and group not found"
+    "messageformat": "Oorspronkelijk bericht en groep niet gevonden"
   },
   "icu:MessageContextMenu__reply-privately": {
-    "messageformat": "Reply privately"
+    "messageformat": "Privé antwoorden"
   },
   "icu:Toast--PrivateReplyNotSupported": {
-    "messageformat": "This person is on a version of Signal that does not support direct replies"
+    "messageformat": "Deze persoon gebruikt een versie van Signal die privé antwoorden niet ondersteunt"
   },
   "icu:MessageContextMenu__reply-directly": {
-    "messageformat": "Reply directly"
+    "messageformat": "Privé antwoorden"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Wat er nieuw is"
@@ -9563,12 +9639,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "Kleine aanpassingen, bugfixes en prestatieverbeteringen. Bedankt dat je Signal gebruikt!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Signal Desktop ondersteunt nu ook het delen van contacten. Zo kun je oogcontact houden met je computerscherm zonder fysiek contact te hoeven maken met je smartphone."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "Verbeterde ondersteuning en prestaties voor verbonden audioapparaten."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

@@ -1041,7 +1041,7 @@
     "messageformat": "காணொளி அழைப்புக்கு, உங்கள் புகைப்பட கருவியை பயன்படுத்த சிக்னல்  டெஸ்க்டாப்பை Signal desktop அனுமதிக்க வேண்டும்."
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Allow Signal Desktop to access your camera."
+    "messageformat": "உங்கள் கேமராவை அணுக Signal டெஸ்க்டாப்புக்கு அனுமதி வழங்கவும்."
   },
   "icu:allowAccess": {
     "messageformat": "அணுகலை அனுமதிக்கவும்"
@@ -2498,6 +2498,9 @@
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "இந்தத் தொகுப்பு முடிவடைந்தது"
   },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "You’re no longer a member of this group"
+  },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "பாதுகாப்பு எண்ணைக் காட்டு"
   },
@@ -2891,6 +2894,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "நீங்கள் ஒருவரிடமிருந்து ஸ்டிக்கரைப் பெற்றால், ஸ்டிக்கர் பேக் இங்கே தோன்றும்."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Show hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Hide hidden sticker packs"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "நிறுவு"
   },
@@ -2924,6 +2936,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "இது ஸ்டிக்கர் பேக்கை அகற்றும். இணைப்பு அல்லது ஸ்டிக்கர் செய்தி இல்லாமல் உங்களால் இதை மீண்டும் சேர்க்க முடியாது."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "இது உங்களின் கிடைக்கக்கூடிய பேக்குகளிலிருந்து இந்த ஸ்டிக்கர் பேக்கை மறைக்கும்."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "மறை"
   },
@@ -2935,6 +2950,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "மறை"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "காட்டு"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "ஸ்டிக்கர் பேக்கை மறுவரிசைப்படுத்த இழுக்கவும்"
@@ -3468,7 +3486,7 @@
     "messageformat": "ஸ்பாய்லர்"
   },
   "icu:FormatMenu__ToolbarLabel": {
-    "messageformat": "Text formatting"
+    "messageformat": "உரை வடிவமைத்தல்"
   },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Scroll to top of list"
@@ -3552,7 +3570,7 @@
     "messageformat": "அனைத்து"
   },
   "icu:ReactionViewer__Label": {
-    "messageformat": "Reactions"
+    "messageformat": "எதிர்வினைகள்"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "பாதுகாப்பு உதவிக்குறிப்புகள்"
@@ -4020,7 +4038,7 @@
     "messageformat": "முழுத்திரை அழைப்பு"
   },
   "icu:CallingPip__RegionLabel": {
-    "messageformat": "Call with {conversationTitle}"
+    "messageformat": "{conversationTitle} உடனான அழைப்பு"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "முன்னோட்டத்தைப் பெரிதாக்கு"
@@ -4463,17 +4481,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} அகற்றப்பட்டது{memberName}."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} அவர்கள் குழுவிலிருந்து வெளியேறினர்."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "நீக்கிவிட்டீர்கள்{memberName}."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "நீங்கள் {memberName}ஐ அகற்றி, அவர்களின் சாதனத்திலிருந்த தொகுப்புச் செய்திகளை நீக்கிவிட்டீர்கள்."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "அ உறுப்பினர் அகற்றப்பட்டது {memberName}."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} உங்களை நீக்கியது."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName} உங்களை அகற்றி, உங்கள் சாதனத்திலிருந்த தொகுப்புச் செய்திகளை நீக்கிவிட்டார்."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "நீங்கள் குழுவிலிருந்து வெளியேறிவிட்டீர்கள்."
@@ -4712,8 +4739,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "நீங்கள் தொகுப்பை முடித்துவிட்டீர்கள்"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "நீங்கள் தொகுப்பை முடித்து வைத்து, தொகுப்புச் செய்திகளை நீக்கிவிட்டீர்கள்."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName} என்பவர் தொகுப்பை முடித்தார்"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName} தொகுப்பை முடித்து வைத்து, தொகுப்புச் செய்திகளை நீக்கிவிட்டார்."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "இந்தத் தொகுப்பு முடிவடைந்தது"
@@ -4857,7 +4890,7 @@
     "messageformat": "ஒத்திசைப்பது இடைநிறுத்தப்பட்டது"
   },
   "icu:BackupMediaDownloadProgress__title-paused-for-call": {
-    "messageformat": "Syncing paused during call"
+    "messageformat": "அழைப்பின்போது ஒத்திசைவு இடைநிறுத்தப்பட்டுள்ளது"
   },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{totalSize} இல் {currentSize} மீட்டெடுக்கப்பட்டது"
@@ -4905,7 +4938,7 @@
     "messageformat": "ஒத்திசைவைத் தொடர, “{resumeButtonText}” ஐக் கிளிக் செய்யவும்"
   },
   "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
-    "messageformat": "Syncing will resume after your call"
+    "messageformat": "உங்கள் அழைப்பிற்குப் பிறகு ஒத்திசைவு மீண்டும் தொடங்கும்"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "தொடர்க"
@@ -5035,6 +5068,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "தொகுப்பு முடிவடைந்ததால் உங்களால் செய்திகளை அனுப்ப முடியாது."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "You can’t send messages because you’re no longer a member of this group."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "ஒருமுறை மட்டும் காண்க"
@@ -5238,13 +5274,31 @@
     "messageformat": "விலகு"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "\"{groupName}\"ஐ முடிக்கவா?"
+    "messageformat": "End “{groupName}”?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "உறுப்பினர்களால் இனி இந்தத் தொகுப்பில் மெசேஜ்களை அனுப்பவோ அழைப்புகளை மேற்கொள்ளவோ முடியாது. நீங்கள் தொகுப்பை முடித்துவிட்டீர்கள் என அவர்களுக்கு அறிவிக்கப்படும், மேலும் அவர்களால் தொடர்ந்து மெசேஜ் வரலாற்றை அணுக முடியும்."
+    "messageformat": "உறுப்பினர்களால் இனி இந்தத் தொகுப்பில் மெசேஜ்களை அனுப்பவோ அழைப்புகளை மேற்கொள்ளவோ முடியாது. நீங்கள் தொகுப்பை முடித்து வைத்துவிட்டீர்கள் என்பது அவர்களுக்குத் தெரிவிக்கப்படும்."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "தொகுப்பை முடி"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "தொகுப்பை முடித்து வைத்துச் செய்திகளை நீக்கு"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "End “{groupName}” and delete the group messages for everybody?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "சில உறுப்பினர்களால் செய்திகளை நீக்க முடியாது"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "சில தொகுப்பு உறுப்பினர்களுக்குச் செய்திகளை நீக்கும் வசதி இல்லை. மற்ற அனைவருக்கும் செய்திகளை நீக்கவா?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "எப்படியாயினும் செய்திகளை நீக்கு"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "இது தொகுப்பை நிரந்தரமாக முடித்துவிடும். நிச்சயமாகத் தொடர விரும்புகிறீர்களா?"
@@ -5773,13 +5827,34 @@
     "messageformat": "சமீபத்தில் அவர்களின் சுயவிவரப் பெயரை மாற்றியது {oldName} க்கு {newName}"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "குழுவிலிருந்து அகற்று"
+    "messageformat": "அகற்று"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "அகற்றிவிட்டுச் செய்திகளை நீக்கு"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "இந்தப் பயனருக்குச் செய்திகளை நீக்கும் வசதி இல்லை."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "அகற்று \"{name}\" இருந்து குழு?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "குழுவிலிருந்து \"{name}\"-ஐ அகற்றவதா? குழு இணைப்பு மூலம் அவர்களால் மீண்டும் சேர முடியாது."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Remove “{name}” from the group?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "Remove “{name}” and delete group messages from their device?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "தொகுப்பிலிருந்து அவர்களை நீங்கள் அகற்றிவிட்டீர்கள் என்பது அவர்களுக்குத் தெரிவிக்கப்படும்."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "தொகுப்பிலிருந்து அவர்களை நீங்கள் அகற்றிவிட்டீர்கள் என்பது அவர்களுக்குத் தெரிவிக்கப்படும். அவர்களால் தொகுப்பு இணைப்பு வழியாக மீண்டும் இணைய முடியாது."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "This will delete all messages, call logs, stories, and the member list from “{groupName}” on their device. The group name and who removed them will remain."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "செய்தியைத் தொடர சரிபார்க்கவும்"
@@ -6401,10 +6476,10 @@
     "messageformat": "சாதனத்தின் பெயரைத் திருத்துங்கள்"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t change device name"
+    "messageformat": "சாதனத்தின் பெயரை மாற்ற முடியவில்லை"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
-    "messageformat": "Unable to change device name. Check your connection and try again."
+    "messageformat": "சாதனத்தின் பெயரை மாற்ற முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்துவிட்டு மீண்டும் முயலவும்."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "\"{name}\" இன் இணைப்பை நீக்குதல்"
@@ -6416,10 +6491,10 @@
     "messageformat": "இணைப்புநீக்கு"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t unlink device"
+    "messageformat": "சாதனத்தின் இணைப்பை நீக்க முடியவில்லை"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
-    "messageformat": "Unable to unlink device. Check your connection and try again."
+    "messageformat": "சாதனத்தின் இணைப்பை நீக்க இயலவில்லை. உங்கள் இணைப்பைச் சரிபார்த்துவிட்டு மீண்டும் முயலவும்."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "QR குறியீட்டை ஸ்கேன் செய்யுங்கள்"
@@ -7472,7 +7547,8 @@
     "messageformat": "ஒவ்வொரு செய்தியிலும் நீங்களாகவே இருங்கள்."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "உங்கள் கணக்கை இணைக்கவும்"
+    "messageformat": "உங்கள் கணக்கை இணைக்கவும்",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "அதிக விருப்பத்தேர்வுகள்"
@@ -9072,19 +9148,19 @@
     "messageformat": "முகவரி"
   },
   "icu:Quote__unknown-group": {
-    "messageformat": "Unknown group"
+    "messageformat": "தெரியாத குழு"
   },
   "icu:Quote__original-message-and-group-not-found": {
-    "messageformat": "Original message and group not found"
+    "messageformat": "அசல் செய்தியும் தொகுப்பும் காணப்படவில்லை"
   },
   "icu:MessageContextMenu__reply-privately": {
-    "messageformat": "Reply privately"
+    "messageformat": "தனிப்பட்ட முறையில் பதிலளி"
   },
   "icu:Toast--PrivateReplyNotSupported": {
-    "messageformat": "This person is on a version of Signal that does not support direct replies"
+    "messageformat": "இந்த நபர் நேரடிப் பதில்களை ஆதரிக்காத Signal பதிப்பைப் பயன்படுத்துகிறார்"
   },
   "icu:MessageContextMenu__reply-directly": {
-    "messageformat": "Reply directly"
+    "messageformat": "நேரடியாகப் பதிலளி"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "புதிதாக என்ன உள்ளது"
@@ -9563,12 +9639,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "சிறு மாற்றங்கள், பிழை திருத்தங்கள் மற்றும் செயல்திறன் மேம்பாடுகள். சிக்னலைப் பயன்படுத்தியதற்கு நன்றி!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "தொடர்புகளைப் பகிர்வதையும் ஆதரிக்கிறது."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "இணைக்கப்பட்ட ஆடியோ சாதனங்களுக்கான கையாளுதல் மற்றும் செயல்திறன் மேம்படுத்தப்பட்டுள்ளது."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

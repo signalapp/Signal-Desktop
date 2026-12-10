@@ -1041,7 +1041,7 @@
     "messageformat": "ဗီဒီယိုခေါ်ဆိုမှုအတွက် Signal Desktop အား သင့်ကင်မရာ ဝင်ရောက် သုံးစွဲခွင့်ပြုရပါမည်။"
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Allow Signal Desktop to access your camera."
+    "messageformat": "Signal Desktop ကို သင့်ကင်မရာ အသုံးပြုခွင့် ပေးပါ။"
   },
   "icu:allowAccess": {
     "messageformat": "ဝင်ရောက် သုံးစွဲခွင့်ပြုရန်"
@@ -2498,6 +2498,9 @@
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "ဤအဖွဲ့ ပြီးဆုံးသွားပါပြီ"
   },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "You’re no longer a member of this group"
+  },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "လုံခြုံရေးနံပါတ် ကြည့်ရန်"
   },
@@ -2891,6 +2894,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "တစ်စုံတစ်ယောက်ထံမှ စတစ်ကာတစ်ခုကို လက်ခံရရှိသောအခါ ထိုစတစ်ကာတွဲသည် ဤနေရာတွင် ပေါ်လာပါမည်။"
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Show hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Hide hidden sticker packs"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "ထည့်သွင်းပါ"
   },
@@ -2924,6 +2936,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "ဤလုပ်ဆောင်ချက်သည် စတစ်ကာတွဲကို ဖယ်ရှားမည်ဖြစ်သည်။ လင့်ခ် သို့မဟုတ် စတစ်ကာမက်ဆေ့ချ် မရှိပါက ၎င်းကို ထပ်မံထည့်သွင်း၍ မရပါ။"
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "ဤလုပ်ဆောင်ချက်သည် သင်အသုံးပြုနိုင်သော စတစ်ကာတွဲများစာရင်းမှ ဤစတစ်ကာတွဲကို ဖယ်ရှားထားမည်ဖြစ်သည်။"
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "ဝှက်ရန်"
   },
@@ -2935,6 +2950,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "ဝှက်ရန်"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "ပြန်ဖော်ရန်"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "စတစ်ကာတွဲကို ပြန်စီရန် ဖိဆွဲပြီးရွှေ့ပါ"
@@ -3468,7 +3486,7 @@
     "messageformat": "စာကို ဝါးထားရန်"
   },
   "icu:FormatMenu__ToolbarLabel": {
-    "messageformat": "Text formatting"
+    "messageformat": "စာသား ပုံစံချခြင်း"
   },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "စာရင်းထိပ်ဆုံးသို့ ဆွဲရန်"
@@ -3552,7 +3570,7 @@
     "messageformat": "အားလုံး"
   },
   "icu:ReactionViewer__Label": {
-    "messageformat": "Reactions"
+    "messageformat": "တုံ့ပြန်မှုများ"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "ဘေးကင်းရေး အကြံပြုချက်များ"
@@ -4020,7 +4038,7 @@
     "messageformat": "ကောလ်ကို စခရင်အပြည့် လုပ်ရန်"
   },
   "icu:CallingPip__RegionLabel": {
-    "messageformat": "Call with {conversationTitle}"
+    "messageformat": "{conversationTitle} နှင့် ခေါ်ဆိုမှု"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "ကြိုတင်ကြည့်ရှုမှုကို အများဆုံးချဲ့ရန်"
@@ -4463,17 +4481,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} သည် {memberName} ကို ဖယ်ရှားခဲ့ပါသည်။"
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} သည် အဖွဲ့က ထွက်သွားပါပြီ။"
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "သင်သည် {memberName} ကို ဖယ်ရှားခဲ့ပါသည်။"
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "သင်သည် {memberName} ကို ဖယ်ရှားခဲ့ပြီး ၎င်းတို့၏ စက်ပေါ်ရှိ အဖွဲ့မက်ဆေ့ချ်များကို ဖျက်ပစ်ခဲ့သည်။"
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "မန်ဘာတစ်ဦးသည် {memberName} ကို ဖယ်ရှားခဲ့ပါသည်။"
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} သည် သင့်ကို ဖယ်ရှားခဲ့ပါသည်။"
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName} သည် သင့်ကို ဖယ်ရှားခဲ့ပြီး သင့်စက်ပေါ်ရှိ အဖွဲ့မက်ဆေ့ချ်များကို ဖျက်ပစ်ခဲ့သည်။"
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "သင် အဖွဲ့မှထွက်သွားသည်။"
@@ -4712,8 +4739,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "သင် ဤအဖွဲ့ကို အဆုံးသတ်ခဲ့သည်"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "သင်သည် အဖွဲ့ကို အဆုံးသတ်ခဲ့ပြီး အဖွဲ့မက်ဆေ့ချ်များကို ဖျက်ပစ်ခဲ့သည်။"
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName} မှ အဖွဲ့ကို အဆုံးသတ်လိုက်သည်"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName} သည် အဖွဲ့ကို အဆုံးသတ်ခဲ့ပြီး အဖွဲ့မက်ဆေ့ချ်များကို ဖျက်ပစ်ခဲ့သည်။"
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "ဤအဖွဲ့ ပြီးဆုံးသွားပါပြီ"
@@ -4857,7 +4890,7 @@
     "messageformat": "တူအောင်ညှိခြင်းကို ရပ်ထားသည်"
   },
   "icu:BackupMediaDownloadProgress__title-paused-for-call": {
-    "messageformat": "Syncing paused during call"
+    "messageformat": "ခေါ်ဆိုမှုအတွင်း တူအောင်ညှိခြင်းကို ခေတ္တရပ်ထားသည်"
   },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{totalSize} မှ {currentSize} ကို ပြန်လည်ရယူခဲ့သည်"
@@ -4905,7 +4938,7 @@
     "messageformat": "တူအောင်ညှိခြင်းကို ဆက်လက်လုပ်ဆောင်ရန် “{resumeButtonText}” ကိုနှိပ်ပါ"
   },
   "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
-    "messageformat": "Syncing will resume after your call"
+    "messageformat": "ခေါ်ဆိုမှုပြီးနောက် တူအောင်ညှိခြင်းကို ပြန်စတင်ပါမည်"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "ပြန်ဆက်လုပ်မည်"
@@ -5035,6 +5068,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "အဖွဲ့ပြီးဆုံးသွားပြီဖြစ်၍ မက်ဆေ့ချ်ပေးပို့မရပါ။"
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "You can’t send messages because you’re no longer a member of this group."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "တစ်ကြိမ်ကြည့်ရန်"
@@ -5238,13 +5274,31 @@
     "messageformat": "ထွက်မည်"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "\"{groupName}\" ကို အဆုံးသတ်မည်လား။"
+    "messageformat": "End “{groupName}”?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "အဖွဲ့ဝင်များသည် အဖွဲ့တွင် မက်ဆေ့ချ်ပို့ခြင်း သို့မဟုတ် ဖုန်းခေါ်ဆိုမှုစတင်ခြင်းတို့ကို ပြုလုပ်နိုင်တော့မည်မဟုတ်ပါ။ အဖွဲ့ကို သင်အဆုံးသတ်လိုက်ပြီဖြစ်ကြောင်း ၎င်းတို့ထံ အကြောင်းကြားမည်ဖြစ်ပြီး မက်ဆေ့ချ်မှတ်တမ်းကို ဝင်ရောက်ကြည့်ရှုနိုင်ဦးမည်ဖြစ်သည်။"
+    "messageformat": "အဖွဲ့ဝင်များသည် အဖွဲ့တွင် မက်ဆေ့ချ်ပို့ခြင်း သို့မဟုတ် ဖုန်းခေါ်ဆိုမှုစတင်ခြင်းတို့ကို ပြုလုပ်နိုင်တော့မည်မဟုတ်ပါ။ ၎င်းတို့ကို အဖွဲ့အား အဆုံးသတ်လိုက်ကြောင်း ၎င်းတို့ထံ အသိပေးချက် ပို့ပေးမည်ဖြစ်သည်။"
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "အဖွဲ့ကို အဆုံးသတ်မည်"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "အဖွဲ့ကို အဆုံးသတ်ပြီး မက်ဆေ့ချ်များကို ဖျက်ပစ်ရန်"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "End “{groupName}” and delete the group messages for everybody?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "အချို့သော အဖွဲ့ဝင်များသည် မက်ဆေ့ချ်များကို မဖျက်နိုင်ပါ"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "အချို့သော အဖွဲ့ဝင်များအတွက် မက်ဆေ့ချ်များကို ဖျက်ပစ်၍ မရနိုင်ပါ။ ကျန်ရှိသော အဖွဲ့ဝင်အားလုံးအတွက် မက်ဆေ့ချ်များကို ဖျက်ပစ်မလား။"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "မည်သို့ပင်ဖြစ်စေ မက်ဆေ့ချ်များကို ဖျက်မည်"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "၎င်းသည် အဖွဲ့ကို အပြီးအပိုင် အဆုံးသတ်စေပါလိမ့်မယ်။ သင် ဆက်လုပ်လိုသည်မှာ သေချာပါသလား။"
@@ -5773,13 +5827,34 @@
     "messageformat": "မကြာသေးမီက ထိုသူတို့၏ ပရိုဖိုင်အမည်ကို {oldName} မှ {newName} သို့ ပြောင်းခဲ့ပါသည်"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "အဖွဲ့မှ ဖယ်ရှားရန်"
+    "messageformat": "ဖယ်ရှားရန်"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "ဖယ်ရှားပြီး မက်ဆေ့ချ်များကို ဖျက်ပစ်ရန်"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "ဤအသုံးပြုသူအတွက် မက်ဆေ့ချ်များကို ဖျက်ပစ်၍ မရနိုင်ပါ။"
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "\"{name}\" ကို အဖွဲ့မှ ဖယ်ရှားမည်လား။"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "\"{name}\" ကို အဖွဲ့မှ ဖယ်ရှားမည်လား။ ထိုသူတို့သည် အဖွဲ့လင့်ခ်မှတစ်ဆင့် ပြန်လည်ပါဝင်၍ ရနိုင်တော့မည် မဟုတ်ပါ။"
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Remove “{name}” from the group?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "Remove “{name}” and delete group messages from their device?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "၎င်းတို့ကို အဖွဲ့မှ ဖယ်ရှားလိုက်ကြောင်း ၎င်းတို့ထံ အသိပေးချက် ပို့ပေးမည်ဖြစ်သည်။"
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "၎င်းတို့ကို အဖွဲ့မှ ဖယ်ရှားလိုက်ကြောင်း ၎င်းတို့ထံ အသိပေးချက် ပို့ပေးမည်ဖြစ်သည်။ ၎င်းတို့သည် အဖွဲ့လင့်ခ်မှတစ်ဆင့် ပြန်လည်ဝင်ရောက်နိုင်တော့မည် မဟုတ်ပါ။"
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "This will delete all messages, call logs, stories, and the member list from “{groupName}” on their device. The group name and who removed them will remain."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "မက်ဆေ့ချ် ဆက်ပို့နိုင်ရန် အတည်ပြုပါ"
@@ -6401,10 +6476,10 @@
     "messageformat": "စက်အမည်ကို ပြင်ဆင်ရန်"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t change device name"
+    "messageformat": "စက်အမည်ကို ပြောင်းလဲ၍ မရပါ"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
-    "messageformat": "Unable to change device name. Check your connection and try again."
+    "messageformat": "စက်အမည်ကို ပြောင်း၍မရပါ။ သင့်အင်တာနက်ချိတ်ဆက်မှုကို ပြန်စစ်ဆေးပြီး ထပ်ကြိုးစားကြည့်ပါ။"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "\"{name}\" ချိတ်ဆက်မှုကို ဖြုတ်မည်"
@@ -6416,10 +6491,10 @@
     "messageformat": "ချိတ်ဆက်မှုကို ဖြုတ်ပါ"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t unlink device"
+    "messageformat": "စက် ချိတ်ဆက်မှု ဖြုတ်၍မရပါ"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
-    "messageformat": "Unable to unlink device. Check your connection and try again."
+    "messageformat": "ချိတ်ဆက်ထားသော စက်ကို ဖြုတ်၍ မရပါ။ သင့်အင်တာနက်ချိတ်ဆက်မှုကို ပြန်စစ်ဆေးပြီး ထပ်ကြိုးစားကြည့်ပါ။"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "QR ကုဒ်ကို စကင်န်ဖတ်မည်"
@@ -7472,7 +7547,8 @@
     "messageformat": "သင့်ကိုယ်ပိုင်ပုံစံအတိုင်းသာ မက်ဆေ့ချ်တိုင်းကို ပေးပို့ပါ။"
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "သင့်အကောင့်ကို လင့်ခ်ချိတ်ရန်"
+    "messageformat": "သင့်အကောင့်ကို လင့်ခ်ချိတ်ရန်",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "နောက်ထပ် ရွေးစရာများ"
@@ -9072,19 +9148,19 @@
     "messageformat": "လိပ်စာ"
   },
   "icu:Quote__unknown-group": {
-    "messageformat": "Unknown group"
+    "messageformat": "မသိသော အဖွဲ့"
   },
   "icu:Quote__original-message-and-group-not-found": {
-    "messageformat": "Original message and group not found"
+    "messageformat": "မူရင်းမက်ဆေ့ချ်နှင့် အဖွဲ့ကို ရှာမတွေ့ပါ"
   },
   "icu:MessageContextMenu__reply-privately": {
-    "messageformat": "Reply privately"
+    "messageformat": "သီးသန့်အကြောင်းပြန်မည်"
   },
   "icu:Toast--PrivateReplyNotSupported": {
-    "messageformat": "This person is on a version of Signal that does not support direct replies"
+    "messageformat": "ဤသူသည် တိုက်ရိုက်အကြောင်းပြန်ချက်များကို မပံ့ပိုးသော Signal ဗားရှင်းတစ်ခုကို အသုံးပြုနေသည်"
   },
   "icu:MessageContextMenu__reply-directly": {
-    "messageformat": "Reply directly"
+    "messageformat": "တိုက်ရိုက်အကြောင်းပြန်မည်"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "အသစ်များ"
@@ -9563,12 +9639,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "အနေအထား ပြုပြင်မှုလေးများ၊ ချို့ယွင်းချက် ပြင်ဆင်မှုများနှင့် စွမ်းဆောင်ရည် မြှင့်တင်မှုများ။ Signal ကို သုံးသည့်အတွက် ကျေးဇူးတင်ပါသည်။",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "အဆက်အသွယ်မျှဝေခြင်းကို ပံ့ပိုးပေးခြင်း။"
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "ချိတ်ဆက်ထားသော အသံပိုင်းဆိုင်ရာ စက်ပစ္စည်းများအတွက် လုပ်ဆောင်ချက်နှင့် စွမ်းဆောင်ရည်ကို ပိုမိုကောင်းမွန်အောင် မြှင့်တင်ထားသည်။"
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

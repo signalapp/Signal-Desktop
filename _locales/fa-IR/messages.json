@@ -1041,7 +1041,7 @@
     "messageformat": "برای فعال کردن تماس تصویری، سیگنال دسکتاپ نیازمند اجازه دسترسی به دوربین سیستم را دارد."
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Allow Signal Desktop to access your camera."
+    "messageformat": "به سیگنال دسک‌تاپ اجازه دسترسی به دوربین را بدهید."
   },
   "icu:allowAccess": {
     "messageformat": "اجازه دسترسی بدهید"
@@ -2498,6 +2498,9 @@
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "این گروه پایان یافته است"
   },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "You’re no longer a member of this group"
+  },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "دیدن شمارهٔ ایمنی"
   },
@@ -2891,6 +2894,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "وقتی از کسی استیکر دریافت می‌کنید، بسته استیکر در اینجا نمایش داده می‌شود."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Show hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Hide hidden sticker packs"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "نصب"
   },
@@ -2924,6 +2936,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "این کار بسته استیکر را حذف می‌کند. بدون داشتن لینک یا پیام حاوی استیکر، نمی‌توانید دوباره آن را اضافه کنید."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "این کار بسته استیکر را از میان بسته‌های موجودتان پنهان خواهد کرد."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "مخفی‌سازی"
   },
@@ -2935,6 +2950,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "مخفی‌سازی"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "نمایان کردن"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "برای مرتب‌سازی مجدد بسته استیکر، بکشید"
@@ -3468,7 +3486,7 @@
     "messageformat": "پنهان‌نوشته"
   },
   "icu:FormatMenu__ToolbarLabel": {
-    "messageformat": "Text formatting"
+    "messageformat": "قالب‌بندی متن"
   },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "حرکت به بالای فهرست"
@@ -3552,7 +3570,7 @@
     "messageformat": "همه"
   },
   "icu:ReactionViewer__Label": {
-    "messageformat": "Reactions"
+    "messageformat": "واکنش‌ها"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "نکات ایمنی"
@@ -4020,7 +4038,7 @@
     "messageformat": "تماس تمام‌صفحه"
   },
   "icu:CallingPip__RegionLabel": {
-    "messageformat": "Call with {conversationTitle}"
+    "messageformat": "تماس با {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "بزرگ کردن پیش‌نمایش"
@@ -4463,17 +4481,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} {memberName} را حذف کرد."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName}گروه را ترک کرد."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "شما {memberName} را حذف کردید."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "شما {memberName} را حذف و پیام‌های گروه را از دستگاه او پاک کردید."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "یک عضو {memberName} را حذف کرد."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} شما را حذف کرد."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "‏{adminName} شما را حذف و پیام‌های گروه را از دستگاهتان حذف کرد."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "شما گروه را ترک کردید"
@@ -4712,8 +4739,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "به گروه پایان دادید"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "به گروه پایان دادید و پیام‌های گروه را حذف کردید."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "‏{memberName} به گروه پایان داد"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "‏{memberName} به گروه پایان داد و پیام‌های گروه را حذف کرد."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "این گروه پایان یافته است"
@@ -4857,7 +4890,7 @@
     "messageformat": "همگام‌سازی موقتاً متوقف شد"
   },
   "icu:BackupMediaDownloadProgress__title-paused-for-call": {
-    "messageformat": "Syncing paused during call"
+    "messageformat": "همگام‌سازی در حین تماس موقتاً متوقف شد"
   },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{currentSize} از {totalSize} بازیابی شد"
@@ -4905,7 +4938,7 @@
     "messageformat": "برای ادامه همگام‌سازی، روی « {resumeButtonText} » کلیک کنید"
   },
   "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
-    "messageformat": "Syncing will resume after your call"
+    "messageformat": "همگام‌سازی پس از پایان تماس از سر گرفته خواهد شد"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "ازسرگیری"
@@ -5035,6 +5068,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "نمی‌توانید پیام ارسال کنید زیرا این گروه پایان یافته است."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "You can’t send messages because you’re no longer a member of this group."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "یک‌بار مشاهده"
@@ -5238,13 +5274,31 @@
     "messageformat": "ترک"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "‏«{groupName}» پایان یابد؟"
+    "messageformat": "به «{groupName}» پایان داده شود؟"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "اعضا دیگر نمی‌توانند در گروه پیام ارسال کنند یا تماس برقرار کنند. به آن‌ها اطلاع داده می‌شود که شما گروه را پایان داده‌اید و همچنان به تاریخچه پیام‌ها دسترسی خواهند داشت."
+    "messageformat": "اعضا دیگر نمی‌توانند در گروه پیام ارسال کنند یا تماس برقرار کنند. به آن‌ها اطلاع داده خواهد شد که گروه را به پایان رسانده‌اید."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "پایان دادن به گروه"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "پایان دادن به گروه و حذف پیام‌ها"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "به «{groupName}» پایان داده و پیام‌های گروه برای همه حذف شود؟"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "برخی از اعضا نمی‌توانند پیام‌ها را حذف کنند"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "امکان حذف پیام‌ها برای برخی از اعضای گروه وجود ندارد. پیام‌ها برای سایر اعضا حذف شوند؟"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "در هر حال پیام‌ها حذف شود"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "این کار گروه را به‌طور دائمی پایان می‌دهد. مطمئن هستید که می‌خواهید ادامه دهید؟"
@@ -5773,13 +5827,34 @@
     "messageformat": "به‌تازگی نام نمایه خود را از {oldName} به {newName} تغییر داد"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "حذف از گروه"
+    "messageformat": "حذف"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "حذف عضو و پیام‌ها"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "امکان حذف پیام‌ها برای این کاربر وجود ندارد."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "حذف «{name}» از گروه؟"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "\"{name}\" از گروه حذف شود؟ دیگر نخواهد توانست دوباره از طریق پیوند گروه بپیوندد."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Remove “{name}” from the group?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "«‏{name}» حذف و پیام‌های گروه از دستگاه او حذف شود؟"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "به او اطلاع داده خواهد شد که او را از گروه حذف کرده‌اید."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "به او اطلاع داده خواهد شد که او را از گروه حذف کرده‌اید. دیگر نمی‌تواند از طریق پیوند گروه دوباره به آن بپیوندد."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "با این کار، همه پیام‌ها، سوابق تماس، استوری‌ها و فهرست اعضای گروه «{groupName}» از دستگاه او حذف خواهد شد. نام گروه و فردی که او را حذف کرده، باقی خواهد ماند."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "برای ادامهٔ پیام‌‌رسانی تأیید کنید"
@@ -6401,10 +6476,10 @@
     "messageformat": "ویرایش نام دستگاه"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t change device name"
+    "messageformat": "نام دستگاه تغییر نکرد"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
-    "messageformat": "Unable to change device name. Check your connection and try again."
+    "messageformat": "تغییر نام دستگاه امکان‌پذیر نیست. اتصال خود را بررسی و دوباره تلاش کنید."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "قطع اتصال «{name}»"
@@ -6416,10 +6491,10 @@
     "messageformat": "قطع ارتباط"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t unlink device"
+    "messageformat": "دستگاه قطع اتصال نشد"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
-    "messageformat": "Unable to unlink device. Check your connection and try again."
+    "messageformat": "امکان قطع اتصال دستگاه وجود ندارد. اتصال خود را بررسی و دوباره تلاش کنید."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "کد QR را اسکن کنید"
@@ -7472,7 +7547,8 @@
     "messageformat": "در هر پیام، خودِ واقعی‌تان باشید."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "حسابتان را متصل کنید"
+    "messageformat": "حسابتان را متصل کنید",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "گزینه‌های بیشتر"
@@ -9072,19 +9148,19 @@
     "messageformat": "آدرس"
   },
   "icu:Quote__unknown-group": {
-    "messageformat": "Unknown group"
+    "messageformat": "گروه ناشناخته"
   },
   "icu:Quote__original-message-and-group-not-found": {
-    "messageformat": "Original message and group not found"
+    "messageformat": "پیام اصلی و گروه یافت نشد"
   },
   "icu:MessageContextMenu__reply-privately": {
-    "messageformat": "Reply privately"
+    "messageformat": "پاسخ خصوصی"
   },
   "icu:Toast--PrivateReplyNotSupported": {
-    "messageformat": "This person is on a version of Signal that does not support direct replies"
+    "messageformat": "این شخص از نسخه‌ای از سیگنال استفاده می‌کند که از قابلیت پاسخ مستقیم پشتیبانی نمی‌کند"
   },
   "icu:MessageContextMenu__reply-directly": {
-    "messageformat": "Reply directly"
+    "messageformat": "پاسخ مستقیم"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "تازه‌ها"
@@ -9563,12 +9639,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "تغییرات کوچک، رفع اشکالات و بهبود عملکرد. بابت استفاده از سیگنال سپاسگزاریم!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "پشتیبانی از اشتراک‌گذاری مخاطبان."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "بهبود مدیریت و عملکرد دستگاه‌های صوتی متصل."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

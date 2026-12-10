@@ -1041,7 +1041,7 @@
     "messageformat": "Lai veiktu video zvanu, jums ir jāļauj lietotnes Signal Desktop versijai piekļūt kamerai."
   },
   "icu:cameraPermissionNeeded": {
-    "messageformat": "Allow Signal Desktop to access your camera."
+    "messageformat": "Sniegt Signal Desktop piekļuvi kamerai."
   },
   "icu:allowAccess": {
     "messageformat": "Atļaut piekļuvi"
@@ -2498,6 +2498,9 @@
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "Grupa ir slēgta"
   },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "You’re no longer a member of this group"
+  },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Skatīt drošības numuru"
   },
@@ -2891,6 +2894,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "Saņemot no kāda uzlīmi, uzlīmju komplekts būs redzams šeit."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Show hidden sticker packs"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Hide hidden sticker packs"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Instalēt"
   },
@@ -2924,6 +2936,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "Ar šo darbību uzlīmju komplekts tiks noņemts. Jūs nevarēsiet to pievienot atkārtoti bez saites vai ziņas par uzlīmi."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "Šī darbība paslēps uzlīmju komplektu no jums pieejamo komplektu saraksta."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "Slēpt"
   },
@@ -2935,6 +2950,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "Slēpt"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "Parādīt"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Velc, lai pārkārtotu uzlīmju komplektu"
@@ -3468,7 +3486,7 @@
     "messageformat": "Spoileris"
   },
   "icu:FormatMenu__ToolbarLabel": {
-    "messageformat": "Text formatting"
+    "messageformat": "Teksta formatēšana"
   },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Ritināt uz saraksta sākumu"
@@ -3552,7 +3570,7 @@
     "messageformat": "Visi"
   },
   "icu:ReactionViewer__Label": {
-    "messageformat": "Reactions"
+    "messageformat": "Reakcijas"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Padomi par drošību"
@@ -4020,7 +4038,7 @@
     "messageformat": "Zvans pilnekrāna režīmā"
   },
   "icu:CallingPip__RegionLabel": {
-    "messageformat": "Call with {conversationTitle}"
+    "messageformat": "Zvans ar {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Maksimizēt priekšskatījumu"
@@ -4463,17 +4481,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} noņēma {memberName}."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} izstājās no grupas."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "Jūs noņēmāt {memberName}."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "Jūs izslēdzāt {memberName} no grupas un izdzēsāt grupas ziņas šī lietotāja ierīcē."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "Dalībnieks noņēma {memberName}."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} noņēma jūs."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName} jūs izslēdza no grupas un izdzēsa grupas ziņas jūsu ierīcē."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "Jūs izgājāt no grupas."
@@ -4712,8 +4739,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "Jūs izbeidzāt šo grupu"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "Jūs slēdzāt grupu un izdzēsāt grupas ziņas."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName} izbeidza šo grupu"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName} slēdza grupu un izdzēsa grupas ziņas."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "Grupa ir slēgta"
@@ -4857,7 +4890,7 @@
     "messageformat": "Sinhronizācija apturēta"
   },
   "icu:BackupMediaDownloadProgress__title-paused-for-call": {
-    "messageformat": "Syncing paused during call"
+    "messageformat": "Sinhronizācija zvana laikā apturēta"
   },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "Atjaunots: {currentSize} no {totalSize}"
@@ -4905,7 +4938,7 @@
     "messageformat": "Noklikšķiniet uz “{resumeButtonText}”, lai turpinātu sinhronizāciju"
   },
   "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
-    "messageformat": "Syncing will resume after your call"
+    "messageformat": "Sinhronizācija tiks atsākta pēc zvana"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Atsākt"
@@ -5035,6 +5068,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "Tu nevari nosūtīt ziņas, jo grupa ir slēgta."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "You can’t send messages because you’re no longer a member of this group."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Skatīt vienreiz"
@@ -5238,13 +5274,31 @@
     "messageformat": "Pamest"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "Izbeigt \"{groupName}\"?"
+    "messageformat": "End “{groupName}”?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "Dalībnieki šajā grupā vairs nevarēs sūtīt ziņas vai veikt zvanus. Viņi saņems paziņojumu par to, ka grupu pārtraucāt. Ziņu vēsture viņiem joprojām būs pieejama."
+    "messageformat": "Dalībnieki šajā grupā vairs nevarēs sūtīt ziņas vai veikt zvanus. Šis lietotājs saņems paziņojumu par to, ka grupu slēdzāt."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "Izbeigt grupu"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "Slēgt grupu un dzēst ziņas"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "End “{groupName}” and delete the group messages for everybody?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "Daži biedri ziņas nevar izdzēst"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "Dažiem grupas biedriem ziņu dzēšanas funkcija nav pieejama. Vai dzēst ziņas visiem citiem?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "Tomēr dzēst ziņojumus"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "Grupa tiks neatgriezeniski dzēsta. Vai tiešām vēlaties turpināt?"
@@ -5773,13 +5827,34 @@
     "messageformat": "Nesen mainīja profila nosaukumu no {oldName} uz {newName}."
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "Noņemt no grupas"
+    "messageformat": "Noņemt"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "Noņemt un dzēst ziņas"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "Ziņu dzēšanas funkcija šim lietotājam nav pieejama."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "Vai noņemt \"{name}\" no šīs grupas?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "Vai noņemt lietotāju \"{name}\" no grupas? Lietotājs nevarēs no jauna pievienoties grupai ar saiti."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Remove “{name}” from the group?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "Remove “{name}” and delete group messages from their device?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "Šis lietotājs saņems paziņojumu, ka izslēdzāt viņu no grupas."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "Šis lietotājs saņems paziņojumu, ka izslēdzāt viņu no grupas. Šis lietotājs nevarēs pievienoties atkārtoti, izmantojot grupas saiti."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "This will delete all messages, call logs, stories, and the member list from “{groupName}” on their device. The group name and who removed them will remain."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Verificēt, lai turpinātu ziņapmaiņu"
@@ -6401,10 +6476,10 @@
     "messageformat": "Rediģēt ierīces nosaukumu"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t change device name"
+    "messageformat": "Neizdevās mainīt ierīces nosaukumu"
   },
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
-    "messageformat": "Unable to change device name. Check your connection and try again."
+    "messageformat": "Neizdevās mainīt ierīces nosaukumu. Pārbaudi savienojumu un mēģini vēlreiz."
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "Vai atsaistīt \"{name}\"?"
@@ -6416,10 +6491,10 @@
     "messageformat": "Atsaistīt"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
-    "messageformat": "Couldn’t unlink device"
+    "messageformat": "Neizdevās atsaistīt ierīci"
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
-    "messageformat": "Unable to unlink device. Check your connection and try again."
+    "messageformat": "Nevar atsaistīt ierīci. Pārbaudiet savienojumu un mēģiniet vēlreiz."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "Skenēt kvadrātkodu"
@@ -7472,7 +7547,8 @@
     "messageformat": "Jūtieties brīvi, sazinoties ar citiem."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "Sasaistiet savu kontu"
+    "messageformat": "Sasaistiet savu kontu",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "Papildu iespējas"
@@ -9072,19 +9148,19 @@
     "messageformat": "Adrese"
   },
   "icu:Quote__unknown-group": {
-    "messageformat": "Unknown group"
+    "messageformat": "Nezināma grupa"
   },
   "icu:Quote__original-message-and-group-not-found": {
-    "messageformat": "Original message and group not found"
+    "messageformat": "Oriģinālā ziņa un grupa netika atrasta"
   },
   "icu:MessageContextMenu__reply-privately": {
-    "messageformat": "Reply privately"
+    "messageformat": "Atbildēt privāti"
   },
   "icu:Toast--PrivateReplyNotSupported": {
-    "messageformat": "This person is on a version of Signal that does not support direct replies"
+    "messageformat": "Šī persona izmanto Signal versiju, kas neatbalsta tiešās atbildes"
   },
   "icu:MessageContextMenu__reply-directly": {
-    "messageformat": "Reply directly"
+    "messageformat": "Atbildēt šai personai"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Jaunumi"
@@ -9563,12 +9639,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "Nelielas izmaiņas, kļūdu labojumi un darbības uzlabojumi. Paldies, ka lietojat Signal!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Signal Desktop tagad atbalsta arī kontaktpersonu kopīgošanu, tāpēc varat turpināt darboties datorā, pat nepieskaroties viedtālrunim."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "Uzlabota pievienoto audio ierīču pārvaldība un darbība."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."
