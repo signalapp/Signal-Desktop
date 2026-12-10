@@ -1070,13 +1070,13 @@ importers:
         version: link:../types
       '@tus/file-store':
         specifier: ^1.5.1
-        version: 1.5.1(supports-color@8.1.1)
+        version: 1.5.1(supports-color@10.2.2)
       '@tus/server':
         specifier: ^1.10.2
-        version: 1.10.2(supports-color@8.1.1)
+        version: 1.10.2(supports-color@10.2.2)
       debug:
         specifier: ^4.4.3
-        version: 4.4.3(supports-color@8.1.1)
+        version: 4.4.3(supports-color@10.2.2)
       is-plain-obj:
         specifier: 3.0.0
         version: 3.0.0
@@ -7305,6 +7305,7 @@ packages:
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==, tarball: https://registry.npmjs.org/dts-resolver/-/dts-resolver-3.0.0.tgz}
     engines: {node: ^22.18.0 || >=24.0.0}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -16521,23 +16522,23 @@ snapshots:
   '@tsconfig/node16@1.0.4':
     optional: true
 
-  '@tus/file-store@1.5.1(supports-color@8.1.1)':
+  '@tus/file-store@1.5.1(supports-color@10.2.2)':
     dependencies:
       '@tus/utils': 0.5.1
-      debug: 4.4.3(supports-color@8.1.1)
+      debug: 4.4.3(supports-color@10.2.2)
     optionalDependencies:
       '@redis/client': 1.6.1
     transitivePeerDependencies:
       - supports-color
 
-  '@tus/server@1.10.2(supports-color@8.1.1)':
+  '@tus/server@1.10.2(supports-color@10.2.2)':
     dependencies:
       '@tus/utils': 0.5.1
-      debug: 4.4.3(supports-color@8.1.1)
+      debug: 4.4.3(supports-color@10.2.2)
       lodash.throttle: 4.1.1
     optionalDependencies:
       '@redis/client': 1.6.1
-      ioredis: 5.11.1(supports-color@8.1.1)
+      ioredis: 5.11.1(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
 
@@ -19887,11 +19888,11 @@ snapshots:
       '@formatjs/fast-memoize': 3.1.1
       '@formatjs/icu-messageformat-parser': 3.5.3
 
-  ioredis@5.11.1(supports-color@8.1.1):
+  ioredis@5.11.1(supports-color@10.2.2):
     dependencies:
       '@ioredis/commands': 1.10.0
       cluster-key-slot: 1.1.1
-      debug: 4.4.3(supports-color@8.1.1)
+      debug: 4.4.3(supports-color@10.2.2)
       denque: 2.1.0
       redis-errors: 1.2.0
       redis-parser: 3.0.0
