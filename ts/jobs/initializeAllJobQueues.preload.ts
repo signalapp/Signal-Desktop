@@ -23,6 +23,7 @@ import { callLinkCleanupService } from '../services/expiring/callLinkCleanupServ
 import { defunctCallLinkCleanupService } from '../services/expiring/defunctCallLinkCleanupService.dom.ts';
 import { chatFolderCleanupService } from '../services/expiring/chatFolderCleanupService.dom.ts';
 import { pinnedMessagesCleanupService } from '../services/expiring/pinnedMessagesCleanupService.preload.ts';
+import { deleteConversationMessagesJobQueue } from './deleteConversationMessagesJobQueue.preload.ts';
 
 type ServerType = {
   reportMessage: typeof reportMessage;
@@ -55,6 +56,7 @@ export function initializeAllJobQueues({
   drop(viewOnceOpenJobQueue.streamJobs());
 
   // Other queues
+  drop(deleteConversationMessagesJobQueue.streamJobs());
   drop(deleteDownloadsJobQueue.streamJobs());
   drop(registrationJobQueue.streamJobs());
   drop(removeStorageKeyJobQueue.streamJobs());
@@ -75,6 +77,7 @@ export async function shutdownAllJobQueues(): Promise<void> {
     readSyncJobQueue.shutdown(),
     viewSyncJobQueue.shutdown(),
     viewOnceOpenJobQueue.shutdown(),
+    deleteConversationMessagesJobQueue.shutdown(),
     deleteDownloadsJobQueue.shutdown(),
     registrationJobQueue.shutdown(),
     removeStorageKeyJobQueue.shutdown(),

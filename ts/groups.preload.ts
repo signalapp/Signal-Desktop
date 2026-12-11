@@ -146,6 +146,7 @@ import Actions = Proto.GroupChange.Actions;
 import AccessRequired = Proto.AccessControl.AccessRequired;
 import MemberRole = Proto.Member.Role;
 import { maybeNotify } from './messages/maybeNotify.preload.ts';
+import { deleteConversationMessagesJobQueue } from './jobs/deleteConversationMessagesJobQueue.preload.ts';
 
 const { compact, difference, flatten, fromPairs, isNumber, omit, values } =
   lodash;
@@ -3419,12 +3420,11 @@ async function updateGroup(
       'super remove or terminate occurred but change message was missing'
     );
     const receivedAtToPreserveLastMessage = lastChangeMessage.received_at - 1;
-    drop(
-      conversation.destroyMessages({
-        source: 'super-remove',
-        receivedAt: receivedAtToPreserveLastMessage,
-      })
-    );
+    await deleteConversationMessagesJobQueue.add({
+      conversationId: conversation.id,
+      source: 'super-remove',
+      receivedAtUpperBound: receivedAtToPreserveLastMessage,
+    });
   }
 
   // Do these checks after group was updated - we want areWeInGroupWith to be accurate

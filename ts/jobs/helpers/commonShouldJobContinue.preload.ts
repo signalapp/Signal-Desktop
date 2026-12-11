@@ -15,12 +15,14 @@ export async function commonShouldJobContinue({
   attempt,
   backoffOptions,
   log,
+  skipOnlineCheck = false,
   skipWait,
   timeRemaining,
 }: Readonly<{
   attempt: number;
   backoffOptions?: ExponentialBackoffOptionsType;
   log: LoggerType;
+  skipOnlineCheck?: boolean;
   skipWait: boolean;
   timeRemaining?: number;
 }>): Promise<boolean> {
@@ -29,16 +31,18 @@ export async function commonShouldJobContinue({
     return false;
   }
 
-  try {
-    if (isDeviceLinked()) {
-      await waitForOnline({
-        server: { isOnline, onOnline },
-        timeout: timeRemaining,
-      });
+  if (!skipOnlineCheck) {
+    try {
+      if (isDeviceLinked()) {
+        await waitForOnline({
+          server: { isOnline, onOnline },
+          timeout: timeRemaining,
+        });
+      }
+    } catch (err: unknown) {
+      log.info("didn't come online in time, giving up");
+      return false;
     }
-  } catch (err: unknown) {
-    log.info("didn't come online in time, giving up");
-    return false;
   }
 
   await new Promise<void>(resolve => {
