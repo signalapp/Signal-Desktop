@@ -265,7 +265,7 @@ export async function markConversationRead(
         type: conversationQueueJobEnum.enum.Receipts,
         conversationId,
         receiptsType: ReceiptType.Read,
-        receipts: allReadMessagesSync,
+        receipts: unreadMessagesSyncData,
       });
     }
   }
