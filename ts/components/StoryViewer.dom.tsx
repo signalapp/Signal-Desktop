@@ -589,7 +589,12 @@ export function StoryViewer({
   // contains should not trigger that behavior.
   const stopPauseBubblingProps = {
     onMouseDown: (event: UIEvent) => event.stopPropagation(),
-    onKeyDown: (event: UIEvent) => event.stopPropagation(),
+    onKeyDown: (event: ReactKeyboardEvent) => {
+      // Let Escape reach useEscapeHandling so it can close the viewer
+      if (event.key !== 'Escape') {
+        event.stopPropagation();
+      }
+    },
   };
 
   return (
