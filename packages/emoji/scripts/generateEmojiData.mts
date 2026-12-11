@@ -205,33 +205,30 @@ for (const emojiSrc of SRC_EMOJIS_SORTED) {
   }
 
   if (emojiSrc.skin_variations != null) {
-    const skinTones: Partial<Record<SkinTone, Emoji>> = {};
+    // Recognize every supplied variant, including mixed skin tones.
+    const variants = new Map<string, Emoji>();
+    for (const [key, variation] of Object.entries(emojiSrc.skin_variations)) {
+      const variant = encodeUnified(variation.unified);
 
-    for (const skinTone of Object.values(SKIN_TONES)) {
-      const match =
-        emojiSrc.skin_variations[skinTone] ??
-        emojiSrc.skin_variations[`${skinTone}-${skinTone}`];
-
-      if (match == null) {
-        continue;
-      }
-
-      const variant = encodeUnified(match.unified);
-
-      assert(match.has_img_apple, 'Unexpected missing apple image');
+      assert(variation.has_img_apple, 'Unexpected missing apple image');
       assert(isEmoji(variant), 'Unexpected invalid variant');
       assert(!isDeprecated(variant), 'Unexpected deprecated variant');
 
-      skinTones[skinTone] = variant;
-    }
-
-    assert(hasAllSkinTones(skinTones), 'Expected to have all skin tones');
-    info.skinTones = skinTones;
-
-    for (const skinTone of Object.values(SKIN_TONES)) {
-      const variant = info.skinTones[skinTone];
+      variants.set(key, variant);
       parents[variant] = emoji;
     }
+
+    // The skin tone preference still selects one tone for the whole emoji.
+    const skinTones: Partial<SkinTones> = {};
+    for (const skinTone of Object.values(SKIN_TONES)) {
+      const variant =
+        variants.get(skinTone) ?? variants.get(`${skinTone}-${skinTone}`);
+      if (variant != null) {
+        skinTones[skinTone] = variant;
+      }
+    }
+    assert(hasAllSkinTones(skinTones), 'Expected to have all skin tones');
+    info.skinTones = skinTones;
   }
 
   categories[category] ??= [];

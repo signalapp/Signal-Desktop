@@ -457,6 +457,29 @@ describe('Emoji', () => {
     });
   });
 
+  describe('mixed skin tone variants', () => {
+    const tones = ['🏻', '🏼', '🏽', '🏾', '🏿'];
+    const handshakes = tones.flatMap(right =>
+      tones.filter(left => left !== right).map(left => `🫱${right}‍🫲${left}`)
+    );
+
+    test.each(handshakes)('accepts and resolves %s to handshake', emoji => {
+      expect(Emoji.isSkinToneVariant(emoji)).toBe(true);
+      expect(Emoji.getParent(Emoji.assertVariant(emoji))).toBe('🤝');
+    });
+
+    test('accepts mixed skin tones for other supported emoji', () => {
+      expect(Emoji.getParent(Emoji.assertVariant('🧑🏻‍🤝‍🧑🏿'))).toBe('🧑‍🤝‍🧑');
+      expect(Emoji.getParent(Emoji.assertVariant('👩🏻‍❤️‍💋‍👩🏿'))).toBe('👩‍❤️‍💋‍👩');
+    });
+
+    test('rejects sequences that are not supported variants', () => {
+      expect(Emoji.isEmoji('🫱🏻🫲🏼')).toBe(false);
+      expect(Emoji.isEmoji('🤝🏻🏼')).toBe(false);
+      expect(Emoji.isEmoji('🫱🏻‍🫲')).toBe(false);
+    });
+  });
+
   describe('Emoji.hasSkinToneVariants()', () => {
     function check(input: string, expected: boolean) {
       assert(Emoji.isParent(input));
@@ -488,6 +511,11 @@ describe('Emoji', () => {
     test('returns the variant emoji when a skin tone is available', () => {
       check('👋', Emoji.SkinTone.Type1, '👋🏻');
       check('👋', Emoji.SkinTone.Type5, '👋🏿');
+    });
+
+    test('preserves the preferred tone for emoji with mixed variants', () => {
+      check('🤝', Emoji.SkinTone.Type1, '🤝🏻');
+      check('🧑‍🤝‍🧑', Emoji.SkinTone.Type5, '🧑🏿‍🤝‍🧑🏿');
     });
 
     test('returns the parent when an emoji has no skin tone variants', () => {

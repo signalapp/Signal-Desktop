@@ -343,6 +343,7 @@ export function sendReaction({
   targetAuthor,
   targetMessageTimestamp,
   emoji,
+  remove,
   reactionTimestamp = Date.now(),
   desktop,
 }: {
@@ -351,6 +352,7 @@ export function sendReaction({
   targetAuthor: PrimaryDevice | Device;
   targetMessageTimestamp: number;
   emoji: Emoji.Variant;
+  remove?: boolean;
   reactionTimestamp?: number;
   desktop: Device;
 }): Promise<void> {
@@ -367,7 +369,7 @@ export function sendReaction({
           emoji,
           targetAuthorAciBinary: getDevice(targetAuthor).aciRawUuid,
           targetSentTimestamp: BigInt(targetMessageTimestamp),
-          remove: null,
+          remove: remove ?? null,
           targetAuthorAci: null,
         },
       },
