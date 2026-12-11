@@ -604,21 +604,12 @@ function markStickerPackAsHidden(
   return async (dispatch, getState) => {
     if (markAsHidden) {
       const packs = getPacks(getState());
-      if (packs[packId]?.status === 'installed') {
-        const { key } = packs[packId];
-        const uninstallResult = await doUninstallStickerPack(packId, key, {
-          actionSource: 'ui',
-        });
-        dispatch({
-          type: 'stickers/UNINSTALL_STICKER_PACK_FULFILLED',
-          payload: uninstallResult,
-        });
-      }
+      const pack = packs[packId];
 
       const localHiddenPack = await DataReader.getHiddenStickerPack(packId);
       const packKey =
         localHiddenPack?.packKey ??
-        packs[packId]?.key ??
+        pack?.key ??
         (await DataReader.getKeyFromStickerPack(packId));
       if (!packKey) {
         log.error(`${logId}: Sticker pack key missing`);
@@ -647,6 +638,19 @@ function markStickerPackAsHidden(
           storageNeedsSync: true,
         };
         await DataWriter.createHiddenStickerPack(hiddenPack);
+      }
+
+      // It is important to uninstall after the hidden pack record is added
+      // otherwise uninstall may result in deleting the sticker pack too early
+      if (pack?.status === 'installed') {
+        const { key } = pack;
+        const uninstallResult = await doUninstallStickerPack(packId, key, {
+          actionSource: 'ui',
+        });
+        dispatch({
+          type: 'stickers/UNINSTALL_STICKER_PACK_FULFILLED',
+          payload: uninstallResult,
+        });
       }
 
       dispatch({
