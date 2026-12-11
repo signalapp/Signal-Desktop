@@ -800,6 +800,11 @@ export function finishProfileEntryStage({
         'phoneNumberDiscoverability',
         profileData.phoneNumberDiscoverability
       );
+      // The account was created before the user chose discoverability
+      await registrationJobQueue.add({
+        type: 'UpdateAccountAttributes',
+        id: generateUuid(),
+      });
       await registrationJobQueue.add({
         type: 'UploadProfile',
         id: generateUuid(),
