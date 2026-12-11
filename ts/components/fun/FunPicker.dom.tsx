@@ -1,7 +1,7 @@
 // Copyright 2025 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 import type { ReactNode, JSX } from 'react';
-import { memo, useCallback, useEffect, useEffectEvent } from 'react';
+import { memo, useCallback, useEffect, useEffectEvent, useRef } from 'react';
 import { tinykeys } from 'tinykeys';
 import { FunPickerTabKey } from './constants.dom.tsx';
 import {
@@ -47,42 +47,71 @@ export type FunPickerProps = Readonly<{
 export const FunPicker = memo(function FunPicker(
   props: FunPickerProps
 ): JSX.Element {
-  const { onOpenChange } = props;
+  const { open, onOpenChange } = props;
   const fun = useFunContext();
   const { i18n, onChangeTab } = fun;
+
+  // Where focus was when a shortcut opened the picker, to return to on close
+  const shortcutReturnFocusRef = useRef<HTMLElement | null>(null);
+
+  const handleOpenChange = useCallback(
+    (nextOpen: boolean) => {
+      if (nextOpen) {
+        shortcutReturnFocusRef.current = null;
+      }
+      onOpenChange(nextOpen);
+    },
+    [onOpenChange]
+  );
 
   const handleClose = useCallback(() => {
     onOpenChange(false);
   }, [onOpenChange]);
 
-  const onSelectEmojisTabShortcut = useEffectEvent((event: KeyboardEvent) => {
+  const handleCloseAutoFocus = useCallback((event: Event) => {
+    const element = shortcutReturnFocusRef.current;
+    shortcutReturnFocusRef.current = null;
+    if (element == null || !element.isConnected) {
+      // Radix focuses the trigger
+      return;
+    }
     event.preventDefault();
-    event.stopPropagation();
-    onChangeTab(FunPickerTabKey.EmojisTab);
-    onOpenChange(true);
-  });
+    element.focus();
+  }, []);
 
-  const onSelectStickersTabShortcut = useEffectEvent((event: KeyboardEvent) => {
-    event.preventDefault();
-    event.stopPropagation();
-    onChangeTab(FunPickerTabKey.StickersTab);
-    onOpenChange(true);
-  });
-
-  const onSelectGifsTabShortcut = useEffectEvent((event: KeyboardEvent) => {
-    event.preventDefault();
-    event.stopPropagation();
-    onChangeTab(FunPickerTabKey.GifsTab);
-    onOpenChange(true);
-  });
+  const onShortcut = useEffectEvent(
+    (event: KeyboardEvent, tab: FunPickerTabKey) => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!open) {
+        const { activeElement } = document;
+        if (
+          activeElement instanceof HTMLElement &&
+          activeElement !== document.body
+        ) {
+          shortcutReturnFocusRef.current = activeElement;
+        } else {
+          shortcutReturnFocusRef.current = null;
+        }
+      }
+      onChangeTab(tab);
+      onOpenChange(true);
+    }
+  );
 
   useEffect(() => {
     return tinykeys(
       window,
       {
-        '$mod+Shift+J': onSelectEmojisTabShortcut,
-        '$mod+Shift+O': onSelectStickersTabShortcut,
-        '$mod+Shift+G': onSelectGifsTabShortcut,
+        '$mod+Shift+J': event => {
+          onShortcut(event, FunPickerTabKey.EmojisTab);
+        },
+        '$mod+Shift+O': event => {
+          onShortcut(event, FunPickerTabKey.StickersTab);
+        },
+        '$mod+Shift+G': event => {
+          onShortcut(event, FunPickerTabKey.GifsTab);
+        },
       },
       {
         // Override default ignore so shortcuts work while textboxes are focused
@@ -93,8 +122,9 @@ export const FunPicker = memo(function FunPicker(
 
   return (
     <FunPopover
-      open={props.open}
-      onOpenChange={onOpenChange}
+      open={open}
+      onOpenChange={handleOpenChange}
+      onCloseAutoFocus={handleCloseAutoFocus}
       trigger={props.children}
       placement={props.placement}
       theme={props.theme}

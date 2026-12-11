@@ -25,6 +25,7 @@ const SidesAndAligns: Record<FunPopoverPlacement, SideAndAlign> = {
 export type FunPopoverProps = Readonly<{
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  onCloseAutoFocus?: (event: Event) => void;
   trigger: ReactNode;
   placement?: FunPopoverPlacement;
   theme?: ThemeType;
@@ -96,6 +97,7 @@ export function FunPopover(props: FunPopoverProps): JSX.Element {
               collisionPadding={12}
               onInteractOutside={handleInteractOutside}
               onEscapeKeyDown={handleEscapeKeyDown}
+              onCloseAutoFocus={props.onCloseAutoFocus}
             >
               <div className="FunPopover__Dialog">{props.children}</div>
             </Popover.Content>
