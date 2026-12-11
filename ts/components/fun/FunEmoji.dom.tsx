@@ -100,6 +100,7 @@ export function FunStaticEmoji(props: FunStaticEmojiProps): JSX.Element {
         )}
         style={{ display: isLoaded ? undefined : 'none' }}
         src={jumboImage}
+        draggable={false}
         onLoad={onLoad}
       />
     );
