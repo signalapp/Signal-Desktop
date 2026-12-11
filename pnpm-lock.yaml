@@ -303,8 +303,8 @@ importers:
         specifier: workspace:*
         version: link:packages/windows-ucv
       google-libphonenumber:
-        specifier: 3.2.44
-        version: 3.2.44
+        specifier: 3.2.49
+        version: 3.2.49
     devDependencies:
       '@babel/core':
         specifier: 7.29.7
@@ -481,8 +481,8 @@ importers:
         specifier: 11.0.4
         version: 11.0.4
       '@types/google-libphonenumber':
-        specifier: 7.4.30
-        version: 7.4.30
+        specifier: 7.4.31
+        version: 7.4.31
       '@types/humanize-duration':
         specifier: 3.27.4
         version: 3.27.4
@@ -5600,8 +5600,8 @@ packages:
   '@types/fs-extra@9.0.13':
     resolution: {integrity: sha512-nEnwB++1u5lVDM2UI4c1+5R+FYaKfaAzS4OococimjVm3nQw3TuzH5UNsocrcTBbhnerblyHj4A49qXbIiZdpA==, tarball: https://registry.npmjs.org/@types/fs-extra/-/fs-extra-9.0.13.tgz}
 
-  '@types/google-libphonenumber@7.4.30':
-    resolution: {integrity: sha512-Td1X1ayRxePEm6/jPHUBs2tT6TzW1lrVB6ZX7ViPGellyzO/0xMNi+wx5nH6jEitjznq276VGIqjK5qAju0XVw==, tarball: https://registry.npmjs.org/@types/google-libphonenumber/-/google-libphonenumber-7.4.30.tgz}
+  '@types/google-libphonenumber@7.4.31':
+    resolution: {integrity: sha512-NqtRPbLfRbCsqYTVb2UHM67AhMUfTYarxy32u14QilQq7i2C37jtvxbEmb0U0oCMMZtFfpoAtbuhrXwF7/EyVg==, tarball: https://registry.npmjs.org/@types/google-libphonenumber/-/google-libphonenumber-7.4.31.tgz}
 
   '@types/graceful-fs@4.1.9':
     resolution: {integrity: sha512-olP3sd1qOEe5dXTSaFvQG+02VdRXcdytWLAZsAq1PecU8uqQAhkrnbli7DagjtXKW/Bl7YJbUsa8MPcuc8LHEQ==, tarball: https://registry.npmjs.org/@types/graceful-fs/-/graceful-fs-4.1.9.tgz}
@@ -8132,8 +8132,8 @@ packages:
   globjoin@0.1.4:
     resolution: {integrity: sha512-xYfnw62CKG8nLkZBfWbhWwDw02CHty86jfPcc2cr3ZfeuK9ysoVPPEUxf21bAD/rWAgk52SuBrLJlefNy8mvFg==, tarball: https://registry.npmjs.org/globjoin/-/globjoin-0.1.4.tgz}
 
-  google-libphonenumber@3.2.44:
-    resolution: {integrity: sha512-9p2TghluF2LTChFMLWsDRD5N78SZDsILdUk4gyqYxBXluCyxoPiOq+Fqt7DKM+LUd33+OgRkdrc+cPR93AypCQ==, tarball: https://registry.npmjs.org/google-libphonenumber/-/google-libphonenumber-3.2.44.tgz}
+  google-libphonenumber@3.2.49:
+    resolution: {integrity: sha512-AMsNSadwE/RXMsta/EJJXjMTR4ybsWr0TnWJ9cueEH9agdxPq/ssvufmo7xjUk/OUo8y0SVovq+OhQJauKjn2g==, tarball: https://registry.npmjs.org/google-libphonenumber/-/google-libphonenumber-3.2.49.tgz}
     engines: {node: '>=0.10'}
 
   gopd@1.2.0:
@@ -16638,7 +16638,7 @@ snapshots:
     dependencies:
       '@types/node': 24.12.0
 
-  '@types/google-libphonenumber@7.4.30': {}
+  '@types/google-libphonenumber@7.4.31': {}
 
   '@types/graceful-fs@4.1.9':
     dependencies:
@@ -19585,7 +19585,7 @@ snapshots:
 
   globjoin@0.1.4: {}
 
-  google-libphonenumber@3.2.44: {}
+  google-libphonenumber@3.2.49: {}
 
   gopd@1.2.0: {}
 
