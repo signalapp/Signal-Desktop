@@ -46,7 +46,8 @@ export namespace ExperimentalAxoBaseSegmentedControl {
 
   /**
    * How each item sizes itself within the control:
-   * - `fit`: Items size to their content.
+   * - `fit`: Items size to their content and never shrink below it, so a
+   *   control too wide for its container overflows instead of truncating.
    * - `equal`: All items share equal width.
    */
   export type ItemWidth = 'fit' | 'equal';
@@ -153,7 +154,7 @@ export namespace ExperimentalAxoBaseSegmentedControl {
    */
 
   const ItemWidths = variants<ItemWidth>(`AxoBaseSegmentedControl.ItemWidth`, {
-    fit: tw('min-w-0 shrink grow basis-auto'),
+    fit: tw('shrink-0 grow basis-auto'),
     equal: tw('flex-1'),
   });
 

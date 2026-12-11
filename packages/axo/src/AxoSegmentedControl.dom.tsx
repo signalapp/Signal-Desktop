@@ -45,7 +45,8 @@ export namespace ExperimentalAxoSegmentedControl {
 
   /**
    * How each item is sized within the control:
-   * - `fit`: Each item shrinks to fit its content.
+   * - `fit`: Each item sizes to its content and never shrinks below it, so
+   *   wrap the control in a scroll container if it may not fit.
    * - `equal`: All items share equal width.
    */
   export type ItemWidth = ExperimentalAxoBaseSegmentedControl.ItemWidth;
