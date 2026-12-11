@@ -45,6 +45,7 @@ import {
 import { runStorageServiceSyncJob } from './services/storage.preload.ts';
 import { storageJobQueue } from './util/JobQueue.std.ts';
 import { drop } from './util/drop.std.ts';
+import { NotificationType } from './types/notifications.std.ts';
 
 const log = createLogger('CI');
 
@@ -226,9 +227,16 @@ export function getCI({
     }
 
     return notificationService._createToken({
+      type: NotificationType.Message,
+      messageId: 'messageId',
+      sentAt: 2131232,
+      storyId: null,
       conversationId: id,
-      messageId: undefined,
-      storyId: undefined,
+      title: 'something',
+      body: 'another thing',
+      iconUrl: null,
+      iconTempPath: null,
+      silent: false,
     });
   }
 

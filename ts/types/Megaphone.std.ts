@@ -15,6 +15,7 @@ export enum MegaphoneType {
   UsernameOnboarding = 'UsernameOnboarding',
   PinReminder = 'PinReminder',
   Remote = 'Remote',
+  YouLinkedDevice = 'YouLinkedDevice',
 }
 
 export type UsernameOnboardingMegaphoneType = {
@@ -68,10 +69,23 @@ export type RemoteActionableMegaphoneType = RemoteMegaphoneDisplayType & {
   ) => void;
 };
 
+export type YouLinkedDeviceMegaphoneType = {
+  type: MegaphoneType.YouLinkedDevice;
+  deviceId: number;
+  createdAt: number;
+};
+
+export type YouLinkedDeviceActionableMegaphoneType =
+  YouLinkedDeviceMegaphoneType & {
+    onViewDevice: () => void;
+    onDismiss: () => void;
+  };
+
 export type AnyActionableMegaphone =
   | UsernameOnboardingActionableMegaphoneType
   | PinReminderActionableMegaphoneType
-  | RemoteActionableMegaphoneType;
+  | RemoteActionableMegaphoneType
+  | YouLinkedDeviceActionableMegaphoneType;
 
 export type RemoteMegaphoneId = string & { RemoteMegaphoneId: never }; // uuid
 

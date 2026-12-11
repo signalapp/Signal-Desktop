@@ -283,3 +283,25 @@ export function formatDateLong(rawTimestamp: RawTimestamp): string {
     year: 'numeric',
   });
 }
+
+export function formatDayForLinkedDeviceNotification(
+  rawTimestamp: RawTimestamp
+): string {
+  const timestamp = rawTimestamp.valueOf();
+
+  return formatTimestamp(timestamp, {
+    day: 'numeric',
+    month: 'long',
+  });
+}
+
+export function formatTimeForLinkedDeviceNotification(
+  rawTimestamp: RawTimestamp
+): string {
+  const timestamp = rawTimestamp.valueOf();
+
+  return formatTimestamp(timestamp, {
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+}

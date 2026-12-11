@@ -53,6 +53,7 @@ type AllHostnamePatterns =
   | 'art-auth'
   | 'joingroup'
   | 'show-conversation'
+  | 'show-linked-device'
   | 'start-call-lobby'
   | 'show-window'
   | 'cancel-presenting'
@@ -491,6 +492,37 @@ export const showConversationRoute = _route('showConversation', {
 });
 
 /**
+ * Enables clicks on notification: 'You linked a device'
+ * @example
+ * ```ts
+ * linkDeviceRoute.toAppUrl({
+ *   token: 'abc'
+ * })
+ * // URL { "sgnl://show-linked-device?token=abc" }
+ * ```
+ */
+export const showLinkedDeviceRoute = _route('show-linked-device', {
+  patterns: [
+    _pattern('sgnl:', 'show-linked-device', '{/}?', { search: ':params' }),
+  ],
+  schema: z.object({
+    token: paramSchema, // string referencing stored token data in notification service
+  }),
+  parse(result) {
+    const params = new URLSearchParams(result.search.groups.params);
+    return {
+      token: params.get('token'),
+    };
+  },
+  toAppUrl(args) {
+    const params = new URLSearchParams({
+      token: args.token,
+    });
+    return new URL(`sgnl://show-linked-device?${params.toString()}`);
+  },
+});
+
+/**
  * Start a call lobby
  * @example
  * ```ts
@@ -684,6 +716,7 @@ const _allSignalRoutes = [
   linkCallRoute,
   artAddStickersRoute,
   showConversationRoute,
+  showLinkedDeviceRoute,
   startCallLobbyRoute,
   showWindowRoute,
   cancelPresentingRoute,

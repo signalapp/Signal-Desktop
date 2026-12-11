@@ -5,6 +5,7 @@ export enum NotificationType {
   IncomingCall = 'IncomingCall',
   IncomingGroupCall = 'IncomingGroupCall',
   IsPresenting = 'IsPresenting',
+  LinkedDevice = 'LinkedDevice',
   Message = 'Message',
   Reaction = 'Reaction',
   UnreadReminder = 'UnreadReminder',

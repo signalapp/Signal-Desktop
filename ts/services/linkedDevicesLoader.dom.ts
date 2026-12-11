@@ -16,7 +16,8 @@ export async function loadLinkedDevices(): Promise<void> {
 export function getLinkedDevicesStateForRedux(): LinkedDevicesStateType {
   strictAssert(devices, 'devices have not been fetched!');
   return {
-    workflow: undefined,
     devices,
+    newLinkedDeviceMegaphone: undefined,
+    workflow: undefined,
   };
 }

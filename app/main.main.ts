@@ -3209,6 +3209,11 @@ function handleSignalRoute(route: ParsedSignalRoute) {
       'show-conversation-via-token',
       route.args.token
     );
+  } else if (route.key === 'show-linked-device') {
+    mainWindow.webContents.send(
+      'show-linked-device-via-token',
+      route.args.token
+    );
   } else if (route.key === 'startCallLobby') {
     mainWindow.webContents.send('start-call-lobby', {
       token: route.args.token,

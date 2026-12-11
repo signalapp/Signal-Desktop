@@ -3108,6 +3108,30 @@
     "messageformat": "{sender} voted in the poll \"{pollQuestion}\"",
     "description": "Notification text when someone votes in your poll"
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "You linked a new device",
+    "description": "Title of notification shown some time after linking a new device"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view.",
+    "description": "Body text of notification shown some time after linking a new device"
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}",
+    "description": "Body text of notification shown some time after linking a new device"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "View device",
+    "description": "Button on megaphone shown some time after linking a new device"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Device unlinked",
+    "description": "Title of dialog shown if device is unlinked by the time you click on the 'device was linked' notification/megaphone"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked.",
+    "description": "Description of dialog shown if device is unlinked by the time you click on the 'device was linked' notification/megaphone"
+  },
   "icu:sendFailed": {
     "messageformat": "Send failed",
     "description": "Shown on outgoing message if it fails to send"

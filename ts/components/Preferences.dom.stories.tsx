@@ -403,6 +403,7 @@ function renderPreferencesLinkedDevicesPage() {
       cancelLinking={action('cancelLinking')}
       contactSupport={async (...props) => action('contactSupport')(...props)}
       devices={[]}
+      deviceToShow={undefined}
       goToQRCodeScanning={action('goToQRCodeScanning')}
       i18n={i18n}
       moveToChoosingTransferMessages={action('moveToChoosingTransferMessages')}

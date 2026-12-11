@@ -30,7 +30,7 @@ import { useCallingActions } from '../ducks/calling.preload.ts';
 import { useToastActions } from '../ducks/toast.dom.ts';
 import { useGlobalModalActions } from '../ducks/globalModals.preload.ts';
 import { useNavActions } from '../ducks/nav.std.ts';
-import { NavTab } from '../../types/Nav.std.ts';
+import { NavTab, SettingsPage } from '../../types/Nav.std.ts';
 import { getHasCompletedUsernameOnboarding } from '../selectors/items.dom.ts';
 import { ToastManager } from '../../components/ToastManager.dom.tsx';
 import type { WidthBreakpoint } from '../../components/_util.std.ts';
@@ -43,6 +43,8 @@ import { shouldNeverBeCalled } from '../../util/shouldNeverBeCalled.std.ts';
 import { getIsInFullScreenCall } from '../selectors/isInFullScreenCall.std.ts';
 import { pinReminderService } from '../../services/pinReminder.dom.ts';
 import { useStickersActions } from '../ducks/stickers.preload.ts';
+import { getNewLinkedDeviceMegaphone } from '../selectors/linkedDevices.std.ts';
+import { useLinkedDevicesActions } from '../ducks/linkedDevices.preload.ts';
 
 export type SmartPropsType = Readonly<{
   disableMegaphone?: boolean;
@@ -89,9 +91,11 @@ export const SmartToastManager = memo(function SmartToastManager({
   const selectedNavTab = useSelector(getSelectedNavTab);
   const selectedConversationId = useSelector(getSelectedConversationId);
   const megaphones = useSelector(getVisibleMegaphonesForDisplay);
+  const newLinkedDeviceMegaphone = useSelector(getNewLinkedDeviceMegaphone);
 
   const { changeLocation } = useNavActions();
   const { setDidResume } = useDonationsActions();
+  const { clearNewLinkedDevice } = useLinkedDevicesActions();
 
   const { onUndoArchive } = useConversationsActions();
   const { retryCallQualitySurvey } = useCallingActions();
@@ -110,7 +114,32 @@ export const SmartToastManager = memo(function SmartToastManager({
 
   let megaphone: AnyActionableMegaphone | undefined;
 
-  if (
+  if (newLinkedDeviceMegaphone) {
+    const { deviceId, createdAt } = newLinkedDeviceMegaphone;
+
+    megaphone = {
+      ...newLinkedDeviceMegaphone,
+      onViewDevice: () => {
+        drop(clearNewLinkedDevice({ deviceId, createdAt }));
+        drop(
+          changeLocation({
+            tab: NavTab.Settings,
+            details: {
+              page: SettingsPage.LinkedDevices,
+              showDevice: {
+                deviceId,
+                createdAt,
+              },
+            },
+          })
+        );
+      },
+      onDismiss: () => {
+        drop(clearNewLinkedDevice({ deviceId, createdAt }));
+      },
+    };
+    // Feels weird, but we could pop the notfication here...
+  } else if (
     !hasCompletedUsernameOnboarding &&
     !username &&
     globalModals.usernameOnboardingState === UsernameOnboardingState.NeverShown

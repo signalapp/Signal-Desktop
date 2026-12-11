@@ -94,8 +94,9 @@ window.testUtilities = {
         recentGifs: [],
       },
       linkedDevices: {
-        workflow: undefined,
         devices: undefined,
+        newLinkedDeviceMegaphone: undefined,
+        workflow: undefined,
       },
       mainWindowStats: {
         isFullScreen: false,

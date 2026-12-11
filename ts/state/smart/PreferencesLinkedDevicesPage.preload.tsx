@@ -1,7 +1,7 @@
 // Copyright 2026 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { useCallback, type ReactNode } from 'react';
+import { useCallback, useMemo, type ReactNode } from 'react';
 
 import { useSelector } from 'react-redux';
 
@@ -13,6 +13,8 @@ import { getPreferredCameraId } from '../selectors/items.dom.ts';
 import { uploadDebugLogs } from '../../util/uploadDebugLogs.dom.ts';
 import { createSupportUrl } from '../../util/createSupportUrl.std.ts';
 import { openLinkInWebBrowser } from '../../util/openLinkInWebBrowser.dom.ts';
+import { getSelectedLocation } from '../selectors/nav.std.ts';
+import { NavTab, SettingsPage } from '../../types/Nav.std.ts';
 
 const viewDebugLog = () => window.IPC.showDebugLog({ mode: 'close' });
 
@@ -34,6 +36,18 @@ export function SmartPreferencesLinkedDevicesPage(): ReactNode {
   const workflow = useSelector(getWorkflow);
   const devices = useSelector(getDevices);
   const preferredCameraId = useSelector(getPreferredCameraId);
+  const location = useSelector(getSelectedLocation);
+
+  const deviceToShow = useMemo(() => {
+    if (
+      location.tab === NavTab.Settings &&
+      location.details.page === SettingsPage.LinkedDevices
+    ) {
+      return location.details.showDevice;
+    }
+
+    return undefined;
+  }, [location]);
 
   const contactSupport = useCallback(
     async ({ shareDebugLog }: { shareDebugLog: boolean }) => {
@@ -57,6 +71,7 @@ export function SmartPreferencesLinkedDevicesPage(): ReactNode {
       cancelLinking={cancelLinking}
       contactSupport={contactSupport}
       devices={devices}
+      deviceToShow={deviceToShow}
       goToQRCodeScanning={goToQRCodeScanning}
       i18n={i18n}
       moveToChoosingTransferMessages={moveToChoosingTransferMessages}

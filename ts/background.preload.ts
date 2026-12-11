@@ -55,6 +55,7 @@ import {
   initialize as initializeNotificationProfilesService,
   fastUpdate as updateNotificationProfileService,
 } from './services/notificationProfilesService.dom.ts';
+import { update as updateNewLinkedDevicesService } from './services/newLinkedDevices.dom.ts';
 import { initialize as initializeUnreadReminderService } from './services/unreadReminders.dom.ts';
 import { tapToViewMessagesDeletionService } from './services/tapToViewMessagesDeletionService.preload.ts';
 import { senderCertificateService } from './services/senderCertificate.preload.ts';
@@ -1712,10 +1713,12 @@ async function startApp(): Promise<void> {
     updateExpiringMessagesService();
     updateNotificationProfileService();
     tapToViewMessagesDeletionService.update();
+    updateNewLinkedDevicesService();
     onTimeTravel(() => {
       updateExpiringMessagesService();
       updateNotificationProfileService();
       tapToViewMessagesDeletionService.update();
+      updateNewLinkedDevicesService();
     });
 
     const isCoreDataValid = Boolean(

@@ -15,6 +15,7 @@ import type {
 import { MegaphoneType } from '../types/Megaphone.std.ts';
 import { missingCaseError } from '../util/missingCaseError.std.ts';
 import type { PropsType } from './ToastManager.dom.tsx';
+import { HOUR } from '../util/durations/constants.std.ts';
 
 const { i18n } = window.SignalContext;
 
@@ -372,6 +373,14 @@ function getMegaphone(megaphoneType: MegaphoneType): AnyActionableMegaphone {
         body: 'As a nonprofit, Signal needs your support',
         imagePath: '/fixtures/orange-heart.svg',
         onInteractWithMegaphone: action('onInteractWithMegaphone'),
+      };
+    case MegaphoneType.YouLinkedDevice:
+      return {
+        type: megaphoneType,
+        deviceId: 2,
+        createdAt: Date.now() - 3 * HOUR,
+        onViewDevice: action('onViewDevice'),
+        onDismiss: action('onDismiss'),
       };
     default:
       throw missingCaseError(megaphoneType);

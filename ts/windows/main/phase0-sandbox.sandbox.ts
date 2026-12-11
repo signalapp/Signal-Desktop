@@ -467,6 +467,12 @@ ipc.on('show-conversation-via-token', (_event, token: string) => {
     showConversationViaToken(token);
   }
 });
+ipc.on('show-linked-device-via-token', (_event, token: string) => {
+  const { showLinkedDeviceViaToken } = window.Events;
+  if (showLinkedDeviceViaToken) {
+    showLinkedDeviceViaToken(token);
+  }
+});
 ipc.on('show-conversation-via-signal.me', (_event, info) => {
   const { kind, value } = info;
   strictAssert(typeof kind === 'string', 'Got an invalid kind over IPC');

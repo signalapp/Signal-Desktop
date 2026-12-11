@@ -460,12 +460,9 @@ describe('NotificationService', () => {
 
           // Windows can focus the app (triggering clear()) before we resolve the link
           service.clear();
-          assert.deepEqual(service.resolveToken(token), {
-            conversationId: 'chat',
-            messageId: 'message',
-            storyId: undefined,
-          });
+          const resolution = service.resolveToken(token);
 
+          assert.strictEqual(resolution?.conversationId, 'chat');
           clock.tick(DEBOUNCE_INTERVAL);
           assert.isUndefined(service.resolveToken(token));
         });

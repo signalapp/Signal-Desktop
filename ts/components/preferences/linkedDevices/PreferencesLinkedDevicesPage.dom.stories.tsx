@@ -48,6 +48,7 @@ function getDefaultProps(): Props {
     cancelLinking: action('cancelLinking'),
     contactSupport: async (...props) => action('contactSupport')(...props),
     devices: [],
+    deviceToShow: undefined,
     goToQRCodeScanning: action('goToQRCodeScanning'),
     i18n,
     moveToChoosingTransferMessages: action('moveToChoosingTransferMessages'),
@@ -113,7 +114,47 @@ export function WithDevices(): ReactNode {
   );
 }
 
-export function WithDevicesAndError(): ReactNode {
+export function WithDevicesAndDeviceMissing(): ReactNode {
+  const theme = useTheme();
+  const devices: ReadonlyArray<LinkedDevice> = [
+    {
+      name: 'Laptop',
+      id: 2,
+      registrationId: 12345,
+      lastSeenAt: now - 30 * DAY,
+      createdAt: null,
+    },
+    {
+      name: null,
+      id: 3,
+      registrationId: 11111,
+      lastSeenAt: now,
+      createdAt: null,
+    },
+    {
+      name: 'iPad',
+      id: 5,
+      registrationId: 11111,
+      lastSeenAt: now - DAY,
+      createdAt: now - 2 * DAY,
+    },
+  ];
+
+  return (
+    <PreferencesLinkedDevicesPage
+      {...getDefaultProps()}
+      theme={theme}
+      devices={devices}
+      deviceToShow={{
+        createdAt: now - DAY * 2,
+        deviceId: 6,
+      }}
+      refreshDevices={onRefreshed => onRefreshed?.(devices)}
+    />
+  );
+}
+
+export function WithDevicesAndErrorMakingChanges(): ReactNode {
   const theme = useTheme();
   const devices: ReadonlyArray<LinkedDevice> = [
     {
