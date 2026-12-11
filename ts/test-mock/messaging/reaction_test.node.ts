@@ -120,6 +120,78 @@ describe('reactions', function (this: Mocha.Suite) {
     await bootstrap.teardown();
   });
 
+  it('shows received mixed-tone reactions and syncs their replacement and removal', async () => {
+    const { contacts, phone, desktop } = bootstrap;
+    const [alice] = contacts as [PrimaryDevice];
+    const window = await app.getWindow();
+    const timestamp = Date.now();
+    const thumbsUp = Emoji.getDefaultVariant(FakeEmoji.THUMBS_UP);
+    // Send the wire values even if Desktop would reject them locally.
+    const incoming = Emoji.unsafeCastMaybeInvalidStringToVariant('🫱🏻‍🫲🏼');
+    const replacement = Emoji.unsafeCastMaybeInvalidStringToVariant('🫱🏼‍🫲🏻');
+    const target = {
+      desktop,
+      targetAuthor: phone,
+      targetMessageTimestamp: timestamp,
+    };
+
+    await sendTextMessage({
+      from: phone,
+      to: alice,
+      text: 'mixed skin tone reactions',
+      timestamp,
+      desktop,
+    });
+    await clickOnConversation(window, alice);
+
+    await sendReaction({
+      ...target,
+      from: alice,
+      to: desktop,
+      emoji: incoming,
+      reactionTimestamp: timestamp + 1,
+    });
+    await expectMessageToHaveReactions(window, timestamp, {
+      [incoming]: [alice.profileName],
+    });
+
+    await sendReaction({
+      ...target,
+      from: phone,
+      to: alice,
+      emoji: thumbsUp,
+      reactionTimestamp: timestamp + 2,
+    });
+    await expectMessageToHaveReactions(window, timestamp, {
+      [incoming]: [alice.profileName],
+      [thumbsUp]: ['You'],
+    });
+
+    await sendReaction({
+      ...target,
+      from: phone,
+      to: alice,
+      emoji: replacement,
+      reactionTimestamp: timestamp + 3,
+    });
+    await expectMessageToHaveReactions(window, timestamp, {
+      [incoming]: [alice.profileName],
+      [replacement]: ['You'],
+    });
+
+    await sendReaction({
+      ...target,
+      from: phone,
+      to: alice,
+      emoji: replacement,
+      remove: true,
+      reactionTimestamp: timestamp + 4,
+    });
+    await expectMessageToHaveReactions(window, timestamp, {
+      [incoming]: [alice.profileName],
+    });
+  });
+
   it('should correctly match on participant, timestamp, and author in 1:1 conversation', async () => {
     this.timeout(10000);
     const { contacts, phone, desktop } = bootstrap;
