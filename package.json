@@ -137,7 +137,7 @@
     "@signalapp/sqlcipher": "4.1.0",
     "@signalapp/types": "workspace:*",
     "@signalapp/windows-ucv": "workspace:*",
-    "google-libphonenumber": "3.2.44"
+    "google-libphonenumber": "3.2.49"
   },
   "devDependencies": {
     "@babel/core": "7.29.7",
@@ -198,7 +198,7 @@
     "@types/dom-mediacapture-transform": "0.1.11",
     "@types/fabric": "4.5.3",
     "@types/fs-extra": "11.0.4",
-    "@types/google-libphonenumber": "7.4.30",
+    "@types/google-libphonenumber": "7.4.31",
     "@types/humanize-duration": "3.27.4",
     "@types/is-glob": "4.0.4",
     "@types/js-yaml": "4.0.9",
