@@ -3,7 +3,10 @@
 import Fuse from 'fuse.js';
 import type { FuseOptionKey, IFuseOptions } from 'fuse.js';
 import type { Emoji } from './Emoji.std.ts';
-import { _toEmojiCompletionQuery } from './_internal/completion.std.ts';
+import {
+  _toEmojiCompletionQuery,
+  _toEmojiCompletionQueryWithDiacritics,
+} from './_internal/completion.std.ts';
 import { getLocaleIndexes } from './_internal/emojiLocale.std.ts';
 import type {
   LocaleEntry,
@@ -28,7 +31,6 @@ const EmojiSearchFuseFuzzyOptions: IFuseOptions<LocaleEntry> = {
   minMatchCharLength: 1,
   keys: EmojiSearchFuseKeys,
   includeScore: true,
-  includeMatches: true,
 };
 
 const EmojiSearchFuseExactOptions: IFuseOptions<LocaleEntry> = {
@@ -37,7 +39,6 @@ const EmojiSearchFuseExactOptions: IFuseOptions<LocaleEntry> = {
   minMatchCharLength: 1,
   keys: EmojiSearchFuseKeys,
   includeScore: true,
-  includeMatches: true,
 };
 
 type EmojiSearchFuses = Readonly<{
@@ -91,27 +92,41 @@ export namespace EmojiSearch {
     const fuses = getSearchFuses();
 
     const query = _toEmojiCompletionQuery(input.trim() as Emoji.ShortName);
+    const queryWithDiacritics = _toEmojiCompletionQueryWithDiacritics(
+      input.trim() as Emoji.ShortName
+    );
     const fuse = query.length < 2 ? fuses.getExact() : fuses.getFuzzy();
     const results = fuse.search(query.substring(0, 32));
 
     const scores = results.map(result => {
-      const { item, matches } = result;
+      const { item } = result;
       const { parent } = item;
 
-      const match = matches?.[0]?.value;
+      const altWithDiacritics = item.completionAltsWithDiacritics.find(alt => {
+        return alt.startsWith(queryWithDiacritics);
+      });
+      const alt = item.completionAlts.find(completionAlt => {
+        return completionAlt.startsWith(query);
+      });
 
       let score: number;
-      if (item.completion.startsWith(query)) {
+      if (item.completionWithDiacritics.startsWith(queryWithDiacritics)) {
         // Primary completion prefix matches in [0,1] range
         score = 1 - query.length / item.completion.length;
-      } else if (match != null && match.startsWith(query)) {
-        // Alt prefix matches in [1,2] range
-        score = 2 - query.length / match.length;
+      } else if (item.completion.startsWith(query)) {
+        // Primary completion prefix matches without diacritics in [1,2] range
+        score = 2 - query.length / item.completion.length;
+      } else if (altWithDiacritics != null) {
+        // Alt prefix matches in [2,3] range, so "stuck" beats German "Stück"
+        score = 3 - query.length / altWithDiacritics.length;
+      } else if (alt != null) {
+        // Alt prefix matches without diacritics in [3,4] range
+        score = 4 - query.length / alt.length;
       } else {
         const queryScore = result.score ?? 0;
         const rankScore = item.rank / fuses.size;
-        // Other matches in [2,] range ordered by score and rank
-        score = 2 + queryScore + rankScore;
+        // Other matches in [4,] range ordered by score and rank
+        score = 4 + queryScore + rankScore;
       }
 
       return { parent, score };

@@ -2,7 +2,10 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import type { Emoji } from '../Emoji.std.ts';
 import { assert } from './assert.std.ts';
-import { _toEmojiCompletionQuery } from './completion.std.ts';
+import {
+  _toEmojiCompletionQueryWithDiacritics,
+  _toEmojiCompletionQuery,
+} from './completion.std.ts';
 import {
   ALL_PARENTS_WITH_DEFAULT_RANK,
   getParentInfo,
@@ -15,6 +18,8 @@ export type LocaleEntry = Readonly<{
   rank: number;
   completion: Emoji.CompletionQuery;
   completionAlts: ReadonlyArray<Emoji.CompletionQuery>;
+  completionWithDiacritics: string;
+  completionAltsWithDiacritics: ReadonlyArray<string>;
   emoticon: string | null;
   emoticonAlts: ReadonlyArray<string>;
 }>;
@@ -45,8 +50,12 @@ function createLocaleIndexes(
 
     const completion = _toEmojiCompletionQuery(names.shortName);
     const completionAlts: Array<Emoji.CompletionQuery> = [];
+    const completionAltsWithDiacritics: Array<string> = [];
     for (const shortNameAlt of names.shortNameAlts) {
       completionAlts.push(_toEmojiCompletionQuery(shortNameAlt));
+      completionAltsWithDiacritics.push(
+        _toEmojiCompletionQueryWithDiacritics(shortNameAlt)
+      );
     }
 
     parentToShortName.set(parent, names.shortName);
@@ -57,6 +66,10 @@ function createLocaleIndexes(
       rank: names.rank,
       completion,
       completionAlts,
+      completionWithDiacritics: _toEmojiCompletionQueryWithDiacritics(
+        names.shortName
+      ),
+      completionAltsWithDiacritics,
       emoticon: info.emoticon ?? null,
       emoticonAlts: names.emoticonAlts,
     });
