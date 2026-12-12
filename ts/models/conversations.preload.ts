@@ -4338,13 +4338,19 @@ export class ConversationModel {
     now: number;
     extraReduxActions?: () => void;
   }): void {
-    const { clearUnreadMetrics } = window.reduxActions.conversations;
-    clearUnreadMetrics(this.id);
+    // Scheduled messages are just drafts until they are actually sent; applying
+    // "message was sent" side effects now (profile sharing, unarchiving,
+    // clearing unread metrics) would be wrong if the message is undone/deleted.
+    const isScheduled = message.scheduledSendAt != null;
 
-    const enabledProfileSharing = !this.get('profileSharing');
-    const shouldUnarchiveConversation = canConversationBeUnarchived(
-      this.attributes
-    );
+    if (!isScheduled) {
+      const { clearUnreadMetrics } = window.reduxActions.conversations;
+      clearUnreadMetrics(this.id);
+    }
+
+    const enabledProfileSharing = !isScheduled && !this.get('profileSharing');
+    const shouldUnarchiveConversation =
+      !isScheduled && canConversationBeUnarchived(this.attributes);
 
     log.info(
       `beforeMessageSend(${this.idForLogging()}): ` +
@@ -4365,7 +4371,11 @@ export class ConversationModel {
           draftTimestamp: null,
           quotedMessageId: undefined,
         };
-    const lastMessageProperties = this.getLastMessageData(message, message);
+    // Scheduled messages shouldn't become the conversation's last message (or
+    // bump it to the top) until they are actually sent.
+    const lastMessageProperties = isScheduled
+      ? {}
+      : this.getLastMessageData(message, message);
     const isEditMessage = Boolean(message.editHistory);
 
     this.set({
@@ -4375,8 +4385,8 @@ export class ConversationModel {
       ...(dontAddMessage ? {} : this.incrementSentMessageCount({ dry: true })),
       // If it's an edit message we don't want to optimistically set the
       // active_at & timestamp to now. We want it to stay the same.
-      active_at: isEditMessage ? this.get('active_at') : now,
-      timestamp: isEditMessage ? this.get('timestamp') : now,
+      active_at: isEditMessage || isScheduled ? this.get('active_at') : now,
+      timestamp: isEditMessage || isScheduled ? this.get('timestamp') : now,
       ...(shouldUnarchiveConversation ? { isArchived: false } : {}),
     });
 
@@ -4388,6 +4398,35 @@ export class ConversationModel {
     }
 
     extraReduxActions?.();
+  }
+
+  /**
+   * Applies the "message was sent" side effects that were deferred when a
+   * scheduled message was created. Called when the message is actually sent.
+   */
+  beforeScheduledMessageSend(): void {
+    const { clearUnreadMetrics } = window.reduxActions.conversations;
+    clearUnreadMetrics(this.id);
+
+    const enabledProfileSharing = !this.get('profileSharing');
+    const shouldUnarchiveConversation = canConversationBeUnarchived(
+      this.attributes
+    );
+
+    this.set({
+      ...(enabledProfileSharing ? { profileSharing: true } : {}),
+      ...(shouldUnarchiveConversation ? { isArchived: false } : {}),
+      ...this.incrementSentMessageCount({ dry: true }),
+    });
+
+    if (enabledProfileSharing) {
+      this.captureChange('beforeScheduledMessageSend/profileSharing');
+    }
+    if (shouldUnarchiveConversation) {
+      this.captureChange('beforeScheduledMessageSend/unarchive');
+    }
+
+    this.setMarkedUnread(false);
   }
 
   async enqueueMessageForSend(
@@ -4416,6 +4455,7 @@ export class ConversationModel {
       dontClearDraft = false,
       isForwarding = false,
       sendHQImages,
+      scheduledSendAt,
       storyId,
       timestamp,
       extraReduxActions,
@@ -4423,6 +4463,7 @@ export class ConversationModel {
       dontClearDraft?: boolean;
       isForwarding?: boolean;
       sendHQImages?: boolean;
+      scheduledSendAt?: number;
       storyId?: string;
       timestamp?: number;
       extraReduxActions?: () => void;
@@ -4547,6 +4588,10 @@ export class ConversationModel {
       quote,
       preview,
       attachments: attachmentsToSend,
+      // Note: `sent_at` is required by the database/hydration path. For
+      // scheduled messages this is the time the message was *created*; it is
+      // re-stamped with the actual send time when the message is sent (see
+      // `sendScheduledMessageNow`).
       sent_at: now,
       received_at_ms: now,
       expirationStartTimestamp,
@@ -4567,6 +4612,7 @@ export class ConversationModel {
       storyId,
       storyReplyContext,
       poll,
+      scheduledSendAt,
     });
 
     const model = window.MessageCache.register(new MessageModel(attributes));
@@ -4578,28 +4624,42 @@ export class ConversationModel {
       'Expected a timestamp'
     );
 
-    // Make sure profile sharing is enabled before job is queued and run
-    this.enableProfileSharing({
-      reason: 'mandatoryProfileSharing',
-    });
+    // Make sure profile sharing is enabled before the job is queued and run.
+    // Scheduled messages defer this (along with restoring the contact) until
+    // they are actually sent, so scheduling then undoing does not change the
+    // conversation's profile-sharing or message-request state.
+    if (!scheduledSendAt) {
+      this.enableProfileSharing({
+        reason: 'mandatoryProfileSharing',
+      });
+    }
 
-    await conversationJobQueue.add(
-      {
-        type: conversationQueueJobEnum.enum.NormalMessage,
-        conversationId: this.id,
-        messageId: model.id,
-        revision: this.get('revision'),
-      },
-      async jobToInsert => {
-        log.info(
-          `enqueueMessageForSend: saving message ${model.id} and job ${jobToInsert.id}`
-        );
-        await window.MessageCache.saveMessage(model, {
-          jobToInsert,
-          forceSave: true,
-        });
-      }
-    );
+    if (scheduledSendAt) {
+      log.info(
+        `enqueueMessageForSend: saving scheduled message ${model.id} for ${new Date(scheduledSendAt).toISOString()}`
+      );
+      await window.MessageCache.saveMessage(model, {
+        forceSave: true,
+      });
+    } else {
+      await conversationJobQueue.add(
+        {
+          type: conversationQueueJobEnum.enum.NormalMessage,
+          conversationId: this.id,
+          messageId: model.id,
+          revision: this.get('revision'),
+        },
+        async jobToInsert => {
+          log.info(
+            `enqueueMessageForSend: saving message ${model.id} and job ${jobToInsert.id}`
+          );
+          await window.MessageCache.saveMessage(model, {
+            jobToInsert,
+            forceSave: true,
+          });
+        }
+      );
+    }
 
     const dbDuration = Date.now() - dbStart;
     if (dbDuration > SEND_REPORTING_THRESHOLD_MS) {
@@ -4626,14 +4686,19 @@ export class ConversationModel {
     this.beforeMessageSend({
       message: model.attributes,
       dontClearDraft,
-      dontAddMessage: false,
+      // Scheduled messages must not appear in the timeline until they're sent.
+      dontAddMessage: Boolean(scheduledSendAt),
       now,
       extraReduxActions,
     });
 
     // The call above enables profile sharing so we have to restore contact
-    // afterwards, otherwise Message Request state will flash.
-    if (!storyId || isDirectConversation(this.attributes)) {
+    // afterwards, otherwise Message Request state will flash. Scheduled
+    // messages do this when they are actually sent instead.
+    if (
+      !scheduledSendAt &&
+      (!storyId || isDirectConversation(this.attributes))
+    ) {
       await this.restoreContact();
     }
 
@@ -5947,6 +6012,22 @@ export class ConversationModel {
     }
 
     log.info(`${logId}: Starting delete, receivedAt: ${receivedAt}`);
+
+    // Scheduled messages are excluded from the timeline queries that
+    // `removeMessagesInConversation` walks, so remove them explicitly first -
+    // going through `removeMessagesById` so attachments are cleaned up too.
+    const scheduledMessages =
+      await DataReader.getScheduledMessagesForConversation(this.id);
+    if (scheduledMessages.length > 0) {
+      await DataWriter.removeMessagesById(
+        scheduledMessages.map(message => message.id),
+        {
+          cleanupMessages,
+          fromSync: source !== 'local-delete-sync' && source !== 'super-remove',
+        }
+      );
+    }
+
     await DataWriter.removeMessagesInConversation(this.id, {
       cleanupMessages,
       fromSync: source !== 'local-delete-sync' && source !== 'super-remove',
