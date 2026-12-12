@@ -91,7 +91,8 @@ import type { PreferredBadgeSelectorType } from '../../state/selectors/badges.st
 import type { ContactNameColorType } from '../../types/ContactNameColor.std.ts';
 import type { BubbleColorRenderData } from '../../types/ChatStyle.std.ts';
 import { getBubbleColorRenderDataBackground } from '../../util/getCustomColorStyle.std.ts';
-import { DAY, HOUR, MINUTE, SECOND } from '../../util/durations/index.std.ts';
+import { getGiftBadgeRemainingText } from '../../util/getGiftBadgeRemainingText.std.ts';
+import { DAY, SECOND } from '../../util/durations/index.std.ts';
 import { BadgeImageTheme } from '../../badges/BadgeImageTheme.std.ts';
 import { getBadgeImageFileLocalPath } from '../../badges/getBadgeImageFileLocalPath.std.ts';
 import { isPaymentNotificationEvent } from '../../types/Payment.std.ts';
@@ -1910,28 +1911,10 @@ export class Message extends PureComponent<Props, State> {
         BadgeImageTheme.Transparent
       );
 
-      let remaining: string;
-      const duration = giftBadge.expiration - Date.now();
-
-      const remainingDays = Math.floor(duration / DAY);
-      const remainingHours = Math.floor(duration / HOUR);
-      const remainingMinutes = Math.floor(duration / MINUTE);
-
-      if (remainingDays > 1) {
-        remaining = i18n('icu:message--donation--remaining--days', {
-          days: remainingDays,
-        });
-      } else if (remainingHours > 1) {
-        remaining = i18n('icu:message--donation--remaining--hours', {
-          hours: remainingHours,
-        });
-      } else if (remainingMinutes > 0) {
-        remaining = i18n('icu:message--donation--remaining--minutes', {
-          minutes: remainingMinutes,
-        });
-      } else {
-        remaining = i18n('icu:message--donation--expired');
-      }
+      const remaining = getGiftBadgeRemainingText(
+        giftBadge.expiration - Date.now(),
+        i18n
+      );
 
       const wasSent = direction === 'outgoing';
       const buttonContents = wasSent ? (
