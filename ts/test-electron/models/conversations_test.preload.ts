@@ -1,9 +1,16 @@
 // Copyright 2014 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import * as sinon from 'sinon';
 import { assert } from 'chai';
 import { v7 as generateUuid } from 'uuid';
 
+import * as Bytes from '../../Bytes.std.ts';
+import { actions as storyActions } from '../../state/ducks/stories.preload.ts';
+import { noopAction } from '../../state/ducks/noop.std.ts';
+import { reducer as rootReducer } from '../../state/reducer.preload.ts';
+import { getFakeStoryView } from '../../test-helpers/getFakeStory.dom.tsx';
+import { enqueuePollCreateForSend } from '../../util/enqueuePollCreateForSend.dom.ts';
 import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 import { SendStatus } from '../../messages/MessageSendState.std.ts';
 import { IMAGE_PNG } from '../../types/MIME.std.ts';
@@ -39,6 +46,67 @@ describe('Conversations', () => {
       password: 'password',
     });
     await resetConversationController();
+  });
+
+  it('preserves the chat draft when sending a poll', async () => {
+    const conversation = await window.ConversationController.getOrCreateAndWait(
+      Bytes.toBase64(new Uint8Array(32).fill(7)),
+      'group',
+      {
+        groupVersion: 2,
+        masterKey: Bytes.toBase64(new Uint8Array(32).fill(8)),
+        name: 'Test group',
+      }
+    );
+    const send = sinon.stub(conversation, 'enqueueMessageForSend').resolves();
+    try {
+      await enqueuePollCreateForSend(conversation, {
+        question: 'Which day?',
+        options: ['Monday', 'Tuesday'],
+        allowMultiple: false,
+      });
+      assert.isTrue(send.firstCall.args[1]?.dontClearDraft);
+    } finally {
+      send.restore();
+    }
+  });
+
+  it('preserves the chat draft when replying to a story', async () => {
+    const conversation = await window.ConversationController.getOrCreateAndWait(
+      generateAci(),
+      'private'
+    );
+    const story = getFakeStoryView();
+    const state = rootReducer(undefined, noopAction('test'));
+    const send = sinon.stub(conversation, 'enqueueMessageForSend').resolves();
+    try {
+      await storyActions.replyToStory(
+        conversation.id,
+        'Reply',
+        [],
+        Date.now(),
+        story
+      )(sinon.spy(), () => ({
+        ...state,
+        stories: {
+          ...state.stories,
+          stories: [
+            {
+              conversationId: conversation.id,
+              messageId: story.messageId,
+              timestamp: story.timestamp,
+              type: 'story',
+              sourceDevice: 1,
+              expirationStartTimestamp: story.timestamp,
+              expireTimer: DurationInSeconds.DAY,
+            },
+          ],
+        },
+      }));
+      assert.isTrue(send.firstCall.args[1]?.dontClearDraft);
+    } finally {
+      send.restore();
+    }
   });
 
   it('updates lastMessage even in race conditions with db', async () => {
