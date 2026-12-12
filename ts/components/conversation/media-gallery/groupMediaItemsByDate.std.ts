@@ -112,28 +112,28 @@ const withSection = (referenceDateTime: moment.Moment) => {
     const { message } = mediaItem;
     const messageTimestamp = moment(message.receivedAtMs || message.receivedAt);
 
-    if (messageTimestamp.isAfter(today)) {
+    if (messageTimestamp.isSameOrAfter(today)) {
       return {
         order: 0,
         type: 'today',
         mediaItem,
       };
     }
-    if (messageTimestamp.isAfter(yesterday)) {
+    if (messageTimestamp.isSameOrAfter(yesterday)) {
       return {
         order: 1,
         type: 'yesterday',
         mediaItem,
       };
     }
-    if (messageTimestamp.isAfter(thisWeek)) {
+    if (messageTimestamp.isSameOrAfter(thisWeek)) {
       return {
         order: 2,
         type: 'thisWeek',
         mediaItem,
       };
     }
-    if (messageTimestamp.isAfter(thisMonth)) {
+    if (messageTimestamp.isSameOrAfter(thisMonth)) {
       return {
         order: 3,
         type: 'thisMonth',
