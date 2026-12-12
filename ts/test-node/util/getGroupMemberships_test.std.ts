@@ -7,7 +7,10 @@ import { normalizeAci } from '../../util/normalizeAci.std.ts';
 import type { ServiceIdString } from '../../types/ServiceId.std.ts';
 import { getDefaultConversationWithServiceId } from '../../test-helpers/getDefaultConversation.std.ts';
 
-import { getGroupMemberships } from '../../util/getGroupMemberships.std.ts';
+import {
+  getGroupMemberships,
+  groupMembersByFirstInitial,
+} from '../../util/getGroupMemberships.std.ts';
 import { generateAci } from '../../test-helpers/serviceIdUtils.std.ts';
 import { Emoji } from '@signalapp/emoji';
 
@@ -291,5 +294,37 @@ describe('getGroupMemberships', () => {
         metadata: { addedByUserId: xyz },
       });
     });
+  });
+});
+
+describe('groupMembersByFirstInitial', () => {
+  it('sorts members within each initial without changing the input order', () => {
+    const titles = ['Bob', 'Alice', 'Axel', 'Adam'];
+    const members = titles.map(title => ({
+      member: getDefaultConversationWithServiceId({
+        title,
+        titleNoDefault: title,
+      }),
+      isAdmin: false,
+      labelEmoji: undefined,
+      labelString: undefined,
+    }));
+
+    const sections = groupMembersByFirstInitial(members);
+
+    assert.deepEqual(
+      sections.map(({ initial, items }) => [
+        initial,
+        items.map(({ member }) => member.title),
+      ]),
+      [
+        ['A', ['Adam', 'Alice', 'Axel']],
+        ['B', ['Bob']],
+      ]
+    );
+    assert.deepEqual(
+      members.map(({ member }) => member.title),
+      titles
+    );
   });
 });

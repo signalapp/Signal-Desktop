@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 import { useCallback, useMemo, useState } from 'react';
 import { AxoDialog } from '@signalapp/axo/AxoDialog';
 import { filterAndSortConversations } from '../../../util/filterAndSortConversations.std.ts';
-import { groupByFirstInitial } from '../../../util/groupByFirstInitial.std.ts';
+import { groupMembersByFirstInitial } from '../../../util/getGroupMemberships.std.ts';
 import type { GroupV2Membership } from './ConversationDetailsMembershipList.dom.tsx';
 import { AxoSearchField } from '@signalapp/axo/AxoSearchField';
 import type { ConversationType } from '../../../state/ducks/conversations.preload.ts';
@@ -282,11 +282,10 @@ type AlphabeticMemberListProps = Readonly<{
 function AlphabeticMemberList(props: AlphabeticMemberListProps): ReactNode {
   const { i18n, members } = props;
 
-  const sections = useMemo(() => {
-    return groupByFirstInitial(members, member => {
-      return member.member.titleNoDefault ?? '';
-    });
-  }, [members]);
+  const sections = useMemo(
+    () => groupMembersByFirstInitial(members),
+    [members]
+  );
 
   return (
     <>
