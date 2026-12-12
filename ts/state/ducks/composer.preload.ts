@@ -29,6 +29,7 @@ import { TranscodingTargetQuality } from '../../types/transcoding.std.ts';
 import type { DraftBodyRanges } from '../../types/BodyRange.std.ts';
 import type { LinkPreviewDraftType } from '../../types/LinkPreview.std.ts';
 import type {
+  MessageAttributesType,
   PinMessageData,
   ReadonlyMessageAttributesType,
 } from '../../model-types.std.ts';
@@ -149,6 +150,9 @@ type ComposerStateByConversationType = {
   linkPreviewLoading: boolean;
   linkPreviewResult?: LinkPreviewDraftType;
   quotedMessage?: QuotedMessageForComposerType;
+  restoreCounter: number;
+  restoredDraftBodyRanges?: DraftBodyRanges;
+  restoredDraftText?: string;
   sendCounter: number;
   shouldSendHighQualityAttachments?: boolean;
 };
@@ -172,6 +176,7 @@ function getEmptyComposerState(): ComposerStateByConversationType {
     disabledCounter: 0,
     isViewOnce: false,
     linkPreviewLoading: false,
+    restoreCounter: 0,
     sendCounter: 0,
   };
 }
@@ -189,6 +194,7 @@ const ADD_PENDING_ATTACHMENT = 'composer/ADD_PENDING_ATTACHMENT';
 const INCREMENT_SEND_COUNTER = 'composer/INCREMENT_SEND_COUNTER';
 const REPLACE_ATTACHMENTS = 'composer/REPLACE_ATTACHMENTS';
 const RESET_COMPOSER = 'composer/RESET_COMPOSER';
+const RESTORE_DRAFT = 'composer/RESTORE_DRAFT';
 export const SET_FOCUS = 'composer/SET_FOCUS';
 const SET_HIGH_QUALITY_SETTING = 'composer/SET_HIGH_QUALITY_SETTING';
 const SET_QUOTED_MESSAGE = 'composer/SET_QUOTED_MESSAGE';
@@ -223,6 +229,15 @@ export type ResetComposerActionType = ReadonlyDeep<{
   type: typeof RESET_COMPOSER;
   payload: {
     conversationId: string;
+  };
+}>;
+
+type RestoreDraftActionType = ReadonlyDeep<{
+  type: typeof RESTORE_DRAFT;
+  payload: {
+    conversationId: string;
+    messageText: string;
+    bodyRanges: DraftBodyRanges;
   };
 }>;
 
@@ -275,6 +290,7 @@ type ComposerActionType =
   | RemoveLinkPreviewActionType
   | ReplaceAttachmentsActionType
   | ResetComposerActionType
+  | RestoreDraftActionType
   | TargetedConversationChangedActionType
   | UpdateComposerDisabledActionType
   | SetFocusActionType
@@ -300,6 +316,7 @@ export const actions = {
   removeAttachment,
   replaceAttachments,
   resetComposer,
+  restoreDraft,
   saveDraftRecordingIfNeeded,
   scrollToPinnedMessage,
   scrollToPollMessage,
@@ -556,14 +573,14 @@ type WithPreSendChecksOptions = Readonly<{
   draftAttachments?: ReadonlyArray<AttachmentDraftType>;
 }>;
 
-async function withPreSendChecks(
+async function withPreSendChecks<T>(
   conversationId: string,
   options: WithPreSendChecksOptions,
   dispatch: StateDispatch<
     UpdateComposerDisabledActionType | ShowToastActionType
   >,
-  body: () => Promise<void>
-): Promise<void> {
+  body: () => Promise<T>
+): Promise<T | undefined> {
   const conversation = window.ConversationController.get(conversationId);
   if (!conversation) {
     throw new Error('withPreSendChecks: No conversation found');
@@ -578,6 +595,8 @@ async function withPreSendChecks(
   const draftAttachments =
     options.draftAttachments ?? conversation.attributes.draftAttachments;
 
+  let result: T | undefined;
+
   try {
     dispatch(updateComposerDisabled(conversationId, true));
 
@@ -587,14 +606,14 @@ async function withPreSendChecks(
         SafetyNumberChangeSource.MessageSend
       );
       if (!sendAnyway) {
-        return;
+        return undefined;
       }
     } catch (error) {
       log.error(
         'withPreSendChecks block until verified error:',
         Errors.toLogFormat(error)
       );
-      return;
+      return undefined;
     }
 
     const toast = shouldShowInvalidMessageToast(conversation.attributes);
@@ -603,7 +622,7 @@ async function withPreSendChecks(
         type: SHOW_TOAST,
         payload: toast,
       });
-      return;
+      return undefined;
     }
 
     if (
@@ -613,18 +632,19 @@ async function withPreSendChecks(
       }) &&
       !voiceNoteAttachment
     ) {
-      return;
+      return undefined;
     }
 
     const sendDelta = Date.now() - sendStart;
     log.info(`withPreSendChecks: Send pre-checks took ${sendDelta}ms`);
 
-    await body();
+    result = await body();
   } finally {
     dispatch(updateComposerDisabled(conversationId, false));
   }
 
   conversation.clearTypingTimers();
+  return result;
 }
 
 function sendEditedMessage(
@@ -689,6 +709,7 @@ function sendMultiMediaMessage(
     bodyRanges?: DraftBodyRanges;
     draftAttachments?: ReadonlyArray<AttachmentDraftType>;
     isViewOnce?: boolean;
+    scheduledSendAt?: number;
     timestamp?: number;
   }
 ): AsyncStateThunk<
@@ -697,7 +718,8 @@ function sendMultiMediaMessage(
   | ResetComposerActionType
   | UpdateComposerDisabledActionType
   | SetQuotedMessageActionType
-  | ShowToastActionType
+  | ShowToastActionType,
+  MessageAttributesType | undefined
 > {
   return async (dispatch, getState) => {
     const conversation = window.ConversationController.get(conversationId);
@@ -725,7 +747,7 @@ function sendMultiMediaMessage(
       maxHighQualityVideoDuration,
     });
 
-    await withPreSendChecks(conversationId, options, dispatch, async () => {
+    return withPreSendChecks(conversationId, options, dispatch, async () => {
       let attachments: Array<AttachmentType> = [];
       if (voiceNoteAttachment) {
         strictAssert(
@@ -768,7 +790,7 @@ function sendMultiMediaMessage(
           : state.items['sent-media-quality'] === 'high');
 
       try {
-        await conversation.enqueueMessageForSend(
+        return await conversation.enqueueMessageForSend(
           {
             body: message,
             attachments,
@@ -779,10 +801,13 @@ function sendMultiMediaMessage(
           },
           {
             sendHQImages,
-            timestamp,
+            scheduledSendAt: options.scheduledSendAt,
+            // Note: we deliberately do not pass `timestamp`, so a scheduled
+            // message keeps the timestamp of when it is actually sent rather
+            // than the (future) scheduled time.
+            timestamp: options.scheduledSendAt ? undefined : timestamp,
             // We rely on enqueueMessageForSend to call these within redux's batch
             extraReduxActions: () => {
-              conversation.setMarkedUnread(false);
               resetLinkPreview(conversationId);
               drop(
                 clearConversationDraftAttachments(
@@ -791,10 +816,17 @@ function sendMultiMediaMessage(
                 )
               );
               void dispatch(setQuoteByMessageId(conversationId, undefined));
+              // Also resets the composer input, so it must always run.
               dispatch(incrementSendCounter(conversationId));
 
-              if (state.items.audioMessage) {
-                drop(new Sound({ soundType: SoundType.Whoosh }).play());
+              // "Message was sent" side effects are deferred until a scheduled
+              // message is actually sent.
+              if (!options.scheduledSendAt) {
+                conversation.setMarkedUnread(false);
+
+                if (state.items.audioMessage) {
+                  drop(new Sound({ soundType: SoundType.Whoosh }).play());
+                }
               }
             },
           }
@@ -804,6 +836,7 @@ function sendMultiMediaMessage(
           'Error pulling attached files before send',
           Errors.toLogFormat(error)
         );
+        return undefined;
       }
     });
   };
@@ -1679,6 +1712,95 @@ export function resetComposer(conversationId: string): ResetComposerActionType {
     },
   };
 }
+/**
+ * Persists any pending debounced draft text immediately. Call this before
+ * reading `conversation.attributes.draft` (e.g. when scheduling a message) so
+ * recently typed text isn't missed.
+ */
+export function flushDraftSave(): void {
+  debouncedSaveDraft.flush();
+}
+
+/**
+ * Restores a draft into the conversation and asks the composer to put it back
+ * into the editor. Used by the "Undo" action of the scheduled-message toast.
+ */
+function restoreDraft(
+  conversationId: string,
+  {
+    messageText,
+    bodyRanges,
+    attachments,
+    isViewOnce,
+    quotedMessageId,
+  }: {
+    messageText: string;
+    bodyRanges: DraftBodyRanges;
+    attachments: ReadonlyArray<AttachmentDraftType>;
+    isViewOnce?: boolean;
+    quotedMessageId?: string;
+  }
+): AsyncStateThunk<
+  | ReplaceAttachmentsActionType
+  | RestoreDraftActionType
+  | SetQuotedMessageActionType
+  | SetViewOnceActionType
+  | ShowToastActionType
+> {
+  return async dispatch => {
+    const conversation = window.ConversationController.get(conversationId);
+    if (!conversation) {
+      log.warn(
+        `restoreDraft: conversation ${conversationId} not found, dropping draft`
+      );
+      return;
+    }
+
+    // Apply any pending debounced draft save first. Otherwise it could fire
+    // after this and overwrite the restored draft (e.g. with the cleared draft
+    // from the send that we are undoing).
+    debouncedSaveDraft.flush();
+
+    conversation.set({
+      draft: messageText,
+      draftBodyRanges: bodyRanges,
+      draftAttachments: [...attachments],
+      draftChanged: true,
+      draftTimestamp: Date.now(),
+    });
+
+    dispatch({
+      type: REPLACE_ATTACHMENTS,
+      payload: { conversationId, attachments },
+    });
+    dispatch({
+      type: RESTORE_DRAFT,
+      payload: { conversationId, messageText, bodyRanges },
+    });
+
+    await dispatch(
+      setViewOnce({
+        conversationId,
+        value: Boolean(isViewOnce),
+        toastNotify: false,
+      })
+    );
+
+    if (quotedMessageId) {
+      await dispatch(setQuoteByMessageId(conversationId, quotedMessageId));
+    }
+
+    try {
+      await DataWriter.updateConversation(conversation.attributes);
+    } catch (error) {
+      log.error(
+        `restoreDraft: failed to persist restored draft for ${conversationId}:`,
+        Errors.toLogFormat(error)
+      );
+    }
+  };
+}
+
 const debouncedSaveDraft = debounce(saveDraft, 100);
 
 function saveDraft(
@@ -1910,6 +2032,14 @@ export function reducer(
 
   if (action.type === RESET_COMPOSER) {
     return updateComposerState(state, action, () => ({}));
+  }
+
+  if (action.type === RESTORE_DRAFT) {
+    return updateComposerState(state, action, prevState => ({
+      restoreCounter: prevState.restoreCounter + 1,
+      restoredDraftBodyRanges: action.payload.bodyRanges,
+      restoredDraftText: action.payload.messageText,
+    }));
   }
 
   if (action.type === REPLACE_ATTACHMENTS) {

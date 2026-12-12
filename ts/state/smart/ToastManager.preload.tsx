@@ -12,12 +12,14 @@ import {
   UsernameOnboardingState,
 } from '../../types/globalModals.std.ts';
 import OS from '../../util/os/osPreload.dom.ts';
+import { createLogger } from '../../logging/log.std.ts';
 import { drop } from '../../util/drop.std.ts';
 import { getIntl } from '../selectors/user.std.ts';
 import {
   getGlobalModalsState,
   isShowingAnyModal as getIsShowingAnyModal,
 } from '../selectors/globalModals.std.ts';
+
 import { hasSelectedStoryData } from '../selectors/stories.preload.ts';
 import { shouldShowLightbox } from '../selectors/lightbox.std.ts';
 import {
@@ -33,6 +35,7 @@ import { useNavActions } from '../ducks/nav.std.ts';
 import { NavTab, SettingsPage } from '../../types/Nav.std.ts';
 import { getHasCompletedUsernameOnboarding } from '../selectors/items.dom.ts';
 import { ToastManager } from '../../components/ToastManager.dom.tsx';
+import { ToastType } from '../../types/Toast.std.ts';
 import type { WidthBreakpoint } from '../../components/_util.std.ts';
 import { getToast } from '../selectors/toast.std.ts';
 import { useDonationsActions } from '../ducks/donations.preload.ts';
@@ -45,6 +48,22 @@ import { pinReminderService } from '../../services/pinReminder.dom.ts';
 import { useStickersActions } from '../ducks/stickers.preload.ts';
 import { getNewLinkedDeviceMegaphone } from '../selectors/linkedDevices.std.ts';
 import { useLinkedDevicesActions } from '../ducks/linkedDevices.preload.ts';
+
+const log = createLogger('ToastManager');
+
+async function undoScheduledMessage(messageId: string): Promise<boolean> {
+  const { unscheduleScheduledMessage } =
+    await import('../../services/scheduledMessages.preload.ts');
+  const didUndo = await unscheduleScheduledMessage(messageId);
+
+  if (didUndo) {
+    const { notifyScheduledMessagesChanged } =
+      await import('../../services/scheduledMessagesManager.preload.ts');
+    notifyScheduledMessagesChanged();
+  }
+
+  return didUndo;
+}
 
 export type SmartPropsType = Readonly<{
   disableMegaphone?: boolean;
@@ -99,7 +118,7 @@ export const SmartToastManager = memo(function SmartToastManager({
 
   const { onUndoArchive } = useConversationsActions();
   const { retryCallQualitySurvey } = useCallingActions();
-  const { openFileInFolder, hideToast } = useToastActions();
+  const { openFileInFolder, hideToast, showToast } = useToastActions();
   const { togglePinReminder, toggleUsernameOnboarding } =
     useGlobalModalActions();
   const { interactWithMegaphone } = useMegaphonesActions();
@@ -110,6 +129,25 @@ export const SmartToastManager = memo(function SmartToastManager({
       drop(markStickerPackAsHidden(packId, false));
     },
     [markStickerPackAsHidden]
+  );
+
+  const onUndoScheduledMessage = useCallback(
+    async (messageId: string) => {
+      try {
+        const didUndo = await undoScheduledMessage(messageId);
+
+        if (!didUndo) {
+          showToast({ toastType: ToastType.ScheduledMessageUndoFailed });
+          return;
+        }
+
+        hideToast();
+      } catch (error) {
+        log.error('Failed to undo scheduled message:', error);
+        showToast({ toastType: ToastType.ScheduledMessageUndoFailed });
+      }
+    },
+    [hideToast, showToast]
   );
 
   let megaphone: AnyActionableMegaphone | undefined;
@@ -192,6 +230,7 @@ export const SmartToastManager = memo(function SmartToastManager({
       onShowDebugLog={handleShowDebugLog}
       onUndoArchive={onUndoArchive}
       onUndoHideStickerPack={onUndoHideStickerPack}
+      onUndoScheduledMessage={onUndoScheduledMessage}
       retryCallQualitySurvey={retryCallQualitySurvey}
       openFileInFolder={openFileInFolder}
       saveHeapSnapshot={saveHeapSnapshot}

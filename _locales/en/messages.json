@@ -12869,5 +12869,25 @@
   "icu:WhatsNew__8.36--0--fix": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker to your list of favorites so it's easy to stick with the ones you love.",
     "description": "(Deleted 2026/11/19) Release notes for 8.36"
+  },
+  "icu:ScheduledMessages__sent-on-startup": {
+    "messageformat": "{count, plural, =1 {One scheduled message was sent} other {# scheduled messages were sent}}",
+    "description": "Toast notification when delayed scheduled messages are sent on app startup"
+  },
+  "icu:ScheduledMessages__canceled": {
+    "messageformat": "{count, plural, =1 {A scheduled message could not be sent and was canceled} other {# scheduled messages could not be sent and were canceled}}",
+    "description": "Toast notification when scheduled messages are canceled because they can no longer be delivered (blocked contact, left group, deleted conversation)"
+  },
+  "icu:ScheduledMessages__toast-scheduled": {
+    "messageformat": "Message scheduled for {time}",
+    "description": "Toast notification when a message is successfully scheduled"
+  },
+  "icu:ScheduledMessages__toast-undo": {
+    "messageformat": "Undo",
+    "description": "Button to undo scheduling a message"
+  },
+  "icu:ScheduledMessages__undo-failed": {
+    "messageformat": "Couldn't undo the scheduled message",
+    "description": "Shown when a scheduled message cannot be restored to the composer (for example, because a new draft already exists)"
   }
 }

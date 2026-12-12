@@ -103,6 +103,7 @@ export type StorageAccessType = {
   hasCompletedSafetyNumberOnboarding: boolean;
   hasSeenGroupStoryEducationSheet: boolean;
   hasSeenNotificationProfileOnboarding: boolean;
+  hasSeenScheduledMessagesEducation: boolean;
   hasSeenKeyTransparencyOnboarding: boolean;
   hasViewedOnboardingStory: boolean;
   hasStoriesDisabled: boolean;
@@ -505,6 +506,7 @@ const STORAGE_KEYS_TO_REMOVE_AFTER_UNLINK = [
   'cqsTestMode',
   'deviceCreatedAt',
   'hasSeenNotificationProfileOnboarding',
+  'hasSeenScheduledMessagesEducation',
   'hasSeenKeyTransparencyOnboarding',
   'identityKeyMap',
   'lastAttemptedToRefreshProfilesAt',

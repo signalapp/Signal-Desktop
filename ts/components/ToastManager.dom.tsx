@@ -29,6 +29,7 @@ import { RemoteMegaphone } from './RemoteMegaphone.dom.tsx';
 import { PinReminderMegaphone } from './PinReminderMegaphone.dom.tsx';
 import { MAX_FAVORITE_STICKERS } from '../util/Stickers.std.ts';
 import { YouLinkedDeviceMegaphone } from './YouLinkedDeviceMegaphone.dom.tsx';
+import { formatDateTimeLong } from '../util/formatTimestamp.dom.ts';
 
 export type PropsType = {
   changeLocation: (newLocation: Location) => unknown;
@@ -44,6 +45,7 @@ export type PropsType = {
     options?: { wasPinned?: boolean }
   ) => unknown;
   onUndoHideStickerPack: (packId: string) => void;
+  onUndoScheduledMessage?: (messageId: string) => unknown;
   retryCallQualitySurvey: () => unknown;
   setDidResumeDonation: (didResume: boolean) => unknown;
   toast?: AnyToast;
@@ -66,6 +68,7 @@ function renderToast({
   onShowDebugLog,
   onUndoArchive,
   onUndoHideStickerPack,
+  onUndoScheduledMessage,
   retryCallQualitySurvey,
   setDidResumeDonation,
   OS,
@@ -1043,6 +1046,57 @@ function renderToast({
     return (
       <Toast onClose={hideToast}>
         {i18n('icu:StoryCreator__error--video-unsupported')}
+      </Toast>
+    );
+  }
+
+  if (toastType === ToastType.ScheduledMessagesSent) {
+    return (
+      <Toast onClose={hideToast}>
+        {i18n('icu:ScheduledMessages__sent-on-startup', {
+          count: toast.parameters.count,
+        })}
+      </Toast>
+    );
+  }
+
+  if (toastType === ToastType.ScheduledMessagesCanceled) {
+    return (
+      <Toast onClose={hideToast}>
+        {i18n('icu:ScheduledMessages__canceled', {
+          count: toast.parameters.count,
+        })}
+      </Toast>
+    );
+  }
+
+  if (toastType === ToastType.MessageScheduled) {
+    const formattedTime = formatDateTimeLong(
+      i18n,
+      toast.parameters.scheduledAt
+    );
+    return (
+      <Toast
+        onClose={hideToast}
+        timeout={5 * SECOND}
+        toastAction={{
+          label: i18n('icu:ScheduledMessages__toast-undo'),
+          onClick: () => {
+            onUndoScheduledMessage?.(toast.parameters.messageId);
+          },
+        }}
+      >
+        {i18n('icu:ScheduledMessages__toast-scheduled', {
+          time: formattedTime,
+        })}
+      </Toast>
+    );
+  }
+
+  if (toastType === ToastType.ScheduledMessageUndoFailed) {
+    return (
+      <Toast onClose={hideToast}>
+        {i18n('icu:ScheduledMessages__undo-failed')}
       </Toast>
     );
   }

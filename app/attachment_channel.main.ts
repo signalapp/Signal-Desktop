@@ -660,7 +660,7 @@ export function initialize({
       }: {
         path: string;
         from: 'attachment' | 'draft';
-        to: 'temporary' | 'attachment';
+        to: 'temporary' | 'draft' | 'attachment';
       }
     ) => {
       strictAssert(attachmentsDir != null, 'not initialized');
@@ -671,11 +671,11 @@ export function initialize({
       let targetDir: string;
       if (from === 'attachment') {
         strictAssert(
-          to === 'temporary',
+          to === 'temporary' || to === 'draft',
           `Unsupported target: ${to} for source: ${from}`
         );
         sourceDir = attachmentsDir;
-        targetDir = tempDir;
+        targetDir = to === 'temporary' ? tempDir : draftDir;
       } else if (from === 'draft') {
         strictAssert(
           to === 'attachment',

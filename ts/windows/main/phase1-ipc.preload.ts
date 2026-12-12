@@ -24,6 +24,7 @@ const Flags = {
   GV2_ENABLE_STATE_PROCESSING: true,
   GV2_MIGRATION_DISABLE_ADD: false,
   GV2_MIGRATION_DISABLE_INVITE: false,
+  SCHEDULED_MESSAGES: true,
 };
 
 window.Flags = Flags;

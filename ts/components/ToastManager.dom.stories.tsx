@@ -342,6 +342,23 @@ function getToast(toastType: ToastType): AnyToast {
       return { toastType: ToastType.VoiceNoteMustBeTheOnlyAttachment };
     case ToastType.WhoCanFindMeReadOnly:
       return { toastType: ToastType.WhoCanFindMeReadOnly };
+    case ToastType.MessageScheduled:
+      return {
+        toastType: ToastType.MessageScheduled,
+        parameters: { scheduledAt: Date.now(), messageId: 'message-id' },
+      };
+    case ToastType.ScheduledMessagesSent:
+      return {
+        toastType: ToastType.ScheduledMessagesSent,
+        parameters: { count: 1 },
+      };
+    case ToastType.ScheduledMessagesCanceled:
+      return {
+        toastType: ToastType.ScheduledMessagesCanceled,
+        parameters: { count: 1 },
+      };
+    case ToastType.ScheduledMessageUndoFailed:
+      return { toastType: ToastType.ScheduledMessageUndoFailed };
     default:
       throw missingCaseError(toastType);
   }

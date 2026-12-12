@@ -171,7 +171,7 @@ export type IPCType = {
     } & (
       | {
           from: 'attachment';
-          to: 'temporary';
+          to: 'temporary' | 'draft';
         }
       | {
           from: 'draft';
@@ -188,6 +188,7 @@ export type FeatureFlagType = {
   GV2_ENABLE_PRE_JOIN_FETCH: boolean;
   GV2_MIGRATION_DISABLE_ADD: boolean;
   GV2_MIGRATION_DISABLE_INVITE: boolean;
+  SCHEDULED_MESSAGES: boolean;
 };
 
 type AboutWindowPropsType = {

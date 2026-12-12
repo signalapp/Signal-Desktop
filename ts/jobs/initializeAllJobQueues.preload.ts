@@ -24,6 +24,10 @@ import { defunctCallLinkCleanupService } from '../services/expiring/defunctCallL
 import { chatFolderCleanupService } from '../services/expiring/chatFolderCleanupService.dom.ts';
 import { pinnedMessagesCleanupService } from '../services/expiring/pinnedMessagesCleanupService.preload.ts';
 import { deleteConversationMessagesJobQueue } from './deleteConversationMessagesJobQueue.preload.ts';
+import {
+  startScheduledMessagesManager,
+  stopScheduledMessagesManager,
+} from '../services/scheduledMessagesManager.preload.ts';
 
 type ServerType = {
   reportMessage: typeof reportMessage;
@@ -67,6 +71,7 @@ export function initializeAllJobQueues({
   drop(defunctCallLinkCleanupService.start('initializeAllJobQueues'));
   drop(chatFolderCleanupService.start('initializeAllJobQueues'));
   drop(pinnedMessagesCleanupService.start('initializeAllJobQueues'));
+  drop(startScheduledMessagesManager());
 }
 
 export async function shutdownAllJobQueues(): Promise<void> {
@@ -88,5 +93,6 @@ export async function shutdownAllJobQueues(): Promise<void> {
     defunctCallLinkCleanupService.stop('shutdownAllJobQueues'),
     chatFolderCleanupService.stop('shutdownAllJobQueues'),
     pinnedMessagesCleanupService.stop('shutdownAllJobQueues'),
+    stopScheduledMessagesManager(),
   ]);
 }

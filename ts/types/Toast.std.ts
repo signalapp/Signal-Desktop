@@ -99,6 +99,10 @@ export enum ToastType {
   StoryReply = 'StoryReply',
   StoryVideoError = 'StoryVideoError',
   StoryVideoUnsupported = 'StoryVideoUnsupported',
+  ScheduledMessagesSent = 'ScheduledMessagesSent',
+  ScheduledMessagesCanceled = 'ScheduledMessagesCanceled',
+  MessageScheduled = 'MessageScheduled',
+  ScheduledMessageUndoFailed = 'ScheduledMessageUndoFailed',
   TapToViewExpiredIncoming = 'TapToViewExpiredIncoming',
   TapToViewExpiredOutgoing = 'TapToViewExpiredOutgoing',
   TooManyMessagesToDeleteForEveryone = 'TooManyMessagesToDeleteForEveryone',
@@ -279,6 +283,19 @@ export type AnyToast =
   | { toastType: ToastType.StoryReply }
   | { toastType: ToastType.StoryVideoError }
   | { toastType: ToastType.StoryVideoUnsupported }
+  | {
+      toastType: ToastType.MessageScheduled;
+      parameters: { scheduledAt: number; messageId: string };
+    }
+  | {
+      toastType: ToastType.ScheduledMessagesSent;
+      parameters: { count: number };
+    }
+  | {
+      toastType: ToastType.ScheduledMessagesCanceled;
+      parameters: { count: number };
+    }
+  | { toastType: ToastType.ScheduledMessageUndoFailed }
   | { toastType: ToastType.TapToViewExpiredIncoming }
   | { toastType: ToastType.TapToViewExpiredOutgoing }
   | {
