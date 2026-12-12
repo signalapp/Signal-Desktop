@@ -747,6 +747,10 @@ async function createWindow() {
         ? join(rootDir, 'ts', 'windows', 'main', 'tsx.preload.js')
         : join(rootDir, 'bundles', 'preload', 'wrapper.js'),
       spellcheck,
+      // Scheduled messages are sent by a timer in this window. Don't let
+      // Chromium throttle it while the window is hidden, or messages could be
+      // sent late.
+      backgroundThrottling: false,
     },
     icon: windowIcon,
     ...pick(windowConfig, ['autoHideMenuBar', 'x', 'y']),
