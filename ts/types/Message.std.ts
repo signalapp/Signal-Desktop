@@ -57,6 +57,7 @@ const messageAttributesEraseBehavior: Record<
   requiredProtocolVersion: 'preserve',
   schemaMigrationAttempts: 'preserve',
   schemaVersion: 'preserve',
+  scheduledSendAt: 'preserve',
   seenStatus: 'preserve',
   sendStateByConversationId: 'preserve',
   serverGuid: 'preserve',

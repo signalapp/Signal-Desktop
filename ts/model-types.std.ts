@@ -323,6 +323,9 @@ export type MessageAttributesType = {
   // Used for all kinds of notifications, as well as incoming messages
   seenStatus?: SeenStatus;
 
+  // Should only be present for scheduled messages
+  scheduledSendAt?: number;
+
   // Should only be present for outgoing messages
   sendStateByConversationId?: SendStateByConversationId;
 

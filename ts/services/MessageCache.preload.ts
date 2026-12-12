@@ -88,6 +88,9 @@ export class MessageCache {
     const inMemory = items
       .map(id => this.getById(id))
       .filter(isNotNil)
+      // Unsent scheduled messages must not be mistaken for messages that were
+      // actually sent, matching the filter in `getMessagesBySentAt`.
+      .filter(model => model.get('scheduledSendAt') == null)
       .find(predicate);
 
     if (inMemory != null) {

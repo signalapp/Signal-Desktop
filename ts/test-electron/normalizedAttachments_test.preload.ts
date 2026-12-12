@@ -170,6 +170,7 @@ function composeMessage(
     storyId: undefined,
     expirationStartTimestamp: undefined,
     expireTimer: undefined,
+    scheduledSendAt: undefined,
     ...overrides,
   };
 }

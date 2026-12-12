@@ -328,7 +328,7 @@ import {
   getFilePathsReferencedByAttachment,
   getFilePathsReferencedByMessage,
 } from '../util/messageFilePaths.std.ts';
-import { createMessagesOnInsertTrigger } from './migrations/1500-search-polls.std.ts';
+import { createMessagesOnInsertTrigger } from './migrations/1920-scheduled-messages.std.ts';
 import { isValidPlaintextHash } from '../types/Crypto.std.ts';
 import type { Emoji } from '@signalapp/emoji';
 import { WalCheckpoints } from './WalCheckpoints.std.ts';
@@ -509,6 +509,10 @@ export const DataReader: ServerReadableInterface = {
   _getAllEditedMessages,
   getAllMessageIds,
   getMessagesBySentAt,
+  getScheduledMessagesDueBefore,
+  getScheduledMessagesForConversation,
+  getScheduledMessageCountForConversation,
+  getSoonestScheduledSendAt,
   getExpiredMessages,
   getMessagesUnexpectedlyMissingExpirationStartTimestamp,
   getSoonestMessageExpiry,
@@ -726,6 +730,10 @@ export const DataWriter: ServerWritableInterface = {
   _removeAllReactions,
   _removeAllMessages,
   _removeMessage: removeMessage,
+  updateScheduledSendAt,
+  updateScheduledMessageBody,
+  deleteScheduledMessage,
+  claimScheduledMessageForSend,
   clearCallHistory,
   _removeAllCallHistory,
   markCallHistoryDeleted,
@@ -2342,6 +2350,7 @@ function searchMessages(
       INNER JOIN
         messages ON messages.rowid = tmp_results.rowid
       WHERE
+        messages.scheduled_send_at IS NULL AND
         ${conversationFilter} AND
         ${unreadFilter}
       ORDER BY messages.received_at DESC, messages.sent_at DESC
@@ -2418,6 +2427,7 @@ function searchMessages(
           }
           AND messages.isViewOnce IS NOT 1
           AND messages.storyId IS NULL
+          AND messages.scheduled_send_at IS NULL
         FULL OUTER JOIN (
           ${ftsFragment}
         ) as ftsResults
@@ -2502,6 +2512,7 @@ function hasUserInitiatedMessages(
     INDEXED BY message_user_initiated
     WHERE
       conversationId IS $conversationId AND
+      scheduled_send_at IS NULL AND
       isUserInitiatedMessage IS 1
   );
   `,
@@ -2526,6 +2537,7 @@ function getMostRecentAddressableMessages(
     INDEXED BY messages_by_date_addressable
     WHERE
       conversationId IS ${conversationId} AND
+      scheduled_send_at IS NULL AND
       isAddressableMessage = 1
     ORDER BY received_at DESC, sent_at DESC
     LIMIT ${limit};
@@ -2550,6 +2562,7 @@ function getMostRecentAddressableNondisappearingMessages(
     WHERE
       expireTimer IS NULL AND
       conversationId IS ${conversationId} AND
+      scheduled_send_at IS NULL AND
       isAddressableMessage = 1
     ORDER BY received_at DESC, sent_at DESC
     LIMIT ${limit};
@@ -3295,6 +3308,7 @@ function saveMessage(
     readStatus,
     expireTimer,
     expirationStartTimestamp,
+    scheduledSendAt,
     seenStatus: originalSeenStatus,
     serverTimestamp,
     unidentifiedDeliveryReceived,
@@ -3430,6 +3444,7 @@ function saveMessage(
     timestamp: timestamp ?? 0,
     readStatus: readStatus ?? null,
     seenStatus: seenStatus ?? SeenStatus.NotApplicable,
+    scheduled_send_at: scheduledSendAt ?? null,
     serverTimestamp: serverTimestamp ?? null,
     unidentifiedDeliveryReceived: unidentifiedDeliveryReceived ? 1 : 0,
   } satisfies Omit<MessageTypeUnhydrated, 'json'>;
@@ -3571,6 +3586,119 @@ function removeMessages(db: WritableDB, ids: ReadonlyArray<string>): void {
   );
 }
 
+function updateScheduledSendAt(
+  db: WritableDB,
+  id: string,
+  scheduledSendAt: number | null
+): boolean {
+  // `scheduled_send_at` is the single source of truth for scheduled messages;
+  // it is deliberately kept out of the message JSON blob (see `saveMessage`).
+  //
+  // This is a compare-and-swap: it only succeeds if the message is still
+  // scheduled, so we cannot reschedule (and thus re-send) a message that has
+  // already been sent or deleted, and cannot "cancel" a message that was never
+  // scheduled.
+  const result =
+    scheduledSendAt == null
+      ? db
+          .prepare(
+            `
+            UPDATE messages
+            SET scheduled_send_at = NULL
+            WHERE id = $id AND scheduled_send_at IS NOT NULL;
+            `
+          )
+          .run({ id })
+      : db
+          .prepare(
+            `
+            UPDATE messages
+            SET scheduled_send_at = $scheduledSendAt
+            WHERE id = $id AND scheduled_send_at IS NOT NULL;
+            `
+          )
+          .run({ id, scheduledSendAt });
+
+  return result.changes === 1;
+}
+
+function deleteScheduledMessage(db: WritableDB, id: string): boolean {
+  // Compare-and-delete: if the message was claimed for sending (or already
+  // deleted) between the caller's read and this call, do nothing.
+  const result = db
+    .prepare(
+      `
+      DELETE FROM messages
+      WHERE id = $id AND scheduled_send_at IS NOT NULL;
+      `
+    )
+    .run({ id });
+
+  return result.changes === 1;
+}
+
+function claimScheduledMessageForSend(
+  db: WritableDB,
+  id: string,
+  timestamp: number,
+  receivedAt: number,
+  jobToInsert: Readonly<StoredJob>
+): boolean {
+  // Claiming the message (clearing `scheduled_send_at`) and inserting the send
+  // job must be atomic. Otherwise a crash in between leaves the message with no
+  // scheduled time and no job, so it would never be sent.
+  //
+  // `received_at` is the message-ordering counter, not a timestamp. It must be a
+  // fresh `incrementMessageCounter()` value so the message appears at the time
+  // it is actually sent (and keep ordering consistent with later messages).
+  return db.transaction(() => {
+    const result = db
+      .prepare(
+        `
+        UPDATE messages
+        SET
+          scheduled_send_at = NULL,
+          timestamp = $timestamp,
+          sent_at = $timestamp,
+          received_at = $receivedAt,
+          received_at_ms = $timestamp
+        WHERE id = $id AND scheduled_send_at IS NOT NULL;
+        `
+      )
+      .run({ id, timestamp, receivedAt });
+
+    if (result.changes !== 1) {
+      // Already sent (or deleted) by someone else - do not enqueue.
+      return false;
+    }
+
+    insertJob(db, jobToInsert);
+    return true;
+  })();
+}
+
+function updateScheduledMessageBody(
+  db: WritableDB,
+  id: string,
+  body: string
+): boolean {
+  // Body ranges (mentions, formatting) are tied to the old text, so we drop
+  // them when the body is edited rather than leaving stale offsets behind.
+  const result = db
+    .prepare(
+      `
+    UPDATE messages
+    SET
+      body = $body,
+      json = json_remove(ifnull(json, '{}'), '$.bodyRanges')
+    WHERE id = $id AND scheduled_send_at IS NOT NULL;
+    `
+    )
+    .run({ id, body });
+
+  return result.changes === 1;
+}
+
 function getMessageById(db: ReadableDB, id: string): MessageType | undefined {
   return db.transaction(() => {
     const row = db
@@ -3685,6 +3813,7 @@ function getMessageByAuthorAciAndSentAt(
       FROM messages
       WHERE ${senderPredicate}
         AND messages.sent_at = ${sentAtTimestamp}
+        AND messages.scheduled_send_at IS NULL
     `;
 
     const [query, params] = options.includeEdits
@@ -3970,6 +4099,7 @@ function getUnreadPollVotesAndMarkRead(
         WHERE
           conversationId = $conversationId AND
           hasUnreadPollVotes = 1 AND
+          scheduled_send_at IS NULL AND
           received_at <= $readMessageReceivedAt AND
           type IS 'outgoing'
         RETURNING id, conversationId, sent_at AS targetTimestamp, type;
@@ -3996,6 +4126,7 @@ function markPollVoteAsRead(
         SET hasUnreadPollVotes = 0
         WHERE
           sent_at = $sent_at AND
+          scheduled_send_at IS NULL AND
           hasUnreadPollVotes = 1 AND
           type IS 'outgoing'
         RETURNING ${MESSAGE_COLUMNS.join(', ')};
@@ -4138,6 +4269,7 @@ function getRecentStoryReplies(
     FROM messages
     WHERE
       (${messageId ?? null} IS NULL OR id IS NOT ${messageId ?? null}) AND
+      scheduled_send_at IS NULL AND
       isStory IS 0 AND
       storyId IS ${storyId} AND
       (
@@ -4216,6 +4348,7 @@ function getAdjacentMessagesByConversation(
           ? sqlFragment`hasFileAttachments IS 1 AND isViewOnce IS 0 AND`
           : sqlFragment``
       }
+      scheduled_send_at IS NULL AND
       isStory IS 0 AND
       (${_storyIdPredicate(storyId, includeStoryReplies)}) AND
       (
@@ -4337,6 +4470,7 @@ function getOldestMessageForConversation(
   const [query, params] = sql`
     SELECT received_at, sent_at, id FROM messages WHERE
         conversationId = ${conversationId} AND
+        scheduled_send_at IS NULL AND
         isStory IS 0 AND
         (${_storyIdPredicate(storyId, includeStoryReplies)})
       ORDER BY received_at ASC, sent_at ASC
@@ -4369,6 +4503,7 @@ function getNewestMessageForConversation(
   const [query, params] = sql`
     SELECT received_at, sent_at, id FROM messages WHERE
         conversationId = ${conversationId} AND
+        scheduled_send_at IS NULL AND
         isStory IS 0 AND
         (${_storyIdPredicate(storyId, includeStoryReplies)})
       ORDER BY received_at DESC, sent_at DESC
@@ -4404,6 +4539,7 @@ function getMessagesBetween(
     WHERE
       conversationId = ${conversationId} AND
       (${_storyIdPredicate(storyId, includeStoryReplies)}) AND
+      scheduled_send_at IS NULL AND
       isStory IS 0 AND
       (
         received_at > ${after.received_at}
@@ -4444,6 +4580,7 @@ function getNearbyMessageFromDeletedSet(
       SELECT id FROM messages WHERE
         conversationId = ${conversationId} AND
         (${_storyIdPredicate(storyId, includeStoryReplies)}) AND
+        scheduled_send_at IS NULL AND
         isStory IS 0 AND
         id NOT IN (${sqlJoin(deletedMessageIds)}) AND
         type IN ('incoming', 'outgoing')
@@ -4493,6 +4630,7 @@ function getLastConversationActivity(
       INDEXED BY messages_activity
       WHERE
         conversationId IS $conversationId AND
+        scheduled_send_at IS NULL AND
         shouldAffectActivity IS 1 AND
         isTimerChangeFromSync IS 0 AND
         ${includeStoryReplies ? '' : 'storyId IS NULL AND'}
@@ -4535,6 +4673,7 @@ function getLastConversationPreview(
         INDEXED BY ${index}
         WHERE
           conversationId IS $conversationId AND
+          scheduled_send_at IS NULL AND
           shouldAffectPreview IS 1 AND
           isGroupLeaveEventFromOther IS 0
           ${includeStoryReplies ? '' : 'AND storyId IS NULL'}
@@ -4591,7 +4730,8 @@ function getLastConversationMessage(
       .prepare(
         `
       SELECT ${MESSAGE_COLUMNS.join(', ')} FROM messages WHERE
-        conversationId = $conversationId
+        conversationId = $conversationId AND
+        scheduled_send_at IS NULL
       ORDER BY received_at DESC, sent_at DESC
       LIMIT 1;
       `
@@ -4623,6 +4763,7 @@ function getOldestUnseenMessageForConversation(
     SELECT received_at, sent_at, id FROM messages WHERE
       conversationId = ${conversationId} AND
       seenStatus = ${SeenStatus.Unseen} AND
+      scheduled_send_at IS NULL AND
       isStory IS 0 AND
       (${_storyIdPredicate(storyId, includeStoryReplies)})
     ORDER BY received_at ASC, sent_at ASC
@@ -4653,6 +4794,7 @@ function getOldestUnreadMentionOfMeForConversation(
         conversationId = ${conversationId} AND
         readStatus = ${ReadStatus.Unread} AND
         mentionsMe IS 1 AND
+        scheduled_send_at IS NULL AND
         isStory IS 0 AND
         (${_storyIdPredicate(options.storyId, options.includeStoryReplies)})
       ORDER BY received_at ASC, sent_at ASC
@@ -4679,6 +4821,7 @@ function getTotalUnreadForConversation(
     WHERE
       conversationId = ${conversationId} AND
       readStatus = ${ReadStatus.Unread} AND
+      scheduled_send_at IS NULL AND
       isStory IS 0 AND
       (${_storyIdPredicate(storyId, includeStoryReplies)})
   `;
@@ -4708,6 +4851,7 @@ function getTotalUnreadMentionsOfMeForConversation(
       conversationId = ${conversationId} AND
       readStatus = ${ReadStatus.Unread} AND
       mentionsMe IS 1 AND
+      scheduled_send_at IS NULL AND
       isStory IS 0 AND
       (${_storyIdPredicate(storyId, includeStoryReplies)})
   `;
@@ -4736,6 +4880,7 @@ function getTotalUnseenForConversation(
       WHERE
         conversationId = ${conversationId} AND
         seenStatus = ${SeenStatus.Unseen} AND
+        scheduled_send_at IS NULL AND
         isStory IS 0 AND
         (${_storyIdPredicate(storyId, includeStoryReplies)})
   `;
@@ -5756,6 +5901,9 @@ function hasMedia(db: ReadableDB, conversationId: string): boolean {
             attachmentType IS 'attachment' AND
             messageType IN ('incoming', 'outgoing') AND
             isViewOnce IS NOT 1 AND
+            messageId NOT IN (
+              SELECT id FROM messages WHERE scheduled_send_at IS NOT NULL
+            ) AND
             contentType IS NOT NULL AND
             contentType IS NOT '' AND
             contentType IS NOT 'text/x-signal-plain'
@@ -5772,6 +5920,7 @@ function hasMedia(db: ReadableDB, conversationId: string): boolean {
           INDEXED BY messages_hasPreviews
           WHERE
             conversationId IS ${conversationId} AND
+            scheduled_send_at IS NULL AND
             type IN ('incoming', 'outgoing') AND
             isViewOnce IS NOT 1 AND
             hasPreviews IS 1
@@ -5788,6 +5937,7 @@ function hasMedia(db: ReadableDB, conversationId: string): boolean {
           INDEXED BY messages_hasContacts
           WHERE
             conversationId IS ${conversationId} AND
+            scheduled_send_at IS NULL AND
             type IN ('incoming', 'outgoing') AND
             isViewOnce IS NOT 1 AND
             hasContacts IS 1
@@ -5935,6 +6085,7 @@ function getSortedMedia(
       message_attachments.conversationId IS ${conversationId} AND
       message_attachments.editHistoryIndex IS -1 AND
       message_attachments.attachmentType IS 'attachment' AND
+      messages.scheduled_send_at IS NULL AND
       (
         ${sortFilter}
       ) AND
@@ -6051,6 +6202,7 @@ function getSortedNonAttachmentMedia(
     INDEXED BY ${index}
     WHERE
       conversationId IS ${conversationId} AND
+      scheduled_send_at IS NULL AND
       (${predicate}) AND
       isViewOnce IS NOT 1 AND
       type IN ('incoming', 'outgoing') AND
@@ -6307,6 +6459,7 @@ function getMessagesBySentAt(
       SELECT ${MESSAGE_COLUMNS_FRAGMENT}
       FROM messages
       WHERE sent_at = ${sentAt}
+        AND scheduled_send_at IS NULL
       ORDER BY messages.received_at DESC, messages.sent_at DESC;
     `;
 
@@ -6314,6 +6467,87 @@ function getMessagesBySentAt(
 
     return hydrateMessages(db, rows);
   })();
+}
+
+function getScheduledMessagesDueBefore(
+  db: ReadableDB,
+  timestamp: number
+): Array<MessageType> {
+  return db.transaction(() => {
+    const [query, params] = sql`
+      SELECT ${MESSAGE_COLUMNS_FRAGMENT}
+      FROM messages
+      WHERE scheduled_send_at IS NOT NULL
+        AND scheduled_send_at <= ${timestamp}
+      ORDER BY scheduled_send_at ASC;
+    `;
+
+    const rows = db.prepare(query).all<MessageTypeUnhydrated>(params);
+
+    return hydrateMessages(db, rows);
+  })();
+}
+
+function getScheduledMessagesForConversation(
+  db: ReadableDB,
+  conversationId: string
+): Array<MessageType> {
+  return db.transaction(() => {
+    const [query, params] = sql`
+      SELECT ${MESSAGE_COLUMNS_FRAGMENT}
+      FROM messages
+      WHERE conversationId = ${conversationId}
+        AND scheduled_send_at IS NOT NULL
+      ORDER BY scheduled_send_at ASC;
+    `;
+
+    const rows = db.prepare(query).all<MessageTypeUnhydrated>(params);
+
+    return hydrateMessages(db, rows);
+  })();
+}
+
+function getScheduledMessageCountForConversation(
+  db: ReadableDB,
+  conversationId: string
+): number {
+  const count = db
+    .prepare(
+      `
+      SELECT count(1)
+      FROM messages
+      WHERE conversationId = $conversationId
+        AND scheduled_send_at IS NOT NULL;
+      `,
+      { pluck: true }
+    )
+    .get<number>({ conversationId });
+
+  return count ?? 0;
+}
+
+function getSoonestScheduledSendAt(
+  db: ReadableDB,
+  excludeIds: ReadonlyArray<string> = []
+): number | undefined {
+  // Failed messages that are waiting for a retry are excluded so they don't
+  // mask the next message that is actually ready to be sent.
+  const [query, params] = excludeIds.length
+    ? sql`
+        SELECT MIN(scheduled_send_at) AS soonest
+        FROM messages
+        WHERE scheduled_send_at IS NOT NULL
+          AND id NOT IN (${sqlJoin(excludeIds)});
+      `
+    : sql`
+        SELECT MIN(scheduled_send_at) AS soonest
+        FROM messages
+        WHERE scheduled_send_at IS NOT NULL;
+      `;
+
+  const row = db.prepare(query).get<{ soonest: number | null }>(params);
+
+  return row?.soonest ?? undefined;
 }
 
 function getExpiredMessages(db: ReadableDB): Array<MessageType> {
@@ -6326,6 +6560,7 @@ function getExpiredMessages(db: ReadableDB): Array<MessageType> {
       SELECT ${MESSAGE_COLUMNS.join(', ')}, expiresAt
       FROM messages
       WHERE
+        scheduled_send_at IS NULL AND
         expiresAt <= $now
       ORDER BY expiresAt ASC;
       `
@@ -6346,6 +6581,7 @@ function getMessagesUnexpectedlyMissingExpirationStartTimestamp(
       SELECT ${MESSAGE_COLUMNS.join(', ')} FROM messages
       INDEXED BY messages_unexpectedly_missing_expiration_start_timestamp
       WHERE
+        scheduled_send_at IS NULL AND
         expireTimer > 0 AND
         expirationStartTimestamp IS NULL AND (
           readStatus = ${ReadStatus.Read} OR
@@ -6392,6 +6628,7 @@ function getNextTapToViewMessageTimestampToAgeOut(
       WHERE
         -- we want this query to use the messages_view_once index rather than received_at
         likelihood(isViewOnce = 1, 0.01)
+        AND scheduled_send_at IS NULL
         AND (isErased IS NULL OR isErased != 1)
       ORDER BY received_at ASC, sent_at ASC
       LIMIT 1;
@@ -6420,6 +6657,7 @@ function getTapToViewMessagesNeedingErase(
       FROM messages
       WHERE
         isViewOnce = 1
+        AND scheduled_send_at IS NULL
         AND (isErased IS NULL OR isErased != 1)
         AND (
           IFNULL(received_at_ms, 0) <= $maxTimestamp
@@ -9385,6 +9623,9 @@ function pageBackupMessages(
     FROM messages
     WHERE
       rowid > ${cursor?.lastRowId ?? 0}
+      -- Scheduled (not yet sent) messages are local-only and intentionally
+      -- excluded from backups, matching Android.
+      AND scheduled_send_at IS NULL
     ORDER BY rowid ASC
     LIMIT ${LIMIT}
   `;
@@ -9919,6 +10160,7 @@ const selectMentionsFromMessages = `
     bodyRanges.value ->> 'length' as length
   FROM messages, json_each(messages.json ->> 'bodyRanges') as bodyRanges
   WHERE bodyRanges.value ->> 'mentionAci' IS NOT NULL
+    AND messages.scheduled_send_at IS NULL
 `;
 
 function disableFSync(db: WritableDB): void {
@@ -9965,7 +10207,7 @@ function backfillMessagesFtsTable(db: WritableDB): void {
     INSERT OR REPLACE INTO messages_fts (rowid, body)
       SELECT rowid, searchableText
       FROM messages
-      WHERE isSearchable = 1;
+      WHERE isSearchable = 1 AND scheduled_send_at IS NULL;
   `);
 }
 

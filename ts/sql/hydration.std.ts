@@ -87,6 +87,7 @@ function hydrateMessageTableColumns(row: MessageTypeUnhydrated): MessageType {
     received_at_ms,
     schemaVersion,
     serverGuid,
+    scheduled_send_at,
     sent_at,
     source,
     sourceServiceId,
@@ -100,11 +101,13 @@ function hydrateMessageTableColumns(row: MessageTypeUnhydrated): MessageType {
     unidentifiedDeliveryReceived,
   } = row;
 
+  const jsonParsed = JSON.parse(json) as Omit<
+    MessageType,
+    (typeof MESSAGE_COLUMNS)[number]
+  >;
+
   return {
-    ...(JSON.parse(json) as Omit<
-      MessageType,
-      (typeof MESSAGE_COLUMNS)[number]
-    >),
+    ...jsonParsed,
 
     id,
     body: dropNull(body),
@@ -118,6 +121,7 @@ function hydrateMessageTableColumns(row: MessageTypeUnhydrated): MessageType {
     received_at_ms: dropNull(received_at_ms),
     schemaVersion: dropNull(schemaVersion),
     serverGuid: dropNull(serverGuid),
+    scheduledSendAt: dropNull(scheduled_send_at),
     sent_at: sent_at || 0,
     source: dropNull(source),
     sourceServiceId: dropNull(sourceServiceId) as ServiceIdString | undefined,

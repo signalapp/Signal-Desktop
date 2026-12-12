@@ -1518,7 +1518,8 @@ CREATE TABLE messages (
       json_array_length(json, '$.contact'),
       0
     ) > 0
-  )
+  ),
+  scheduled_send_at INTEGER DEFAULT NULL
 )
 ```
 
@@ -1709,6 +1710,20 @@ CREATE INDEX messages_conversation_no_story_id ON messages (
 </details>
 
 <details>
+<summary>Index: messages → messages_conversation_scheduled_send_at</summary>
+
+```sql
+CREATE INDEX messages_conversation_scheduled_send_at ON messages (
+  conversationId,
+  scheduled_send_at
+)
+WHERE
+  scheduled_send_at IS NOT NULL
+```
+
+</details>
+
+<details>
 <summary>Index: messages → messages_conversationId_expirationStartTimestamp</summary>
 
 ```sql
@@ -1881,6 +1896,17 @@ WHERE
 
 ```sql
 CREATE INDEX messages_receipt ON messages (sent_at)
+```
+
+</details>
+
+<details>
+<summary>Index: messages → messages_scheduled_send_at</summary>
+
+```sql
+CREATE INDEX messages_scheduled_send_at ON messages (scheduled_send_at)
+WHERE
+  scheduled_send_at IS NOT NULL
 ```
 
 </details>
@@ -2133,7 +2159,8 @@ END
 <summary>Trigger: messages → messages_on_insert</summary>
 
 ```sql
-CREATE TRIGGER messages_on_insert AFTER INSERT ON messages WHEN new.isSearchable IS 1 BEGIN
+CREATE TRIGGER messages_on_insert AFTER INSERT ON messages WHEN new.isSearchable IS 1
+AND new.scheduled_send_at IS NULL BEGIN
 INSERT INTO
   messages_fts (rowid, body)
 VALUES
@@ -2171,6 +2198,7 @@ FROM
   ) as bodyRanges
 WHERE
   bodyRanges.value ->> 'mentionAci' IS NOT NULL
+  AND messages.scheduled_send_at IS NULL
   AND messages.id = new.id;
 
 END
@@ -2184,12 +2212,25 @@ END
 ```sql
 CREATE TRIGGER messages_on_update AFTER
 UPDATE ON messages WHEN new.isSearchable IS 1
-AND old.searchableText IS NOT new.searchableText BEGIN
-UPDATE messages_fts
-SET
-  body = new.searchableText
+AND new.scheduled_send_at IS NULL
+AND (
+  old.searchableText IS NOT new.searchableText
+  OR (
+    old.scheduled_send_at IS NOT NULL
+    AND new.scheduled_send_at IS NULL
+  )
+) BEGIN
+DELETE FROM messages_fts
 WHERE
-  rowId = new.rowId;
+  rowid = new.rowid;
+
+INSERT INTO
+  messages_fts (rowid, body)
+VALUES
+  (
+    new.rowid,
+    new.searchableText
+  );
 
 END
 ```
@@ -2225,6 +2266,7 @@ FROM
   ) as bodyRanges
 WHERE
   bodyRanges.value ->> 'mentionAci' IS NOT NULL
+  AND messages.scheduled_send_at IS NULL
   AND messages.id = new.id;
 
 END

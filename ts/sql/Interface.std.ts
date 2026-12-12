@@ -201,6 +201,7 @@ export const MESSAGE_NON_PRIMARY_KEY_COLUMNS = [
   'received_at',
   'received_at_ms',
   'schemaVersion',
+  'scheduled_send_at',
   'serverGuid',
   'sent_at',
   'source',
@@ -245,6 +246,7 @@ export type MessageTypeUnhydrated = {
   received_at: number | null;
   received_at_ms: number | null;
   schemaVersion: number | null;
+  scheduled_send_at: number | null;
   serverGuid: string | null;
   sent_at: number | null;
   source: string | null;
@@ -995,6 +997,14 @@ type ReadableInterface = {
   _getAllEditedMessages: () => Array<{ messageId: string; sentAt: number }>;
   getAllMessageIds: () => Array<string>;
   getMessagesBySentAt: (sentAt: number) => Array<MessageType>;
+  getScheduledMessagesDueBefore: (timestamp: number) => Array<MessageType>;
+  getScheduledMessagesForConversation: (
+    conversationId: string
+  ) => Array<MessageType>;
+  getScheduledMessageCountForConversation: (conversationId: string) => number;
+  getSoonestScheduledSendAt: (
+    excludeIds?: ReadonlyArray<string>
+  ) => number | undefined;
   getExpiredMessages: () => Array<MessageType>;
   getMessagesUnexpectedlyMissingExpirationStartTimestamp: () => Array<MessageType>;
   getSoonestMessageExpiry: () => undefined | number;
@@ -1340,6 +1350,25 @@ type WritableInterface = {
   _removeAllReactions: () => void;
   _removeAllMessages: () => void;
   _removeMessage: (id: string) => void;
+  // Returns whether the message was still scheduled when the update ran.
+  updateScheduledSendAt: (
+    id: string,
+    scheduledSendAt: number | null
+  ) => boolean;
+  updateScheduledMessageBody: (id: string, body: string) => boolean;
+  // Atomically deletes the message only if it is still scheduled, so a message
+  // that was claimed for sending in the meantime is not deleted underneath the
+  // send job.
+  deleteScheduledMessage: (id: string) => boolean;
+  // Atomically claims a scheduled message for sending (only succeeds if it is
+  // still scheduled) and inserts the send job in the same transaction.
+  // `receivedAt` is a fresh message-ordering counter (not a timestamp).
+  claimScheduledMessageForSend: (
+    id: string,
+    timestamp: number,
+    receivedAt: number,
+    jobToInsert: Readonly<StoredJob>
+  ) => boolean;
   incrementMessagesMigrationAttempts: (
     messageIds: ReadonlyArray<string>
   ) => void;

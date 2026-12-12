@@ -4,7 +4,7 @@
 import type { WritableDB } from '../Interface.std.ts';
 import { sql } from '../util.std.ts';
 
-export const createMessagesOnInsertTrigger = sql`
+const createMessagesOnInsertTrigger = sql`
   CREATE TRIGGER messages_on_insert AFTER INSERT ON messages
     WHEN new.isSearchable IS 1
     BEGIN
