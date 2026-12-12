@@ -56,6 +56,7 @@ export function Slider({
   };
 
   const handleMouseUp = () => {
+    diff.current = 0;
     document.removeEventListener('mouseup', handleMouseUp);
     document.removeEventListener('mousemove', handleValueChange);
   };
@@ -110,7 +111,11 @@ export function Slider({
     <div
       aria-label={label}
       className={classNames('Slider', className)}
-      onClick={handleValueChange}
+      onClick={ev => {
+        if (ev.target === ev.currentTarget) {
+          handleValueChange(ev);
+        }
+      }}
       onKeyDown={handleKeyDown}
       ref={sliderRef}
       role="button"
