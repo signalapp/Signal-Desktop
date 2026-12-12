@@ -92,6 +92,39 @@ describe('NotificationProfile', () => {
       assert.deepEqual(actual, expected);
     });
 
+    it('keeps Sunday morning schedules on local time across clock changes', () => {
+      const profile = createBasicProfile({
+        scheduleEnabled: true,
+        scheduleDaysEnabled: {
+          [DayOfWeek.MONDAY]: false,
+          [DayOfWeek.TUESDAY]: false,
+          [DayOfWeek.WEDNESDAY]: false,
+          [DayOfWeek.THURSDAY]: false,
+          [DayOfWeek.FRIDAY]: false,
+          [DayOfWeek.SATURDAY]: false,
+          [DayOfWeek.SUNDAY]: true,
+        },
+        scheduleStartTime: 900,
+        scheduleEndTime: 1000,
+      });
+      for (const [month, day] of [
+        [2, 29],
+        [9, 25],
+      ] as const) {
+        const actual = findNextProfileEvent({
+          override: undefined,
+          profiles: [profile],
+          time: new Date(2026, month, day, 9, 30).getTime(),
+        });
+
+        assert.deepEqual(actual, {
+          type: 'willDisable',
+          activeProfile: profile.id,
+          willDisableAt: new Date(2026, month, day, 10).getTime(),
+        });
+      }
+    });
+
     it('should return noChange with no profiles with schedules', () => {
       const expected: NextProfileEvent = {
         type: 'noChange',
@@ -1056,6 +1089,19 @@ describe('NotificationProfile', () => {
   });
 
   describe('getEndTime', () => {
+    it('ends an overnight schedule on the next local morning', () => {
+      for (const [month, day] of [
+        [2, 29],
+        [9, 25],
+      ] as const) {
+        const actual = getEndTime(new Date(2026, month, day - 1).getTime(), {
+          scheduleStartTime: 2200,
+          scheduleEndTime: 900,
+        });
+        assert.strictEqual(actual, new Date(2026, month, day, 9).getTime());
+      }
+    });
+
     it('returns end time for today if it is later', () => {
       const scheduleStartTime = 1100;
       const scheduleEndTime = 1200;
