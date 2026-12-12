@@ -11,6 +11,10 @@ import type {
 import type { ConversationType } from '../state/ducks/conversations.preload.ts';
 import type { ServiceIdString } from '../types/ServiceId.std.ts';
 import { isConversationUnregistered } from './isConversationUnregistered.std.ts';
+import {
+  groupByFirstInitial,
+  type FirstInitialSection,
+} from './groupByFirstInitial.std.ts';
 
 export type GroupMemberships = {
   memberships: ReadonlyArray<GroupV2Membership>;
@@ -78,3 +82,16 @@ export const getGroupMemberships = (
     []
   ),
 });
+
+export function groupMembersByFirstInitial(
+  members: ReadonlyArray<GroupV2Membership>
+): ReadonlyArray<FirstInitialSection<GroupV2Membership>> {
+  const collator = new Intl.Collator(undefined, { sensitivity: 'base' });
+  const sorted = members.toSorted((a, b) =>
+    collator.compare(a.member.title, b.member.title)
+  );
+  return groupByFirstInitial(
+    sorted,
+    ({ member }) => member.titleNoDefault ?? ''
+  );
+}
