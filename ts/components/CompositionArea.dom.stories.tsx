@@ -123,6 +123,8 @@ export default {
     // ViewOnce
     isViewOnce: false,
     setViewOnce: action('setViewOnce'),
+    // Schedule message
+    openScheduleMessageModal: action('openScheduleMessageModal'),
     // CompositionInput
     onEditorStateChange: action('onEditorStateChange'),
     onTextTooLong: action('onTextTooLong'),

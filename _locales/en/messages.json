@@ -12870,6 +12870,110 @@
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker to your list of favorites so it's easy to stick with the ones you love.",
     "description": "(Deleted 2026/11/19) Release notes for 8.36"
   },
+  "icu:or": {
+    "messageformat": "or",
+    "description": "Conjunction separating alternative options"
+  },
+  "icu:Keyboard--schedule-message": {
+    "messageformat": "Schedule the message you're writing",
+    "description": "Shown in the shortcuts guide"
+  },
+  "icu:ScheduledMessages__title": {
+    "messageformat": "Schedule Message",
+    "description": "Title of the schedule message modal"
+  },
+  "icu:ScheduledMessages__later-today": {
+    "messageformat": "Later today",
+    "description": "Option to schedule message for later today"
+  },
+  "icu:ScheduledMessages__tomorrow-morning": {
+    "messageformat": "Tomorrow morning",
+    "description": "Option to schedule message for tomorrow morning (8 AM)"
+  },
+  "icu:ScheduledMessages__tomorrow-afternoon": {
+    "messageformat": "Tomorrow afternoon",
+    "description": "Option to schedule message for tomorrow afternoon (12 PM)"
+  },
+  "icu:ScheduledMessages__tomorrow-evening": {
+    "messageformat": "Tomorrow evening",
+    "description": "Option to schedule message for tomorrow evening (6 PM)"
+  },
+  "icu:ScheduledMessages__pick-a-time": {
+    "messageformat": "Pick a time",
+    "description": "Option to pick a custom time for scheduled message"
+  },
+  "icu:ScheduledMessages__timezone": {
+    "messageformat": "Timezone: {timezone}",
+    "description": "Shows the timezone being used for scheduling"
+  },
+  "icu:ScheduledMessages__schedule": {
+    "messageformat": "Schedule",
+    "description": "Button label to schedule message"
+  },
+  "icu:ScheduledMessages__invalid-date": {
+    "messageformat": "Invalid date or time",
+    "description": "Error when user selects invalid date/time"
+  },
+  "icu:ScheduledMessages__must-be-future": {
+    "messageformat": "Scheduled time must be in the future",
+    "description": "Error when user selects past time"
+  },
+  "icu:ScheduledMessages__select-option": {
+    "messageformat": "Please select a scheduling option",
+    "description": "Error when user attempts to schedule without selecting an option"
+  },
+  "icu:ScheduledMessages__invalid-selection": {
+    "messageformat": "Invalid scheduling option",
+    "description": "Error when the selected scheduling option cannot be found"
+  },
+  "icu:ScheduledMessages__today": {
+    "messageformat": "Today",
+    "description": "Header for scheduled messages grouped by today"
+  },
+  "icu:ScheduledMessages__tomorrow": {
+    "messageformat": "Tomorrow",
+    "description": "Header for scheduled messages grouped by tomorrow"
+  },
+  "icu:ScheduledMessages__later": {
+    "messageformat": "Later",
+    "description": "Header for scheduled messages grouped by later date"
+  },
+  "icu:ScheduledMessages__send-now": {
+    "messageformat": "Send Now",
+    "description": "Button to send scheduled message immediately"
+  },
+  "icu:ScheduledMessages__reschedule": {
+    "messageformat": "Reschedule",
+    "description": "Button to change scheduled time"
+  },
+  "icu:ScheduledMessages__reschedule-title": {
+    "messageformat": "Reschedule Message",
+    "description": "Title of reschedule modal"
+  },
+  "icu:ScheduledMessages__delete-confirm": {
+    "messageformat": "Are you sure you want to delete this scheduled message?",
+    "description": "Confirmation dialog before deleting scheduled message"
+  },
+  "icu:ScheduledMessages__attachment": {
+    "messageformat": "Attachment",
+    "description": "Label for attachment in scheduled message preview"
+  },
+  "icu:ScheduledMessages__sticker": {
+    "messageformat": "Sticker",
+    "description": "Label for sticker in scheduled message preview"
+  },
+  "icu:ScheduledMessages__message": {
+    "messageformat": "Message",
+    "description": "Generic label for message in scheduled message preview"
+  },
+  "icu:ScheduledMessages__no-messages": {
+    "messageformat": "No scheduled messages",
+    "description": "Shown when conversation has no scheduled messages"
+  },
+  "icu:ScheduledMessages__loading": {
+    "messageformat": "Loading scheduled messages...",
+    "description": "Loading state for scheduled messages panel"
+  },
   "icu:ScheduledMessages__sent-on-startup": {
     "messageformat": "{count, plural, =1 {One scheduled message was sent} other {# scheduled messages were sent}}",
     "description": "Toast notification when delayed scheduled messages are sent on app startup"
@@ -12877,6 +12981,18 @@
   "icu:ScheduledMessages__canceled": {
     "messageformat": "{count, plural, =1 {A scheduled message could not be sent and was canceled} other {# scheduled messages could not be sent and were canceled}}",
     "description": "Toast notification when scheduled messages are canceled because they can no longer be delivered (blocked contact, left group, deleted conversation)"
+  },
+  "icu:ConversationHeader__scheduled-messages": {
+    "messageformat": "{count, plural, =1 {# scheduled message} other {# scheduled messages}}",
+    "description": "Banner showing count of scheduled messages in conversation"
+  },
+  "icu:ConversationHeader__view-scheduled-messages": {
+    "messageformat": "View",
+    "description": "Button to view scheduled messages panel"
+  },
+  "icu:CompositionArea__schedule-message": {
+    "messageformat": "Schedule message",
+    "description": "Context menu option to schedule message instead of sending immediately"
   },
   "icu:ScheduledMessages__toast-scheduled": {
     "messageformat": "Message scheduled for {time}",
@@ -12889,5 +13005,25 @@
   "icu:ScheduledMessages__undo-failed": {
     "messageformat": "Couldn't undo the scheduled message",
     "description": "Shown when a scheduled message cannot be restored to the composer (for example, because a new draft already exists)"
+  },
+  "icu:ScheduledMessages__education-title": {
+    "messageformat": "Scheduled Messages",
+    "description": "Title for first-time education dialog about scheduled messages"
+  },
+  "icu:ScheduledMessages__education-body": {
+    "messageformat": "Your message will be sent at the scheduled time. Note that Signal Desktop must be running for scheduled messages to send on time.\n\nIf Signal is closed at the scheduled time, messages will be sent when you next open the app.",
+    "description": "Body text for first-time education dialog about scheduled messages"
+  },
+  "icu:ScheduledMessages__education-button": {
+    "messageformat": "Got it",
+    "description": "Button to dismiss the first-time education dialog"
+  },
+  "icu:ScheduledMessages__sending": {
+    "messageformat": "Sending…",
+    "description": "Shown on a scheduled message whose scheduled time has passed and is waiting to be sent"
+  },
+  "icu:ScheduledMessages__panel-title": {
+    "messageformat": "Scheduled Messages",
+    "description": "Title of the scheduled messages conversation panel"
   }
 }

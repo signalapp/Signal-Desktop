@@ -140,14 +140,12 @@ export const SmartToastManager = memo(function SmartToastManager({
           showToast({ toastType: ToastType.ScheduledMessageUndoFailed });
           return;
         }
-
-        hideToast();
       } catch (error) {
         log.error('Failed to undo scheduled message:', error);
         showToast({ toastType: ToastType.ScheduledMessageUndoFailed });
       }
     },
-    [hideToast, showToast]
+    [showToast]
   );
 
   let megaphone: AnyActionableMegaphone | undefined;

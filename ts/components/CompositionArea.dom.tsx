@@ -80,6 +80,7 @@ import type { FunGifSelection } from './fun/panels/FunPanelGifs.dom.tsx';
 import type { SmartDraftGifMessageSendModalProps } from '../state/smart/DraftGifMessageSendModal.preload.tsx';
 import { strictAssert } from '../util/assert.std.ts';
 import { FunPickerButton } from './fun/FunButton.dom.tsx';
+import { AxoContextMenu } from '@signalapp/axo/AxoContextMenu';
 import { AxoDropdownMenu } from '@signalapp/axo/AxoDropdownMenu';
 import { AxoIconButton } from '@signalapp/axo/AxoIconButton';
 import { tw } from '@signalapp/axo/tw';
@@ -147,6 +148,10 @@ export type OwnProps = Readonly<{
   linkPreviewResult: LinkPreviewForUIType | null;
   onClearAttachments: (conversationId: string) => unknown;
   onCloseLinkPreview: (conversationId: string) => unknown;
+  openScheduleMessageModal: () => unknown;
+  draftRestoreCounter?: number;
+  restoredDraftText?: string | null;
+  restoredDraftBodyRanges?: HydratedBodyRangesType | null;
   platform: string;
   textIncludesRecoveryKey: (text: string) => boolean;
   showToast: ShowToastAction;
@@ -306,6 +311,7 @@ export const CompositionArea = memo(function CompositionArea({
   linkPreviewLoading,
   linkPreviewResult,
   onCloseLinkPreview,
+  openScheduleMessageModal,
   // Quote
   quotedMessageId,
   quotedMessageProps,
@@ -323,6 +329,9 @@ export const CompositionArea = memo(function CompositionArea({
   // CompositionInput
   draftBodyRanges,
   draftText,
+  draftRestoreCounter = 0,
+  restoredDraftText,
+  restoredDraftBodyRanges,
   getPreferredBadge,
   isFormattingEnabled,
   onEditorStateChange,
@@ -657,6 +666,26 @@ export const CompositionArea = memo(function CompositionArea({
     draftText,
   ]);
 
+  // Restoring a draft from outside the composer (e.g. "Undo" after scheduling)
+  // bumps this counter so we push the restored text into the editor.
+  const lastDraftRestoreCounterRef = useRef(draftRestoreCounter);
+  useEffect(() => {
+    if (draftRestoreCounter === lastDraftRestoreCounterRef.current) {
+      return;
+    }
+    lastDraftRestoreCounterRef.current = draftRestoreCounter;
+
+    // Use the payload from the restore action rather than the conversation's
+    // draft props, which are updated through a batcher and may not have made it
+    // into this render yet.
+    inputApiRef.current?.setContents(
+      restoredDraftText ?? '',
+      restoredDraftBodyRanges ?? undefined,
+      true
+    );
+    inputApiRef.current?.focus();
+  }, [draftRestoreCounter, restoredDraftText, restoredDraftBodyRanges]);
+
   const handleToggleLarge = useCallback(() => {
     setLarge(l => !l);
   }, [setLarge]);
@@ -941,19 +970,36 @@ export const CompositionArea = memo(function CompositionArea({
       </div>
     );
 
+  const handleScheduleClick = useCallback(() => {
+    openScheduleMessageModal();
+  }, [openScheduleMessageModal]);
+
   const sendButtonFragment = !draftEditMessage ? (
     <>
       <div className="CompositionArea__placeholder" />
       <div className="CompositionArea__button-cell">
-        <div className={actionSlotClassName}>
-          <AxoIconButton.Root
-            symbol="send-fill"
-            variant="strong-primary"
-            size="md"
-            label={i18n('icu:sendMessageToContact')}
-            onClick={handleForceSend}
-          />
-        </div>
+        <AxoContextMenu.Root>
+          <AxoContextMenu.Trigger>
+            <div className={actionSlotClassName}>
+              <AxoIconButton.Root
+                symbol="send-fill"
+                variant="strong-primary"
+                size="md"
+                label={i18n('icu:sendMessageToContact')}
+                onClick={handleForceSend}
+              />
+            </div>
+          </AxoContextMenu.Trigger>
+          <AxoContextMenu.Content>
+            <AxoContextMenu.Item
+              symbol="clock"
+              disabled={!canSend || !window.Flags?.SCHEDULED_MESSAGES}
+              onSelect={handleScheduleClick}
+            >
+              {i18n('icu:CompositionArea__schedule-message')}
+            </AxoContextMenu.Item>
+          </AxoContextMenu.Content>
+        </AxoContextMenu.Root>
       </div>
     </>
   ) : null;
@@ -1006,6 +1052,21 @@ export const CompositionArea = memo(function CompositionArea({
     launchFilePicker();
   });
 
+  const onScheduleMessageShortcut = useEffectEvent((event: KeyboardEvent) => {
+    // Scheduling isn't available while editing an already-sent message.
+    if (
+      hasOverlay ||
+      !canSend ||
+      draftEditMessage ||
+      !window.Flags?.SCHEDULED_MESSAGES
+    ) {
+      return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
+    openScheduleMessageModal();
+  });
+
   useEffect(() => {
     return tinykeys(
       window,
@@ -1013,6 +1074,7 @@ export const CompositionArea = memo(function CompositionArea({
         ArrowUp: onEditLastMessageShortcut,
         '$mod+U': onAttachFileShortcut,
         '$mod+Shift+K': onToggleLargeShortcut,
+        '$mod+Shift+Enter': onScheduleMessageShortcut,
       },
       {
         // Override default ignore so shortcuts work while textboxes are focused

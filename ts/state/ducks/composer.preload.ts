@@ -1761,17 +1761,19 @@ function restoreDraft(
     // from the send that we are undoing).
     debouncedSaveDraft.flush();
 
+    const resolvedAttachments = attachments.map(resolveDraftAttachmentOnDisk);
+
     conversation.set({
       draft: messageText,
       draftBodyRanges: bodyRanges,
-      draftAttachments: [...attachments],
+      draftAttachments: [...resolvedAttachments],
       draftChanged: true,
       draftTimestamp: Date.now(),
     });
 
     dispatch({
       type: REPLACE_ATTACHMENTS,
-      payload: { conversationId, attachments },
+      payload: { conversationId, attachments: resolvedAttachments },
     });
     dispatch({
       type: RESTORE_DRAFT,

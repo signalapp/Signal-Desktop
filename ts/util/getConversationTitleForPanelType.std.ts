@@ -63,6 +63,10 @@ export function getConversationTitleForPanelType(
     return i18n('icu:WhileMuted__title');
   }
 
+  if (panelType === PanelType.ScheduledMessages) {
+    return i18n('icu:ScheduledMessages__panel-title');
+  }
+
   if (
     panelType === PanelType.GroupV1Members ||
     panelType === PanelType.MessageDetails

@@ -241,7 +241,7 @@ async function sendScheduledMessageNow(
         // Apply the side effects (profile sharing, unarchive, ...) that were
         // deferred when the message was scheduled. The send job checks
         // `profileSharing` when it runs, so this must happen before enqueueing.
-        conversation.beforeScheduledMessageSend();
+        conversation.beforeScheduledMessageSend(now);
       }
     );
   } catch (error) {

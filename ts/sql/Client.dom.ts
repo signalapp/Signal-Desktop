@@ -802,6 +802,20 @@ async function removeMessagesInConversation(
     receivedAt?: number;
   }
 ): Promise<void> {
+  // Scheduled messages are excluded from the timeline query below, so remove
+  // them explicitly.
+  const scheduledMessages =
+    await readableChannel.getScheduledMessagesForConversation(conversationId);
+  const scheduledMessagesToRemove = scheduledMessages.filter(
+    message => receivedAt == null || (message.received_at ?? 0) <= receivedAt
+  );
+  if (scheduledMessagesToRemove.length > 0) {
+    await removeMessages(scheduledMessagesToRemove, {
+      fromSync,
+      cleanupMessages,
+    });
+  }
+
   let messages;
   do {
     const chunkSize = 20;

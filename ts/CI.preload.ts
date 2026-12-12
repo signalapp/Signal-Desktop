@@ -64,6 +64,11 @@ export type CIType = {
   getMessagesInDBBySentAt: (
     sentAt: number
   ) => Promise<ReadonlyArray<MessageAttributesType>>;
+  getScheduledMessages: () => Promise<ReadonlyArray<MessageAttributesType>>;
+  updateScheduledSendAt: (
+    messageId: string,
+    scheduledSendAt: number | null
+  ) => Promise<boolean>;
   getPendingEventCount: (event: string) => number;
   getSocketStatus: () => SocketStatuses;
   handleEvent: (event: string, data: unknown) => unknown;
@@ -218,6 +223,23 @@ export function getCI({
     return window.IPC.sqlChannels.ipcInvoke<
       ReadonlyArray<MessageAttributesType>
     >('read', 'getMessagesBySentAt', [sentAt]);
+  }
+
+  async function getScheduledMessages() {
+    return window.IPC.sqlChannels.ipcInvoke<
+      ReadonlyArray<MessageAttributesType>
+    >('read', 'getScheduledMessagesDueBefore', [Number.MAX_SAFE_INTEGER]);
+  }
+
+  async function updateScheduledSendAt(
+    messageId: string,
+    scheduledSendAt: number | null
+  ) {
+    return window.IPC.sqlChannels.ipcInvoke<boolean>(
+      'write',
+      'updateScheduledSendAt',
+      [messageId, scheduledSendAt]
+    );
   }
 
   function getConversationId(address: string | null): string | null {
@@ -579,6 +601,8 @@ export function getCI({
     createNotificationToken,
     getMessagesBySentAt,
     getMessagesInDBBySentAt,
+    getScheduledMessages,
+    updateScheduledSendAt,
     getSocketStatus,
     handleEvent,
     setProvisioningURL,

@@ -40,6 +40,7 @@ import { missingCaseError } from '../../util/missingCaseError.std.ts';
 import { useReducedMotion } from '../../hooks/useReducedMotion.dom.ts';
 import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { SmartPinnedMessagesPanel } from './PinnedMessagesPanel.preload.tsx';
+import { SmartScheduledMessagesPanel } from './ScheduledMessagesPanel.preload.tsx';
 import { SmartMiniPlayer } from './MiniPlayer.preload.tsx';
 import { SmartGroupMemberLabelEditor } from './GroupMemberLabelEditor.preload.tsx';
 import { useNavActions } from '../ducks/nav.std.ts';
@@ -449,6 +450,10 @@ function PanelElement({
     return <SmartPinnedMessagesPanel conversationId={conversationId} />;
   }
 
+  if (panel.type === PanelType.ScheduledMessages) {
+    return <SmartScheduledMessagesPanel conversationId={conversationId} />;
+  }
+
   if (panel.type === PanelType.StickerManager) {
     return (
       <ErrorBoundary name="StickerManager">
@@ -483,6 +488,8 @@ function getPanelKey(panel: PanelArgsType): string {
     case PanelType.MessageDetails:
     case PanelType.ContactDetails:
       return `${panel.type}:${panel.args.messageId}`;
+    case PanelType.ScheduledMessages:
+      return `${panel.type}:${panel.args.conversationId}`;
     default:
       log.warn(toLogFormat(missingCaseError(panel)));
       return 'unknown';

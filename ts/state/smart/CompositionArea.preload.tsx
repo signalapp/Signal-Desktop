@@ -58,7 +58,10 @@ import type { SmartShareContactDialogProps } from './ShareContactDialog.preload.
 import { SmartShareContactDialog } from './ShareContactDialog.preload.tsx';
 import type { SmartCompositionRecordingDraftProps } from './CompositionRecordingDraft.preload.tsx';
 import { SmartCompositionRecordingDraft } from './CompositionRecordingDraft.preload.tsx';
-import { useComposerActions } from '../ducks/composer.preload.ts';
+import {
+  flushDraftSave,
+  useComposerActions,
+} from '../ducks/composer.preload.ts';
 import { useConversationsActions } from '../ducks/conversations.preload.ts';
 import { useAudioRecorderActions } from '../ducks/audioRecorder.preload.ts';
 import { useEmojisActions } from '../ducks/emojis.dom.ts';
@@ -135,6 +138,9 @@ export const SmartCompositionArea = memo(function SmartCompositionArea({
     isViewOnce,
     linkPreviewLoading,
     linkPreviewResult,
+    restoreCounter,
+    restoredDraftBodyRanges,
+    restoredDraftText,
     sendCounter,
     shouldSendHighQualityAttachments,
   } = composerState;
@@ -185,6 +191,14 @@ export const SmartCompositionArea = memo(function SmartCompositionArea({
     conversationSelector,
     // oxlint-disable-next-line react/preserve-manual-memoization
     draftBodyRanges,
+  ]);
+
+  const hydratedRestoredDraftBodyRanges = useMemo(() => {
+    return hydrateRanges(restoredDraftBodyRanges, conversationSelector);
+  }, [
+    conversationSelector,
+    // oxlint-disable-next-line react/preserve-manual-memoization
+    restoredDraftBodyRanges,
   ]);
 
   const convertDraftBodyRangesIntoHydrated = useCallback(
@@ -255,6 +269,7 @@ export const SmartCompositionArea = memo(function SmartCompositionArea({
     showConversation,
   } = useConversationsActions();
   const { pushPanelForConversation } = useNavActions();
+  const { showScheduleMessageModal } = useGlobalModalActions();
   const {
     cancelRecording,
     completeRecording,
@@ -271,6 +286,16 @@ export const SmartCompositionArea = memo(function SmartCompositionArea({
   const { showToast } = useToastActions();
   const { onEditorStateChange } = useComposerActions();
   const { markStickerAsFavorite } = useStickersActions();
+
+  // Make sure any text the user just typed is persisted before the schedule modal
+  // reads the conversation's draft.
+  const openScheduleMessageModal = useCallback(() => {
+    if (!window.Flags?.SCHEDULED_MESSAGES) {
+      return;
+    }
+    flushDraftSave();
+    showScheduleMessageModal(id);
+  }, [id, showScheduleMessageModal]);
 
   AutoSubstituteAsciiEmojis.enable(itemStorage.get('autoConvertEmoji', true));
   const { accountEntropyPool } = items;
@@ -307,6 +332,9 @@ export const SmartCompositionArea = memo(function SmartCompositionArea({
       draftBodyRanges={hydratedDraftBodyRanges ?? null}
       draftEditMessage={draftEditMessage ?? null}
       draftText={conversation.draftText ?? null}
+      draftRestoreCounter={restoreCounter}
+      restoredDraftText={restoredDraftText ?? null}
+      restoredDraftBodyRanges={hydratedRestoredDraftBodyRanges ?? null}
       focusCounter={focusCounter}
       getPreferredBadge={getPreferredBadge}
       i18n={i18n}
@@ -337,6 +365,7 @@ export const SmartCompositionArea = memo(function SmartCompositionArea({
       pushPanelForConversation={pushPanelForConversation}
       discardEditMessage={discardEditMessage}
       onCloseLinkPreview={onCloseLinkPreview}
+      openScheduleMessageModal={openScheduleMessageModal}
       onEditorStateChange={onEditorStateChange}
       // MediaEditor
       conversationSelector={conversationSelector}

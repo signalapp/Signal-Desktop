@@ -236,6 +236,11 @@ function getMessageShortcuts(i18n: LocalizerType): Array<ShortcutType> {
       keys: [['commandOrCtrl', 'shift', 'S']],
     },
     {
+      id: 'Keyboard--schedule-message',
+      description: i18n('icu:Keyboard--schedule-message'),
+      keys: [['commandOrCtrl', 'shift', 'enter']],
+    },
+    {
       id: 'Keyboard--open-context-menu',
       description: i18n('icu:Keyboard--open-context-menu'),
       keysByPlatform: {

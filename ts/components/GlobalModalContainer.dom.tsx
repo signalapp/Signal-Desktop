@@ -41,6 +41,7 @@ import { isUsernameValid } from '../util/Username.std.ts';
 import type { PinMessageDialogData } from '../state/smart/PinMessageDialog.preload.tsx';
 import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
 import type { ErrorModalDataProps } from './ErrorModal.dom.tsx';
+import { ScheduleMessageModal } from './ScheduleMessageModal.dom.tsx';
 
 // NOTE: All types should be required for this component so that the smart
 // component gives you type errors when adding/removing props.
@@ -176,6 +177,13 @@ export type PropsType = {
   // PlaintextExportWorkflow
   shouldShowPlaintextExportWorkflow: boolean;
   renderPlaintextExportWorkflow: () => JSX.Element;
+  // ScheduleMessageModal
+  isScheduleMessageModalVisible: boolean;
+  hideScheduleMessageModal: () => void;
+  onScheduleMessage: (timestamp: number) => void;
+  // ScheduledMessagesEducationModal
+  isScheduledMessagesEducationVisible: boolean;
+  hideScheduledMessagesEducation: () => void;
   // LocalBackupExportWorkflow
   shouldShowLocalBackupExportWorkflow: boolean;
   renderLocalBackupExportWorkflow: () => JSX.Element;
@@ -321,6 +329,13 @@ export function GlobalModalContainer({
   // PlaintextExportWorkflow
   shouldShowPlaintextExportWorkflow,
   renderPlaintextExportWorkflow,
+  // ScheduleMessageModal
+  isScheduleMessageModalVisible,
+  hideScheduleMessageModal,
+  onScheduleMessage,
+  // ScheduledMessagesEducationModal
+  isScheduledMessagesEducationVisible,
+  hideScheduledMessagesEducation,
   // LocalBackupExportWorkflow
   shouldShowLocalBackupExportWorkflow,
   renderLocalBackupExportWorkflow,
@@ -592,6 +607,31 @@ export function GlobalModalContainer({
         i18n={i18n}
         onClose={hideLowDiskSpaceBackupImportModal}
       />
+    );
+  }
+
+  if (isScheduleMessageModalVisible) {
+    return (
+      <ScheduleMessageModal
+        i18n={i18n}
+        onClose={hideScheduleMessageModal}
+        onSchedule={onScheduleMessage}
+      />
+    );
+  }
+
+  if (isScheduledMessagesEducationVisible) {
+    return (
+      <AxoConfirmDialog.Root
+        open
+        onOpenChange={hideScheduledMessagesEducation}
+        title={i18n('icu:ScheduledMessages__education-title')}
+        description={i18n('icu:ScheduledMessages__education-body')}
+      >
+        <AxoConfirmDialog.Cancel>
+          {i18n('icu:ScheduledMessages__education-button')}
+        </AxoConfirmDialog.Cancel>
+      </AxoConfirmDialog.Root>
     );
   }
 

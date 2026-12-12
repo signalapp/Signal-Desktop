@@ -16,6 +16,7 @@ export enum PanelType {
   MessageDetails = 'MessageDetails',
   NotificationSettings = 'NotificationSettings',
   PinnedMessages = 'PinnedMessages',
+  ScheduledMessages = 'ScheduledMessages',
   StickerManager = 'StickerManager',
   WhileMuted = 'WhileMuted',
 }
@@ -23,6 +24,7 @@ export enum PanelType {
 type PanelsWithArgs = ReadonlyDeep<
   | { type: PanelType.ContactDetails; args: { messageId: string } }
   | { type: PanelType.MessageDetails; args: { messageId: string } }
+  | { type: PanelType.ScheduledMessages; args: { conversationId: string } }
 >;
 
 type PanelsWithoutArgs = Readonly<{

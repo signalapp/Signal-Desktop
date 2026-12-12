@@ -1,7 +1,14 @@
 // Copyright 2020 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { memo, useCallback, useMemo, type JSX } from 'react';
+import {
+  memo,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type JSX,
+} from 'react';
 import { useSelector } from 'react-redux';
 import type { MuteExpiration } from '@signalapp/types';
 
@@ -56,6 +63,8 @@ import type { SmartMiniPlayerProps } from './MiniPlayer.preload.tsx';
 import { SmartMiniPlayer } from './MiniPlayer.preload.tsx';
 import { SmartPinnedMessagesBar } from './PinnedMessagesBar.preload.tsx';
 import { getContactSpoofingWarningSelector } from '../selectors/timeline.preload.ts';
+import { getScheduledMessageCountForConversation } from '../../services/scheduledMessages.preload.ts';
+import { subscribeToScheduledMessages } from '../../services/scheduledMessagesManager.preload.ts';
 import { useNavActions } from '../ducks/nav.std.ts';
 
 function renderCollidingAvatars(
@@ -139,6 +148,33 @@ export const SmartConversationHeader = memo(function SmartConversationHeader({
   const activeAudioPlayer = useSelector(selectAudioPlayerActive);
   const shouldShowMiniPlayer = activeAudioPlayer != null;
 
+  const [scheduledMessagesCount, setScheduledMessagesCount] = useState(0);
+  useEffect(() => {
+    let cancelled = false;
+
+    // Count straight from the database so the banner doesn't depend on which
+    // messages happen to be loaded into the timeline.
+    const updateCount = async (): Promise<void> => {
+      try {
+        const count = await getScheduledMessageCountForConversation(id);
+        if (!cancelled) {
+          setScheduledMessagesCount(count);
+        }
+      } catch {
+        // Ignore transient database failures; the next notification retries.
+      }
+    };
+
+    void updateCount();
+    const unsubscribe = subscribeToScheduledMessages(() => {
+      void updateCount();
+    });
+
+    return () => {
+      cancelled = true;
+      unsubscribe();
+    };
+  }, [id]);
   const {
     destroyMessages,
     leaveGroup,
@@ -288,6 +324,12 @@ export const SmartConversationHeader = memo(function SmartConversationHeader({
       storyViewMode: StoryViewModeType.User,
     });
   }, [viewUserStories, conversation.id]);
+  const onViewScheduledMessages = useCallback(() => {
+    void pushPanelForConversation({
+      type: PanelType.ScheduledMessages,
+      args: { conversationId: conversation.id },
+    });
+  }, [pushPanelForConversation, conversation.id]);
 
   const minimalConversation = useMinimalConversation(conversation);
 
@@ -342,6 +384,8 @@ export const SmartConversationHeader = memo(function SmartConversationHeader({
       shouldShowMiniPlayer={shouldShowMiniPlayer}
       renderMiniPlayer={renderMiniPlayer}
       renderPinnedMessagesBar={renderPinnedMessagesBar}
+      scheduledMessagesCount={scheduledMessagesCount}
+      onViewScheduledMessages={onViewScheduledMessages}
       acknowledgeGroupMemberNameCollisions={
         acknowledgeGroupMemberNameCollisions
       }

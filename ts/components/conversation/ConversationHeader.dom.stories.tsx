@@ -105,6 +105,9 @@ const commonProps: PropsType = {
   renderMiniPlayer,
 
   renderPinnedMessagesBar,
+
+  scheduledMessagesCount: 0,
+  onViewScheduledMessages: action('onViewScheduledMessages'),
 };
 
 export function PrivateConvo(): JSX.Element {

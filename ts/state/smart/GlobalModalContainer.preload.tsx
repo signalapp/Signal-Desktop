@@ -22,6 +22,7 @@ import { SmartStoriesSettingsModal } from './StoriesSettingsModal.preload.tsx';
 import { getConversationsStoppingSend } from '../selectors/conversations.dom.ts';
 import { getIntl, getTheme } from '../selectors/user.std.ts';
 import { useGlobalModalActions } from '../ducks/globalModals.preload.ts';
+import { useScheduleMessage } from '../../hooks/useScheduleMessage.preload.ts';
 import { SmartDeleteMessagesModal } from './DeleteMessagesModal.preload.tsx';
 import { SmartDiscardDraftDialog } from './DiscardDraftDialog.preload.tsx';
 import { SmartMessageRequestActionsConfirmation } from './MessageRequestActionsConfirmation.preload.tsx';
@@ -212,6 +213,9 @@ export const SmartGlobalModalContainer = memo(
       isKeyTransparencyErrorVisible,
       isKeyTransparencyOnboardingVisible,
       isWhatsNewVisible,
+      isScheduleMessageModalVisible,
+      scheduleMessageModalConversationId,
+      isScheduledMessagesEducationVisible,
       usernameOnboardingState,
       safetyNumberChangedBlockingData,
       safetyNumberModalContactId,
@@ -234,7 +238,21 @@ export const SmartGlobalModalContainer = memo(
       hideKeyTransparencyOnboardingDialog,
       finishKeyTransparencyOnboarding,
       toggleSignalConnectionsModal,
+      hideScheduleMessageModal,
+      hideScheduledMessagesEducation,
     } = useGlobalModalActions();
+
+    const { handleSchedule } = useScheduleMessage();
+
+    const onScheduleMessage = useCallback(
+      (timestamp: number) => {
+        if (scheduleMessageModalConversationId == null) {
+          return;
+        }
+        void handleSchedule(scheduleMessageModalConversationId, timestamp);
+      },
+      [handleSchedule, scheduleMessageModalConversationId]
+    );
 
     const renderAddUserToAnotherGroup = useCallback(() => {
       return (
@@ -392,6 +410,13 @@ export const SmartGlobalModalContainer = memo(
         safetyNumberChangedBlockingData={safetyNumberChangedBlockingData}
         safetyNumberModalContactId={safetyNumberModalContactId}
         shouldShowPlaintextExportWorkflow={shouldShowPlaintextExportWorkflow}
+        isScheduleMessageModalVisible={isScheduleMessageModalVisible}
+        hideScheduleMessageModal={hideScheduleMessageModal}
+        isScheduledMessagesEducationVisible={
+          isScheduledMessagesEducationVisible
+        }
+        hideScheduledMessagesEducation={hideScheduledMessagesEducation}
+        onScheduleMessage={onScheduleMessage}
         shouldShowLocalBackupExportWorkflow={
           shouldShowLocalBackupExportWorkflow
         }

@@ -160,6 +160,8 @@ export type PropsDataType = {
   renderMiniPlayer: RenderMiniPlayer;
 
   renderPinnedMessagesBar: RenderPinnedMessagesBar;
+  scheduledMessagesCount: number;
+  onViewScheduledMessages: () => void;
 };
 
 export type PropsActionsType = {
@@ -238,6 +240,8 @@ export const ConversationHeader = memo(function ConversationHeader({
   onViewConversationDetails,
   onViewUserStories,
   outgoingCallButtonStyle,
+  scheduledMessagesCount,
+  onViewScheduledMessages,
   theme,
 
   contactSpoofingWarning,
@@ -495,6 +499,8 @@ export const ConversationHeader = memo(function ConversationHeader({
           shouldShowMiniPlayer={shouldShowMiniPlayer}
           renderMiniPlayer={renderMiniPlayer}
           renderPinnedMessagesBar={renderPinnedMessagesBar}
+          scheduledMessagesCount={scheduledMessagesCount}
+          onViewScheduledMessages={onViewScheduledMessages}
         />
       </div>
     </>
@@ -1173,6 +1179,8 @@ function ConversationSubheader(props: {
   shouldShowMiniPlayer: boolean;
   renderMiniPlayer: RenderMiniPlayer;
   renderPinnedMessagesBar: RenderPinnedMessagesBar;
+  scheduledMessagesCount: number;
+  onViewScheduledMessages: () => void;
 }) {
   const { i18n } = props;
   const [
@@ -1221,6 +1229,13 @@ function ConversationSubheader(props: {
             />
           )}
         </>
+      )}
+      {props.scheduledMessagesCount > 0 && (
+        <ScheduledMessagesBanner
+          i18n={i18n}
+          count={props.scheduledMessagesCount}
+          onView={props.onViewScheduledMessages}
+        />
       )}
       {props.shouldShowMiniPlayer &&
         props.renderMiniPlayer({ shouldFlow: true })}
@@ -1365,5 +1380,34 @@ function MultipleGroupMembersWithSameTitleWarning(props: {
         }}
       />
     </TimelineWarning>
+  );
+}
+
+function ScheduledMessagesBanner({
+  i18n,
+  count,
+  onView,
+}: {
+  i18n: LocalizerType;
+  count: number;
+  onView: () => void;
+}) {
+  return (
+    <div
+      className={tw(
+        'flex items-center justify-between border-b border-primary bg-surface-secondary px-4 py-2'
+      )}
+    >
+      <span className={tw('text-primary')}>
+        {i18n('icu:ConversationHeader__scheduled-messages', { count })}
+      </span>
+      <button
+        type="button"
+        onClick={onView}
+        className={tw('font-semibold text-accent hover:underline')}
+      >
+        {i18n('icu:ConversationHeader__view-scheduled-messages')}
+      </button>
+    </div>
   );
 }

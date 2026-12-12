@@ -173,6 +173,9 @@ export type GlobalModalsStateType = ReadonlyDeep<{
   isWhatsNewVisible: boolean;
   isKeyTransparencyErrorVisible: boolean;
   isKeyTransparencyOnboardingVisible: boolean;
+  isScheduleMessageModalVisible: boolean;
+  scheduleMessageModalConversationId: string | null;
+  isScheduledMessagesEducationVisible: boolean;
   lowDiskSpaceBackupImportModal: {
     bytesNeeded: number;
   } | null;
@@ -224,6 +227,12 @@ const SHOW_SERVICE_ID_NOT_FOUND_MODAL =
   'globalModals/SHOW_SERVICE_ID_NOT_FOUND_MODAL';
 const SHOW_STORIES_SETTINGS = 'globalModals/SHOW_STORIES_SETTINGS';
 const HIDE_STORIES_SETTINGS = 'globalModals/HIDE_STORIES_SETTINGS';
+const SHOW_SCHEDULE_MESSAGE_MODAL = 'globalModals/SHOW_SCHEDULE_MESSAGE_MODAL';
+const HIDE_SCHEDULE_MESSAGE_MODAL = 'globalModals/HIDE_SCHEDULE_MESSAGE_MODAL';
+const SHOW_SCHEDULED_MESSAGES_EDUCATION =
+  'globalModals/SHOW_SCHEDULED_MESSAGES_EDUCATION';
+const HIDE_SCHEDULED_MESSAGES_EDUCATION =
+  'globalModals/HIDE_SCHEDULED_MESSAGES_EDUCATION';
 const TOGGLE_DELETE_MESSAGES_MODAL =
   'globalModals/TOGGLE_DELETE_MESSAGES_MODAL';
 export const TOGGLE_DISCARD_DRAFT_DIALOG =
@@ -467,6 +476,23 @@ type StartMigrationToGV2ActionType = ReadonlyDeep<{
   payload: MigrateToGV2PropsType;
 }>;
 
+type ShowScheduleMessageModalActionType = ReadonlyDeep<{
+  type: typeof SHOW_SCHEDULE_MESSAGE_MODAL;
+  payload: { conversationId: string };
+}>;
+
+type HideScheduleMessageModalActionType = ReadonlyDeep<{
+  type: typeof HIDE_SCHEDULE_MESSAGE_MODAL;
+}>;
+
+type ShowScheduledMessagesEducationActionType = ReadonlyDeep<{
+  type: typeof SHOW_SCHEDULED_MESSAGES_EDUCATION;
+}>;
+
+type HideScheduledMessagesEducationActionType = ReadonlyDeep<{
+  type: typeof HIDE_SCHEDULED_MESSAGES_EDUCATION;
+}>;
+
 type CloseGV2MigrationDialogActionType = ReadonlyDeep<{
   type: typeof CLOSE_GV2_MIGRATION_DIALOG;
 }>;
@@ -636,6 +662,8 @@ export type GlobalModalsActionType = ReadonlyDeep<
   | HideTerminateGroupFailedModalActionType
   | HideUserNotFoundModalActionType
   | HideWhatsNewModalActionType
+  | HideScheduleMessageModalActionType
+  | HideScheduledMessagesEducationActionType
   | MessageChangedActionType
   | MessageDeletedActionType
   | ShowBackfillFailureModalActionType
@@ -658,6 +686,8 @@ export type GlobalModalsActionType = ReadonlyDeep<
   | ShowTerminateGroupFailedModalActionType
   | ShowUserNotFoundModalActionType
   | ShowWhatsNewModalActionType
+  | ShowScheduleMessageModalActionType
+  | ShowScheduledMessagesEducationActionType
   | StartMigrationToGV2ActionType
   | ToggleAboutContactModalActionType
   | ToggleAddUserToAnotherGroupModalActionType
@@ -753,6 +783,10 @@ export const actions = {
   toggleSafetyNumberModal,
   toggleSignalConnectionsModal,
   toggleUsernameOnboarding,
+  showScheduleMessageModal,
+  hideScheduleMessageModal,
+  showScheduledMessagesEducation,
+  hideScheduledMessagesEducation,
   showPinMessageDialog,
   hidePinMessageDialog,
 };
@@ -764,6 +798,33 @@ export const useGlobalModalActions = (): BoundActionCreatorsMapObject<
 function hideTapToViewNotAvailableModal(): HideTapToViewNotAvailableModalActionType {
   return {
     type: HIDE_TAP_TO_VIEW_NOT_AVAILABLE_MODAL,
+  };
+}
+
+function showScheduleMessageModal(
+  conversationId: string
+): ShowScheduleMessageModalActionType {
+  return {
+    type: SHOW_SCHEDULE_MESSAGE_MODAL,
+    payload: { conversationId },
+  };
+}
+
+function hideScheduleMessageModal(): HideScheduleMessageModalActionType {
+  return {
+    type: HIDE_SCHEDULE_MESSAGE_MODAL,
+  };
+}
+
+function showScheduledMessagesEducation(): ShowScheduledMessagesEducationActionType {
+  return {
+    type: SHOW_SCHEDULED_MESSAGES_EDUCATION,
+  };
+}
+
+function hideScheduledMessagesEducation(): HideScheduledMessagesEducationActionType {
+  return {
+    type: HIDE_SCHEDULED_MESSAGES_EDUCATION,
   };
 }
 
@@ -1766,6 +1827,9 @@ export function getEmptyState(): GlobalModalsStateType {
     isWhatsNewVisible: false,
     isKeyTransparencyErrorVisible: false,
     isKeyTransparencyOnboardingVisible: false,
+    isScheduleMessageModalVisible: false,
+    scheduleMessageModalConversationId: null,
+    isScheduledMessagesEducationVisible: false,
     lowDiskSpaceBackupImportModal: null,
     pinReminderState: PinReminderState.None,
     usernameOnboardingState: UsernameOnboardingState.NeverShown,
@@ -2004,6 +2068,36 @@ export function reducer(
     return {
       ...state,
       isStoriesSettingsVisible: false,
+    };
+  }
+
+  if (action.type === SHOW_SCHEDULE_MESSAGE_MODAL) {
+    return {
+      ...state,
+      isScheduleMessageModalVisible: true,
+      scheduleMessageModalConversationId: action.payload.conversationId,
+    };
+  }
+
+  if (action.type === HIDE_SCHEDULE_MESSAGE_MODAL) {
+    return {
+      ...state,
+      isScheduleMessageModalVisible: false,
+      scheduleMessageModalConversationId: null,
+    };
+  }
+
+  if (action.type === SHOW_SCHEDULED_MESSAGES_EDUCATION) {
+    return {
+      ...state,
+      isScheduledMessagesEducationVisible: true,
+    };
+  }
+
+  if (action.type === HIDE_SCHEDULED_MESSAGES_EDUCATION) {
+    return {
+      ...state,
+      isScheduledMessagesEducationVisible: false,
     };
   }
 

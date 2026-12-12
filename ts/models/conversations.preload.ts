@@ -4404,7 +4404,7 @@ export class ConversationModel {
    * Applies the "message was sent" side effects that were deferred when a
    * scheduled message was created. Called when the message is actually sent.
    */
-  beforeScheduledMessageSend(): void {
+  beforeScheduledMessageSend(now: number = Date.now()): void {
     const { clearUnreadMetrics } = window.reduxActions.conversations;
     clearUnreadMetrics(this.id);
 
@@ -4417,6 +4417,8 @@ export class ConversationModel {
       ...(enabledProfileSharing ? { profileSharing: true } : {}),
       ...(shouldUnarchiveConversation ? { isArchived: false } : {}),
       ...this.incrementSentMessageCount({ dry: true }),
+      active_at: now,
+      timestamp: now,
     });
 
     if (enabledProfileSharing) {
