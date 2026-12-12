@@ -84,7 +84,6 @@ export function PollCreateModal({
       const changedOption = resultOptions[changedIndex];
       const hasText = (changedOption?.value.trim().length ?? 0) > 0;
       const canAddMore = resultOptions.length < POLL_OPTIONS_MAX_COUNT;
-      const canRemove = resultOptions.length > POLL_OPTIONS_MIN_COUNT;
       let removedIndex: number | undefined;
 
       // Add new empty option when typing in the last option
@@ -93,7 +92,11 @@ export function PollCreateModal({
       }
 
       // Remove the last option if second-to-last becomes empty and last is also empty
-      if (isSecondToLast && !hasText && canRemove) {
+      if (
+        isSecondToLast &&
+        !hasText &&
+        resultOptions.length > POLL_OPTIONS_MIN_COUNT
+      ) {
         const lastOption = resultOptions[resultOptions.length - 1];
         const lastOptionEmpty = !lastOption?.value.trim();
         if (lastOptionEmpty) {
@@ -103,7 +106,11 @@ export function PollCreateModal({
       }
 
       // Remove middle empty options
-      if (!isLastOption && !hasText && canRemove) {
+      if (
+        !isLastOption &&
+        !hasText &&
+        resultOptions.length > POLL_OPTIONS_MIN_COUNT
+      ) {
         resultOptions.splice(changedIndex, 1);
         removedIndex = changedIndex;
 
