@@ -191,7 +191,14 @@ export abstract class JobQueue<T> {
     }
 
     if (insert) {
-      await insert(job);
+      try {
+        await insert(job);
+      } catch (error) {
+        // The caller aborted the insert, so this job will never be enqueued or
+        // completed. Drop its completion callback so it doesn't leak.
+        this.#onCompleteCallbacks.delete(job.id);
+        throw error;
+      }
     }
     await this.#store.insert(job, { shouldPersist: !insert });
 
