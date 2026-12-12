@@ -24,3 +24,13 @@ export function _toEmojiCompletionQuery(
     .replaceAll(EMOJI_COMPLETION_REGEX, ' ')
     .toLowerCase() as Emoji.CompletionQuery;
 }
+
+/** For matching in search utils, with diacritics kept */
+export function _toEmojiCompletionQueryWithDiacritics(
+  shortName: Emoji.ShortName
+): string {
+  return shortName
+    .normalize()
+    .replaceAll(EMOJI_COMPLETION_REGEX, ' ')
+    .toLowerCase();
+}
