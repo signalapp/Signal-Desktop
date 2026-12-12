@@ -280,6 +280,13 @@ export type StorageAccessType = {
   // The `firstAppVersion` present on an BackupInfo from an imported backup.
   restoredBackupFirstAppVersion: string;
 
+  // Only used when Desktop is standalone
+  newLinkedDevices: Array<{
+    createdAt: number;
+    deviceId: number;
+    shouldDisplayAfter: number;
+  }>;
+
   // When Desktop is standalone, we use these. Otherwise, only used for backup.
   svrPin: string | undefined;
   isSvrPinStored: boolean;
@@ -508,6 +515,7 @@ const STORAGE_KEYS_TO_REMOVE_AFTER_UNLINK = [
   'maxPreKeyIdPNI',
   'maxKyberPreKeyId',
   'maxKyberPreKeyIdPNI',
+  'newLinkedDevices',
   'password',
   'fallbackPassword',
   'passwordChangedAt',

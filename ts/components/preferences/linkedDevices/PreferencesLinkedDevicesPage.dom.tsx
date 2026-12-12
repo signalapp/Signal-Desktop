@@ -7,8 +7,13 @@ import type { ReactNode } from 'react';
 import type { ThunkActionDispatch } from 'redux-thunk';
 
 import { I18n } from '../../I18n.dom.tsx';
+
 import { tw } from '@signalapp/axo/tw';
-import { formatDateLong } from '../../../util/formatTimestamp.dom.ts';
+import {
+  formatDateLong,
+  formatDayForLinkedDeviceNotification,
+  formatTimeForLinkedDeviceNotification,
+} from '../../../util/formatTimestamp.dom.ts';
 import { AxoItem } from '@signalapp/axo/AxoItem';
 import { AxoButton } from '@signalapp/axo/AxoButton';
 import { AxoContactList } from '@signalapp/axo/AxoContactList';
@@ -56,6 +61,7 @@ import type {
   goToQRCodeScanning as doGoToQRCodeScanning,
 } from '../../../state/ducks/linkedDevices.preload.ts';
 import type { LinkedDevice } from '../../../sql/Interface.std.ts';
+import type { DeviceToShow } from '../../../types/Nav.std.ts';
 
 const log = createLogger('PreferencesLinkedDevicesPage');
 
@@ -66,6 +72,7 @@ export type Props = Readonly<{
   cancelLinking: ActionCreator<typeof doCancelLinking>;
   contactSupport: (options: { shareDebugLog: boolean }) => Promise<void>;
   devices: ReadonlyArray<LinkedDevice> | undefined;
+  deviceToShow: DeviceToShow | undefined;
   goToQRCodeScanning: ActionCreator<typeof doGoToQRCodeScanning>;
   i18n: LocalizerType;
   moveToChoosingTransferMessages: ActionCreator<
@@ -91,6 +98,7 @@ export function PreferencesLinkedDevicesPage({
   cancelLinking,
   contactSupport,
   devices,
+  deviceToShow,
   goToQRCodeScanning,
   i18n,
   moveToChoosingTransferMessages,
@@ -113,13 +121,33 @@ export function PreferencesLinkedDevicesPage({
     shouldShowConfirmingUnlinkDialog,
     setShouldShowConfirmingUnlinkDialog,
   ] = useState<DeviceInfo | undefined>(undefined);
+  const [missingDevice, setMissingDevice] = useState<DeviceToShow | undefined>(
+    undefined
+  );
 
   const disabled = Boolean(workflow);
   let pending = false;
 
   useEffect(() => {
-    refreshDevices();
-  }, [refreshDevices]);
+    let canceled = false;
+    // Refresh once, and then check
+    refreshDevices(refreshedDevices => {
+      if (
+        !canceled &&
+        deviceToShow &&
+        !refreshedDevices.some(
+          device =>
+            device.id === deviceToShow.deviceId &&
+            device.createdAt === deviceToShow.createdAt
+        )
+      ) {
+        setMissingDevice(deviceToShow);
+      }
+    });
+    return () => {
+      canceled = true;
+    };
+  }, [deviceToShow, refreshDevices]);
 
   let workflowDialog: ReactNode | undefined;
   if (workflow) {
@@ -422,6 +450,13 @@ export function PreferencesLinkedDevicesPage({
         i18n={i18n}
         removeDevice={removeDevice}
         setClosed={() => setShouldShowConfirmingUnlinkDialog(undefined)}
+      />
+      <DeviceMissingDialog
+        device={missingDevice === deviceToShow ? missingDevice : undefined}
+        i18n={i18n}
+        setClosed={() => {
+          setMissingDevice(undefined);
+        }}
       />
     </>
   );
@@ -1622,5 +1657,52 @@ function LearnMoreDialog({
         </AxoDialog.Body>
       </AxoDialog.Content>
     </AxoDialog.Root>
+  );
+}
+
+function DeviceMissingDialog({
+  i18n,
+  device,
+  setClosed,
+}: {
+  i18n: LocalizerType;
+  device: DeviceToShow | undefined;
+  setClosed: () => unknown;
+}): ReactNode {
+  return (
+    <AxoAlertDialog.Root
+      open={device ?? false}
+      onOpenChange={newIsOpen => {
+        if (!newIsOpen) {
+          setClosed();
+        }
+      }}
+    >
+      {({ createdAt }) => (
+        <AxoAlertDialog.Content escape="cancel-is-noop">
+          <AxoAlertDialog.Body>
+            <AxoAlertDialog.Title>
+              {i18n(
+                'icu:notification--YouLinkedDevice--DeviceMissingDialog--title'
+              )}
+            </AxoAlertDialog.Title>
+            <AxoAlertDialog.Description>
+              {i18n(
+                'icu:notification--YouLinkedDevice--DeviceMissingDialog--description',
+                {
+                  day: formatDayForLinkedDeviceNotification(createdAt),
+                  time: formatTimeForLinkedDeviceNotification(createdAt),
+                }
+              )}
+            </AxoAlertDialog.Description>
+          </AxoAlertDialog.Body>
+          <AxoAlertDialog.Footer>
+            <AxoAlertDialog.Action variant="strong-primary" onClick={setClosed}>
+              {i18n('icu:ok')}
+            </AxoAlertDialog.Action>
+          </AxoAlertDialog.Footer>
+        </AxoAlertDialog.Content>
+      )}
+    </AxoAlertDialog.Root>
   );
 }

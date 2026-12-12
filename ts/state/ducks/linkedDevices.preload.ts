@@ -1,7 +1,7 @@
 // Copyright 2026 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { orderBy } from 'lodash';
+import { orderBy, random } from 'lodash';
 
 import type { ReadonlyDeep } from 'type-fest';
 
@@ -53,6 +53,8 @@ import { createName } from '../../util/attachmentPath.node.ts';
 import { uploadFile } from '../../util/uploadAttachment.preload.ts';
 import { safeUnlink } from '../../AttachmentCrypto.node.ts';
 import { RanOutOfStorageError } from '../../types/LocalExport.std.ts';
+import { actions as itemsActions } from './items.preload.ts';
+import { update as updateLinkedDevicesService } from '../../services/newLinkedDevices.dom.ts';
 
 import type {
   ConfirmingWithOSStage,
@@ -69,6 +71,7 @@ import type {
 import type { AsyncStateThunk } from '../types.std.ts';
 import type { BoundActionCreatorsMapObject } from '../../hooks/useBoundActions.std.ts';
 import type { LinkedDevice } from '../../sql/Interface.std.ts';
+import type { YouLinkedDeviceMegaphoneType } from '../../types/Megaphone.std.ts';
 
 const log = createLogger('ducks/linkedDevices');
 
@@ -78,11 +81,14 @@ const {
   removeLinkedDeviceById,
 } = DataWriter;
 
+const { putItem } = itemsActions;
+
 // Types
 
 export type LinkedDevicesStateType = ReadonlyDeep<{
-  workflow: LinkDeviceWorkflow | undefined;
   devices: ReadonlyArray<LinkedDevice> | undefined;
+  newLinkedDeviceMegaphone: YouLinkedDeviceMegaphoneType | undefined;
+  workflow: LinkDeviceWorkflow | undefined;
 }>;
 
 const ADD_DEVICE = 'linkedDevices/ADD_DEVICE';
@@ -92,9 +98,17 @@ const REMOVE_DEVICE = 'linkedDevices/REMOVE_DEVICE';
 const CANCEL_WORKFLOW = 'linkedDevices/CANCEL_WORKFLOW';
 const UPDATE_WORKFLOW = 'linkedDevices/UPDATE_WORKFLOW';
 
+const ADD_MEGAPHONE = 'linkedDevices/ADD_MEGAPHONE';
+const REMOVE_MEGAPHONE = 'linkedDevices/REMOVE_MEGAPHONE';
+
 type AddDeviceActionType = ReadonlyDeep<{
   type: typeof ADD_DEVICE;
   device: LinkedDevice;
+}>;
+
+type AddMegaphoneActionType = ReadonlyDeep<{
+  type: typeof ADD_MEGAPHONE;
+  megaphone: YouLinkedDeviceMegaphoneType;
 }>;
 
 type RefreshDevicesActionType = ReadonlyDeep<{
@@ -105,6 +119,10 @@ type RefreshDevicesActionType = ReadonlyDeep<{
 type RemoveDeviceActionType = ReadonlyDeep<{
   type: typeof REMOVE_DEVICE;
   deviceId: number;
+}>;
+
+type RemoveMegaphoneActionType = ReadonlyDeep<{
+  type: typeof REMOVE_MEGAPHONE;
 }>;
 
 type CancelWorkflowActionType = ReadonlyDeep<{
@@ -120,25 +138,82 @@ type UpdateWorkflowActionType = ReadonlyDeep<{
 
 type LinkedDevicesActionType = ReadonlyDeep<
   | AddDeviceActionType
+  | AddMegaphoneActionType
   | CancelWorkflowActionType
   | RefreshDevicesActionType
   | RemoveDeviceActionType
+  | RemoveMegaphoneActionType
   | UpdateWorkflowActionType
 >;
 
 // Steps
 
+const getShouldDisplayAfter = (): number => {
+  return Date.now() + random(60, 60 * 3, false) * MINUTE;
+};
+
+function clearNewLinkedDevice({
+  deviceId,
+  createdAt,
+}: Pick<
+  YouLinkedDeviceMegaphoneType,
+  'deviceId' | 'createdAt'
+>): AsyncStateThunk<AddDeviceActionType | RemoveMegaphoneActionType> {
+  return async (dispatch, getState) => {
+    const newLinkedDevices = getState().items.newLinkedDevices;
+
+    dispatch({
+      type: REMOVE_MEGAPHONE,
+    });
+
+    await putItem(
+      'newLinkedDevices',
+      newLinkedDevices?.filter(
+        item => item.deviceId !== deviceId || item.createdAt !== createdAt
+      ) ?? []
+    )(dispatch, getState);
+
+    updateLinkedDevicesService();
+  };
+}
+
+function addNewLinkedDeviceMegaphone(
+  megaphone: YouLinkedDeviceMegaphoneType
+): AddMegaphoneActionType {
+  return {
+    type: ADD_MEGAPHONE,
+    megaphone,
+  };
+}
+
 function addDevice(device: LinkedDevice): AsyncStateThunk<AddDeviceActionType> {
-  return async dispatch => {
-    const logId = 'addDevice';
+  return async (dispatch, getState) => {
+    const logId = `addDevice(deviceId=${device.id})`;
     log.info(logId);
 
     await createOrUpdateLinkedDevice(device);
+
+    const newLinkedDevices = getState().items.newLinkedDevices ?? [];
+
+    if (!device.createdAt) {
+      log.warn(`${logId}: Device was missing createdAt!`);
+    } else {
+      await putItem('newLinkedDevices', [
+        ...newLinkedDevices,
+        {
+          createdAt: device.createdAt,
+          deviceId: device.id,
+          shouldDisplayAfter: getShouldDisplayAfter(),
+        },
+      ])(dispatch, getState);
+    }
 
     dispatch({
       type: ADD_DEVICE,
       device,
     });
+
+    updateLinkedDevicesService();
   };
 }
 
@@ -214,7 +289,9 @@ export function removeDevice({
   id: number;
   name: string | null;
   onComplete: (status: 'error' | 'success') => void;
-}): AsyncStateThunk<RemoveDeviceActionType | ShowToastActionType> {
+}): AsyncStateThunk<
+  RemoveDeviceActionType | RemoveMegaphoneActionType | ShowToastActionType
+> {
   return async (dispatch, getState) => {
     const logId = `removeDevice/${id}`;
     log.info(logId);
@@ -241,6 +318,13 @@ export function removeDevice({
         deviceId: id,
       });
 
+      if (getState().linkedDevices.newLinkedDeviceMegaphone?.deviceId === id) {
+        dispatch({
+          type: REMOVE_MEGAPHONE,
+        });
+      }
+      updateLinkedDevicesService();
+
       onComplete('success');
     } catch (error) {
       log.error(`${logId}: Failed to remove device:`, toLogFormat(error));
@@ -248,13 +332,16 @@ export function removeDevice({
     }
   };
 }
-export function refreshDevices(): AsyncStateThunk<RefreshDevicesActionType> {
+
+export function refreshDevices(
+  onRefreshed?: (devices: ReadonlyArray<LinkedDevice>) => void
+): AsyncStateThunk<RefreshDevicesActionType> {
   return async dispatch => {
     const logId = 'refreshDevices';
     log.info(logId);
 
-    const encryptedDevices = await getDevices();
     try {
+      const encryptedDevices = await getDevices();
       const devices = await Promise.all(
         encryptedDevices.filter(device => device.id !== 1).map(decryptDevice)
       );
@@ -264,6 +351,7 @@ export function refreshDevices(): AsyncStateThunk<RefreshDevicesActionType> {
         type: REFRESH_DEVICES,
         devices,
       });
+      onRefreshed?.(devices);
     } catch (error) {
       log.error(`${logId}: Failed to update devices:`, toLogFormat(error));
     }
@@ -852,7 +940,9 @@ function finishLinking({
 
 export const actions = {
   addDevice,
+  addNewLinkedDeviceMegaphone,
   cancelLinking,
+  clearNewLinkedDevice,
   finishLinking,
   goToQRCodeScanning,
   moveToChoosingTransferMessages,
@@ -891,8 +981,9 @@ function sortDevices(
 
 export function getEmptyState(): LinkedDevicesStateType {
   return {
-    workflow: undefined,
     devices: undefined,
+    newLinkedDeviceMegaphone: undefined,
+    workflow: undefined,
   };
 }
 
@@ -900,6 +991,20 @@ export function reducer(
   state: Readonly<LinkedDevicesStateType> = getEmptyState(),
   action: Readonly<LinkedDevicesActionType>
 ): LinkedDevicesStateType {
+  if (action.type === ADD_MEGAPHONE) {
+    const { megaphone } = action;
+
+    return {
+      ...state,
+      newLinkedDeviceMegaphone: megaphone,
+    };
+  }
+  if (action.type === REMOVE_MEGAPHONE) {
+    return {
+      ...state,
+      newLinkedDeviceMegaphone: undefined,
+    };
+  }
   if (action.type === ADD_DEVICE) {
     const { device } = action;
     const existingDevices = state.devices?.filter(

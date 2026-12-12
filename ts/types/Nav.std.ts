@@ -32,6 +32,10 @@ export type PanelInfo = {
   watermark: number;
 };
 
+export type DeviceToShow = {
+  deviceId: number;
+  createdAt: number;
+};
 export type SettingsLocation = ReadonlyDeep<
   | {
       page: SettingsPage.Profile;
@@ -48,11 +52,16 @@ export type SettingsLocation = ReadonlyDeep<
       previousLocation: Location | null;
     }
   | {
+      page: SettingsPage.LinkedDevices;
+      showDevice?: DeviceToShow;
+    }
+  | {
       page: Exclude<
         SettingsPage,
-        | SettingsPage.Profile
         | SettingsPage.ChatFolders
         | SettingsPage.EditChatFolder
+        | SettingsPage.LinkedDevices
+        | SettingsPage.Profile
       >;
     }
 >;

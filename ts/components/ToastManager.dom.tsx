@@ -28,6 +28,7 @@ import { UserText } from './UserText.dom.tsx';
 import { RemoteMegaphone } from './RemoteMegaphone.dom.tsx';
 import { PinReminderMegaphone } from './PinReminderMegaphone.dom.tsx';
 import { MAX_FAVORITE_STICKERS } from '../util/Stickers.std.ts';
+import { YouLinkedDeviceMegaphone } from './YouLinkedDeviceMegaphone.dom.tsx';
 
 export type PropsType = {
   changeLocation: (newLocation: Location) => unknown;
@@ -1195,6 +1196,17 @@ function renderMegaphone({
   if (megaphone.type === MegaphoneType.PinReminder) {
     return (
       <PinReminderMegaphone
+        {...megaphone}
+        i18n={i18n}
+        isFullSize={isFullSize}
+        onClickNarrowMegaphone={expandNarrowLeftPane}
+      />
+    );
+  }
+
+  if (megaphone.type === MegaphoneType.YouLinkedDevice) {
+    return (
+      <YouLinkedDeviceMegaphone
         {...megaphone}
         i18n={i18n}
         isFullSize={isFullSize}

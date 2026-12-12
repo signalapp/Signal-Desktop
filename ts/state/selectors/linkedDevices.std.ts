@@ -10,6 +10,7 @@ import { getAreWePrimaryDevice } from './user.std.ts';
 import type { StateType } from '../reducer.preload.ts';
 import type { LinkDeviceWorkflow } from '../../types/LinkedDevices.std.ts';
 import type { LinkedDevice } from '../../sql/Interface.std.ts';
+import type { YouLinkedDeviceMegaphoneType } from '../../types/Megaphone.std.ts';
 
 export const getWorkflow = (
   state: StateType
@@ -18,6 +19,11 @@ export const getWorkflow = (
 export const getDevices = (
   state: StateType
 ): ReadonlyArray<LinkedDevice> | undefined => state.linkedDevices.devices;
+
+export const getNewLinkedDeviceMegaphone = (
+  state: StateType
+): YouLinkedDeviceMegaphoneType | undefined =>
+  state.linkedDevices.newLinkedDeviceMegaphone;
 
 export const getDoWeHaveOtherDevices = createSelector(
   getAreWePrimaryDevice,

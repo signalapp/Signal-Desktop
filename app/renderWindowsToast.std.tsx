@@ -12,6 +12,7 @@ import { removeInvalidXmlCharacters } from '../ts/util/removeInvalidXmlCharacter
 import {
   cancelPresentingRoute,
   showConversationRoute,
+  showLinkedDeviceRoute,
   showWindowRoute,
   startCallLobbyRoute,
 } from '../ts/util/signalRoutes.std.ts';
@@ -77,6 +78,10 @@ export function renderWindowsToast({
     audio = <Audio src="ms-winsoundevent:Notification.IM" />;
   } else if (type === NotificationType.IncomingGroupCall) {
     launch = startCallLobbyRoute.toAppUrl({
+      token,
+    });
+  } else if (type === NotificationType.LinkedDevice) {
+    launch = showLinkedDeviceRoute.toAppUrl({
       token,
     });
   } else if (type === NotificationType.IncomingCall) {
