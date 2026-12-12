@@ -3,25 +3,17 @@
 
 import moment from 'moment';
 
-import { HOUR } from './durations/constants.std.ts';
-
-const HOUR_IN_SECONDS = 60 * 60;
+import { HOUR, SECOND } from './durations/constants.std.ts';
 
 export function formatDuration(seconds: number): string {
-  const time = moment.utc(seconds * 1000);
-
-  if (seconds >= HOUR_IN_SECONDS) {
-    return time.format('H:mm:ss');
-  }
-
-  return time.format('m:ss');
+  return formatDurationInMs(seconds * SECOND);
 }
 
 export function formatDurationInMs(ms: number): string {
   const time = moment.utc(ms);
 
   if (ms >= HOUR) {
-    return time.format('H:mm:ss');
+    return time.format(`[${Math.floor(ms / HOUR)}]:mm:ss`);
   }
 
   return time.format('m:ss');
