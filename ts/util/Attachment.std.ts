@@ -620,6 +620,29 @@ export const canBeDownloaded = (
   return Boolean(attachment.digest && attachment.key && !attachment.wasTooBig);
 };
 
+export function findMediaIndex(
+  media: ReadonlyArray<{ attachment: AttachmentType }>,
+  target: AttachmentType
+): number {
+  if (target.path) {
+    return media.findIndex(({ attachment }) => attachment.path === target.path);
+  }
+
+  if (target.downloadPath) {
+    const index = media.findIndex(
+      ({ attachment }) => attachment.downloadPath === target.downloadPath
+    );
+    if (index !== -1) {
+      return index;
+    }
+  }
+
+  // The download may have completed while opening the lightbox.
+  return media.findIndex(({ attachment }) =>
+    doAttachmentsOnSameMessageMatch(attachment, target)
+  );
+}
+
 export function doAttachmentsOnSameMessageMatch(
   attachmentA: AttachmentType,
   attachmentB: AttachmentType

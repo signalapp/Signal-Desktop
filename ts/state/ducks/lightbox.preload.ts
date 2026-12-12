@@ -14,6 +14,7 @@ import { createLogger } from '../../logging/log.std.ts';
 import { getMessageById } from '../../messages/getMessageById.dom.ts';
 import type { ReadonlyMessageAttributesType } from '../../model-types.std.ts';
 import {
+  findMediaIndex,
   getValidMessageAttachments,
   getUndownloadedAttachmentSignature,
   isIncremental,
@@ -380,7 +381,7 @@ function showLightbox(opts: {
         requireVisualMediaAttachments: true,
       });
 
-    const index = media.findIndex(({ path }) => path === attachment.path);
+    const index = findMediaIndex(media, attachment);
     dispatch({
       type: SHOW_LIGHTBOX,
       payload: {
