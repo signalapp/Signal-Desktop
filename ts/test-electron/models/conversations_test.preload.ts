@@ -2,6 +2,14 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { assert } from 'chai';
+import * as sinon from 'sinon';
+import {
+  actions as composerActions,
+  getComposerStateForConversation,
+} from '../../state/ducks/composer.preload.ts';
+import { reducer as rootReducer } from '../../state/reducer.preload.ts';
+import { noopAction } from '../../state/ducks/noop.std.ts';
+import { maybeGrabLinkPreview } from '../../services/LinkPreview.preload.ts';
 import { v7 as generateUuid } from 'uuid';
 
 import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
@@ -202,6 +210,58 @@ describe('Conversations', () => {
       assert.equal(conversation.getExpireTimerVersion(), 3);
       assert.equal(conversation.get('expireTimer'), DurationInSeconds.DAY);
     });
+  });
+
+  it('preserves drafts across rapid conversation switches', async () => {
+    const alice = await window.ConversationController.getOrCreateAndWait(
+      generateAci(),
+      'private',
+      { active_at: 10 }
+    );
+    const bob = await window.ConversationController.getOrCreateAndWait(
+      generateAci(),
+      'private',
+      { active_at: 1 }
+    );
+    const state = rootReducer(undefined, noopAction('draft test'));
+    const sandbox = sinon.createSandbox();
+    const clock = sandbox.useFakeTimers({
+      now: Date.now(),
+      toFake: ['Date', 'setTimeout', 'clearTimeout'],
+    });
+    function edit(conversationId: string, messageText: string) {
+      const composer = getComposerStateForConversation(
+        state.composer,
+        conversationId
+      );
+      composerActions.onEditorStateChange({
+        conversationId,
+        messageText,
+        bodyRanges: [],
+        sendCounter: composer.sendCounter,
+      })(sinon.spy(), () => ({
+        ...state,
+        composer: { conversations: { [conversationId]: composer } },
+      }));
+    }
+
+    try {
+      edit(alice.id, 'first');
+      clock.tick(20);
+      edit(alice.id, 'first draft');
+      clock.tick(50);
+      edit(bob.id, 'second draft');
+      clock.tick(110);
+    } finally {
+      maybeGrabLinkPreview.cancel();
+      sandbox.restore();
+    }
+
+    await DataWriter.flushUpdateConversationBatcher();
+    const first = await DataReader.getConversationById(alice.id);
+    const second = await DataReader.getConversationById(bob.id);
+    assert.strictEqual(first?.draft, 'first draft');
+    assert.strictEqual(second?.draft, 'second draft');
   });
 
   it('setting a duplicate username clears it from existing conversations', async () => {
