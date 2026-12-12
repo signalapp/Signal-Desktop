@@ -29,6 +29,7 @@ export async function enqueuePollCreateForSend(
     },
     {
       timestamp: Date.now(),
+      dontClearDraft: true,
     }
   );
 }
