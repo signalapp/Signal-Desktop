@@ -77,6 +77,34 @@ describe('NotificationProfile', () => {
   }
 
   describe('findNextProfileEvent', () => {
+    it('schedules next Monday after a Monday-only window ends', () => {
+      const profile = createBasicProfile({
+        scheduleEnabled: true,
+        scheduleDaysEnabled: {
+          [DayOfWeek.MONDAY]: true,
+          [DayOfWeek.TUESDAY]: false,
+          [DayOfWeek.WEDNESDAY]: false,
+          [DayOfWeek.THURSDAY]: false,
+          [DayOfWeek.FRIDAY]: false,
+          [DayOfWeek.SATURDAY]: false,
+          [DayOfWeek.SUNDAY]: false,
+        },
+        scheduleStartTime: 900,
+        scheduleEndTime: 1000,
+      });
+      const actual = findNextProfileEvent({
+        override: undefined,
+        profiles: [profile],
+        time: new Date(2026, 1, 2, 10, 1).getTime(),
+      });
+
+      assert.deepEqual(actual, {
+        type: 'willEnable',
+        toEnable: profile.id,
+        willEnableAt: new Date(2026, 1, 9, 9).getTime(),
+      });
+    });
+
     it('should return noChange with no profiles', () => {
       const expected: NextProfileEvent = {
         type: 'noChange',

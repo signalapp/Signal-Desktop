@@ -437,6 +437,8 @@ function findNextScheduledEnable({
 
   loopThroughWeek({
     time,
+    // A future start can be a full week away once today's window has passed.
+    startOffset: 0,
     startingDay,
     check: ({ startOfDay, day }) => {
       const { scheduleDaysEnabled, scheduleEndTime, scheduleStartTime } =
@@ -528,16 +530,18 @@ export function getMidnight(time: number): number {
 export function loopThroughWeek({
   time,
   startingDay,
+  startOffset = -1,
   check,
 }: {
   time: number;
   startingDay: DayOfWeek;
+  startOffset?: -1 | 0;
   check: (options: { startOfDay: number; day: DayOfWeek }) => boolean;
 }): void {
   const todayAtMidnight = getMidnight(time);
-  let index = -1;
+  let index: number = startOffset;
 
-  while (index < DayOfWeek.SUNDAY) {
+  while (index <= startOffset + DayOfWeek.SUNDAY) {
     let indexDay = startingDay + index;
     if (indexDay <= 0) {
       indexDay += DayOfWeek.SUNDAY;
