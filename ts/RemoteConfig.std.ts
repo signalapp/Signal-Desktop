@@ -30,6 +30,8 @@ const SemverKeys = [
   'desktop.adminDelete.receive.prod',
   'desktop.adminDelete.send.beta',
   'desktop.adminDelete.send.prod',
+  'desktop.calling.enableAudioAdaptation.beta',
+  'desktop.calling.enableAudioAdaptation.prod',
   'desktop.disappearingCalls.beta',
   'desktop.disappearingCalls.prod',
   'desktop.groupMemberLabels.edit.beta',
