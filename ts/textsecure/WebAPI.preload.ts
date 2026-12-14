@@ -2286,7 +2286,6 @@ const DEVICE_CAPABILITY_BY_KEY: Record<
 > = {
   attachmentBackfill: 'attachmentBackfill',
   replyPrivately: 'replyPrivately',
-  spqr: 'sparsePostQuantumRatchet',
   usernameChangeSyncMessage: 'usernameChangeSyncMessage',
   adminRemoveAndDelete: 'adminRemoveAndDelete',
   optionalPhoneNumber: 'optionalPhoneNumber',

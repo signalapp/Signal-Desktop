@@ -12,7 +12,6 @@ export type CapabilitiesType = {
 export type CapabilitiesUploadType = Required<{
   attachmentBackfill: boolean;
   replyPrivately: true;
-  spqr: true;
   usernameChangeSyncMessage: true;
   adminRemoveAndDelete: true;
   optionalPhoneNumber: boolean;
