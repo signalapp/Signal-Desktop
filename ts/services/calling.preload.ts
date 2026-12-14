@@ -76,6 +76,7 @@ import type {
 import type { ConversationType } from '../state/ducks/conversations.preload.ts';
 import { getConversationCallMode } from '../util/getConversationCallMode.std.ts';
 import { isMe } from '../util/whatTypeOfConversation.dom.ts';
+import { isFeaturedEnabledNoRedux } from '../util/isFeatureEnabled.dom.ts';
 import { isKnownProtoEnumMember } from '../util/isKnownProtoEnumMember.std.ts';
 import type {
   AvailableIODevicesType,
@@ -4237,6 +4238,7 @@ class CallingClass {
 
   #getRemoteAndOverrideConfigValues(): {
     dredDuration: number | undefined;
+    enableAdaptation: boolean;
     enableVp9Encode: boolean | undefined;
     enableVp9Decode: boolean | undefined;
     directMaxBitrate: number | undefined;
@@ -4271,6 +4273,13 @@ class CallingClass {
       }
 
       return undefined;
+    }
+
+    function enableAudioAdaptation(): boolean {
+      return isFeaturedEnabledNoRedux({
+        betaKey: 'desktop.calling.enableAudioAdaptation.beta',
+        prodKey: 'desktop.calling.enableAudioAdaptation.prod',
+      });
     }
 
     function isGroupSvcEnabled(): boolean {
@@ -4313,6 +4322,7 @@ class CallingClass {
 
     return {
       dredDuration: dredDuration(version),
+      enableAdaptation: enableAudioAdaptation(),
       enableVp9Encode: itemStorage.get('enableVp9Encode'),
       enableVp9Decode: itemStorage.get('enableVp9Decode'),
       directMaxBitrate: itemStorage.get('directMaxBitrate'),
@@ -4447,6 +4457,7 @@ class CallingClass {
       dataMode: DataMode.Normal,
       audioLevelsIntervalMillis: AUDIO_LEVEL_INTERVAL_MS,
       dredDuration: config.dredDuration,
+      enableAdaptation: config.enableAdaptation,
       enableVp9Encode: config.enableVp9Encode,
       enableVp9Decode: config.enableVp9Decode,
       statsIntervalSecs: config.callStatsIntervalSecs,
