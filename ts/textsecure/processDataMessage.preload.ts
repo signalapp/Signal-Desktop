@@ -37,7 +37,11 @@ import type {
   ProcessedUnpinMessage,
 } from './Types.d.ts';
 import { GiftBadgeStates } from '../types/GiftBadgeStates.std.ts';
-import { AddressType, ContactFormType } from '../types/EmbeddedContact.std.ts';
+import {
+  AddressType,
+  ContactFormType,
+  limitContactFieldEntries,
+} from '../types/EmbeddedContact.std.ts';
 import type { RawBodyRange } from '../types/BodyRange.std.ts';
 import {
   SECOND,
@@ -308,7 +312,7 @@ function processContact(
             nickname: dropNull(name.nickname),
           }
         : undefined,
-      number: number
+      number: limitContactFieldEntries(number, 'number')
         .map(({ value, type, label }) =>
           value
             ? {
@@ -319,7 +323,7 @@ function processContact(
             : undefined
         )
         .filter(isNotNil),
-      email: email
+      email: limitContactFieldEntries(email, 'email')
         .map(({ value, type, label }) =>
           value
             ? {
@@ -330,7 +334,7 @@ function processContact(
             : undefined
         )
         .filter(isNotNil),
-      address: address.map(addr => ({
+      address: limitContactFieldEntries(address, 'address').map(addr => ({
         type: processContactAddressType(addr.type),
         label: dropNull(addr.label),
         street: dropNull(addr.street),

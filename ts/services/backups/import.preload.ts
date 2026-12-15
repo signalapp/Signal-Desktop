@@ -42,6 +42,7 @@ import { MessageRequestResponseEvent } from '../../types/MessageRequestResponseE
 import {
   ContactFormType,
   AddressType as ContactAddressType,
+  limitContactFieldEntries,
 } from '../../types/EmbeddedContact.std.ts';
 import {
   type FavoriteStickerType,
@@ -2705,7 +2706,7 @@ export class BackupImportStream extends Writable {
                   }
                 : undefined,
               number: number?.length
-                ? number
+                ? limitContactFieldEntries(number, 'number')
                     .map(({ value, type, label }) => {
                       if (!value) {
                         return undefined;
@@ -2720,7 +2721,7 @@ export class BackupImportStream extends Writable {
                     .filter(isNotNil)
                 : undefined,
               email: email?.length
-                ? email
+                ? limitContactFieldEntries(email, 'email')
                     .map(({ value, type, label }) => {
                       if (!value) {
                         return undefined;
@@ -2735,7 +2736,7 @@ export class BackupImportStream extends Writable {
                     .filter(isNotNil)
                 : undefined,
               address: address?.length
-                ? address.map(addr => {
+                ? limitContactFieldEntries(address, 'address').map(addr => {
                     const {
                       type,
                       label,
