@@ -1,7 +1,7 @@
 // Copyright 2018 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import type { Response } from 'got';
+import type { Delays, Response } from 'got';
 import { z } from 'zod';
 import FormData from 'form-data';
 import got from 'got';
@@ -17,7 +17,12 @@ const gzipAsync = promisify(gzip);
 
 const BASE_URL = 'https://debuglogs.org';
 
-const UPLOAD_TIMEOUT = { request: durations.MINUTE };
+// Mostly idle timeouts, so slow uploads that keep making progress can finish
+const UPLOAD_TIMEOUT: Delays = {
+  socket: durations.MINUTE,
+  response: durations.MINUTE,
+  request: 10 * durations.MINUTE,
+};
 
 const tokenBodySchema = z
   .object({
