@@ -286,6 +286,12 @@ export function TypingBubble({
     [typingContactIds]
   );
 
+  // we need a stable reference that onRest can read from its closure
+  const isSomeoneTypingRef = useRef(isSomeoneTyping);
+  useEffect(() => {
+    isSomeoneTypingRef.current = isSomeoneTyping;
+  }, [isSomeoneTyping]);
+
   // oxlint-disable-next-line react-hooks/exhaustive-deps -- FIXME
   const [outerDivStyle, outerDivSpringApi] = useSpring(
     {
@@ -299,8 +305,8 @@ export function TypingBubble({
     {
       to: BUBBLE_ANIMATION_PROPS[isSomeoneTyping ? 'visible' : 'hidden'],
       config: SPRING_CONFIG,
-      onRest: () => {
-        if (!isSomeoneTyping) {
+      onRest: result => {
+        if (result.finished && !isSomeoneTypingRef.current) {
           setIsVisible(false);
         }
       },
