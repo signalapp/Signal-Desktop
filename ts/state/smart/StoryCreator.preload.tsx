@@ -5,6 +5,7 @@ import { memo, useMemo, useCallback } from 'react';
 import { useSelector } from 'react-redux';
 import { ThemeType } from '../../types/Util.std.ts';
 import { LinkPreviewSourceType } from '../../types/LinkPreview.std.ts';
+import type { LinkPreviewDraftType } from '../../types/LinkPreview.std.ts';
 import type {
   DraftBodyRanges,
   HydratedBodyRangesType,
@@ -53,6 +54,23 @@ export type PropsType = {
   file?: File;
   onClose: () => unknown;
 };
+
+// The draft in redux is the last preview loaded, not necessarily the applied one
+function getAppliedLinkPreview(
+  draftAttachment: StoryDraftAttachmentType,
+  linkPreview: LinkPreviewDraftType | undefined
+): LinkPreviewDraftType | undefined {
+  if (draftAttachment.type !== 'text') {
+    return undefined;
+  }
+  if (linkPreview == null) {
+    return undefined;
+  }
+  if (draftAttachment.attachment.preview?.url !== linkPreview.url) {
+    return undefined;
+  }
+  return linkPreview;
+}
 
 export const SmartStoryCreator = memo(function SmartStoryCreator() {
   const { debouncedMaybeGrabLinkPreview } = useLinkPreviewActions();
@@ -130,14 +148,19 @@ export const SmartStoryCreator = memo(function SmartStoryCreator() {
       conversationIds: Array<string>,
       draftAttachment: StoryDraftAttachmentType,
       bodyRanges: DraftBodyRanges | undefined
-    ) =>
-      sendStoryMessage(
+    ) => {
+      const appliedLinkPreview = getAppliedLinkPreview(
+        draftAttachment,
+        linkPreview
+      );
+      return sendStoryMessage(
         listIds,
         conversationIds,
         draftAttachment,
-        draftAttachment.type === 'text' ? linkPreview : undefined,
+        appliedLinkPreview,
         bodyRanges
-      ),
+      );
+    },
     [linkPreview, sendStoryMessage]
   );
 
