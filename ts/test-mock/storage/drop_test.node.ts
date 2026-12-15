@@ -76,6 +76,10 @@ describe('storage service', function (this: Mocha.Suite) {
       await phone.sendFetchStorage({
         timestamp: bootstrap.getTimestamp(),
       });
+      await app.waitForManifestVersion(updatedState.version);
+
+      // Dropped records are only deleted with the next upload
+      await app.uploadStorageService();
 
       debug('waiting for next storage state');
       const nextState = await phone.waitForStorageState({
@@ -135,6 +139,10 @@ describe('storage service', function (this: Mocha.Suite) {
     await phone.sendFetchStorage({
       timestamp: bootstrap.getTimestamp(),
     });
+    await app.waitForManifestVersion(updatedState.version);
+
+    // Dropped records are only deleted with the next upload
+    await app.uploadStorageService();
 
     debug('waiting for next storage state');
     const nextState = await phone.waitForStorageState({

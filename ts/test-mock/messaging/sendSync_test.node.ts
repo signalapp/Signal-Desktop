@@ -3,7 +3,7 @@
 
 import createDebug from 'debug';
 import { StorageState, EMPTY_DATA_MESSAGE } from '@signalapp/mock-server';
-import type { Proto } from '@signalapp/mock-server';
+import type { Group, PrimaryDevice, Proto } from '@signalapp/mock-server';
 
 import type { App } from '../playwright.node.ts';
 import * as durations from '../../util/durations/index.std.ts';
@@ -16,10 +16,31 @@ describe('sendSync', function (this: Mocha.Suite) {
 
   let bootstrap: Bootstrap;
   let app: App;
+  let group: Group;
+  let members: ReadonlyArray<PrimaryDevice>;
 
   beforeEach(async () => {
     bootstrap = new Bootstrap();
     await bootstrap.init();
+
+    const { contacts, phone } = bootstrap;
+    members = contacts.slice(4);
+    group = await phone.createGroup({
+      title: 'Mock Group',
+      members: [phone, ...members],
+    });
+
+    // Before linking, so it can't conflict with the app's first upload
+    await phone.setStorageState(
+      StorageState.getEmpty()
+        .updateAccount({
+          profileKey: phone.profileKey.serialize(),
+          givenName: phone.profileName,
+        })
+        .addGroup(group, { whitelisted: true })
+        .pinGroup(group)
+    );
+
     app = await bootstrap.link();
   });
 
@@ -34,22 +55,9 @@ describe('sendSync', function (this: Mocha.Suite) {
   });
 
   it('processes a send sync in a group', async () => {
-    const { contacts, desktop, phone } = bootstrap;
+    const { desktop, phone } = bootstrap;
 
     const window = await app.getWindow();
-
-    const members = contacts.slice(4);
-
-    const group = await phone.createGroup({
-      title: 'Mock Group',
-      members: [phone, ...members],
-    });
-
-    await phone.setStorageState(
-      StorageState.getEmpty()
-        .addGroup(group, { whitelisted: true })
-        .pinGroup(group)
-    );
 
     debug('Send a group sync sent message from phone');
     const messageBody = 'Hi everybody!';
