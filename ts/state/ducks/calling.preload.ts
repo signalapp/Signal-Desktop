@@ -1823,12 +1823,18 @@ function receiveIncomingDirectCall(
 ): SyncStateThunk<IncomingDirectCallActionType> {
   return (dispatch, getState) => {
     const callState = getState().calling;
+    const activeCall = getActiveCall(callState);
 
     if (
       callState.activeCallState &&
       callState.activeCallState.conversationId === payload.conversationId
     ) {
       calling.stopCallingLobby();
+    } else if (
+      isGroupOrAdhocCallState(activeCall) &&
+      activeCall.joinState !== GroupCallJoinState.Joined
+    ) {
+      calling.stopCallingLobby(activeCall.conversationId);
     }
 
     dispatch({
