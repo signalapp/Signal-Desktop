@@ -580,7 +580,7 @@ export function initialize({
 
   ipcMain.handle(ERASE_TEMP_KEY, () => {
     strictAssert(tempDir != null, 'not initialized');
-    rmSync(tempDir);
+    rmSync(tempDir, { recursive: true, force: true });
   });
   ipcMain.handle(ERASE_ATTACHMENTS_KEY, () => {
     strictAssert(attachmentsDir != null, 'not initialized');
