@@ -382,6 +382,10 @@ $message-padding-horizontal: 12px;
       translate: calc(-16px - 22px) 0;
     }
   }
+
+  .module-message__buttons {
+    visibility: hidden;
+  }
 }
 
 .module-message__alt-accessibility-tree {
