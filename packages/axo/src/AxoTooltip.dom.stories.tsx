@@ -1,12 +1,13 @@
 // Copyright 2026 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 import type { JSX, ReactNode } from 'react';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import type { Meta } from '@storybook/react';
 import { action } from '@storybook/addon-actions';
 import { AxoTooltip } from './AxoTooltip.dom.tsx';
 import { AxoButton } from './AxoButton.dom.tsx';
 import { tw } from './tw.dom.tsx';
+import { useTimers } from './timers.dom.tsx';
 import { AxoScrollArea } from './AxoScrollArea.dom.tsx';
 import { AxoDialog } from './dialogs/AxoDialog.dom.tsx';
 
@@ -202,6 +203,37 @@ export function InDialog(): JSX.Element {
 
 export function Disabled(): JSX.Element {
   return <SimpleExample disabled />;
+}
+
+export function DisabledWhenIdle(): JSX.Element {
+  const [disabled, setDisabled] = useState(false);
+  const timers = useTimers();
+
+  const handleMouseMove = useCallback(() => {
+    setDisabled(false);
+    timers.cancelAll();
+    timers.add(3_000, () => setDisabled(true));
+  }, [timers]);
+
+  return (
+    <Stack>
+      <p>
+        Hover the button and stop moving the mouse: the tooltip hides after 3
+        seconds.
+      </p>
+      <div onMouseMove={handleMouseMove}>
+        <AxoTooltip.Root label="Hides when the mouse stops" disabled={disabled}>
+          <AxoButton.Root
+            variant="strong-primary"
+            size="md"
+            onClick={action('onClick')}
+          >
+            Hover Me
+          </AxoButton.Root>
+        </AxoTooltip.Root>
+      </div>
+    </Stack>
+  );
 }
 
 export function LongText(): ReactNode {

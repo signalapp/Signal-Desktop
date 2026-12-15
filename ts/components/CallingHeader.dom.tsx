@@ -16,6 +16,7 @@ export type PropsType = {
   callViewMode?: CallViewMode;
   i18n: LocalizerType;
   isGroupCall?: boolean;
+  isTooltipDisabled?: boolean;
   onCancel?: () => void;
   participantCount: number;
   togglePip?: () => void;
@@ -28,6 +29,7 @@ export function CallingHeader({
   changeCallView,
   i18n,
   isGroupCall = false,
+  isTooltipDisabled = false,
   onCancel,
   participantCount,
   togglePip,
@@ -57,6 +59,7 @@ export function CallingHeader({
                 size="lg"
                 symbol={getCallViewModeIcon(callViewMode)}
                 label={i18n('icu:calling__change-layout')}
+                tooltip={{ disabled: isTooltipDisabled }}
               />
             </AxoDropdownMenu.Trigger>
             <AxoDropdownMenu.Content align="end">
@@ -96,6 +99,7 @@ export function CallingHeader({
         size="lg"
         symbol="settings"
         label={i18n('icu:callingDeviceSelection__settings-v2')}
+        tooltip={{ disabled: isTooltipDisabled }}
         onClick={() => toggleSettings(true)}
       />
       {togglePip && (
@@ -104,6 +108,7 @@ export function CallingHeader({
           size="lg"
           symbol="pip"
           label={i18n('icu:calling__pip--on')}
+          tooltip={{ disabled: isTooltipDisabled }}
           onClick={togglePip}
         />
       )}
@@ -113,6 +118,7 @@ export function CallingHeader({
           size="lg"
           symbol="x"
           label={i18n('icu:cancel')}
+          tooltip={{ disabled: isTooltipDisabled }}
           onClick={onCancel}
         />
       )}

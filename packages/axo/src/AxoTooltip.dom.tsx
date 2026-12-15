@@ -16,6 +16,7 @@ import {
   useLayoutEffect,
   useMemo,
   useRef,
+  useState,
 } from 'react';
 import { Tooltip, Direction } from 'radix-ui';
 import { computeAccessibleName } from 'dom-accessibility-api';
@@ -240,7 +241,11 @@ export namespace AxoTooltip {
   const TOOLTIP_ARROW_HEIGHT = 6;
 
   export type RootConfigProps = Readonly<{
-    /** Prevent the tooltip from showing */
+    /**
+     * Prevents the tooltip from showing, and closes it if it's open. It won't
+     * reopen by itself when this becomes `false`. The user has to hover or
+     * focus the trigger again.
+     */
     disabled?: boolean;
     /** Override the duration given to the `Provider` to customise the open delay for a specific tooltip. */
     delay?: Delay;
@@ -296,7 +301,7 @@ export namespace AxoTooltip {
    */
   export const Root: FC<RootProps> = memo(props => {
     const {
-      disabled,
+      disabled = false,
       delay,
       side = 'top',
       align = 'center',
@@ -312,6 +317,10 @@ export namespace AxoTooltip {
     const collisionBoundary = useContext(CollisionBoundaryContext);
     const env = useAxoEnv();
     const triggerRef = useRef<HTMLButtonElement>(null);
+    const [open, setOpen] = useState(false);
+    if (disabled && open) {
+      setOpen(false);
+    }
 
     const physicalDirection = useMemo((): PhysicalDirection => {
       if (side === 'inline-start') {
@@ -360,20 +369,20 @@ export namespace AxoTooltip {
 
     const handlePointerDown = useCallback(
       (event: PointerEvent) => {
-        if (keepOpenOnActivation) {
+        if (keepOpenOnActivation && !disabled) {
           event.preventDefault();
         }
       },
-      [keepOpenOnActivation]
+      [keepOpenOnActivation, disabled]
     );
 
     const handleClick = useCallback(
       (event: MouseEvent) => {
-        if (keepOpenOnActivation) {
+        if (keepOpenOnActivation && !disabled) {
           event.preventDefault();
         }
       },
-      [keepOpenOnActivation]
+      [keepOpenOnActivation, disabled]
     );
 
     const handlePointerDownOutside = useCallback(
@@ -435,14 +444,11 @@ export namespace AxoTooltip {
       }
     });
 
-    if (disabled) {
-      return <>{children}</>;
-    }
-
     return (
       <Tooltip.Root
         delayDuration={delayDuration}
-        {...(__FORCE_OPEN === true ? { open: true } : undefined)}
+        open={!disabled && (__FORCE_OPEN === true || open)}
+        onOpenChange={setOpen}
       >
         <Tooltip.Trigger
           asChild
