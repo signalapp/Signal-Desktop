@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import type { FC, Ref, MouseEvent, FocusEvent } from 'react';
 import { memo, useCallback, useMemo } from 'react';
+import type { SetOptional } from 'type-fest';
 import { AxoSymbol } from './AxoSymbol.dom.tsx';
 import { tw } from './tw.dom.tsx';
 import { AxoTooltip } from './AxoTooltip.dom.tsx';
@@ -199,9 +200,10 @@ export namespace AxoIconButton {
      * Tooltip shown on hover.
      * - `true` (default): uses `label` as the tooltip text.
      * - `false`: no tooltip.
-     * - `AxoTooltip.RootConfigProps`: custom tooltip configuration.
+     * - `AxoTooltip.RootConfigProps`: custom tooltip configuration. `label`
+     *   defaults to the button's `label`.
      */
-    tooltip?: boolean | AxoTooltip.RootConfigProps;
+    tooltip?: boolean | SetOptional<AxoTooltip.RootConfigProps, 'label'>;
     /**
      * Visual style of the button.
      */
@@ -290,7 +292,7 @@ export namespace AxoIconButton {
         return null;
       }
       if (typeof tooltip === 'object') {
-        return tooltip;
+        return { ...tooltip, label: tooltip.label ?? label };
       }
       return { label };
     }, [tooltip, label]);

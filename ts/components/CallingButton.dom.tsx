@@ -36,6 +36,7 @@ export type PropsType = {
   buttonType: CallingButtonType;
   i18n: LocalizerType;
   isVisible?: boolean;
+  isTooltipDisabled?: boolean;
   onClick: () => void;
   onMouseEnter?: () => void;
   onMouseLeave?: () => void;
@@ -46,6 +47,7 @@ export function CallingButton({
   buttonType,
   i18n,
   isVisible = true,
+  isTooltipDisabled = false,
   onClick,
   onMouseEnter,
   onMouseLeave,
@@ -171,6 +173,7 @@ export function CallingButton({
           <AxoTooltip.Root
             label={tooltipContent}
             side={tooltipSide}
+            disabled={!isVisible || isTooltipDisabled}
             tooltipRepeatsTriggerAccessibleName
           >
             {buttonContent}
