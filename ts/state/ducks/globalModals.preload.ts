@@ -27,6 +27,7 @@ import {
 import { UsernameOnboardingState } from '../../types/globalModals.std.ts';
 import { createLogger } from '../../logging/log.std.ts';
 import {
+  canForward,
   getMessagePropsSelector,
   getPropsForAttachment,
 } from '../selectors/message.preload.ts';
@@ -1014,6 +1015,16 @@ function toggleForwardMessagesModal(
     const hasMediaBackups = getHasMediaBackups(getState());
 
     if (payload.type === ForwardMessagesModalType.Forward) {
+      const messages = await Promise.all(
+        payload.messageIds.map(messageId => getMessageById(messageId))
+      );
+      for (const message of messages) {
+        if (message != null && !canForward(message.attributes)) {
+          log.warn('toggleForwardMessagesModal: Cannot forward message');
+          return;
+        }
+      }
+
       messageDrafts = await Promise.all(
         payload.messageIds.map(async messageId => {
           const message = await getMessageById(messageId);
