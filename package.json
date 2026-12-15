@@ -134,7 +134,7 @@
     "@signalapp/libsignal-client": "0.109.3",
     "@signalapp/mute-state-change": "workspace:*",
     "@signalapp/ringrtc": "2.77.0",
-    "@signalapp/sqlcipher": "4.1.0",
+    "@signalapp/sqlcipher": "4.2.0",
     "@signalapp/types": "workspace:*",
     "@signalapp/windows-ucv": "workspace:*",
     "google-libphonenumber": "3.2.44"

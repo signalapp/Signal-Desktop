@@ -3257,7 +3257,7 @@ describe('SQL migrations test', () => {
       assert.notInclude(detail, 'SCAN');
       assert.include(
         detail,
-        'SEARCH messages USING INDEX messages_unread_mentions_no_story_id (conversationId=? AND readStatus=? AND mentionsMe=? AND isStory=?)'
+        'SEARCH messages USING COVERING INDEX messages_unread_mentions_no_story_id (conversationId=? AND readStatus=? AND mentionsMe=? AND isStory=?)'
       );
     });
 
@@ -3280,7 +3280,7 @@ describe('SQL migrations test', () => {
       assert.notInclude(detail, 'SCAN');
       assert.include(
         detail,
-        'SEARCH messages USING INDEX messages_unread_mentions (conversationId=? AND readStatus=? AND mentionsMe=? AND isStory=? AND storyId=?)'
+        'SEARCH messages USING COVERING INDEX messages_unread_mentions (conversationId=? AND readStatus=? AND mentionsMe=? AND isStory=? AND storyId=?)'
       );
     });
 

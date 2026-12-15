@@ -329,6 +329,16 @@ describe('sql/server/unreadReminders', () => {
     describe('summaryData', () => {
       for (const includeStoryReplies of [true, false]) {
         for (const filter of ['all', 'mentions', 'replies']) {
+          let index: string;
+          if (filter === 'mentions') {
+            index = includeStoryReplies
+              ? 'messages_unread_mentions_no_story_id'
+              : 'messages_unread_mentions';
+          } else {
+            index = includeStoryReplies
+              ? 'messages_unread_no_story_id'
+              : 'messages_unread';
+          }
           // oxlint-disable-next-line no-loop-func
           it(`getUnreadReminderSendersQuery: ${filter}, ${includeStoryReplies}`, () => {
             const details = explain(
@@ -343,7 +353,7 @@ describe('sql/server/unreadReminders', () => {
               )
             );
             assert.ok(
-              details.includes(`SEARCH messages USING INDEX messages_unread`),
+              details.includes(`SEARCH messages USING INDEX ${index}`),
               `${details} uses messages_unread* index`
             );
             assert.ok(!details.includes('SCAN'), `${details} does not scan`);
@@ -362,8 +372,12 @@ describe('sql/server/unreadReminders', () => {
               )
             );
 
+            const isCovering = filter !== 'replies';
+
             assert.ok(
-              details.includes(`SEARCH messages USING INDEX messages_unread`),
+              details.includes(
+                `SEARCH messages USING ${isCovering ? 'COVERING ' : ''}INDEX ${index}`
+              ),
               `${details} uses messages_unread* index`
             );
             assert.ok(!details.includes('SCAN'), `${details} does not scan`);
