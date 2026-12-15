@@ -9936,6 +9936,22 @@
     "messageformat": "Restart",
     "description": "Button to restart Signal to apply language changes"
   },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format",
+    "description": "Label for the setting that chooses between 12-hour and 24-hour time"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "System",
+    "description": "Time format setting option that follows the computer's time format"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour",
+    "description": "Time format setting option for 12-hour time, for example 1:00 PM"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour",
+    "description": "Time format setting option for 24-hour time, for example 13:00"
+  },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Application",
     "description": "Title of Application section in Settings > Privacy"

@@ -229,6 +229,7 @@ function generateUserState({
 
   return {
     ...userEmptyState(),
+    hourCycleOverride: window.SignalContext.config.hourCycleOverride,
     i18n: window.SignalContext.i18n,
     isMainWindowFullScreen: mainWindowStats.isFullScreen,
     isMainWindowMaximized: mainWindowStats.isMaximized,

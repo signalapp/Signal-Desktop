@@ -9,6 +9,7 @@ import type { AudioDeviceList } from '@signalapp/ringrtc';
 import type { MutableRefObject, JSX } from 'react';
 
 import { useItemsActions } from '../ducks/items.preload.ts';
+import { useUserActions } from '../ducks/user.preload.ts';
 import { useChatColorsActions } from '../ducks/chatColors.preload.ts';
 import { useAccountActions } from '../ducks/account.dom.ts';
 import { useConversationsActions } from '../ducks/conversations.preload.ts';
@@ -43,6 +44,7 @@ import { saveAttachmentToDisk } from '../../util/migrations.preload.ts';
 import { format } from '../../types/PhoneNumber.std.ts';
 import {
   getAreWePrimaryDevice,
+  getHourCycleOverride,
   getIntl,
   getTheme,
   getUser,
@@ -281,6 +283,8 @@ export function SmartPreferences(): JSX.Element | null {
     getConversationsWithCustomColorSelector
   );
   const i18n = useSelector(getIntl);
+  const hourCycleOverride = useSelector(getHourCycleOverride);
+  const { setHourCycleOverride } = useUserActions();
   const dialogType = useSelector(getUpdateDialogType);
   const items = useSelector(getItems);
   const backupMediaDownloadProgress = useSelector(
@@ -1128,6 +1132,7 @@ export function SmartPreferences(): JSX.Element | null {
         lastSyncTime={lastSyncTime}
         localBackupFolder={localBackupFolder}
         localeOverride={localeOverride}
+        hourCycleOverride={hourCycleOverride}
         makeSyncRequest={makeSyncRequest}
         me={me}
         navTabsCollapsed={navTabsCollapsed}
@@ -1183,6 +1188,7 @@ export function SmartPreferences(): JSX.Element | null {
         onSpellCheckChange={onSpellCheckChange}
         onTextFormattingChange={onTextFormattingChange}
         onThemeChange={onThemeChange}
+        onHourCycleOverrideChange={setHourCycleOverride}
         onToggleNavTabsCollapse={toggleNavTabsCollapse}
         onTypingIndicatorsChange={onTypingIndicatorsChange}
         onUniversalExpireTimerChange={onUniversalExpireTimerChange}
