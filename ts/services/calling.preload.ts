@@ -1369,6 +1369,24 @@ class CallingClass {
     this.#localPreviewContainer?.removeChild(this.#localPreview);
     this.#localPreviewContainer = options.container;
     this.#localPreviewContainer?.appendChild(this.#localPreview);
+
+    // Chromium pauses videos that are left detached
+    // autoplay also won't restart a live stream
+    if (
+      this.#localPreviewContainer != null &&
+      this.#localPreview.srcObject != null &&
+      this.#localPreview.paused
+    ) {
+      drop(this.#resumeLocalPreview(this.#localPreview));
+    }
+  }
+
+  async #resumeLocalPreview(localPreview: HTMLVideoElement): Promise<void> {
+    try {
+      await localPreview.play();
+    } catch (error) {
+      log.warn('resumeLocalPreview: play() failed', Errors.toLogFormat(error));
+    }
   }
 
   public async cleanupStaleRingingCalls(): Promise<void> {

@@ -1799,6 +1799,48 @@ describe('calling duck', () => {
       });
     });
 
+    describe('receiveIncomingDirectCall', () => {
+      const { receiveIncomingDirectCall } = actions;
+
+      beforeEach(function (this: Mocha.Context) {
+        this.callingServiceStopCallingLobby = this.sandbox.stub(
+          callingService,
+          'stopCallingLobby'
+        );
+      });
+
+      it('stops a group call lobby for another conversation', function (this: Mocha.Context) {
+        receiveIncomingDirectCall({
+          conversationId: 'fake-direct-call-conversation-id',
+          isVideoCall: true,
+        })(noop, () => ({
+          ...getEmptyRootState(),
+          calling: stateWithActiveGroupCall,
+        }));
+
+        sinon.assert.calledOnce(this.callingServiceStopCallingLobby);
+        sinon.assert.calledWith(
+          this.callingServiceStopCallingLobby,
+          'fake-group-call-conversation-id'
+        );
+      });
+
+      it("doesn't stop a joined group call", function (this: Mocha.Context) {
+        const calling = cloneDeep(stateWithActiveGroupCall);
+        const call = calling.callsByConversation[
+          'fake-group-call-conversation-id'
+        ] as GroupCallStateType;
+        call.joinState = GroupCallJoinState.Joined;
+
+        receiveIncomingDirectCall({
+          conversationId: 'fake-direct-call-conversation-id',
+          isVideoCall: true,
+        })(noop, () => ({ ...getEmptyRootState(), calling }));
+
+        sinon.assert.notCalled(this.callingServiceStopCallingLobby);
+      });
+    });
+
     describe('receiveIncomingGroupCall', () => {
       const { receiveIncomingGroupCall } = actions;
 
