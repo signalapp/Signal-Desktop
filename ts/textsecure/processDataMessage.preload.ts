@@ -40,10 +40,6 @@ import { GiftBadgeStates } from '../types/GiftBadgeStates.std.ts';
 import { AddressType, ContactFormType } from '../types/EmbeddedContact.std.ts';
 import type { RawBodyRange } from '../types/BodyRange.std.ts';
 import {
-  APPLICATION_OCTET_STREAM,
-  stringToMIMEType,
-} from '../types/MIME.std.ts';
-import {
   SECOND,
   DurationInSeconds,
   HOUR,
@@ -60,6 +56,7 @@ import {
 } from '../util/Attachment.std.ts';
 import { isNotNil } from '../util/isNotNil.std.ts';
 import { createLogger } from '../logging/log.std.ts';
+import { getContentTypeOrOctetStream } from '../util/getContentTypeOrOctetStream.std.ts';
 
 import { toNumber } from '../util/toNumber.std.ts';
 import { Emoji } from '@signalapp/emoji';
@@ -141,9 +138,7 @@ export function processAttachment(
     clientUuid: Bytes.isNotEmpty(clientUuid)
       ? bytesToUuid(clientUuid)
       : undefined,
-    contentType: contentType
-      ? stringToMIMEType(contentType)
-      : APPLICATION_OCTET_STREAM,
+    contentType: getContentTypeOrOctetStream(contentType),
     digest: Bytes.isNotEmpty(digest) ? Bytes.toBase64(digest) : undefined,
     incrementalMac: Bytes.isNotEmpty(incrementalMac)
       ? Bytes.toBase64(incrementalMac)
@@ -244,9 +239,7 @@ function processQuote(
     text: quote.text ?? '',
     attachments: (quote.attachments ?? []).slice(0, 1).map(attachment => {
       return {
-        contentType: attachment.contentType
-          ? stringToMIMEType(attachment.contentType)
-          : APPLICATION_OCTET_STREAM,
+        contentType: getContentTypeOrOctetStream(attachment.contentType),
         fileName: attachment.fileName ?? '',
         thumbnail: processAttachment(attachment.thumbnail),
       };

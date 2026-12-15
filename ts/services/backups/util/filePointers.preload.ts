@@ -1,11 +1,7 @@
 // Copyright 2024 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import {
-  APPLICATION_OCTET_STREAM,
-  stringToMIMEType,
-  isAudio,
-} from '../../../types/MIME.std.ts';
+import { isAudio } from '../../../types/MIME.std.ts';
 import type { AttachmentType } from '../../../types/Attachment.std.ts';
 import { doesAttachmentExist } from '../../../util/migrations.preload.ts';
 import { DurationInSeconds } from '../../../util/durations/index.std.ts';
@@ -50,6 +46,7 @@ import type { BackupImportOptions } from '../types.std.ts';
 import type { BackupContentPolicy } from '../policy.std.ts';
 import { isTestOrMockEnvironment } from '../../../environment.std.ts';
 import { toNumber } from '../../../util/toNumber.std.ts';
+import { getContentTypeOrOctetStream } from '../../../util/getContentTypeOrOctetStream.std.ts';
 import { isKnownProtoEnumMember } from '../../../util/isKnownProtoEnumMember.std.ts';
 import { isValidDuration } from '../../../util/isValidDuration.std.ts';
 
@@ -75,9 +72,7 @@ export function convertFilePointerToAttachment(
 
   const commonProps: AttachmentType = replaceUnicodeV2({
     size: 0,
-    contentType: contentType
-      ? stringToMIMEType(contentType)
-      : APPLICATION_OCTET_STREAM,
+    contentType: getContentTypeOrOctetStream(contentType),
     width: width ?? undefined,
     height: height ?? undefined,
     fileName: fileName ?? undefined,
