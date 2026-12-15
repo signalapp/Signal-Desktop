@@ -13,6 +13,7 @@ import type {
 } from '../types/Attachment.std.ts';
 import type { LoggerType } from '../types/Logging.std.ts';
 import { createLogger } from '../logging/log.std.ts';
+import { isValidContentType } from './getContentTypeOrOctetStream.std.ts';
 import * as MIME from '../types/MIME.std.ts';
 import { SignalService } from '../protobuf/index.std.ts';
 import {
@@ -177,16 +178,12 @@ export function getExtensionForDisplay({
     }
   }
 
-  if (!contentType) {
+  if (!isValidContentType(contentType)) {
     return undefined;
   }
 
   const slash = contentType.indexOf('/');
-  if (slash >= 0) {
-    return contentType.slice(slash + 1);
-  }
-
-  return undefined;
+  return contentType.slice(slash + 1);
 }
 
 export function isAudio(attachments?: ReadonlyArray<AttachmentType>): boolean {
@@ -591,7 +588,7 @@ export const getSuggestedFilename = ({
 export const getFileExtension = (
   attachment: Pick<AttachmentType, 'contentType'>
 ): string | undefined => {
-  if (!attachment.contentType) {
+  if (!isValidContentType(attachment.contentType)) {
     return undefined;
   }
 

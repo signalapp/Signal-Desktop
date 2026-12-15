@@ -112,10 +112,7 @@ import {
 } from './util/filePointers.preload.ts';
 import { trimMessageWhitespace } from '../../types/BodyRange.std.ts';
 import { filterAndClean } from '../../util/BodyRange.node.ts';
-import {
-  APPLICATION_OCTET_STREAM,
-  stringToMIMEType,
-} from '../../types/MIME.std.ts';
+import { getContentTypeOrOctetStream } from '../../util/getContentTypeOrOctetStream.std.ts';
 import { groupAvatarJobQueue } from '../../jobs/groupAvatarJobQueue.preload.ts';
 import { AttachmentDownloadManager } from '../../jobs/AttachmentDownloadManager.preload.ts';
 import {
@@ -2568,9 +2565,7 @@ export class BackupImportStream extends Writable {
           const { fileName, contentType, thumbnail } = quotedAttachment;
           return {
             fileName: dropNull(fileName),
-            contentType: contentType
-              ? stringToMIMEType(contentType)
-              : APPLICATION_OCTET_STREAM,
+            contentType: getContentTypeOrOctetStream(contentType),
             thumbnail: thumbnail?.pointer
               ? convertFilePointerToAttachment(thumbnail.pointer, this.#options)
               : undefined,
