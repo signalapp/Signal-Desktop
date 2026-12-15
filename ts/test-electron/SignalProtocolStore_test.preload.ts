@@ -1388,6 +1388,36 @@ describe('SignalProtocolStore', () => {
       );
     });
 
+    it('leaves the zone when commit fails', async () => {
+      const id = new QualifiedAddress(ourAci, new Address(theirAci, 1));
+      const testSession = getSessionRecord();
+      const failedSession = getSessionRecord();
+
+      await store.storeSession(id, testSession);
+
+      await assert.isRejected(
+        store.withZone(zone, 'test', async () => {
+          await store.storeSession(id, failedSession, { zone });
+
+          // Empty id makes the database write throw at commit time
+          await store.addUnprocessed(
+            {
+              ...unprocessedDefaults,
+              id: '',
+
+              content: Bytes.fromString('failed'),
+              receivedAtDate: ReceivedTimestampMs.fromNumber(2),
+            },
+            { zone }
+          );
+        }),
+        /id was falsey/
+      );
+
+      // Uses the global zone, so this never resolves if the zone is still held
+      assert.equal(await store.loadSession(id), testSession);
+    });
+
     it('can be re-entered', async () => {
       const id = new QualifiedAddress(ourAci, new Address(theirAci, 1));
       const testRecord = getSessionRecord();
