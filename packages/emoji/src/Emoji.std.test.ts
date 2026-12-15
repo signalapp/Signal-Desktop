@@ -116,6 +116,15 @@ const EMOJI_EDGE_CASES: Array<EmojiEdgeCase> = [
     codeUnits: 7,
   },
   {
+    label: 'ZWJ sequence with a different skin tone on each person',
+    input: '🫱🏻‍🫲🏿',
+    debug: 'U+1FAF1 U+1F3FB U+200D U+1FAF2 U+1F3FF',
+    isEmoji: true,
+    isParent: false,
+    isSkinToneVariant: true,
+    codeUnits: 9,
+  },
+  {
     label: 'Keycap sequence with digit + VS16 + enclosing keycap',
     input: '1️⃣',
     debug: 'U+0031 U+FE0F U+20E3',

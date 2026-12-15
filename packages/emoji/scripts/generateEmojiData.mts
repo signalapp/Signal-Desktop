@@ -228,8 +228,11 @@ for (const emojiSrc of SRC_EMOJIS_SORTED) {
     assert(hasAllSkinTones(skinTones), 'Expected to have all skin tones');
     info.skinTones = skinTones;
 
-    for (const skinTone of Object.values(SKIN_TONES)) {
-      const variant = info.skinTones[skinTone];
+    for (const match of Object.values(emojiSrc.skin_variations)) {
+      const variant = encodeUnified(match.unified);
+      assert(match.has_img_apple, 'Unexpected missing apple image');
+      assert(isEmoji(variant), 'Unexpected invalid variant');
+      assert(!isDeprecated(variant), 'Unexpected deprecated variant');
       parents[variant] = emoji;
     }
   }
