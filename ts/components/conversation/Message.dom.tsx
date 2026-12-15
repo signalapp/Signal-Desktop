@@ -1113,8 +1113,15 @@ export class Message extends PureComponent<Props, State> {
   }
 
   #renderAuthor(): ReactNode {
-    const { author, contactLabel, contactNameColor, i18n, isSticker, quote } =
-      this.props;
+    const {
+      author,
+      contactLabel,
+      contactNameColor,
+      i18n,
+      isSticker,
+      quote,
+      showConversation,
+    } = this.props;
 
     if (!this.#shouldRenderAuthor()) {
       return null;
@@ -1135,6 +1142,9 @@ export class Message extends PureComponent<Props, State> {
           contactNameColor={contactNameColor}
           contactLabel={contactLabel}
           title={author.isMe ? i18n('icu:you') : author.title}
+          onClick={() => {
+            showConversation({ conversationId: author.id });
+          }}
         />
       </div>
     );
