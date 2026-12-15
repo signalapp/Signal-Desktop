@@ -41,3 +41,20 @@ export enum HourCyclePreference {
 }
 
 export const HourCyclePreferenceSchema = z.nativeEnum(HourCyclePreference);
+
+/** The time format chosen in Settings. `null` follows the OS. */
+export type HourCycleOverride =
+  | HourCyclePreference.Prefer12
+  | HourCyclePreference.Prefer24
+  | null;
+
+/** Reads a stored or selected time format. Anything else follows the OS. */
+export function parseHourCycleOverride(value: unknown): HourCycleOverride {
+  if (value === HourCyclePreference.Prefer12) {
+    return HourCyclePreference.Prefer12;
+  }
+  if (value === HourCyclePreference.Prefer24) {
+    return HourCyclePreference.Prefer24;
+  }
+  return null;
+}

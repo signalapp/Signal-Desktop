@@ -4,7 +4,7 @@
 import { z } from 'zod';
 
 import { Environment } from '../environment.std.ts';
-import { HourCyclePreferenceSchema } from './I18N.std.ts';
+import { HourCyclePreference, HourCyclePreferenceSchema } from './I18N.std.ts';
 import { DNSFallbackSchema } from './DNSFallback.std.ts';
 import { themeSettingSchema } from '../util/theme.std.ts';
 
@@ -48,6 +48,10 @@ export const rendererConfigSchema = z.object({
   resolvedTranslationsLocale: configRequiredStringSchema,
   resolvedTranslationsLocaleDirection: z.enum(['ltr', 'rtl']),
   hourCyclePreference: HourCyclePreferenceSchema,
+  osHourCyclePreference: HourCyclePreferenceSchema,
+  hourCycleOverride: z
+    .enum([HourCyclePreference.Prefer12, HourCyclePreference.Prefer24])
+    .nullable(),
   preferredSystemLocales: z.array(configRequiredStringSchema),
   localeOverride: z.string().nullable(),
   name: configRequiredStringSchema,

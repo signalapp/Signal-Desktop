@@ -33,6 +33,7 @@ import { showConfirmationDialog } from './showConfirmationDialog.dom.tsx';
 import type {
   EphemeralSettings,
   SettingsValuesType,
+  SignalContextSettingName,
   ThemeType,
 } from './preload.sandbox.ts';
 import { SystemTraySetting } from '../types/SystemTraySetting.std.ts';
@@ -93,6 +94,7 @@ type ValuesWithGetters = Omit<
   SettingsValuesType,
   // Async - we'll redefine these in IPCEventsGettersType
   | 'autoLaunch'
+  | SignalContextSettingName
   | 'localeOverride'
   | 'mediaPermissions'
   | 'mediaCameraPermissions'
@@ -103,8 +105,7 @@ type ValuesWithGetters = Omit<
   | 'zoomFactor'
 >;
 
-// Right now everything is symmetrical
-type ValuesWithSetters = SettingsValuesType;
+type ValuesWithSetters = Omit<SettingsValuesType, SignalContextSettingName>;
 
 export type IPCEventsUpdatersType = {
   [Key in keyof EphemeralSettings as IPCEventUpdaterType<Key>]?: (

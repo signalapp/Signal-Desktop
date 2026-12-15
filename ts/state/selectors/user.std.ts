@@ -8,11 +8,17 @@ import { isNightly } from '../../util/version.std.ts';
 import { ThemeType } from '../../types/Util.std.ts';
 
 import type { LocalizerType } from '../../types/Util.std.ts';
+import type { HourCycleOverride } from '../../types/I18N.std.ts';
 import type { AciString, PniString } from '../../types/ServiceId.std.ts';
 import type { StateType } from '../reducer.preload.ts';
 import type { UserStateType } from '../ducks/user.preload.ts';
 
 export const getUser = (state: StateType): UserStateType => state.user;
+
+export const getHourCycleOverride = createSelector(
+  getUser,
+  (state: UserStateType): HourCycleOverride => state.hourCycleOverride
+);
 
 export const getUserNumber = createSelector(
   getUser,

@@ -130,7 +130,10 @@ import { getHeicConverter } from '../ts/workers/heicConverterMain.main.ts';
 import type { LocaleDirection, LocaleType } from './locale.node.ts';
 import { load as loadLocale } from './locale.node.ts';
 
-import { HourCyclePreference } from '../ts/types/I18N.std.ts';
+import {
+  HourCyclePreference,
+  parseHourCycleOverride,
+} from '../ts/types/I18N.std.ts';
 import { ScreenShareStatus } from '../ts/types/Calling.std.ts';
 import type { ParsedSignalRoute } from '../ts/util/signalRoutes.std.ts';
 import { parseSignalRoute } from '../ts/util/signalRoutes.std.ts';
@@ -487,6 +490,16 @@ function getResolvedMessagesLocale(): LocaleType {
 }
 
 function getHourCyclePreference(): HourCyclePreference {
+  const hourCycleOverride = parseHourCycleOverride(
+    ephemeralConfig.get('hourCycleOverride')
+  );
+  if (hourCycleOverride != null) {
+    return hourCycleOverride;
+  }
+  return getOsHourCyclePreference();
+}
+
+function getOsHourCyclePreference(): HourCyclePreference {
   if (process.platform !== 'darwin') {
     return HourCyclePreference.UnknownPreference;
   }
@@ -3014,7 +3027,11 @@ ipc.on('get-config', async event => {
     name: packageJson.productName,
     resolvedTranslationsLocale: getResolvedMessagesLocale().name,
     resolvedTranslationsLocaleDirection: getResolvedMessagesLocale().direction,
-    hourCyclePreference: getResolvedMessagesLocale().hourCyclePreference,
+    hourCyclePreference: getHourCyclePreference(),
+    osHourCyclePreference: getOsHourCyclePreference(),
+    hourCycleOverride: parseHourCycleOverride(
+      ephemeralConfig.get('hourCycleOverride')
+    ),
     preferredSystemLocales: getPreferredSystemLocales(),
     localeOverride: getLocaleOverride(),
     version: app.getVersion(),

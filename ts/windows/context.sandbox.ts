@@ -19,7 +19,10 @@ import { i18n } from '../context/i18n.sandbox.ts';
 import type { ActiveWindowServiceType } from '../services/ActiveWindowService.std.ts';
 import type { LocaleEmojiListType } from '../types/emoji.std.ts';
 import { LocaleEmojiListSchema } from '../types/emoji.std.ts';
-import type { HourCyclePreference } from '../types/I18N.std.ts';
+import type {
+  HourCycleOverride,
+  HourCyclePreference,
+} from '../types/I18N.std.ts';
 import { MinimalSignalContext } from './minimalContext.sandbox.ts';
 
 export type MainWindowStatsType = Readonly<{
@@ -39,6 +42,7 @@ export type MinimalSignalContextType = {
   getCountryDisplayNames: () => Record<string, Record<string, string>>;
   getResolvedMessagesLocaleDirection: () => LocaleDirection;
   getHourCyclePreference: () => HourCyclePreference;
+  setHourCycleOverride: (hourCycleOverride: HourCycleOverride) => void;
   getResolvedMessagesLocale: () => string;
   getPreferredSystemLocales: () => Array<string>;
   getLocaleOverride: () => string | null;
@@ -52,6 +56,7 @@ export type MinimalSignalContextType = {
   restartApp: () => void;
   Settings: {
     themeSetting: SettingType<SettingsValuesType['themeSetting']>;
+    hourCycleOverride: SettingType<SettingsValuesType['hourCycleOverride']>;
     waitForChange: () => Promise<void>;
   };
   OS: {

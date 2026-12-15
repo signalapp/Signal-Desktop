@@ -22,6 +22,8 @@ import {
 import { waitForSettingsChange } from '../context/waitForSettingsChange.sandbox.ts';
 import { isTestOrMockEnvironment } from '../environment.std.ts';
 
+let hourCyclePreference = config.hourCyclePreference;
+
 export const MinimalSignalContext: MinimalSignalContextType = {
   activeWindowService,
   config,
@@ -51,7 +53,10 @@ export const MinimalSignalContext: MinimalSignalContextType = {
   getResolvedMessagesLocale: () => config.resolvedTranslationsLocale,
   getResolvedMessagesLocaleDirection: () =>
     config.resolvedTranslationsLocaleDirection,
-  getHourCyclePreference: () => config.hourCyclePreference,
+  getHourCyclePreference: () => hourCyclePreference,
+  setHourCycleOverride: hourCycleOverride => {
+    hourCyclePreference = hourCycleOverride ?? config.osHourCyclePreference;
+  },
   getPreferredSystemLocales: () => config.preferredSystemLocales,
   getLocaleOverride: () => config.localeOverride,
   isTestOrMockEnvironment,
@@ -65,6 +70,7 @@ export const MinimalSignalContext: MinimalSignalContextType = {
   },
   Settings: {
     themeSetting: createSetting('themeSetting', { setter: false }),
+    hourCycleOverride: createSetting('hourCycleOverride', { getter: false }),
     waitForChange: waitForSettingsChange,
   },
   Emojify: undefined,
