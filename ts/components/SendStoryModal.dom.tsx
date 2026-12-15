@@ -178,18 +178,22 @@ export function SendStoryModal({
   const [selectedGroupIds, setSelectedGroupIds] = useState<Set<string>>(
     new Set()
   );
-  const selectedStoryNames = useMemo(
-    () =>
-      distributionLists
-        .filter(list => selectedListIds.has(list.id))
-        .map(list => getStoryDistributionListName(i18n, list.id, list.name))
-        .concat(
-          groupStories
-            .filter(group => selectedGroupIds.has(group.id))
-            .map(group => group.title)
-        ),
-    [distributionLists, groupStories, selectedGroupIds, selectedListIds, i18n]
-  );
+  const selectedLists = useMemo(() => {
+    return distributionLists.filter(list => selectedListIds.has(list.id));
+  }, [distributionLists, selectedListIds]);
+  const selectedGroups = useMemo(() => {
+    return groupStories.filter(group => selectedGroupIds.has(group.id));
+  }, [groupStories, selectedGroupIds]);
+  const selectedStoryNames = useMemo(() => {
+    const names: Array<string> = [];
+    for (const list of selectedLists) {
+      names.push(getStoryDistributionListName(i18n, list.id, list.name));
+    }
+    for (const group of selectedGroups) {
+      names.push(group.title);
+    }
+    return names;
+  }, [selectedLists, selectedGroups, i18n]);
 
   const nonTerminatedGroupStories = useMemo(
     () => groupStories.filter(group => !group.terminated),
@@ -614,9 +618,12 @@ export function SendStoryModal({
           <button
             aria-label={i18n('icu:SendStoryModal__send')}
             className="SendStoryModal__send"
-            disabled={!selectedListIds.size && !selectedGroupIds.size}
+            disabled={selectedLists.length === 0 && selectedGroups.length === 0}
             onClick={() => {
-              onSend(Array.from(selectedListIds), Array.from(selectedGroupIds));
+              onSend(
+                selectedLists.map(list => list.id),
+                selectedGroups.map(group => group.id)
+              );
             }}
             type="button"
           />
