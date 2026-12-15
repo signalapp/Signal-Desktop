@@ -16,12 +16,15 @@ import type {
   AttachmentForUIType,
   UploadedAttachmentType,
 } from './Attachment.std.ts';
+import { createLogger } from '../logging/log.std.ts';
 import { toLogFormat } from './errors.std.ts';
 import type { AciString } from './ServiceId.std.ts';
 import type { ContextType } from './Message2.dom.ts';
 import type { SharedContactResolutionType } from '../util/sharedContact.std.ts';
 
 const { omit } = lodash;
+
+const log = createLogger('EmbeddedContact');
 
 type GenericEmbeddedContactType<AvatarType> = {
   name?: EmbeddedContactName;
@@ -104,6 +107,25 @@ type GenericAvatar<Attachment> = {
 export type Avatar = GenericAvatar<AttachmentType>;
 export type AvatarForUI = GenericAvatar<AttachmentForUIType>;
 export type UploadedAvatar = GenericAvatar<UploadedAttachmentType>;
+
+/** Most phone numbers, emails or addresses kept and shown for a shared contact */
+export const MAX_CONTACT_FIELD_ENTRIES = 100;
+
+/** Keeps the first MAX_CONTACT_FIELD_ENTRIES entries and logs how many there were */
+export function limitContactFieldEntries<T>(
+  entries: ReadonlyArray<T>,
+  field: 'number' | 'email' | 'address'
+): ReadonlyArray<T> {
+  if (entries.length <= MAX_CONTACT_FIELD_ENTRIES) {
+    return entries;
+  }
+
+  log.warn(
+    `Too many contact ${field} entries: ${entries.length}, ` +
+      `max is ${MAX_CONTACT_FIELD_ENTRIES}`
+  );
+  return entries.slice(0, MAX_CONTACT_FIELD_ENTRIES);
+}
 
 const DEFAULT_PHONE_TYPE = Proto.DataMessage.Contact.Phone.Type.HOME;
 const DEFAULT_EMAIL_TYPE = Proto.DataMessage.Contact.Email.Type.HOME;

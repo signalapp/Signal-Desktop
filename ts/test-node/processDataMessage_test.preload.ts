@@ -9,6 +9,7 @@ import {
   processDataMessage,
 } from '../textsecure/processDataMessage.preload.ts';
 import type { ProcessedAttachment } from '../textsecure/Types.d.ts';
+import { MAX_CONTACT_FIELD_ENTRIES } from '../types/EmbeddedContact.std.ts';
 import { SignalService as Proto } from '../protobuf/index.std.ts';
 import * as Bytes from '../Bytes.std.ts';
 import {
@@ -518,6 +519,57 @@ describe('processDataMessage', () => {
         note: undefined,
       },
     ]);
+  });
+
+  it('should process contact, dropping excess numbers, emails and addresses', () => {
+    const count = MAX_CONTACT_FIELD_ENTRIES + 1;
+    const { Contact } = Proto.DataMessage;
+
+    const out = check({
+      contact: [
+        {
+          $unknown: [],
+          name: null,
+          number: Array.from({ length: count }, (_, i) => ({
+            $unknown: [],
+            value: `+1202555${i}`,
+            type: Contact.Phone.Type.HOME,
+            label: null,
+          })),
+          email: Array.from({ length: count }, (_, i) => ({
+            $unknown: [],
+            value: `${i}@example.com`,
+            type: Contact.Email.Type.HOME,
+            label: null,
+          })),
+          address: Array.from({ length: count }, (_, i) => ({
+            $unknown: [],
+            type: Contact.PostalAddress.Type.HOME,
+            label: null,
+            street: `${i} Main St`,
+            pobox: null,
+            neighborhood: null,
+            city: null,
+            region: null,
+            postcode: null,
+            country: null,
+          })),
+          avatar: null,
+          organization: 'Someone',
+          aciBinary: null,
+          note: null,
+          nickname: null,
+        },
+      ],
+    });
+
+    const [contact] = out.contact ?? [];
+    assert.lengthOf(contact?.number ?? [], MAX_CONTACT_FIELD_ENTRIES);
+    assert.lengthOf(contact?.email ?? [], MAX_CONTACT_FIELD_ENTRIES);
+    assert.lengthOf(contact?.address ?? [], MAX_CONTACT_FIELD_ENTRIES);
+    assert.strictEqual(contact?.number?.[0]?.value, '+12025550');
+    assert.strictEqual(contact?.email?.[0]?.value, '0@example.com');
+    assert.strictEqual(contact?.address?.[0]?.street, '0 Main St');
   });
 
   it('should process preview, dropping second preview', () => {
