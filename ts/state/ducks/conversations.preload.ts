@@ -140,6 +140,7 @@ import { ReadStatus } from '../../messages/MessageReadStatus.std.ts';
 import {
   isIncoming,
   isStory,
+  isTapToView,
   processBodyRanges,
 } from '../selectors/message.preload.ts';
 import { getActiveCall, getActiveCallState } from '../selectors/calling.std.ts';
@@ -4294,6 +4295,11 @@ export function saveAttachmentFromMessage(
       throw new Error(
         `saveAttachmentFromMessage: Message ${messageId} missing!`
       );
+    }
+
+    if (isTapToView(message.attributes)) {
+      log.warn('saveAttachmentFromMessage: Cannot save view-once message');
+      return;
     }
 
     const { attachments, sent_at: timestamp } = message.attributes;
