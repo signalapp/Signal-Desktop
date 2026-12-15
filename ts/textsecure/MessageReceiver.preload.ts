@@ -1419,6 +1419,14 @@ export default class MessageReceiver
     //   to make the rest of the app work properly.
     const certificate = messageContent.senderCertificate();
 
+    if (certificate.senderAci() == null) {
+      log.warn(
+        `unsealEnvelope(${logId}): dropping sender certificate without ACI`
+      );
+      this.#removeFromCache(envelope);
+      return undefined;
+    }
+
     const originalSource = envelope.source;
     const originalSourceUuid = envelope.sourceServiceId;
 
