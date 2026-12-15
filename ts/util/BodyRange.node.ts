@@ -13,6 +13,7 @@ import { createLogger } from '../logging/log.std.ts';
 import { isNotNil } from './isNotNil.std.ts';
 import { dropNull } from './dropNull.std.ts';
 import { fromAciUuidBytesOrString } from './ServiceId.node.ts';
+import { isAciString } from './isAciString.std.ts';
 import { isNonSharedUint8Array } from '../Bytes.std.ts';
 
 const { isNumber } = lodash;
@@ -77,6 +78,11 @@ export function filterAndClean(
       }
 
       if (mentionAci) {
+        if (!isAciString(mentionAci)) {
+          log.warn('filterAndClean: Dropping mention with invalid aci');
+          return undefined;
+        }
+
         countByTypeRecord[MENTION_NAME] += 1;
         if (countByTypeRecord[MENTION_NAME] > MAX_PER_TYPE) {
           return undefined;
