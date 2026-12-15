@@ -2696,6 +2696,11 @@ class CallingClass {
       }
     });
 
+    // stopCallingLobby should generally be called separately from `hangup()`, but calling
+    // it here as well for thoroughness, since 1:1 calls in a lobby do not have a `Call`
+    // yet
+    this.stopCallingLobby();
+
     log.info(`${logId}: Done.`);
   }
 
