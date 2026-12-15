@@ -3120,11 +3120,16 @@ ipc.handle(
 );
 
 ipc.handle('DebugLogs.upload', async (_event, content: string) => {
-  return uploadDebugLog.upload({
-    content,
-    appVersion: app.getVersion(),
-    logger: log,
-  });
+  try {
+    return await uploadDebugLog.upload({
+      content,
+      appVersion: app.getVersion(),
+      logger: log,
+    });
+  } catch (error) {
+    log.error(`Debug log upload failed: ${Errors.toLogFormat(error)}`);
+    throw error;
+  }
 });
 
 ipc.handle('get-free-disk-space', () => {
