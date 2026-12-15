@@ -171,6 +171,8 @@ import { isNormalNumber } from '../util/isNormalNumber.std.ts';
 import type { AciString, ServiceIdString } from '../types/ServiceId.std.ts';
 import { isServiceIdString, isPniString } from '../types/ServiceId.std.ts';
 import { NotificationType } from '../types/notifications.std.ts';
+import { getActiveProfile } from '../state/selectors/notificationProfiles.dom.ts';
+import { shouldNotify as shouldNotifyDuringNotificationProfile } from '../types/NotificationProfile.std.ts';
 import { isSignalConnection } from '../util/getSignalConnections.dom.ts';
 import { toAdminKeyBytes } from '../util/callLinks.std.ts';
 import {
@@ -4694,6 +4696,20 @@ class CallingClass {
     conversation: Readonly<ConversationModel>,
     creatorConversation: undefined | Readonly<ConversationModel>
   ): Promise<void> {
+    const activeProfile = getActiveProfile(window.reduxStore.getState());
+    const shouldNotify = shouldNotifyDuringNotificationProfile({
+      activeProfile,
+      conversationId: conversation.id,
+      isCall: true,
+      isMentionOrReply: false,
+    });
+    if (!shouldNotify) {
+      log.info(
+        'Would notify for group call, but notification profile prevented it'
+      );
+      return;
+    }
+
     let notificationTitle: string;
     let notificationMessage: string;
     let url: string | undefined;
