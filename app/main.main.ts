@@ -828,21 +828,17 @@ async function createWindow() {
       return;
     }
 
-    const size = mainWindow.getSize();
-    const position = mainWindow.getPosition();
+    // Maximized bounds on Windows sit a few pixels off the display
+    const bounds = mainWindow.getNormalBounds();
 
     const newWindowConfig = {
       maximized: mainWindow.isMaximized(),
       autoHideMenuBar: mainWindow.autoHideMenuBar,
       fullscreen: mainWindow.isFullScreen(),
-      // oxlint-disable-next-line typescript/no-non-null-assertion
-      width: size[0]!,
-      // oxlint-disable-next-line typescript/no-non-null-assertion
-      height: size[1]!,
-      // oxlint-disable-next-line typescript/no-non-null-assertion
-      x: position[0]!,
-      // oxlint-disable-next-line typescript/no-non-null-assertion
-      y: position[1]!,
+      width: bounds.width,
+      height: bounds.height,
+      x: bounds.x,
+      y: bounds.y,
     };
 
     if (
