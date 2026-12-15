@@ -42,7 +42,10 @@ import {
   requestUnlink,
   type RestoreResponseType,
 } from './textsecure/WebAPI.preload.ts';
-import { runStorageServiceSyncJob } from './services/storage.preload.ts';
+import {
+  runStorageServiceSyncJob,
+  runStorageServiceUploadJob,
+} from './services/storage.preload.ts';
 import { storageJobQueue } from './util/JobQueue.std.ts';
 import { drop } from './util/drop.std.ts';
 import { NotificationType } from './types/notifications.std.ts';
@@ -91,6 +94,7 @@ export type CIType = {
   saveSVR2RestoreResponse: (response: RestoreResponseType) => void;
   getSVR2RestoreResponse: () => RestoreResponseType | undefined;
   fetchManifestForPrimary: () => void;
+  uploadStorageService: () => Promise<void>;
   pauseStorageService: () => Promise<void>;
   resumeStorageService: () => void;
   rotatePassword: () => Promise<void>;
@@ -526,6 +530,13 @@ export function getCI({
     runStorageServiceSyncJob({ reason: 'fetchManifestForPrimary' });
   }
 
+  async function uploadStorageService(): Promise<void> {
+    runStorageServiceUploadJob({ reason: 'uploadStorageService' });
+    runStorageServiceUploadJob.flush();
+    // The queue runs one job at a time, so this resolves after the upload
+    await storageJobQueue(async () => undefined, 'CI upload done');
+  }
+
   let resumePausedStorageService: (() => void) | undefined;
   async function pauseStorageService(): Promise<void> {
     strictAssert(
@@ -592,6 +603,7 @@ export function getCI({
     saveSVR2RestoreResponse,
     getSVR2RestoreResponse,
     fetchManifestForPrimary,
+    uploadStorageService,
     pauseStorageService,
     resumeStorageService,
     rotatePassword,

@@ -431,6 +431,12 @@ export class App extends EventEmitter {
     );
   }
 
+  /** Runs a storage service upload, e.g. to send keys queued for deletion */
+  public async uploadStorageService(): Promise<void> {
+    const window = await this.getWindow();
+    await window.evaluate('window.SignalCI.uploadStorageService()');
+  }
+
   public async pauseStorageService(): Promise<void> {
     const window = await this.getWindow();
     await window.evaluate('window.SignalCI.pauseStorageService()');
