@@ -18,28 +18,6 @@ minimumReleaseAgeStrict: true
 minimumReleaseAgeExclude:
   - '@signalapp/*'
   - 'electron'
-  - '@oxlint/binding-android-arm-eabi@1.88.0'
-  - '@oxlint/binding-android-arm64@1.88.0'
-  - '@oxlint/binding-darwin-arm64@1.88.0'
-  - '@oxlint/binding-darwin-x64@1.88.0'
-  - '@oxlint/binding-freebsd-x64@1.88.0'
-  - '@oxlint/binding-linux-arm-gnueabihf@1.88.0'
-  - '@oxlint/binding-linux-arm-musleabihf@1.88.0'
-  - '@oxlint/binding-linux-arm64-gnu@1.88.0'
-  - '@oxlint/binding-linux-arm64-musl@1.88.0'
-  - '@oxlint/binding-linux-ppc64-gnu@1.88.0'
-  - '@oxlint/binding-linux-riscv64-gnu@1.88.0'
-  - '@oxlint/binding-linux-riscv64-musl@1.88.0'
-  - '@oxlint/binding-linux-s390x-gnu@1.88.0'
-  - '@oxlint/binding-linux-x64-gnu@1.88.0'
-  - '@oxlint/binding-linux-x64-musl@1.88.0'
-  - '@oxlint/binding-openharmony-arm64@1.88.0'
-  - '@oxlint/binding-win32-arm64-msvc@1.88.0'
-  - '@oxlint/binding-win32-ia32-msvc@1.88.0'
-  - '@oxlint/binding-win32-x64-msvc@1.88.0'
-  - oxlint@1.88.0
-  - mediabunny@1.65.0
-  - cross-spawn@7.1.2
   - '@indutny/protopiler@4.1.1'
 
 trustPolicy: no-downgrade
@@ -131,6 +109,7 @@ overrides:
   ws@>=8.0.0 <8.23.0: ^8.23.0
   minimatch@>=11.0.6 <=11.0.9: ^11.0.10
   unzipper@<=0.12.3: ^0.12.4
+  css-what@<8.1.0: ^8.1.0
 
 allowUnusedPatches: false
 patchedDependencies:
@@ -202,6 +181,7 @@ allowedDeprecatedVersions:
   '@humanwhocodes/object-schema': '2.0.3'
   'boolean': '3.2.0'
   'deep-diff': '0.3.8'
+  'dts-resolver': '3.0.0'
   'eslint': '8.38.0'
   'expect-playwright': '0.8.0'
   'glob': '7.2.3'
