@@ -1751,7 +1751,11 @@ function hangUpActiveCall(reason: string): AsyncStateThunk<HangUpActionType> {
 
     const { conversationId } = activeCall;
 
-    calling.hangup({ conversationId, reason });
+    if (activeCall.callMode === CallMode.Direct && !activeCall.callState) {
+      calling.stopCallingLobby(conversationId);
+    } else {
+      calling.hangup({ conversationId, reason });
+    }
 
     dispatch({
       type: HANG_UP,
