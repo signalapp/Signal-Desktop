@@ -295,8 +295,8 @@ importers:
         specifier: 2.78.1
         version: 2.78.1(supports-color@8.1.1)
       '@signalapp/sqlcipher':
-        specifier: 4.1.0
-        version: 4.1.0
+        specifier: 4.2.0
+        version: 4.2.0
       '@signalapp/types':
         specifier: workspace:*
         version: link:packages/types
@@ -5058,8 +5058,8 @@ packages:
     resolution: {integrity: sha512-Q8AGuoeZn5O9zxomEK4JZwaw76bDt6CLL9/37KzTV+qWWaaT7Fb6mapVINOmH4CjQxFjiWed41bKL2Y71SWi+A==, tarball: https://registry.npmjs.org/@signalapp/ringrtc/-/ringrtc-2.78.1.tgz}
     hasBin: true
 
-  '@signalapp/sqlcipher@4.1.0':
-    resolution: {integrity: sha512-B4K2xIVVEoKq+eVARKZPnJzJiJD2YIe42ZMObp7bmKCL7KGBS1V9Sd5lMGXOcE4wbFrTYkWwYC9jAN6+Eft6Uw==, tarball: https://registry.npmjs.org/@signalapp/sqlcipher/-/sqlcipher-4.1.0.tgz}
+  '@signalapp/sqlcipher@4.2.0':
+    resolution: {integrity: sha512-W/y/TtqKICBxDmGByRGqRcpSu07DPYfHsCPEhMbexv66jyXipmpzCJ0+udu5745R35ygGo6tLGTBkPmwhPP2mw==, tarball: https://registry.npmjs.org/@signalapp/sqlcipher/-/sqlcipher-4.2.0.tgz}
 
   '@sinclair/typebox@0.27.8':
     resolution: {integrity: sha512-+Fj43pSMwJs4KRrH/938Uf+uAELIgVBmQzg/q1YG10djyfA3TnrU8N8XzqCh/okZdszqBQTZf96idMfE5lnwTA==, tarball: https://registry.npmjs.org/@sinclair/typebox/-/typebox-0.27.8.tgz}
@@ -15943,7 +15943,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@signalapp/sqlcipher@4.1.0':
+  '@signalapp/sqlcipher@4.2.0':
     dependencies:
       node-addon-api: 8.9.2
       node-gyp-build: 4.8.4
