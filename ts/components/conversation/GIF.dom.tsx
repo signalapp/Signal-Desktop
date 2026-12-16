@@ -21,6 +21,7 @@ import {
   hasNotResolved,
   getImageDimensionsForTimeline,
   defaultBlurHash,
+  getValidBlurHash,
 } from '../../util/Attachment.std.ts';
 import * as Errors from '../../types/errors.std.ts';
 import { createLogger } from '../../logging/log.std.ts';
@@ -202,11 +203,14 @@ export function GIF(props: Props): JSX.Element {
   const isNotResolved = hasNotResolved(attachment) && !isPending;
   const isMediaDownloadable = !attachment.isPermanentlyUndownloadable;
 
+  const blurHash =
+    getValidBlurHash(attachment.blurHash) ?? defaultBlurHash(theme);
+
   let gif: JSX.Element | undefined;
   if (isNotResolved || isPending || !isMediaDownloadable || hasErrored) {
     gif = (
       <Blurhash
-        hash={attachment.blurHash || defaultBlurHash(theme)}
+        hash={blurHash}
         width={width}
         height={height}
         style={{ display: 'block' }}

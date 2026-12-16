@@ -5,6 +5,7 @@ import { assert } from 'chai';
 
 import { computeBlurHashUrl } from '../../util/computeBlurHashUrl.std.ts';
 import { defaultBlurHash } from '../../util/Attachment.std.ts';
+import { strictAssert } from '../../util/assert.std.ts';
 
 describe('computeBlurHashUrl', () => {
   const BLUR_HASH = defaultBlurHash();
@@ -13,8 +14,11 @@ describe('computeBlurHashUrl', () => {
     desiredWidth?: number,
     desiredHeight?: number
   ): Promise<HTMLImageElement> {
+    const url = computeBlurHashUrl(BLUR_HASH, desiredWidth, desiredHeight);
+    strictAssert(url != null, 'blurhash must be valid');
+
     const image = document.createElement('img');
-    image.src = computeBlurHashUrl(BLUR_HASH, desiredWidth, desiredHeight);
+    image.src = url;
     await image.decode();
     return image;
   }
@@ -28,6 +32,10 @@ describe('computeBlurHashUrl', () => {
   it('respects the requested aspect ratio', async () => {
     const image = await loadImage(1600, 400);
     assert.strictEqual(image.naturalWidth / image.naturalHeight, 4);
+  });
+
+  it('returns undefined for a malformed blurhash', () => {
+    assert.isUndefined(computeBlurHashUrl('blurHash'));
   });
 
   describe('bounds sender-provided dimensions', () => {

@@ -27,13 +27,15 @@ import { getAbsoluteAttachmentPath } from '../../util/migrations.preload.ts';
 import { getAttachmentsPath } from '../../../app/attachments.node.ts';
 import { sha256 } from '../../Crypto.node.ts';
 
+const BLUR_HASH = 'LEHV6nWB2yk8pyo0adR*.7kCMdnj';
+
 describe('convertFilePointerToAttachment', () => {
   const commonFilePointerProps = {
     $unknown: [],
     contentType: 'image/png',
     width: 100,
     height: 100,
-    blurHash: 'blurhash',
+    blurHash: BLUR_HASH,
     fileName: 'filename',
     caption: 'caption',
     incrementalMac: Bytes.fromString('incrementalMac'),
@@ -46,7 +48,7 @@ describe('convertFilePointerToAttachment', () => {
     contentType: IMAGE_PNG,
     width: 100,
     height: 100,
-    blurHash: 'blurhash',
+    blurHash: BLUR_HASH,
     fileName: 'filename',
     caption: 'caption',
     incrementalMac: Bytes.toBase64(Bytes.fromString('incrementalMac')),
@@ -193,7 +195,7 @@ const defaultAttachment = {
   backupCdnNumber: 42,
   width: 100,
   height: 100,
-  blurHash: 'blurhash',
+  blurHash: BLUR_HASH,
   fileName: 'filename',
   caption: 'caption',
   incrementalMac: 'incrementalMac',
@@ -216,7 +218,7 @@ const defaultFilePointer: Backups.FilePointer.Params = {
   contentType: IMAGE_PNG,
   width: 100,
   height: 100,
-  blurHash: 'blurhash',
+  blurHash: BLUR_HASH,
   fileName: 'filename',
   caption: 'caption',
   incrementalMac: Bytes.fromBase64('incrementalMac'),
