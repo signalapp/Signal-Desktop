@@ -66,6 +66,8 @@ export class SimpleQuillWrapper extends Component<Props> {
       placeholder: this.props.placeholder,
       readOnly: this.props.readOnly,
     });
+    // Quill draws the placeholder with CSS, which screen readers don't treat as one
+    this.quill.root.setAttribute('aria-placeholder', this.props.placeholder);
   }
 
   public getQuill(): Quill | undefined {
