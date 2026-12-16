@@ -9,6 +9,7 @@ import { isFeaturedEnabledNoRedux } from '../util/isFeatureEnabled.dom.ts';
 import { isInternalFeaturesEnabled } from '../util/isInternalFeaturesEnabled.std.ts';
 import { CheckScheduler } from '../util/CheckScheduler.dom.ts';
 import { isProduction, isBeta } from '../util/version.std.ts';
+import { isTestOrMockEnvironment } from '../environment.std.ts';
 import { accountManager } from '../textsecure/AccountManager.preload.ts';
 
 const log = createLogger('passwordRotation');
@@ -47,10 +48,16 @@ class PasswordRotation {
   });
 
   public start(): void {
+    if (isTestOrMockEnvironment()) {
+      return;
+    }
     this.#scheduler.start();
   }
 
   public async onRegistrationDone(): Promise<void> {
+    if (isTestOrMockEnvironment()) {
+      return;
+    }
     await this.#scheduler.runAt(Date.now() + CHECK_INTERVAL);
   }
 
