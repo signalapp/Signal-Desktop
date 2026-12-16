@@ -3,11 +3,15 @@
 
 import { assert } from 'chai';
 import * as sinon from 'sinon';
+import { isValidElement } from 'react';
+import type { ReactElement } from 'react';
 import {
   RowType,
   _testHeaderText,
 } from '../../../components/ConversationList.dom.tsx';
 import { FindDirection } from '../../../components/leftPane/LeftPaneHelper.dom.tsx';
+import { DisabledReason } from '../../../components/conversationList/GroupListItem.dom.tsx';
+import type { LocalizerType } from '../../../types/Util.std.ts';
 import {
   getDefaultConversation,
   getDefaultGroupListItem,
@@ -441,6 +445,149 @@ describe('LeftPaneComposeHelper', () => {
         },
         isFetching: false,
       });
+    });
+  });
+
+  describe('getConversationIdToOpenOnEnter', () => {
+    it('returns undefined if not searching', () => {
+      const helper = new LeftPaneComposeHelper({
+        composeContacts: [getDefaultConversation()],
+        composeGroups: [getDefaultGroupListItem()],
+        regionCode: 'US',
+        searchTerm: '',
+        username: undefined,
+        uuidFetchState: {},
+      });
+
+      assert.isUndefined(helper.getConversationIdToOpenOnEnter());
+    });
+
+    it('returns undefined if there are no results', () => {
+      const helper = new LeftPaneComposeHelper({
+        composeContacts: [],
+        composeGroups: [],
+        regionCode: 'US',
+        searchTerm: 'foo bar',
+        username: undefined,
+        uuidFetchState: {},
+      });
+
+      assert.isUndefined(helper.getConversationIdToOpenOnEnter());
+    });
+
+    it('returns the first contact, which is listed above groups', () => {
+      const contact = getDefaultConversation();
+      const helper = new LeftPaneComposeHelper({
+        composeContacts: [contact, getDefaultConversation()],
+        composeGroups: [getDefaultGroupListItem()],
+        regionCode: 'US',
+        searchTerm: 'foo bar',
+        username: undefined,
+        uuidFetchState: {},
+      });
+
+      assert.strictEqual(helper.getConversationIdToOpenOnEnter(), contact.id);
+    });
+
+    it('returns the first group if there are no matching contacts', () => {
+      const group = getDefaultGroupListItem();
+      const helper = new LeftPaneComposeHelper({
+        composeContacts: [],
+        composeGroups: [group, getDefaultGroupListItem()],
+        regionCode: 'US',
+        searchTerm: 'foo bar',
+        username: undefined,
+        uuidFetchState: {},
+      });
+
+      assert.strictEqual(helper.getConversationIdToOpenOnEnter(), group.id);
+    });
+
+    it('returns undefined if the first group is disabled', () => {
+      const helper = new LeftPaneComposeHelper({
+        composeContacts: [],
+        composeGroups: [
+          getDefaultGroupListItem({ disabledReason: DisabledReason.Pending }),
+          getDefaultGroupListItem(),
+        ],
+        regionCode: 'US',
+        searchTerm: 'foo bar',
+        username: undefined,
+        uuidFetchState: {},
+      });
+
+      assert.isUndefined(helper.getConversationIdToOpenOnEnter());
+    });
+  });
+
+  describe('getSearchInput', () => {
+    function pressKey(
+      helper: LeftPaneComposeHelper,
+      showConversation: sinon.SinonSpy,
+      key: string,
+      isComposing = false
+    ) {
+      const searchInput = helper.getSearchInput({
+        i18n: sinon.fake.returns('') as unknown as LocalizerType,
+        onChangeComposeSearchTerm: sinon.fake(),
+        showConversation,
+      });
+      assert.isTrue(isValidElement(searchInput));
+      const { onKeyDown } = (
+        searchInput as ReactElement<{
+          onKeyDown: (event: unknown) => void;
+        }>
+      ).props;
+      const preventDefault = sinon.fake();
+      onKeyDown({ key, nativeEvent: { isComposing }, preventDefault });
+      return { preventDefault };
+    }
+
+    it('opens the top result when Enter is pressed', () => {
+      const group = getDefaultGroupListItem();
+      const helper = new LeftPaneComposeHelper({
+        composeContacts: [],
+        composeGroups: [group],
+        regionCode: 'US',
+        searchTerm: 'foo bar',
+        username: undefined,
+        uuidFetchState: {},
+      });
+      const showConversation = sinon.fake();
+
+      const { preventDefault } = pressKey(helper, showConversation, 'Enter');
+
+      sinon.assert.calledOnceWithExactly(showConversation, {
+        conversationId: group.id,
+        switchToAssociatedView: true,
+      });
+      sinon.assert.calledOnce(preventDefault);
+    });
+
+    it('does nothing for other keys, during IME composition, or with no result', () => {
+      const helper = new LeftPaneComposeHelper({
+        composeContacts: [getDefaultConversation()],
+        composeGroups: [],
+        regionCode: 'US',
+        searchTerm: 'foo bar',
+        username: undefined,
+        uuidFetchState: {},
+      });
+      const emptyHelper = new LeftPaneComposeHelper({
+        composeContacts: [],
+        composeGroups: [],
+        regionCode: 'US',
+        searchTerm: 'foo bar',
+        username: undefined,
+        uuidFetchState: {},
+      });
+      const showConversation = sinon.fake();
+
+      pressKey(helper, showConversation, 'a');
+      pressKey(helper, showConversation, 'Enter', true);
+      pressKey(emptyHelper, showConversation, 'Enter');
+
+      sinon.assert.notCalled(showConversation);
     });
   });
 
