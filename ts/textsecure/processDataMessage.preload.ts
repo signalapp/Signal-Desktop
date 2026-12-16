@@ -59,6 +59,7 @@ import { bytesToUuid } from '../util/uuidToBytes.std.ts';
 import { createName } from '../util/attachmentPath.node.ts';
 import {
   getMessageAttachmentClass,
+  getValidBlurHash,
   getValidMessageAttachments,
   partitionBodyAndNormalAttachments,
 } from '../util/Attachment.std.ts';
@@ -136,7 +137,7 @@ export function processAttachment(
     width: width ?? undefined,
     height: height ?? undefined,
     caption: caption ?? undefined,
-    blurHash: blurHash ?? undefined,
+    blurHash: getValidBlurHash(blurHash),
     uploadTimestamp,
     cdnId:
       attachmentIdentifier?.cdnId === 0n

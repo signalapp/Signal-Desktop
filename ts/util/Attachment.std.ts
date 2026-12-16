@@ -3,6 +3,7 @@
 
 import moment from 'moment';
 import lodash from 'lodash';
+import { isBlurhashValid } from 'blurhash';
 
 import type {
   AttachmentType,
@@ -613,6 +614,19 @@ export const defaultBlurHash = (theme: ThemeType = ThemeType.light): string => {
   }
   return 'L1Q]+w-;fQ-;~qfQfQfQfQfQfQfQ';
 };
+
+/** Returns the blurHash only if it can be decoded */
+export function getValidBlurHash(
+  blurHash: string | null | undefined
+): string | undefined {
+  if (blurHash == null || blurHash === '') {
+    return undefined;
+  }
+  if (!isBlurhashValid(blurHash).result) {
+    return undefined;
+  }
+  return blurHash;
+}
 
 export const canBeDownloaded = (
   attachment: Pick<AttachmentType, 'digest' | 'key' | 'wasTooBig'>
