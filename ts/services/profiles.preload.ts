@@ -70,6 +70,7 @@ import { HTTPError } from '../types/HTTPError.std.ts';
 import { Address } from '../types/Address.std.ts';
 import { QualifiedAddress } from '../types/QualifiedAddress.std.ts';
 import {
+  constantTimeEqual,
   trimForDisplay,
   verifyAccessKey,
   decryptProfile,
@@ -1542,6 +1543,13 @@ export async function updateIdentityKey(
   { noOverwrite = false }: UpdateIdentityKeyOptionsType = {}
 ): Promise<boolean> {
   if (!Bytes.isNotEmpty(identityKey)) {
+    return false;
+  }
+
+  // Saving an unchanged key would record it as received, and emit a key change
+  // after a message under a retired key.
+  const existingKey = await signalProtocolStore.loadIdentityKey(serviceId);
+  if (existingKey && constantTimeEqual(existingKey, identityKey)) {
     return false;
   }
 

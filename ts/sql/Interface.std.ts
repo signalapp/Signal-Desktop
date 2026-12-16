@@ -137,6 +137,9 @@ export type IdentityKeyType = {
   id: ServiceIdString | `conversation:${string}`;
   nonblockingApproval: boolean;
   publicKey: Uint8Array<ArrayBuffer>;
+  // Identity key of the last message received from this contact, if it differs
+  // from `publicKey`. Absent means it is `publicKey`.
+  lastReceivedPublicKey?: Uint8Array<ArrayBuffer>;
   timestamp: number;
   verified: number;
 };
@@ -145,6 +148,7 @@ export type StoredIdentityKeyType = {
   id: ServiceIdString | `conversation:${string}`;
   nonblockingApproval: boolean;
   publicKey: string;
+  lastReceivedPublicKey?: string;
   timestamp: number;
   verified: number;
 };

@@ -183,6 +183,22 @@ export class IdentityKeys extends IdentityKeyStore {
     );
   }
 
+  override async recordReceivedIdentity(
+    name: ProtocolAddress,
+    key: PublicKey
+  ): Promise<void> {
+    const encodedAddress = encodeAddress(name);
+    const publicKey = key.serialize();
+
+    return this.#signalProtocolStore.recordReceivedIdentity(
+      encodedAddress,
+      publicKey,
+      {
+        zone: this.#zone,
+      }
+    );
+  }
+
   async isTrustedIdentity(
     name: ProtocolAddress,
     key: PublicKey,
