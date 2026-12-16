@@ -81,11 +81,24 @@ describe('KeyChangeListener', () => {
     it('generates a key change notice in the private conversation with this contact', async () => {
       const original = convo.addKeyChange;
       const { resolve, promise } = explodePromise<void>();
-      convo.addKeyChange = async () => {
+      convo.addKeyChange = async (_reason, _keyChangedId, options) => {
+        assert.isTrue(options?.resetSenderKey);
         convo.addKeyChange = original;
         resolve();
       };
       await store.saveIdentity(address, newKey);
+      return promise;
+    });
+
+    it('generates a key change notice without a sender key reset for a received identity switch', async () => {
+      const original = convo.addKeyChange;
+      const { resolve, promise } = explodePromise<void>();
+      convo.addKeyChange = async (_reason, _keyChangedId, options) => {
+        assert.isFalse(options?.resetSenderKey);
+        convo.addKeyChange = original;
+        resolve();
+      };
+      await store.recordReceivedIdentity(address, newKey);
       return promise;
     });
   });
@@ -121,13 +134,29 @@ describe('KeyChangeListener', () => {
       const original = groupConvo.addKeyChange;
 
       const { resolve, promise } = explodePromise<void>();
-      groupConvo.addKeyChange = async (_, keyChangedId) => {
+      groupConvo.addKeyChange = async (_, keyChangedId, options) => {
         assert.equal(ourServiceIdWithKeyChange, keyChangedId);
+        assert.notStrictEqual(options?.resetSenderKey, false);
         groupConvo.addKeyChange = original;
         resolve();
       };
 
       await store.saveIdentity(address, newKey);
+      return promise;
+    });
+
+    it('generates a key change notice without a sender key reset in the group for a received identity switch', async () => {
+      const original = groupConvo.addKeyChange;
+
+      const { resolve, promise } = explodePromise<void>();
+      groupConvo.addKeyChange = async (_, keyChangedId, options) => {
+        assert.equal(ourServiceIdWithKeyChange, keyChangedId);
+        assert.isFalse(options?.resetSenderKey);
+        groupConvo.addKeyChange = original;
+        resolve();
+      };
+
+      await store.recordReceivedIdentity(address, newKey);
       return promise;
     });
   });

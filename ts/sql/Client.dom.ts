@@ -310,7 +310,7 @@ async function shutdown(): Promise<void> {
 
 // Identity Keys
 
-const IDENTITY_KEY_SPEC = ['publicKey'];
+const IDENTITY_KEY_SPEC = ['publicKey', 'lastReceivedPublicKey'];
 async function createOrUpdateIdentityKey(data: IdentityKeyType): Promise<void> {
   const updated: StoredIdentityKeyType = specFromBytes(IDENTITY_KEY_SPEC, data);
   await writableChannel.createOrUpdateIdentityKey(updated);

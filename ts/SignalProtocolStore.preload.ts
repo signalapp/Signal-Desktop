@@ -101,6 +101,7 @@ function validateVerifiedStatus(status: number): boolean {
 const identityKeySchema = z.object({
   id: z.string(),
   publicKey: z.instanceof(Uint8Array),
+  lastReceivedPublicKey: z.instanceof(Uint8Array).optional(),
   firstUse: z.boolean(),
   timestamp: z.number().refine((value: number) => value % 1 === 0 && value > 0),
   verified: z.number().refine(validateVerifiedStatus),
@@ -240,9 +241,15 @@ export type NullMessageListener = (options: {
   conversationId: string;
   idForTracking: string;
 }) => void;
+export type KeyChangeOptions = Readonly<{
+  // False when the stored key is unchanged, and only the identity key of
+  // received messages switched between a retired key and the stored key.
+  storedKeyChanged: boolean;
+}>;
 export type KeyChangeListener = (
   theirServiceId: ServiceIdString,
-  reason: string
+  reason: string,
+  options: KeyChangeOptions
 ) => void;
 export type RemoveAllDataListener = () => void;
 export type LowKeysListener = () => void;
@@ -2186,11 +2193,21 @@ export class SignalProtocolStore {
 
           return IdentityChange.ReplacedExisting;
         }
-        if (this.#isNonBlockingApprovalRequired(identityRecord)) {
+
+        const updatedRecord = await this.#noteReceivedIdentityKey(
+          id,
+          identityRecord,
+          publicKey,
+          logId
+        );
+
+        if (this.#isNonBlockingApprovalRequired(updatedRecord)) {
           log.info(`${logId}: Setting approval status...`);
 
-          identityRecord.nonblockingApproval = nonblockingApproval;
-          await this.#_saveIdentityKey(identityRecord);
+          await this.#_saveIdentityKey({
+            ...updatedRecord,
+            nonblockingApproval,
+          });
 
           return IdentityChange.NewOrUnchanged;
         }
@@ -2198,6 +2215,92 @@ export class SignalProtocolStore {
         return IdentityChange.NewOrUnchanged;
       }
     );
+  }
+
+  // Called by libsignal when a message is decrypted on an archived session,
+  // which may belong to a retired identity key. Never changes the stored key,
+  // its verification state, or any session.
+  async recordReceivedIdentity(
+    encodedAddress: Address,
+    publicKey: Uint8Array<ArrayBuffer>,
+    { zone = GLOBAL_ZONE }: Readonly<{ zone?: Zone }> = {}
+  ): Promise<void> {
+    if (!this.identityKeys) {
+      throw new Error(
+        'recordReceivedIdentity: this.identityKeys not yet cached!'
+      );
+    }
+
+    strictAssert(publicKey.length > 0, 'Empty public key');
+    return this.#_runOnIdentityQueue(
+      encodedAddress.serviceId,
+      zone,
+      'recordReceivedIdentity',
+      async () => {
+        const identityRecord = await this.getOrMigrateIdentityRecord(
+          encodedAddress.serviceId
+        );
+        if (!identityRecord || !identityRecord.publicKey) {
+          return;
+        }
+
+        if (
+          itemStorage.user.isOurServiceId(encodedAddress.serviceId) &&
+          !constantTimeEqual(identityRecord.publicKey, publicKey)
+        ) {
+          log.warn(
+            `recordReceivedIdentity(${encodedAddress.serviceId}): ignoring identity for ourselves`
+          );
+          return;
+        }
+
+        await this.#noteReceivedIdentityKey(
+          encodedAddress.serviceId,
+          identityRecord,
+          publicKey,
+          `recordReceivedIdentity(${encodedAddress.serviceId})`
+        );
+      }
+    );
+  }
+
+  // Emits a key change if a message was received under a different identity
+  // key than the last one: a retired key on an archived session, or the stored
+  // key again afterwards. Returns the record as saved.
+  async #noteReceivedIdentityKey(
+    serviceId: ServiceIdString,
+    identityRecord: IdentityKeyType,
+    publicKey: Uint8Array<ArrayBuffer>,
+    logId: string
+  ): Promise<IdentityKeyType> {
+    const lastReceived =
+      identityRecord.lastReceivedPublicKey ?? identityRecord.publicKey;
+    if (constantTimeEqual(lastReceived, publicKey)) {
+      return identityRecord;
+    }
+
+    log.info(`${logId}: Received under a different identity key`);
+    const updatedRecord: IdentityKeyType = {
+      ...identityRecord,
+      lastReceivedPublicKey: publicKey,
+    };
+    if (constantTimeEqual(identityRecord.publicKey, publicKey)) {
+      delete updatedRecord.lastReceivedPublicKey;
+    }
+    await this.#_saveIdentityKey(updatedRecord);
+
+    try {
+      this.#emitKeyChange(serviceId, `${logId} - received identity`, {
+        storedKeyChanged: false,
+      });
+    } catch (error) {
+      log.error(
+        `${logId}: error triggering keychange:`,
+        Errors.toLogFormat(error)
+      );
+    }
+
+    return updatedRecord;
   }
 
   // https://github.com/signalapp/Signal-Android/blob/fc3db538bcaa38dc149712a483d3032c9c1f3998/app/src/main/java/org/thoughtcrime/securesms/crypto/storage/SignalBaseIdentityKeyStore.java#L257
@@ -2247,6 +2350,13 @@ export class SignalProtocolStore {
       ...attributes,
       id,
     };
+    if (
+      identityRecord?.publicKey &&
+      attributes.publicKey &&
+      !constantTimeEqual(identityRecord.publicKey, attributes.publicKey)
+    ) {
+      delete updates.lastReceivedPublicKey;
+    }
 
     if (validateIdentityKey(updates)) {
       await this.#_saveIdentityKey(updates);
@@ -2857,9 +2967,13 @@ export class SignalProtocolStore {
     }
   }
 
-  #emitKeyChange(theirServiceId: ServiceIdString, reason: string): void {
+  #emitKeyChange(
+    theirServiceId: ServiceIdString,
+    reason: string,
+    options: KeyChangeOptions = { storedKeyChanged: true }
+  ): void {
     for (const listener of this.#keyChangeListeners) {
-      listener(theirServiceId, reason);
+      listener(theirServiceId, reason, options);
     }
   }
 

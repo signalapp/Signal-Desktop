@@ -3504,9 +3504,14 @@ export class ConversationModel {
     });
   }
 
+  // resetSenderKey is false when the stored identity key and its sessions are
+  // unchanged, so the recipients of our sender key are the same.
   async addKeyChange(
     reason: string,
-    keyChangedId?: ServiceIdString
+    keyChangedId?: ServiceIdString,
+    {
+      resetSenderKey: shouldResetSenderKey = true,
+    }: Readonly<{ resetSenderKey?: boolean }> = {}
   ): Promise<void> {
     return this.queueJob(`addKeyChange(${keyChangedId})`, async () => {
       log.info(
@@ -3555,13 +3560,17 @@ export class ConversationModel {
       if (isDirectConversation(this.attributes) && serviceId) {
         const groups = await this.#getSharedGroups();
         groups?.forEach(group => {
-          drop(group.addKeyChange('addKeyChange - group fan-out', serviceId));
+          drop(
+            group.addKeyChange('addKeyChange - group fan-out', serviceId, {
+              resetSenderKey: shouldResetSenderKey,
+            })
+          );
         });
       }
 
       // Reset sender key for next send
       const senderKeyInfo = this.get('senderKeyInfo');
-      if (senderKeyInfo) {
+      if (shouldResetSenderKey && senderKeyInfo) {
         await resetSenderKey(this.toSenderKeyTarget());
       }
 

@@ -5,6 +5,7 @@ import lodash from 'lodash';
 import {
   Direction,
   IdentityKeyPair,
+  ProtocolAddress,
   SenderKeyRecord,
   SessionRecord,
   SignedPreKeyRecord,
@@ -31,6 +32,7 @@ import {
   GLOBAL_ZONE,
   signalProtocolStore,
 } from '../SignalProtocolStore.preload.ts';
+import { IdentityKeys } from '../LibSignalStores.node.ts';
 import { Address } from '../types/Address.std.ts';
 import { QualifiedAddress } from '../types/QualifiedAddress.std.ts';
 import type {
@@ -797,6 +799,172 @@ describe('SignalProtocolStore', () => {
       assert.strictEqual(identity.verified, store.VerifiedStatus.VERIFIED);
       assert.isTrue(
         constantTimeEqual(identity.publicKey, testKey.publicKey.serialize())
+      );
+    });
+  });
+
+  describe('recordReceivedIdentity', () => {
+    const identifier = new Address(theirAci, 1);
+    let storedKey: Uint8Array<ArrayBuffer>;
+    let keychangeTriggered: number;
+    let unsubscribeKeyChange: () => void;
+
+    async function getIdentity(): Promise<IdentityKeyType> {
+      const identity = await DataReader.getIdentityKeyById(theirAci);
+      if (!identity) {
+        throw new Error('Missing identity!');
+      }
+      return identity;
+    }
+
+    beforeEach(async () => {
+      storedKey = testKey.publicKey.serialize();
+      await DataWriter.createOrUpdateIdentityKey({
+        id: theirAci,
+        publicKey: storedKey,
+        timestamp: Date.now() - 10 * 1000 * 60,
+        verified: store.VerifiedStatus.VERIFIED,
+        firstUse: false,
+        nonblockingApproval: false,
+      });
+      await store.hydrateCaches();
+
+      keychangeTriggered = 0;
+      unsubscribeKeyChange = store.onKeyChange(() => {
+        keychangeTriggered += 1;
+      });
+    });
+
+    afterEach(() => {
+      unsubscribeKeyChange();
+    });
+
+    it('emits one key change for a retired key and keeps the stored key', async () => {
+      const retiredKey = getPublicKey();
+
+      await store.recordReceivedIdentity(identifier, retiredKey);
+      await store.recordReceivedIdentity(identifier, retiredKey);
+
+      assert.strictEqual(keychangeTriggered, 1);
+      const identity = await getIdentity();
+      assert.isTrue(constantTimeEqual(identity.publicKey, storedKey));
+      assert.strictEqual(identity.verified, store.VerifiedStatus.VERIFIED);
+      assert.isDefined(identity.lastReceivedPublicKey);
+      assert.isTrue(
+        constantTimeEqual(identity.lastReceivedPublicKey ?? ZERO, retiredKey)
+      );
+    });
+
+    it('ignores a different key for ourselves', async () => {
+      const oldUuidId = itemStorage.get('uuid_id');
+      await itemStorage.put('uuid_id', `${ourAci}.2`);
+      try {
+        await DataWriter.createOrUpdateIdentityKey({
+          id: ourAci,
+          publicKey: storedKey,
+          timestamp: Date.now() - 10 * 1000 * 60,
+          verified: store.VerifiedStatus.DEFAULT,
+          firstUse: false,
+          nonblockingApproval: false,
+        });
+        await store.hydrateCaches();
+
+        await store.recordReceivedIdentity(
+          new Address(ourAci, 2),
+          getPublicKey()
+        );
+
+        assert.strictEqual(keychangeTriggered, 0);
+        const identity = await DataReader.getIdentityKeyById(ourAci);
+        assert.isUndefined(identity?.lastReceivedPublicKey);
+      } finally {
+        await store.removeIdentityKey(ourAci);
+        if (oldUuidId) {
+          await itemStorage.put('uuid_id', oldUuidId);
+        } else {
+          await itemStorage.remove('uuid_id');
+        }
+      }
+    });
+
+    it('does nothing for the stored key', async () => {
+      await store.recordReceivedIdentity(identifier, storedKey);
+      await store.saveIdentity(identifier, storedKey);
+
+      assert.strictEqual(keychangeTriggered, 0);
+      assert.isUndefined((await getIdentity()).lastReceivedPublicKey);
+    });
+
+    it('emits a key change when saving the stored key after a retired key', async () => {
+      await store.recordReceivedIdentity(identifier, getPublicKey());
+
+      await store.saveIdentity(identifier, storedKey);
+      await store.saveIdentity(identifier, storedKey);
+
+      assert.strictEqual(keychangeTriggered, 2);
+      const identity = await getIdentity();
+      assert.isUndefined(identity.lastReceivedPublicKey);
+      assert.strictEqual(identity.verified, store.VerifiedStatus.VERIFIED);
+    });
+
+    it('emits one key change for a replacement after a retired key and clears the last received key', async () => {
+      const newKey = getPublicKey();
+      await store.recordReceivedIdentity(identifier, getPublicKey());
+
+      await store.saveIdentity(identifier, newKey);
+      await store.recordReceivedIdentity(identifier, newKey);
+
+      assert.strictEqual(keychangeTriggered, 2);
+      const identity = await getIdentity();
+      assert.isTrue(constantTimeEqual(identity.publicKey, newKey));
+      assert.isUndefined(identity.lastReceivedPublicKey);
+    });
+
+    it('clears the last received key when a sync replaces the key', async () => {
+      const newKey = getPublicKey();
+      await store.recordReceivedIdentity(identifier, getPublicKey());
+
+      await store.updateIdentityAfterSync(
+        theirAci,
+        store.VerifiedStatus.DEFAULT,
+        newKey
+      );
+
+      const identity = await getIdentity();
+      assert.isTrue(constantTimeEqual(identity.publicKey, newKey));
+      assert.isUndefined(identity.lastReceivedPublicKey);
+    });
+
+    it('does nothing without a stored identity', async () => {
+      const unknownAci = generateAci();
+
+      await store.recordReceivedIdentity(
+        new Address(unknownAci, 1),
+        getPublicKey()
+      );
+
+      assert.strictEqual(keychangeTriggered, 0);
+      assert.isUndefined(await DataReader.getIdentityKeyById(unknownAci));
+    });
+
+    it('is forwarded from the libsignal IdentityKeyStore', async () => {
+      const retiredKey = IdentityKeyPair.generate().publicKey;
+      const identityKeys = new IdentityKeys({
+        signalProtocolStore: store,
+        ourServiceId: ourAci,
+      });
+
+      await identityKeys.recordReceivedIdentity(
+        ProtocolAddress.new(theirAci, 1),
+        retiredKey
+      );
+
+      assert.strictEqual(keychangeTriggered, 1);
+      assert.isTrue(
+        constantTimeEqual(
+          (await getIdentity()).lastReceivedPublicKey ?? ZERO,
+          retiredKey.serialize()
+        )
       );
     });
   });
