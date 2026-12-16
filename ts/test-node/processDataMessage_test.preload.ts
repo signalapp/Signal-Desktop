@@ -31,6 +31,7 @@ const FLAGS = Proto.DataMessage.Flags;
 
 const TIMESTAMP = Date.now();
 const CLIENT_UUID = generateUuid();
+const BLUR_HASH = 'LEHV6nWB2yk8pyo0adR*.7kCMdnj';
 
 const STICKER_PACK_ID = new Uint8Array(16).fill(1);
 const STICKER_PACK_KEY = new Uint8Array(32).fill(2);
@@ -70,7 +71,7 @@ const UNPROCESSED_ATTACHMENT: Proto.AttachmentPointer.Params = {
     cdnKey: 'cdnKey',
   },
   cdnNumber: 2,
-  blurHash: 'blurHash',
+  blurHash: BLUR_HASH,
   caption: 'caption',
   clientUuid: uuidToBytes(CLIENT_UUID),
   key: new Uint8Array([1, 2, 3]),
@@ -93,7 +94,7 @@ const PROCESSED_ATTACHMENT: ProcessedAttachment = {
   cdnId: undefined,
   cdnKey: 'cdnKey',
   cdnNumber: 2,
-  blurHash: 'blurHash',
+  blurHash: BLUR_HASH,
   caption: 'caption',
   clientUuid: CLIENT_UUID,
   key: 'AQID',

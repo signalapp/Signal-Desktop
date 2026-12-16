@@ -13,6 +13,7 @@ import { TextAttachment } from './TextAttachment.dom.tsx';
 import { ThemeType } from '../types/Util.std.ts';
 import {
   defaultBlurHash,
+  getValidBlurHash,
   hasFailed,
   hasNotResolved,
   isDownloaded,
@@ -108,6 +109,9 @@ export function StoryImage({
   const isNotReadyToShow = hasNotResolved(attachment) || isPending || hasError;
   const isPlayableVideo = isVideoTypePlayable(attachment.contentType);
 
+  const blurHash =
+    getValidBlurHash(attachment.blurHash) ?? defaultBlurHash(ThemeType.dark);
+
   let storyElement: JSX.Element;
   if (attachment.textAttachment) {
     storyElement = (
@@ -120,7 +124,7 @@ export function StoryImage({
   } else if (isNotReadyToShow) {
     storyElement = (
       <Blurhash
-        hash={attachment.blurHash || defaultBlurHash(ThemeType.dark)}
+        hash={blurHash}
         height={attachment.height}
         width={attachment.width}
       />

@@ -6,6 +6,7 @@ import type { AttachmentType } from '../../../types/Attachment.std.ts';
 import { doesAttachmentExist } from '../../../util/migrations.preload.ts';
 import { DurationInSeconds } from '../../../util/durations/index.std.ts';
 import {
+  getValidBlurHash,
   hasRequiredInformationForLocalBackup,
   hasRequiredInformationForRemoteBackup,
   isDownloadableFromTransitTier,
@@ -77,7 +78,7 @@ export function convertFilePointerToAttachment(
     height: height ?? undefined,
     fileName: fileName ?? undefined,
     caption: caption ?? undefined,
-    blurHash: blurHash ?? undefined,
+    blurHash: getValidBlurHash(blurHash),
     incrementalMac: undefined,
     chunkSize: undefined,
     audioWaveform: Bytes.isNotEmpty(audioWaveform)
