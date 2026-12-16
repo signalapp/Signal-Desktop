@@ -731,11 +731,7 @@ export async function handleDataMessage(
 
         if (initialMessage.profileKey && !isMe(conversation.attributes)) {
           const { profileKey } = initialMessage;
-          const ourE164 = itemStorage.user.getOptionalNumber();
-          if (
-            (ourE164 != null && source === ourE164) ||
-            sourceServiceId === itemStorage.user.getAci()
-          ) {
+          if (sourceServiceId === ourAci) {
             conversation.set({ profileSharing: true });
           } else if (isDirectConversation(conversation.attributes)) {
             drop(
