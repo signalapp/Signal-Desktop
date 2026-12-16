@@ -21,6 +21,9 @@
       }
 
       &.ql-blank::before {
+        // Empty alt text, so the placeholder isn't read as the editor's text.
+        // `aria-placeholder` on the editor exposes it instead.
+        content: attr(data-placeholder) / '';
         inset-inline: 0;
         font-style: normal;
       }
