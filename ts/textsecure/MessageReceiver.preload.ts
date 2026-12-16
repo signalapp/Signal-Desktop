@@ -1556,12 +1556,18 @@ export default class MessageReceiver
         content.senderKeyDistributionMessage &&
         Bytes.isNotEmpty(content.senderKeyDistributionMessage)
       ) {
-        inProgressMessageType = 'sender key distribution';
-        await this.#handleSenderKeyDistributionMessage(
-          stores,
-          envelope,
-          content.senderKeyDistributionMessage
-        );
+        try {
+          await this.#handleSenderKeyDistributionMessage(
+            stores,
+            envelope,
+            content.senderKeyDistributionMessage
+          );
+        } catch (error) {
+          log.error(
+            `${logId}: Failed to process sender key distribution ` +
+              `message: ${Errors.toLogFormat(error)}`
+          );
+        }
       }
 
       const isStoryReply = Boolean(content.content?.dataMessage?.storyContext);
