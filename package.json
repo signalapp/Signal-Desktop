@@ -330,7 +330,7 @@
     "rolldown": "1.0.1",
     "sass": "1.99.0",
     "sass-loader": "16.0.8",
-    "semver": "7.7.4",
+    "semver": "7.8.6",
     "sinon": "22.0.0",
     "socks-proxy-agent": "8.0.5",
     "split2": "4.2.0",
