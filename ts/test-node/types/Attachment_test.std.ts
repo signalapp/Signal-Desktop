@@ -488,3 +488,32 @@ describe('Attachment', () => {
     });
   });
 });
+
+describe('findMediaIndex', () => {
+  const first = fakeAttachment({ path: undefined, downloadPath: 'first' });
+  const second = fakeAttachment({ path: undefined, downloadPath: 'second' });
+
+  it('distinguishes two pending downloads without a final path', () => {
+    const media = [{ attachment: first }, { attachment: second }];
+    assert.strictEqual(Attachment.findMediaIndex(media, second), 1);
+    assert.strictEqual(Attachment.findMediaIndex(media, first), 0);
+  });
+
+  it('does not match two missing paths', () => {
+    assert.strictEqual(
+      Attachment.findMediaIndex([{ attachment: first }], second),
+      -1
+    );
+  });
+
+  it('matches a download that finished before opening the viewer', () => {
+    const digest = Bytes.toBase64(new Uint8Array(32).fill(1));
+    const finished = fakeAttachment({ path: 'local', digest });
+    const media = [{ attachment: first }, { attachment: finished }];
+    assert.strictEqual(
+      Attachment.findMediaIndex(media, { ...second, digest }),
+      1
+    );
+    assert.strictEqual(Attachment.findMediaIndex(media, finished), 1);
+  });
+});
