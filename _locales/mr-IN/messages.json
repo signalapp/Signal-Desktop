@@ -2339,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender}ने \"{pollQuestion}\" पोलमध्ये मत दिले"
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "You linked a new device"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "View device"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Device unlinked"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "पाठविणे अयशस्वी"
   },
@@ -2499,7 +2517,7 @@
     "messageformat": "हा गट बंद झाला आहे"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "तुम्ही आता या गटाचे सदस्य नाही"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "सुरक्षितता क्रमांक पहा"
@@ -2895,13 +2913,13 @@
     "messageformat": "तुम्हाला कोणाकडूनही स्टिकर मिळतो, तेव्हा स्टिकर पॅक इथे दिसेल."
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "लपवलेले स्टिकर पॅक"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "लपवलेले स्टिकर पॅक दाखवा"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "लपवलेले स्टिकर पॅक लपवा"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "स्थापना करा"
@@ -4482,7 +4500,7 @@
     "messageformat": "{adminName} ने {memberName} ला काढून टाकले."
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "{adminName} यांनी {memberName} यांना काढले आणि त्यांच्या डिव्हाईसवरील गट संदेश हटवले."
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName}ने गट सोडले."
@@ -5070,7 +5088,7 @@
     "messageformat": "तुम्ही संदेश पाठवू शकत नाही कारण हा गट बंद झाला आहे."
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "तुम्ही संदेश पाठवू शकत नाही कारण तुम्ही आता या गटाचे सदस्य नाही."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "एकदा पाहा"
@@ -5289,7 +5307,7 @@
     "messageformat": "\"{groupName}\" बंद करायचा आणि सगळ्यांसाठी गट संदेश हटवायचे का?"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "हे केल्याने गटाचे संदेश, कॉल लॉग्ज, स्टोरीज आणि सदस्य यादी सगळ्या सदस्यांसाठी हटवली जाईल. गटाचे नाव आणि गट कोणी बंद केला हे कायम राहील."
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "काही सदस्यांना गट संदेश हटवता येत नाहीत"
@@ -5842,7 +5860,7 @@
     "messageformat": "ग्रुपमधून \"{name}\" ना काढून टाकायचे? ग्रुप लिंकद्वारे ते पुन्हा सामील होऊ शकणार नाहीत."
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "\"{name}\" यांना गटामधून हटवून टाकायचे का?"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
     "messageformat": "\"{name}\" यांना काढायचे आणि त्यांच्या डिव्हाईसवरून गट संदेश हटवायचे?"
@@ -7452,6 +7470,18 @@
   },
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "पुन्हा सुरु करा"
+  },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "System"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "ॲप्लिकेशन"

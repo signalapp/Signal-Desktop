@@ -2339,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} သည် \"{pollQuestion}\" စစ်တမ်းတွင် မဲပေးခဲ့သည်"
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "You linked a new device"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "View device"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Device unlinked"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "ပေးပို့ခြင်း မအောင်မြင်ပါ"
   },
@@ -2499,7 +2517,7 @@
     "messageformat": "ဤအဖွဲ့ ပြီးဆုံးသွားပါပြီ"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "သင်သည် ဤအဖွဲ့၏ အဖွဲ့ဝင် မဟုတ်တော့ပါ"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "လုံခြုံရေးနံပါတ် ကြည့်ရန်"
@@ -2895,13 +2913,13 @@
     "messageformat": "တစ်စုံတစ်ယောက်ထံမှ စတစ်ကာတစ်ခုကို လက်ခံရရှိသောအခါ ထိုစတစ်ကာတွဲသည် ဤနေရာတွင် ပေါ်လာပါမည်။"
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "ဝှက်ထားသော စတစ်ကာတွဲများ"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "ဝှက်ထားသော စတစ်ကာတွဲစာရင်းကို ပြသရန်"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "ဝှက်ထားသော စတစ်ကာတွဲစာရင်းကို ဝှက်ရန်"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "ထည့်သွင်းပါ"
@@ -4482,7 +4500,7 @@
     "messageformat": "{adminName} သည် {memberName} ကို ဖယ်ရှားခဲ့ပါသည်။"
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "{adminName} သည် {memberName} ကို ဖယ်ရှားခဲ့ပြီး ၎င်းတို့၏ စက်ပေါ်ရှိ အဖွဲ့မက်ဆေ့ချ်များကို ဖျက်ပစ်ခဲ့သည်။"
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} သည် အဖွဲ့က ထွက်သွားပါပြီ။"
@@ -5070,7 +5088,7 @@
     "messageformat": "အဖွဲ့ပြီးဆုံးသွားပြီဖြစ်၍ မက်ဆေ့ချ်ပေးပို့မရပါ။"
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "သင်သည် ဤအဖွဲ့၏ အဖွဲ့ဝင် မဟုတ်တော့သောကြောင့် မက်ဆေ့ချ်မပို့နိုင်ပါ။"
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "တစ်ကြိမ်ကြည့်ရန်"
@@ -5274,7 +5292,7 @@
     "messageformat": "ထွက်မည်"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "End “{groupName}”?"
+    "messageformat": "“{groupName}” ကို အဆုံးသတ်မည်လား။"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
     "messageformat": "အဖွဲ့ဝင်များသည် အဖွဲ့တွင် မက်ဆေ့ချ်ပို့ခြင်း သို့မဟုတ် ဖုန်းခေါ်ဆိုမှုစတင်ခြင်းတို့ကို ပြုလုပ်နိုင်တော့မည်မဟုတ်ပါ။ ၎င်းတို့ကို အဖွဲ့အား အဆုံးသတ်လိုက်ကြောင်း ၎င်းတို့ထံ အသိပေးချက် ပို့ပေးမည်ဖြစ်သည်။"
@@ -5286,10 +5304,10 @@
     "messageformat": "အဖွဲ့ကို အဆုံးသတ်ပြီး မက်ဆေ့ချ်များကို ဖျက်ပစ်ရန်"
   },
   "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
-    "messageformat": "End “{groupName}” and delete the group messages for everybody?"
+    "messageformat": "\"{groupName}\" ကို အဆုံးသတ်ပြီး အားလုံးအတွက် အဖွဲ့မက်ဆေ့ချ်များကို ဖျက်ပစ်မည်လား။"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "ယင်းလုပ်ဆောင်ချက်သည် အဖွဲ့ဝင်အားလုံးအတွက် အဖွဲ့၏ မက်ဆေ့ချ်များ၊ ခေါ်ဆိုမှုမှတ်တမ်းများ၊ စတိုရီများနှင့် အဖွဲ့ဝင်စာရင်းတို့ကို ဖျက်ပစ်လိမ့်မည်။ အဖွဲ့အမည်နှင့် အဖွဲ့ကို မည်သူအဆုံးသတ်ခဲ့သည်ဆိုသော အချက်တို့သည် ဆက်လက်ကျန်ရှိနေမည်ဖြစ်သည်။"
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "အချို့သော အဖွဲ့ဝင်များသည် မက်ဆေ့ချ်များကို မဖျက်နိုင်ပါ"
@@ -5842,10 +5860,10 @@
     "messageformat": "\"{name}\" ကို အဖွဲ့မှ ဖယ်ရှားမည်လား။ ထိုသူတို့သည် အဖွဲ့လင့်ခ်မှတစ်ဆင့် ပြန်လည်ပါဝင်၍ ရနိုင်တော့မည် မဟုတ်ပါ။"
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "\"{name}\" ကို အဖွဲ့မှ ဖယ်ရှားမည်လား။"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
-    "messageformat": "Remove “{name}” and delete group messages from their device?"
+    "messageformat": "“{name}” နှင့် ၎င်း၏ စက်ပေါ်ရှိ အဖွဲ့မက်ဆေ့ချ်များကို ဖယ်ရှားမည်လား။"
   },
   "icu:RemoveGroupMemberConfirmation__description-2": {
     "messageformat": "၎င်းတို့ကို အဖွဲ့မှ ဖယ်ရှားလိုက်ကြောင်း ၎င်းတို့ထံ အသိပေးချက် ပို့ပေးမည်ဖြစ်သည်။"
@@ -5854,7 +5872,7 @@
     "messageformat": "၎င်းတို့ကို အဖွဲ့မှ ဖယ်ရှားလိုက်ကြောင်း ၎င်းတို့ထံ အသိပေးချက် ပို့ပေးမည်ဖြစ်သည်။ ၎င်းတို့သည် အဖွဲ့လင့်ခ်မှတစ်ဆင့် ပြန်လည်ဝင်ရောက်နိုင်တော့မည် မဟုတ်ပါ။"
   },
   "icu:RemoveGroupMemberConfirmation__description--super-remove": {
-    "messageformat": "This will delete all messages, call logs, stories, and the member list from “{groupName}” on their device. The group name and who removed them will remain."
+    "messageformat": "ယင်းလုပ်ဆောင်ချက်သည် ၎င်းတို့၏ စက်ပေါ်ရှိ “{groupName}” မှ မက်ဆေ့ချ်များ၊ ခေါ်ဆိုမှုမှတ်တမ်းများ၊ စတိုရီများနှင့် အဖွဲ့ဝင်စာရင်းအားလုံးကို ဖျက်ပစ်လိမ့်မည်။ အဖွဲ့အမည်နှင့် မည်သူဖယ်ရှားခဲ့သည်ဆိုသော အချက်တို့သည် ဆက်လက်ကျန်ရှိနေမည်ဖြစ်သည်။"
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "မက်ဆေ့ချ် ဆက်ပို့နိုင်ရန် အတည်ပြုပါ"
@@ -7452,6 +7470,18 @@
   },
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "ပြန်စတင်မည်"
+  },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "System"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "အက်ပလီကေးရှင်း"

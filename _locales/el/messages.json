@@ -2339,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "Ο χρήστης {sender} ψήφισε στη δημοσκόπηση \"{pollQuestion}\""
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "You linked a new device"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "View device"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Device unlinked"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "Αποτυχία αποστολής"
   },
@@ -2499,7 +2517,7 @@
     "messageformat": "Αυτή η ομάδα έχει καταργηθεί"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "Δεν είσαι πλέον μέλος αυτής της ομάδας"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Εμφάνιση αριθμού ασφαλείας"
@@ -2895,13 +2913,13 @@
     "messageformat": "Όταν λάβεις ένα αυτοκόλλητο από κάποιον, το πακέτο αυτοκόλλητων θα εμφανιστεί εδώ."
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "Κρυμμένα πακέτα αυτοκόλλητων"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "Εμφάνιση κρυμμένων πακέτων αυτοκόλλητων"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "Απόκρυψη κρυμμένων πακέτων αυτοκόλλητων"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Εγκατάσταση"
@@ -4482,7 +4500,7 @@
     "messageformat": "Ο/Η {adminName} αφαίρεσε τον/την {memberName}."
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "Ο/Η {adminName} αφαίρεσε τον/την {memberName} και διέγραψε τα μηνύματα της ομαδικής συνομιλίας στη συσκευή τους."
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "Ο/Η {memberName} αποχώρησε απ' την ομάδα."
@@ -5070,7 +5088,7 @@
     "messageformat": "Δεν μπορείς να στείλεις μηνύματα, καθώς αυτή η ομάδα έχει καταργηθεί."
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "Δεν μπορείς να στείλεις μηνύματα γιατί δεν είσαι πια μέλος της ομάδας."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Προβολή μία φορά"
@@ -5289,7 +5307,7 @@
     "messageformat": "Κατάργηση \"{groupName}\" και διαγραφή των μηνυμάτων ομαδικής συνομιλίας για όλους;"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "Αυτό θα διαγράψει τα μηνύματα της ομάδας, τα αρχεία καταγραφής κλήσεων, τις ιστορίες και την λίστα ομάδας για όλα τα μέλη. Το όνομα ομαδικής συνομιλίας και το όνομα του ατόμου που τη διέγραψε θα παραμείνουν."
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "Κάποια μέλη δεν μπορούν να διαγράψουν μηνύματα"
@@ -5842,7 +5860,7 @@
     "messageformat": "Αφαίρεση του/της \"{name}\" από την ομάδα; Δεν θα μπορεί να ξαναμπει στην ομάδα μέσω του συνδέσμου ομάδας."
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "Αφαίρεση του/της \"{name}\" από την ομάδα;"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
     "messageformat": "Αφαίρεση \"{name}\" και διαγραφή των μηνυμάτων ομαδικής συνομιλίας από τη συσκευή τους;"
@@ -7452,6 +7470,18 @@
   },
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "Επανεκκίνηση"
+  },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "System"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Εφαρμογή"

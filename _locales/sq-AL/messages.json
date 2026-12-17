@@ -2339,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} votoi në sondazh: \"{pollQuestion}\""
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "You linked a new device"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "View device"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Device unlinked"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "Dërgimi dështoi"
   },
@@ -2499,7 +2517,7 @@
     "messageformat": "Ky grup është mbyllur"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "Nuk je më anëtar i grupit"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Shih Numrin e Sigurisë"
@@ -2895,13 +2913,13 @@
     "messageformat": "Kur merr një ngjitëse nga dikush, paketa e ngjitëseve do të shfaqet këtu."
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "Paketa ngjitësesh të fshehura"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "Shfaq paketat e ngjitëseve të fshehura"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "Fshih paketat e ngjitëseve të fshehura"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Instaloje"
@@ -4482,7 +4500,7 @@
     "messageformat": "{adminName} hoqi {memberName}."
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "{adminName} ka hequr {memberName} dhe ka fshirë mesazhet e grupit nga pajisja e tyre."
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} e braktisi grupin."
@@ -5070,7 +5088,7 @@
     "messageformat": "Nuk mund të dërgosh mesazhe pasi grupi është mbyllur."
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "Nuk mund të dërgosh mesazhe sepse nuk je më anëtar i këtij grupi."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Shiko vetëm një herë"
@@ -5274,7 +5292,7 @@
     "messageformat": "Braktise"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "End “{groupName}”?"
+    "messageformat": "Dëshiron ta mbyllësh \"{groupName}\"?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
     "messageformat": "Anëtarët nuk do të mund të dërgojnë më mesazhe apo të kryejnë telefonata në grup. Ata do të njoftohen se e mbylle grupin."
@@ -5286,10 +5304,10 @@
     "messageformat": "Mbyll grupin dhe fshi mesazhet"
   },
   "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
-    "messageformat": "End “{groupName}” and delete the group messages for everybody?"
+    "messageformat": "Dëshiron ta mbyllësh \"{groupName}\" dhe të fshish mesazhet e grupit për të gjithë?"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "Kjo do të fshijë mesazhet, regjistrat e thirrjeve, postimet e përkohshme dhe listën e anëtarëve të grupit për të gjithë anëtarët. Emri i grupit dhe emri i personit që mbylli grupin do të mbeten."
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "Disa anëtarë nuk mund t'i fshijnë mesazhet"
@@ -5842,10 +5860,10 @@
     "messageformat": "Të hiqet “{name}” prej grupit? S’do të mund të rihyjë përmes lidhjes së grupit."
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "Të hiqet \"{name}\" nga grupi?"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
-    "messageformat": "Remove “{name}” and delete group messages from their device?"
+    "messageformat": "Të hiqet “{name}” dhe të fshihen mesazhet e grupit nga pajisja e tyre?"
   },
   "icu:RemoveGroupMemberConfirmation__description-2": {
     "messageformat": "Ata do të njoftohen se i ke hequr nga grupi."
@@ -5854,7 +5872,7 @@
     "messageformat": "Ata do të njoftohen se i ke hequr nga grupi. Nuk do të mund të ribashkohen përmes lidhjes së grupit."
   },
   "icu:RemoveGroupMemberConfirmation__description--super-remove": {
-    "messageformat": "This will delete all messages, call logs, stories, and the member list from “{groupName}” on their device. The group name and who removed them will remain."
+    "messageformat": "Kjo do të fshijë të gjitha mesazhet, regjistrat e thirrjeve, postimet e përkohshme dhe listën e anëtarëve nga “{groupName}” në pajisjen e tyre. Emri i grupit dhe informacioni se kush e mbylli grupin do të mbeten."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Verifikojeni, që të vazhdoni shkëmbim mesazhesh"
@@ -7452,6 +7470,18 @@
   },
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "Rihap"
+  },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "System"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Aplikacion"

@@ -2339,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender}-მ(ა) გამოკითხვაში მონიშნა: \"{pollQuestion}\""
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "You linked a new device"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "View device"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Device unlinked"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "გაგზავნა ჩაიშალა"
   },
@@ -2499,7 +2517,7 @@
     "messageformat": "ეს ჯგუფი გაუქმდა"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "ამ ჯგუფის წევრი აღარ ხარ"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "უსაფრთხოების ნომრის ნახვა"
@@ -2895,13 +2913,13 @@
     "messageformat": "როცა ვინმესგან სტიკერს მიიღებ, სტიკერების ნაკრები აქ გამოჩნდება."
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "დამალული სტიკერების ნაკრებები"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "დამალული სტიკერების ნაკრებების ჩვენება"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "დამალული სტიკერების ნაკრებების დამალვა"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "გადმოწერა"
@@ -4482,7 +4500,7 @@
     "messageformat": "{adminName} -მა {memberName} წაშალა."
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "{adminName}-მ(ა) ჯგუფიდან {memberName} ამოშალა და მის მოწყობილობაზე ჯგუფის შეტყობინებები წაშალა."
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} -მა ჯგუფი დატოვა."
@@ -5070,7 +5088,7 @@
     "messageformat": "წერილებს ვეღარ გააგზავნი, რადგან ეს ჯგუფი გაუქმებულია."
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "წერილებს ვეღარ გაგზავნი, რადგან ამ ჯგუფის წევრი აღარ ხარ."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "ერთხელ ნახვა"
@@ -5274,7 +5292,7 @@
     "messageformat": "დატოვება"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "End “{groupName}”?"
+    "messageformat": "გსურს \"{groupName}\" გააუქმო?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
     "messageformat": "წევრები ამ ჯგუფში წერილების გაგზავნასა და ზარების წამოწყებას ვეღარ შეძლებენ. შეტყობინებას მიიღებენ, რომ ჯგუფი შენ გააუქმე."
@@ -5286,10 +5304,10 @@
     "messageformat": "ჯგუფის გაუქმება და შეტყობინებების წაშლა"
   },
   "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
-    "messageformat": "End “{groupName}” and delete the group messages for everybody?"
+    "messageformat": "გსურს \"{groupName}\" გააუქმო და ჯგუფის შეტყობინებები ყველასთვის წაშალო?"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "ჯგუფის შეტყობინებები, ზარების ისტორია, სთორები და წევრების სია ყველა წევრისთვის წაიშლება. ჯგუფის სახელი და ინფორმაცია იმის შესახებ, თუ ვინ გააუქმა ჯგუფი, შენარჩუნდება."
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "ზოგ წევრს შეტყობინებების წაშლა არ შეუძლია"
@@ -5842,10 +5860,10 @@
     "messageformat": "წავშალოთ \"{name}\" ჯგუფიდან? ჯგუფის ბმულით თავიდან გაწევრიანებას ვეღარ შეძლებს."
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "გსურს \"{name}\" ჯგუფიდან ამოშალო?"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
-    "messageformat": "Remove “{name}” and delete group messages from their device?"
+    "messageformat": "გსურს \"{name}\" ამოშალო და ჯგუფის შეტყობინებები მისი მოწყობილობიდან წაშალო?"
   },
   "icu:RemoveGroupMemberConfirmation__description-2": {
     "messageformat": "შეტყობინება მიუვა, რომ ჯგუფიდან შენ ამოშალე."
@@ -5854,7 +5872,7 @@
     "messageformat": "შეტყობინებას მიიღებს, რომ ჯგუფიდან შენ ამოშალე. ჯგუფის ბმულით თავიდან გაწევრიანებას ვერ შეძლებს."
   },
   "icu:RemoveGroupMemberConfirmation__description--super-remove": {
-    "messageformat": "This will delete all messages, call logs, stories, and the member list from “{groupName}” on their device. The group name and who removed them will remain."
+    "messageformat": "მის მოწყობილობაზე „{groupName}“-(ი)ს ყველა შეტყობინება, ზარების ისტორია, სთორები და წევრების სია წაიშლება. ჯგუფის სახელი და ინფორმაცია იმის შესახებ, თუ ვინ ამოშალა ის ჯგუფიდან, შენარჩუნდება."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "მიმოწერის გასაგრძელებლად გაიარე ვერიფიკაცია"
@@ -7452,6 +7470,18 @@
   },
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "გადატვირთვა"
+  },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "System"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "აპლიკაცია"

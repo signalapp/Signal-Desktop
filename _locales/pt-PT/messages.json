@@ -2339,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} votou na sondagem: \"{pollQuestion}\""
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "You linked a new device"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "View device"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Device unlinked"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "Falha no envio"
   },
@@ -2499,7 +2517,7 @@
     "messageformat": "Este grupo foi encerrado"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "Deixou de ser membro deste grupo."
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Ver número de segurança"
@@ -2895,13 +2913,13 @@
     "messageformat": "Quando receber um autocolante de alguém, o pacote de autocolantes aparecerá aqui."
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "Pacotes de autocolantes ocultos"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "Mostrar pacotes de autocolantes ocultos"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "Ocultar pacotes de autocolantes ocultos"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Instalar"
@@ -4482,7 +4500,7 @@
     "messageformat": "{adminName} removeu {memberName}."
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "{adminName} removeu {memberName} e eliminou as mensagens de grupo no respetivo dispositivo."
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} abandonou o grupo."
@@ -5070,7 +5088,7 @@
     "messageformat": "Não pode enviar mensagens porque este grupo foi encerrado."
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "Não pode enviar mensagens porque já não é membro deste grupo."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Visualização única"
@@ -5289,7 +5307,7 @@
     "messageformat": "Encerrar “{groupName}” e eliminar as mensagens de grupo de toda a gente?"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "Isto irá eliminar as mensagens do grupo, registos de chamada, histórias e lista de membros para todos os membros. Vai permanecer o nome do grupo e quem o encerrou."
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "Alguns membros não podem eliminar mensagens"
@@ -5842,7 +5860,7 @@
     "messageformat": "Remover \"{name}\" do grupo? Essa pessoa não poderá voltar a pedir para entrar novamente através do link do grupo."
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "Remover \"{name}\" deste grupo?"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
     "messageformat": "Remover “{name}” e eliminar as mensagens de grupo do dispositivo desse utilizador?"
@@ -7452,6 +7470,18 @@
   },
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "Reiniciar"
+  },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "System"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Aplicação"

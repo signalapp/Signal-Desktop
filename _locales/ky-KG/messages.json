@@ -2339,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} \"{pollQuestion}\" деген суроого добуш берди"
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "You linked a new device"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "View device"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Device unlinked"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "Жөнөтүлбөй калды"
   },
@@ -2499,7 +2517,7 @@
     "messageformat": "Бул топтун иши бүткөн"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "Бул топтун мүчөсү болбой калгансыз"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Коопсуздук кодун көрүү"
@@ -2895,13 +2913,13 @@
     "messageformat": "Кимдир бирөөдөн стикер алсаңыз, стикерлер топтому ушул жерде көрүнөт."
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "Жашырылган стикерлер топтомдору"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "Жашырылган стикерлер топтомдорун көрсөтүү"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "Жашырылган стикерлер топтомдорун жашыруу"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Орнотуу"
@@ -4482,7 +4500,7 @@
     "messageformat": "{adminName} {memberName} мүчөсүн алып салды."
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "{adminName} {memberName} чыгарып, түзмөгүндөгү топтук билдирүүлөрдү өчүрүп салды."
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} топтон чыгып кетти."
@@ -5070,7 +5088,7 @@
     "messageformat": "Топтун иши бүткөндүктөн, билдирүүлөрдү жөнөтө албайсыз."
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "Бул топтун катышуучусу болбой калганыңыздан улам билдирүүлөрдү жөнөтө албайсыз."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Бир жолу көрүү"
@@ -5274,7 +5292,7 @@
     "messageformat": "Чыгам"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "End “{groupName}”?"
+    "messageformat": "“{groupName}” биротоло жабасызбы?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
     "messageformat": "Мүчөлөр мындан ары топ ичинде билдирүүлөрдү жөнөтүп же чалууларды баштай алышпайт. Аларга топ жабылды деген билдирүү келет."
@@ -5286,10 +5304,10 @@
     "messageformat": "Топту жаап, билдирүүлөрдү өчүрүү"
   },
   "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
-    "messageformat": "End “{groupName}” and delete the group messages for everybody?"
+    "messageformat": "“{groupName}” жаап, топтогу билдирүүлөрдүн баарын өчүрөсүзбү?"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "Топтогу бардык катышуучулардын билдирүүлөрү, чалуулар журналы, окуялары жана катышуучулар тизмеси өчүп калат. Топтун аталышы жана аны ким жапканы сакталып кала берет."
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "Айрым катышуучулар билдирүүлөрүн өчүрө алышпайт"
@@ -5842,10 +5860,10 @@
     "messageformat": "\"{name}\" топтон алынып салынсынбы? Алар топтун шилтемеси аркылуу кайра кошула алышпайт."
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "{name} топтон өчүрөсүзбү?"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
-    "messageformat": "Remove “{name}” and delete group messages from their device?"
+    "messageformat": "“{name}” өчүрүп, топтогу билдирүүлөрдү түзмөгүнөн тазалап саласызбы?"
   },
   "icu:RemoveGroupMemberConfirmation__description-2": {
     "messageformat": "Аларга топтон өчүрүлдүңүз деген билдирүү келет."
@@ -5854,7 +5872,7 @@
     "messageformat": "Аларга топтон өчүрүлдүңүз деген билдирүү келет. Алар кайра топтун шилтемеси менен кошула алышпайт."
   },
   "icu:RemoveGroupMemberConfirmation__description--super-remove": {
-    "messageformat": "This will delete all messages, call logs, stories, and the member list from “{groupName}” on their device. The group name and who removed them will remain."
+    "messageformat": "Бардык билдирүүлөр, чалуулар, окуялар жана “{groupName}” тобундагы катышуучулардын тизмеси өчүп калат. Топтун аталышы жана аны ким жапканы сакталып кала берет."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Жазышууну улантуу үчүн текшерүүдөн өтүп коюңуз"
@@ -7452,6 +7470,18 @@
   },
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "Өчүрүп күйгүзүү"
+  },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "System"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Колдонмо"

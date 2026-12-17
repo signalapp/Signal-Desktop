@@ -111,7 +111,7 @@
     "messageformat": "ارسال رسانه با کیفیت بالا از داده‌های بیشتری استفاده خواهد کرد."
   },
   "icu:Preferences__DonateTitle": {
-    "messageformat": "حمایت از سیگنال"
+    "messageformat": "کمک مالی به سیگنال"
   },
   "icu:LinkedDevicesOnboardingDialog__description": {
     "messageformat": "<bold>دستگاه‌های متصل</bold> به شما امکان می‌دهند به حساب سیگنال و پیام‌های خود در سایر دستگاه‌هایتان دسترسی امن داشته باشید."
@@ -2339,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "‏{sender} در نظرسنجی «{pollQuestion}» رأی داد"
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "You linked a new device"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "View device"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Device unlinked"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "ارسال ناموفق بود"
   },
@@ -2499,7 +2517,7 @@
     "messageformat": "این گروه پایان یافته است"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "شما دیگر عضو این گروه نیستید"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "دیدن شمارهٔ ایمنی"
@@ -2895,13 +2913,13 @@
     "messageformat": "وقتی از کسی استیکر دریافت می‌کنید، بسته استیکر در اینجا نمایش داده می‌شود."
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "بسته‌های استیکر پنهان‌شده"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "نمایش بسته‌های استیکر پنهان‌شده"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "پنهان کردن بسته‌های استیکر پنهان‌شده"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "نصب"
@@ -4482,7 +4500,7 @@
     "messageformat": "{adminName} {memberName} را حذف کرد."
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "‏{adminName}،‏ {memberName} را حذف کرد و پیام‌های گروه را از دستگاه او پاک کرد."
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName}گروه را ترک کرد."
@@ -4830,7 +4848,7 @@
     "messageformat": "در حال حذف داده‌های کاربر و بازنشانی برنامه"
   },
   "icu:BadgeDialog__become-a-sustainer-button": {
-    "messageformat": "حمایت از سیگنال"
+    "messageformat": "کمک مالی به سیگنال"
   },
   "icu:BadgeDialog__name-supports-signal": {
     "messageformat": "{name} از سیگنال پشتیبانی می‌کند"
@@ -5070,7 +5088,7 @@
     "messageformat": "نمی‌توانید پیام ارسال کنید زیرا این گروه پایان یافته است."
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "نمی‌توانید پیام ارسال کنید چون دیگر عضو این گروه نیستید."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "یک‌بار مشاهده"
@@ -5289,7 +5307,7 @@
     "messageformat": "به «{groupName}» پایان داده و پیام‌های گروه برای همه حذف شود؟"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "با این کار، پیام‌ها، سوابق تماس، استوری‌ها و فهرست اعضای گروه برای همه اعضا حذف خواهد شد. نام گروه و فردی که به گروه پایان داده است باقی می‌ماند."
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "برخی از اعضا نمی‌توانند پیام‌ها را حذف کنند"
@@ -5842,7 +5860,7 @@
     "messageformat": "\"{name}\" از گروه حذف شود؟ دیگر نخواهد توانست دوباره از طریق پیوند گروه بپیوندد."
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "‏«{name}» از گروه حذف شود؟"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
     "messageformat": "«‏{name}» حذف و پیام‌های گروه از دستگاه او حذف شود؟"
@@ -6350,7 +6368,7 @@
     "messageformat": "عمومی"
   },
   "icu:Preferences__button--donate": {
-    "messageformat": "حمایت از سیگنال"
+    "messageformat": "کمک مالی به سیگنال"
   },
   "icu:Preferences__button--appearance": {
     "messageformat": "ظاهر برنامه"
@@ -7452,6 +7470,18 @@
   },
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "بازراه‌اندازی"
+  },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "System"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "برنامه"
@@ -9472,7 +9502,7 @@
     "messageformat": "نمایش روی پروفایل"
   },
   "icu:Donations__badge-modal--help-text": {
-    "messageformat": "می‌توانید این را در دستگاه تلفن همراهتان در «تنظیمات ← اهدای کمک مالی به سیگنال ← نشان‌ها» تنظیم کنید."
+    "messageformat": "می‌توانید این را در دستگاه تلفن همراهتان در «تنظیمات ← کمک مالی به سیگنال ← نشان‌ها» تنظیم کنید."
   },
   "icu:CallQualitySurvey__HowWasYourCall__PageTitle": {
     "messageformat": "تماستان چطور بود؟"

@@ -2339,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} röstade i omröstningen: \"{pollQuestion}\""
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "You linked a new device"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "View device"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Device unlinked"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "Att skicka meddelandet misslyckades"
   },
@@ -2499,7 +2517,7 @@
     "messageformat": "Gruppen har avslutats"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "Du är inte längre medlem i den här gruppen"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Visa säkerhetsnummer"
@@ -2895,13 +2913,13 @@
     "messageformat": "När du får ett klistermärke från någon visas klistermärkespaketet här."
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "Dolda stickerpaket"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "Visa dolda stickerpaket"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "Dölj dolda stickerpaket"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Installera"
@@ -4482,7 +4500,7 @@
     "messageformat": "{adminName} tog bort {memberName}."
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "{adminName} tog bort {memberName} och raderade gruppmeddelandena på hens enhet."
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} lämnade gruppen."
@@ -5070,7 +5088,7 @@
     "messageformat": "Du kan inte skicka meddelanden eftersom gruppen har avslutats."
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "Du kan inte skicka meddelanden eftersom du inte längre är medlem i den här gruppen."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Visa en gång"
@@ -5289,7 +5307,7 @@
     "messageformat": "Avsluta ”{groupName}” och ta bort gruppmeddelandena för alla?"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "Detta tar bort gruppens meddelanden, samtalsloggar, stories och medlemslista för alla medlemmar. Gruppens namn och vem som avslutade gruppen kommer att finnas kvar."
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "Vissa medlemmar kan inte ta bort meddelanden"
@@ -5842,7 +5860,7 @@
     "messageformat": "Ta bort \"{name}\" från gruppen? De kommer inte att kunna gå med igen via grupplänken."
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "Ta bort \"{name}\" från gruppen?"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
     "messageformat": "Ta bort ”{name}” och radera gruppmeddelandena från hens enhet?"
@@ -7452,6 +7470,18 @@
   },
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "Starta om"
+  },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "System"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Applikation"

@@ -2339,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} stemte i avstemningen «{pollQuestion}»"
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "You linked a new device"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "View device"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Device unlinked"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "Sending feilet"
   },
@@ -2499,7 +2517,7 @@
     "messageformat": "Gruppen er stengt"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "Du er ikke medlem av denne gruppen lenger"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Vis sikkerhetsnummer"
@@ -2895,13 +2913,13 @@
     "messageformat": "Når du får tilsendt et klistremerke, dukker klistremerkepakken opp her."
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "Skjulte klistremerkepakker"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "Vis skjulte klistremerkepakker"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "Skjul skjulte klistremerkepakker"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Installer"
@@ -4482,7 +4500,7 @@
     "messageformat": "{adminName} fjernet {memberName}."
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "{adminName} fjernet {memberName} og slettet gruppemeldingene fra enheten hens."
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} forlot gruppen"
@@ -4491,7 +4509,7 @@
     "messageformat": "Du fjernet {memberName}."
   },
   "icu:GroupV2--member-remove-super--other--you": {
-    "messageformat": "Du fjernet og slettet gruppemeldingene fra enheten til {memberName}."
+    "messageformat": "Du fjernet {memberName} og slettet gruppemeldingene fra enheten hens."
   },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "Et medlem fjernet {memberName}."
@@ -5070,7 +5088,7 @@
     "messageformat": "Gruppen er stengt, så du kan ikke sende meldinger."
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "Du kan ikke sende meldinger fordi du ikke er medlem av denne gruppen lenger."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Flyktig melding"
@@ -5289,7 +5307,7 @@
     "messageformat": "Vil du stenge «{groupName}» og slette gruppemeldingene for alle?"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "Dette fører til at gruppens meldinger, anropslogger, storyer og medlemslister slettes for alle medlemmene. Alle vil fremdeles kunne se gruppenavnet og hvem som stengte gruppen."
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "Meldingene kan ikke slettes for enkelte medlemmer"
@@ -5842,10 +5860,10 @@
     "messageformat": "Vil du fjerne {name} fra gruppen? Vedkommende vil ikke kunne spørre om å bli med i gruppen via gruppelenken igjen."
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "Vil du fjerne {name} fra gruppen?"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
-    "messageformat": "Vil du fjerne og slette gruppemeldingene fra enheten til {name}?"
+    "messageformat": "Vil du fjerne {name} og slette gruppemeldingene fra enheten hens?"
   },
   "icu:RemoveGroupMemberConfirmation__description-2": {
     "messageformat": "Vedkommende får beskjed om at du fjernet hen fra gruppen."
@@ -5854,7 +5872,7 @@
     "messageformat": "Vedkommende får beskjed om at du fjernet hen fra gruppen, og personen kan ikke bli med igjen via gruppelenken."
   },
   "icu:RemoveGroupMemberConfirmation__description--super-remove": {
-    "messageformat": "Dette sletter alle meldinger, anropslogger, storyer og medlemslisten fra enheten til {groupName}. Alle vil fremdeles kunne se gruppenavnet og hvem som fjernet dem."
+    "messageformat": "Dette sletter alle meldinger, anropslogger, storyer og medlemslisten fra enheten til {groupName}. Vedkommende vil fremdeles kunne se gruppenavnet og hvem som fjernet hen."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Verifiser for å fortsette å sende meldinger"
@@ -7452,6 +7470,18 @@
   },
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "Omstart"
+  },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "System"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Program"

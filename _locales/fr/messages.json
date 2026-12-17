@@ -2339,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} a répondu au sondage \"{pollQuestion}\""
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "You linked a new device"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "View device"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Device unlinked"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "Non envoyé."
   },
@@ -2499,7 +2517,7 @@
     "messageformat": "Ce groupe est désactivé"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "Vous n'êtes plus membre de ce groupe"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Afficher le numéro de sécurité"
@@ -2895,13 +2913,13 @@
     "messageformat": "Lorsque quelqu'un vous envoie un sticker, le pack de stickers s'affiche ici."
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "Packs de stickers masqués"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "Afficher les packs de stickers masqués"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "Ne pas afficher les packs de stickers masqués"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Installer"
@@ -3696,7 +3714,7 @@
     "messageformat": "Signal sera informé que la personne qui vous a invité à rejoindre ce groupe envoie peut-être des spams. Nous n'avons cependant jamais accès au contenu des conversations."
   },
   "icu:MessageRequests--ReportAndMaybeBlockModal-body--group": {
-    "messageformat": "Signal sera informé que la personne qui vous a invité à rejoindre ce groupe, à savoir {name}, envoie peut-être des spams. Nous n’avons cependant jamais accès au contenu des conversations."
+    "messageformat": "Signal sera informé que la personne qui vous a invité à rejoindre ce groupe, à savoir {name}, envoie peut-être des spams. Nous n'avons cependant jamais accès au contenu des conversations."
   },
   "icu:MessageRequests--ReportAndMaybeBlockModal-report": {
     "messageformat": "Signaler comme spam"
@@ -4482,7 +4500,7 @@
     "messageformat": "{adminName} a retiré {memberName} du groupe."
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "{adminName} a retiré {memberName} et supprimé les messages du groupe de son appareil."
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} a quitté le groupe."
@@ -5070,7 +5088,7 @@
     "messageformat": "Vous ne pouvez pas envoyer de messages, car le groupe est désactivé."
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "Vous ne pouvez pas envoyer de message, car vous n'êtes plus membre de ce groupe."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Vue unique"
@@ -5277,7 +5295,7 @@
     "messageformat": "Désactiver le groupe \"{groupName}\" ?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "Personne ne pourra plus envoyer de messages ni passer d'appels dans ce groupe.  Les membres sauront que vous avez désactivé le groupe."
+    "messageformat": "Personne ne pourra plus envoyer de messages ni passer d'appels dans ce groupe. Nous indiquerons aux membres que vous l'avez désactivé."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "Désactiver le groupe"
@@ -5289,13 +5307,13 @@
     "messageformat": "Désactiver \"{groupName}\" et supprimer les messages du groupe pour tout le monde ?"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "Cette action supprimera les messages, les journaux d'appels, les stories et la liste des membres du groupe pour tous les membres. Seuls resteront visibles le nom du groupe et le nom de profil de la personne qui l'a désactivé."
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "Impossible de supprimer les messages pour certains membres"
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
-    "messageformat": "Il n'est pas possible de supprimer les messages pour certains membres du groupe. Souhaitez-vous continuer pour les autres ?"
+    "messageformat": "Impossible de supprimer les messages pour certains membres. Voulez-vous continuer pour les autres membres du groupe ?"
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
     "messageformat": "Supprimer les messages"
@@ -5842,16 +5860,16 @@
     "messageformat": "Retirer {name} du groupe ? Cette personne ne pourra plus rejoindre le groupe via le lien."
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "Retirer \"{name}\" du groupe ?"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
     "messageformat": "Retirer \"{name}\" et supprimer les messages du groupe de son appareil ?"
   },
   "icu:RemoveGroupMemberConfirmation__description-2": {
-    "messageformat": "Cette personne saura que vous l'avez retirée du groupe."
+    "messageformat": "Cette personne sera informée que vous l'avez retirée du groupe."
   },
   "icu:RemoveGroupMemberConfirmation__description--with-link": {
-    "messageformat": "Cette personne saura que vous l'avez retirée du groupe. Elle ne pourra plus rejoindre le groupe via le lien."
+    "messageformat": "Cette personne sera informée que vous l'avez retirée du groupe. Elle ne pourra plus le rejoindre via le lien."
   },
   "icu:RemoveGroupMemberConfirmation__description--super-remove": {
     "messageformat": "Cette action supprimera de son appareil tous les messages, les journaux d'appels, les stories et la liste des membres de \"{groupName}\". Seuls le nom du groupe et la personne à l'origine de l'action resteront visibles."
@@ -7452,6 +7470,18 @@
   },
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "Redémarrer"
+  },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "System"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Application"

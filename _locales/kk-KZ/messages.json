@@ -2339,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} \"{pollQuestion}\" сауалнамасында дауыс берді"
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "You linked a new device"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "View device"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Device unlinked"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "Жіберілмеді"
   },
@@ -2499,7 +2517,7 @@
     "messageformat": "Бұл топ жабылды"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "Сіз бұдан былай бұл топтың мүшесі емессіз"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Қауіпсіздік нөмірін көру"
@@ -2895,13 +2913,13 @@
     "messageformat": "Сізге біреу стикер жібергенде, стикерлер жинағы осы жерде көрсетіледі."
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "Жасырын стикерлер жинақтары"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "Жасырын стикерлер жинағын көрсету"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "Жасырын стикерлер жинақтарын жасыру"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Орнату"
@@ -4482,7 +4500,7 @@
     "messageformat": "{adminName} {memberName} деген мүшені шығарып жіберді."
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "{adminName} мүшені ({memberName}) өшіріп, оның құрылғысындағы топтық хабарларды жойды."
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} топтан шығып кетті."
@@ -5070,7 +5088,7 @@
     "messageformat": "Хабар жібере алмайсыз, себебі топ жабылған."
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "Хабарлар жібере алмайсыз, себебі сіз енді бұл топтың мүшесі емессіз."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Бір рет көру"
@@ -5274,7 +5292,7 @@
     "messageformat": "Шығып кету"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "End “{groupName}”?"
+    "messageformat": "\"{groupName}\" тобын тарату керек пе?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
     "messageformat": "Мүшелер енді топта хабарлар жібере алмайды немесе қоңырау шала алмайды. Сіздің топты таратқаныңыз туралы хабарландыру алады."
@@ -5286,10 +5304,10 @@
     "messageformat": "Топты тарату және хабарларды жою"
   },
   "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
-    "messageformat": "End “{groupName}” and delete the group messages for everybody?"
+    "messageformat": "\"{groupName}\" тобын таратып, барлығы үшін топтық хабарларды жою керек пе?"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "Бұл әрекет топ мүшелерінің барлығы үшін топтық хабарларды, қоңырау журналдарын, стористерді және мүшелер тізімін жояды. Топтың аты және бұл топты таратқан адам қалады."
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "Кейбір топ мүшелері хабарларды жоя алмайды"
@@ -5842,10 +5860,10 @@
     "messageformat": "Бұл топтан \"{name}\" деген контактіні өшіру керек пе? Ол топ сілтемесі арқылы қайта қосыла алмайтын болады."
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "{name} аты мүшені топтан өшіру керек пе?"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
-    "messageformat": "Remove “{name}” and delete group messages from their device?"
+    "messageformat": "{name} атты мүшені өшіріп, оның құрылғысындағы топтық хабарларды жою керек пе?"
   },
   "icu:RemoveGroupMemberConfirmation__description-2": {
     "messageformat": "Оны топтан жойғаныңыз туралы оған хабарландыру жіберіледі."
@@ -5854,7 +5872,7 @@
     "messageformat": "Оны топтан жойғаныңыз туралы оған хабарландыру жіберіледі. Ол топ сілтемесі арқылы қайта қосыла алмайды."
   },
   "icu:RemoveGroupMemberConfirmation__description--super-remove": {
-    "messageformat": "This will delete all messages, call logs, stories, and the member list from “{groupName}” on their device. The group name and who removed them will remain."
+    "messageformat": "Бұл әрекет барлық хабарды, қоңырау журналдарын, стористерді және мүшелер тізімінін оның құрылғысындағы \"{groupName}\" тобынан жояды. Топтың аты мен оны жойған адам қалады."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Хат алмасуды жалғастыру үшін тексеру"
@@ -7452,6 +7470,18 @@
   },
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "Өшіріп, қайта қосу"
+  },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "System"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Қолданба"
