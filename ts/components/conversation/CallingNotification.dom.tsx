@@ -83,6 +83,7 @@ export const CallingNotification: FC<PropsType> = memo(
         onRetryMessageSend={null}
         onRetryDeleteForEveryone={null}
         onCopy={null}
+        onCopyAttachments={null}
         onSelect={null}
         onForward={null}
         onMoreInfo={null}

@@ -205,6 +205,7 @@ import {
 import type { StickerReferenceType } from '../../types/Stickers.preload.ts';
 import { getIsFavoriteStickerSelector } from './stickers.std.ts';
 import { isFavoriteStickersEnabled as getIsFavoriteStickersEnabled } from '../../util/stickers.preload.ts';
+import { getCopyAttachmentKind } from '../../util/getCopyAttachmentKind.std.ts';
 
 const { groupBy, isEmpty, isNumber, isObject, map } = lodash;
 
@@ -1100,6 +1101,14 @@ const getPropsForMessage = (
       ourAci,
     }),
     canDownload: canDownload(message, conversationSelector),
+    copyAttachmentKind: getCopyAttachmentKind({
+      attachments: message.attachments ?? [],
+      sticker: message.sticker?.data,
+      isViewOnce: isMessageTapToView,
+      isDeletedForEveryone: Boolean(message.deletedForEveryone),
+      isBlockedByMessageRequest:
+        isIncoming(message) && !conversation.acceptedMessageRequest,
+    }),
     canEndPoll: canEndPoll(message) && !isGroupTerminated,
     canForward: canForward(message),
     canPinMessage: canPinMessage(conversation, message),
