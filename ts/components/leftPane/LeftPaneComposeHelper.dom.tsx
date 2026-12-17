@@ -19,6 +19,7 @@ import {
 import type { GroupListItemConversationType } from '../conversationList/GroupListItem.dom.tsx';
 import { isProbablyAUsername } from '../../util/Username.std.ts';
 import { NavSidebarBackButton } from '../NavSidebar.dom.tsx';
+import type { ShowConversationType } from '../../state/ducks/conversations.preload.ts';
 
 export type LeftPaneComposePropsType = {
   composeContacts: ReadonlyArray<ContactListItemConversationType>;
@@ -106,17 +107,30 @@ export class LeftPaneComposeHelper extends LeftPaneHelper<LeftPaneComposePropsTy
   override getSearchInput({
     i18n,
     onChangeComposeSearchTerm,
+    showConversation,
   }: Readonly<{
     i18n: LocalizerType;
     onChangeComposeSearchTerm: (
       event: ChangeEvent<HTMLInputElement>
     ) => unknown;
+    showConversation: ShowConversationType;
   }>): ReactNode {
     return (
       <SearchInput
         i18n={i18n}
         className="module-left-pane__compose-search-form"
         onChange={onChangeComposeSearchTerm}
+        onKeyDown={event => {
+          if (event.key !== 'Enter' || event.nativeEvent.isComposing) {
+            return;
+          }
+          const conversationId = this.getConversationIdToOpenOnEnter();
+          if (!conversationId) {
+            return;
+          }
+          event.preventDefault();
+          showConversation({ conversationId, switchToAssociatedView: true });
+        }}
         placeholder={i18n('icu:contactSearchPlaceholder')}
         ref={focusRef}
         value={this.#searchTerm}
@@ -257,6 +271,26 @@ export class LeftPaneComposeHelper extends LeftPaneHelper<LeftPaneComposePropsTy
             this.#phoneNumber.e164
           ),
         };
+      }
+    }
+
+    return undefined;
+  }
+
+  // Pressing Enter in the search box opens the top contact or group, matching the main
+  //   chat search. Like a click, it does nothing if that top result is a disabled group.
+  getConversationIdToOpenOnEnter(): undefined | string {
+    if (!this.#searchTerm) {
+      return undefined;
+    }
+
+    for (let i = 0; i < this.getRowCount(); i += 1) {
+      const row = this.getRow(i);
+      if (row?.type === RowType.Contact) {
+        return row.contact.id;
+      }
+      if (row?.type === RowType.SelectSingleGroup) {
+        return row.group.disabledReason ? undefined : row.group.id;
       }
     }
 
