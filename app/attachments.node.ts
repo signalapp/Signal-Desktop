@@ -1,7 +1,7 @@
 // Copyright 2018 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { stat } from 'node:fs/promises';
+import { rm, stat } from 'node:fs/promises';
 import { join, normalize } from 'node:path';
 import pMap from 'p-map';
 import { glob } from 'tinyglobby';
@@ -131,6 +131,11 @@ export const getAllDraftAttachments = async (
 export const clearTempPath = (userDataPath: string): Promise<void> => {
   const tempPath = getTempPath(userDataPath);
   return fse.emptyDir(tempPath);
+};
+
+export const eraseTempPath = (userDataPath: string): Promise<void> => {
+  // Remove the directory entry itself. getTempPath resolves symlinks.
+  return rm(join(userDataPath, TEMP_PATH), { recursive: true, force: true });
 };
 
 export const deleteStaleDownloads = async (

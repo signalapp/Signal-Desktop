@@ -63,6 +63,7 @@ import {
   deleteAllMegaphones,
   deleteAllStickers,
   deleteStaleDownloads,
+  eraseTempPath,
   getAllAttachments,
   getAllDownloads,
   getAllDraftAttachments,
@@ -578,10 +579,7 @@ export function initialize({
   badgesDir = getBadgesPath(configDir);
   megaphonesDir = getMegaphonesPath(configDir);
 
-  ipcMain.handle(ERASE_TEMP_KEY, () => {
-    strictAssert(tempDir != null, 'not initialized');
-    rmSync(tempDir);
-  });
+  ipcMain.handle(ERASE_TEMP_KEY, () => eraseTempPath(configDir));
   ipcMain.handle(ERASE_ATTACHMENTS_KEY, () => {
     strictAssert(attachmentsDir != null, 'not initialized');
     rmSync(attachmentsDir, { recursive: true, force: true });
