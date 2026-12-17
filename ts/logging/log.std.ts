@@ -208,7 +208,7 @@ const pinoInstance = pino(
 export const log: LoggerType = {
   fatal: pinoInstance.fatal.bind(pinoInstance),
   error: pinoInstance.error.bind(pinoInstance),
-  warn: pinoInstance.error.bind(pinoInstance),
+  warn: pinoInstance.warn.bind(pinoInstance),
   info: pinoInstance.info.bind(pinoInstance),
   debug: pinoInstance.debug.bind(pinoInstance),
   trace: pinoInstance.trace.bind(pinoInstance),
