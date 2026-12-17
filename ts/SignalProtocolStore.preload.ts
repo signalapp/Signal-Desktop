@@ -1214,16 +1214,16 @@ export class SignalProtocolStore {
     let result: T;
     try {
       result = await body();
+
+      if (this.#isInTopLevelZone()) {
+        await this.#commitZoneChanges(name);
+      }
     } catch (error) {
       if (this.#isInTopLevelZone()) {
         await this.#revertZoneChanges(name, error);
       }
       this.#leaveZone(zone);
       throw error;
-    }
-
-    if (this.#isInTopLevelZone()) {
-      await this.#commitZoneChanges(name);
     }
     this.#leaveZone(zone);
 
