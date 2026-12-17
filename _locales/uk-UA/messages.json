@@ -2339,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "Користувач {sender} взяв участь в опитуванні «{pollQuestion}»"
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "You linked a new device"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "View device"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Device unlinked"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "Не вдалося надіслати"
   },
@@ -2499,7 +2517,7 @@
     "messageformat": "Групу закрито"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "Ви більше не учасник цієї групи"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Переглянути код безпеки"
@@ -2895,13 +2913,13 @@
     "messageformat": "Коли хтось надсилає вам стікер, тут з'являється відповідний набір стікерів."
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "Приховані набори стікерів"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "Показати приховані набори стікерів"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "Приховати приховані набори стікерів"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Установити"
@@ -4482,7 +4500,7 @@
     "messageformat": "Користувач {adminName} видалив користувача {memberName}."
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "Адміністратор {adminName} вилучив користувача {memberName} і видалив повідомлення групи для його пристрою."
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "Користувач {memberName} покинув групу."
@@ -5070,7 +5088,7 @@
     "messageformat": "Ви не можете надсилати повідомлення, оскільки групу було закрито."
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "Ви не можете надсилати повідомлення, тому що ви вже не учасник цієї групи."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Одноразове повідомлення"
@@ -5289,7 +5307,7 @@
     "messageformat": "Закрити «{groupName}» і видалити повідомлення групи для всіх?"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "Повідомлення, записи про виклики, історії та список учасників буде видалено для всіх учасників групи. Залишиться інформація про назву групи й користувача, який закрив групу."
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "Неможливо видалити повідомлення для деяких учасників"
@@ -5842,10 +5860,10 @@
     "messageformat": "Видалити користувача {name} з групи? Цей користувач не зможе ще раз приєднатися до групи за посиланням."
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "Вилучити користувача {name} з групи?"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
-    "messageformat": "Видалити користувача «{name}» і повідомлення групи для його пристрою?"
+    "messageformat": "Видалити користувача {name} і повідомлення групи для його пристрою?"
   },
   "icu:RemoveGroupMemberConfirmation__description-2": {
     "messageformat": "Користувач отримає сповіщення, що ви видалили його з групи."
@@ -5854,7 +5872,7 @@
     "messageformat": "Користувач отримає сповіщення, що ви видалили його з групи. Цей користувач не зможе знову приєднатися до групи за посиланням."
   },
   "icu:RemoveGroupMemberConfirmation__description--super-remove": {
-    "messageformat": "Усі повідомлення, записи про виклики, історії та список учасників «{groupName}» буде видалено для цього користувача. Залишиться інформація про назву групи й людину, яка його видалила."
+    "messageformat": "Усі повідомлення, записи про виклики, історії та список учасників «{groupName}» буде видалено для цього користувача. Залишиться інформація про назву групи й користувача, який його видалив."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Пройдіть перевірку, щоб продовжити спілкування"
@@ -7452,6 +7470,18 @@
   },
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "Перезапустити"
+  },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "System"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Застосунок"

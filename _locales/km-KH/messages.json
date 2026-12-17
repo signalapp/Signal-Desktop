@@ -2339,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} បានបោះឆ្នោតនៅក្នុងការស្ទង់មតិ \"{pollQuestion}\""
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "You linked a new device"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "View device"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Device unlinked"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "ផ្ញើបរាជ័យ"
   },
@@ -2499,7 +2517,7 @@
     "messageformat": "ក្រុមនេះបានបញ្ចប់ហើយ"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "អ្នកមិនមែនជាសមាជិកក្រុមនេះទៀតទេ"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "មើលលេខសុវត្ថិភាព"
@@ -2895,13 +2913,13 @@
     "messageformat": "នៅពេលអ្នកទទួលបានស្ទីកគ័រពីនរណាម្នាក់ កញ្ចប់ស្ទីកគ័រនឹងបង្ហាញនៅទីនេះ។"
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "កញ្ចប់ស្ទីកគ័រដែលបានលាក់"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "បង្ហាញកញ្ចប់ស្ទីកគ័រដែលបានលាក់"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "លាក់កញ្ចប់ស្ទីកគ័រដែលបានលាក់"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "ដំឡើង"
@@ -4482,7 +4500,7 @@
     "messageformat": "{adminName} បានដក {memberName} ចេញ។"
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "{adminName} បានដក {memberName} ចេញ និងលុបសារជាក្រុមនៅលើឧបករណ៍របស់គាត់។"
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} បានចាកចេញពីក្រុម។"
@@ -5070,7 +5088,7 @@
     "messageformat": "អ្នកមិនអាចផ្ញើសារបានទេ ពីព្រោះក្រុមនេះបានបញ្ចប់ហើយ។"
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "អ្នកមិនអាចផ្ញើសារបានទេ ព្រោះអ្នកលែងជាសមាជិកនៃក្រុមនេះទៀតហើយ។"
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "មើលបានតែម្តង"
@@ -5274,7 +5292,7 @@
     "messageformat": "ចាកចេញ"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "End “{groupName}”?"
+    "messageformat": "បញ្ចប់ “{groupName}” ឬ?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
     "messageformat": "សមាជិកនឹងលែងអាចផ្ញើសារ ឬចាប់ផ្តើមការហៅទូរសព្ទនៅក្នុងក្រុមបានទៀតហើយ។ ពួកគេនឹងត្រូវបានជូនដំណឹងថា អ្នកបានបញ្ចប់ក្រុមនេះ។"
@@ -5286,10 +5304,10 @@
     "messageformat": "បញ្ចប់ក្រុម និងលុបសារ"
   },
   "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
-    "messageformat": "End “{groupName}” and delete the group messages for everybody?"
+    "messageformat": "បញ្ចប់ក្រុម “{groupName}” និងលុបសារជាក្រុមសម្រាប់អ្នករាល់គ្នាឬ?"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "សកម្មភាពនេះនឹងលុបសារ កំណត់ត្រាហៅទូរសព្ទ រឿងរ៉ាវ និងបញ្ជីសមាជិករបស់ក្រុមសម្រាប់សមាជិកទាំងអស់។ ឈ្មោះក្រុម និងនរណាដែលបានបញ្ចប់ក្រុមនោះ នឹងនៅតែមានដដែល។"
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "សមាជិកមួយចំនួនមិនអាចលុបសារបានទេ"
@@ -5842,10 +5860,10 @@
     "messageformat": "ដក \"{name}\" ចេញពីក្រុមឬ? គេនឹងមិនអាចចូលក្រុមឡើងវិញតាមរយៈតំណក្រុមទេ។"
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "ដក “{name}” ចេញពីក្រុមឬ?"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
-    "messageformat": "Remove “{name}” and delete group messages from their device?"
+    "messageformat": "ដក “{name}” ចេញ និងលុបសារជាក្រុមចេញពីឧបករណ៍របស់គាត់ឬ?"
   },
   "icu:RemoveGroupMemberConfirmation__description-2": {
     "messageformat": "គាត់នឹងត្រូវបានជូនដំណឹងថា អ្នកបានដកគាត់ចេញពីក្រុម។"
@@ -5854,7 +5872,7 @@
     "messageformat": "គាត់នឹងត្រូវបានជូនដំណឹងថា អ្នកបានដកគាត់ចេញពីក្រុម។ គាត់នឹងមិនអាចចូលរួមឡើងវិញតាមរយៈតំណក្រុមនោះទេ។"
   },
   "icu:RemoveGroupMemberConfirmation__description--super-remove": {
-    "messageformat": "This will delete all messages, call logs, stories, and the member list from “{groupName}” on their device. The group name and who removed them will remain."
+    "messageformat": "ការធ្វើបែបនេះនឹងលុបសារ កំណត់ត្រាហៅទូរសព្ទ រឿងរ៉ាវទាំងអស់ និងបញ្ជីសមាជិកចេញពី “{groupName}“ នៅលើឧបករណ៍របស់គាត់។ ឈ្មោះក្រុម និងនរណាដែលបានដកគាត់ចេញ នឹងនៅតែមានដដែល។"
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "ផ្ទៀងផ្ទាត់ដើម្បីបន្តផ្ញើសារ"
@@ -7452,6 +7470,18 @@
   },
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "ចាប់ផ្ដើមឡើងវិញ"
+  },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "System"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "កម្មវិធី"

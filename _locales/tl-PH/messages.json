@@ -2339,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "Si {sender} ay bumoto sa poll na: \"{pollQuestion}\""
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "You linked a new device"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "View device"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Device unlinked"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "Failed ang pag-send"
   },
@@ -2499,7 +2517,7 @@
     "messageformat": "Sinara na ang group na ito."
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "Hindi ka na member ng group na ito."
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Tingnan ang Safety Number"
@@ -2895,13 +2913,13 @@
     "messageformat": "Kapag nakatanggap ka ng sticker mula sa isang tao, ipapakita rito ang sticker pack na 'yon."
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "Naka-hide na sticker packs"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "Ipakita ang naka-hide na sticker packs"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "I-hide ang naka-hide na sticker packs"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "I-install"
@@ -4482,7 +4500,7 @@
     "messageformat": "Tinanggal ni {adminName} si {memberName}."
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "Inalis mo si {adminName} at binura ang group messages sa kanilang device."
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "Umalis si {memberName} sa group."
@@ -5070,7 +5088,7 @@
     "messageformat": "Hindi ka makakapag-send ng messages dahil sinara na ang group."
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "Hindi ka maaaring mag-send ng messages dahil hindi ka na member ng group na ito."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "View once"
@@ -5274,7 +5292,7 @@
     "messageformat": "Umalis"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "End “{groupName}”?"
+    "messageformat": "Gusto mo bang isara ang \"{groupName}\"?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
     "messageformat": "Hindi na makakapag-send ng messages o makakapagsimula ng tawag ang members sa group na ito. Mano-notify sila na sinara mo na ang group."
@@ -5286,10 +5304,10 @@
     "messageformat": "Isara na ang group at burahin ang messages"
   },
   "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
-    "messageformat": "End “{groupName}” and delete the group messages for everybody?"
+    "messageformat": "Gusto mo bang isara ang \"{groupName}\" at burahin ang group messages para sa lahat?"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "Buburahin nito ang lahat ng messages, call logs, stories, at member list para sa lahat ng members. Mananatili ang group name at ang taong nag-alis ng mga ito."
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "Hindi pwedeng magbura ng messages ang ibang members"
@@ -5830,7 +5848,7 @@
     "messageformat": "Tanggalin"
   },
   "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
-    "messageformat": "Alisin at burahin ang messages"
+    "messageformat": "Tanggalin at burahin ang messages"
   },
   "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
     "messageformat": "Hindi available ang pagbura ng messages para sa user na ito."
@@ -5842,10 +5860,10 @@
     "messageformat": "Gusto mo bang tanggalin si \"{name}\" mula sa group? Hindi na siya pwedeng mag-rejoin gamit ang group link."
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "Gusto mo bang alisin si {name} mula sa group?"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
-    "messageformat": "Remove “{name}” and delete group messages from their device?"
+    "messageformat": "Gusto mo bang alisin si \"{name}\" at burahin ang group messages sa kanilang device?"
   },
   "icu:RemoveGroupMemberConfirmation__description-2": {
     "messageformat": "Mano-notify sila na inalis mo sila sa group."
@@ -5854,7 +5872,7 @@
     "messageformat": "Mano-notify sila na inalis mo sila sa group. Hindi sila maaaring sumali ulit gamit ang group link."
   },
   "icu:RemoveGroupMemberConfirmation__description--super-remove": {
-    "messageformat": "This will delete all messages, call logs, stories, and the member list from “{groupName}” on their device. The group name and who removed them will remain."
+    "messageformat": "Buburahin nito ang lahat ng messages, call logs, stories, at member list mula sa \"{groupName}\" sa kanilang device. Mananatili ang group name at ang taong nag-alis ng mga ito."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "I-verify to continue messaging"
@@ -7452,6 +7470,18 @@
   },
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "I-restart"
+  },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "System"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Application"

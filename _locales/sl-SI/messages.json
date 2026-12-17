@@ -2339,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} je glasoval/-a v anketi »{pollQuestion}«"
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "You linked a new device"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "View device"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Device unlinked"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "Pošiljanje ni uspelo"
   },
@@ -2499,7 +2517,7 @@
     "messageformat": "Ta skupina je zaključena"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "Niste več član_ica te skupine"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Prikaz varnostne številke"
@@ -2895,13 +2913,13 @@
     "messageformat": "Ko od nekoga prejmete nalepko, se bo paket nalepk prikazal tukaj."
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "Skriti paketi nalepk"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "Prikaži skrite pakete nalepk"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "Skrij skrite pakete nalepk"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Namesti"
@@ -4482,7 +4500,7 @@
     "messageformat": "{adminName} je odstranil_a člana_ico {memberName} iz skupine."
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "{adminName} je odstranil_a uporabnika {memberName} in izbrisal_a sporočila skupine v napravi tega uporabnika."
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "Uporabnik_ca {memberName} je zapustil_a skupino."
@@ -5070,7 +5088,7 @@
     "messageformat": "Ne morete pošiljati sporočil, saj je skupina zaključena."
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "Sporočil ne morete pošiljati, saj niste več član_ica te skupine."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Enkratni ogled"
@@ -5274,7 +5292,7 @@
     "messageformat": "Zapusti"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "End “{groupName}”?"
+    "messageformat": "Želite končati skupino »{groupName}«?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
     "messageformat": "Člani po tem ne bodo več mogli pošiljati sporočil ali začenjati klicev v tej skupini. Obveščeni bodo, da ste zaključili skupino."
@@ -5286,10 +5304,10 @@
     "messageformat": "Zaključi skupino in izbriši sporočila"
   },
   "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
-    "messageformat": "End “{groupName}” and delete the group messages for everybody?"
+    "messageformat": "Želite končati skupino »{groupName}« in izbrisati sporočila za vse člane?"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "To bo za vse člane skupine izbrisalo sporočila, dnevnike klicev, zgodbe in seznam članov skupine. Ime skupine in podatek o tem, kdo je zaključil skupino, bosta ostala vidna."
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "Nekateri člani ne morejo brisati sporočil"
@@ -5842,10 +5860,10 @@
     "messageformat": "Želite odstraniti uporabnika_co \"{name}\" iz skupine? Uporabnik_ca se ne bo mogel_la več pridružiti skupini preko povezave."
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "Želite odstraniti uporabnika_co »{name}« iz skupine?"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
-    "messageformat": "Remove “{name}” and delete group messages from their device?"
+    "messageformat": "Želite odstraniti uporabnika {name} in izbrisati sporočila skupine v napravi tega uporabnika?"
   },
   "icu:RemoveGroupMemberConfirmation__description-2": {
     "messageformat": "Obveščen bo, da ste ga odstranili iz skupine."
@@ -5854,7 +5872,7 @@
     "messageformat": "Obveščen bo, da ste ga odstranili iz skupine. To pomeni, da se ji ne bo več mogel pridružiti preko skupinske povezave."
   },
   "icu:RemoveGroupMemberConfirmation__description--super-remove": {
-    "messageformat": "This will delete all messages, call logs, stories, and the member list from “{groupName}” on their device. The group name and who removed them will remain."
+    "messageformat": "To bo izbrisalo sporočila, dnevnike klicev, zgodbe in seznam članov skupine »{groupName}« v napravi tega uporabnika. Ime skupine in podatek o tem, kdo je uporabnika odstranil, bosta ostala vidna."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Za nadaljevanje sporočanja se verificirajte"
@@ -7452,6 +7470,18 @@
   },
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "Ponovni zagon"
+  },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "System"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Aplikacija"

@@ -2339,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} ha votat a l'enquesta \"{pollQuestion}\""
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "You linked a new device"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "View device"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Device unlinked"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "L'enviament ha fallat"
   },
@@ -2499,7 +2517,7 @@
     "messageformat": "S'ha tancat el grup"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "Ja no ets membre d'aquest grup"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Mostra el número de seguretat"
@@ -2895,13 +2913,13 @@
     "messageformat": "Quan rebis un sticker d'algú, el paquet d'stickers apareixerà aquí."
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "Ocultar paquets d'stickers"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "Mostrar paquets d'stickers ocults"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "Ocultar paquets d'stickers ocults"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Instal·la"
@@ -2937,7 +2955,7 @@
     "messageformat": "Això eliminarà el paquet de stickers. No el podràs tornar a afegir sense un enllaç o un missatge de sticker."
   },
   "icu:stickers--StickerManagerHidePackDialog--Body-2": {
-    "messageformat": "This will hide the sticker pack from your available packs."
+    "messageformat": "Això ocultarà el paquet d'stickers dels teus paquets disponibles."
   },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "Amaga"
@@ -4482,7 +4500,7 @@
     "messageformat": "{adminName} ha suprimit {memberName}."
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "{adminName} ha eliminat a {memberName} i esborrat els missatges del grup del seu dispositiu."
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} ha abandonat el grup."
@@ -5070,7 +5088,7 @@
     "messageformat": "No pots enviar missatges perquè aquest grup s'ha tancat."
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "No pots enviar missatges perquè ja no pertanys a aquest grup."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Visualització única"
@@ -5289,7 +5307,7 @@
     "messageformat": "Tancar \"{groupName}\" i eliminar els missatges del grup per a tothom?"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "Això eliminarà els missatges, registres de trucades, històries i la llista de membres del grup per a tots els seus membres. No s'eliminaran el nom del grup ni la persona que l'ha tancat."
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "Alguns membres no poden eliminar missatges"
@@ -5842,7 +5860,7 @@
     "messageformat": "Vols esborrar a {name} del grup? No s'hi podran tornar a afegir mitjançant l'enllaç del grup."
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "Vols eliminar a \"{name}\" del grup?"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
     "messageformat": "Eliminar \"{name}\" i els missatges del grup d'aquest dispositiu?"
@@ -7452,6 +7470,18 @@
   },
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "Reiniciar"
+  },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "System"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Aplicació"

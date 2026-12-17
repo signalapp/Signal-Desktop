@@ -2339,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender}«{pollQuestion}»غا بېلەت تاشلىدى"
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "You linked a new device"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "View device"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Device unlinked"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "ئەۋەتەلمىدى"
   },
@@ -2499,7 +2517,7 @@
     "messageformat": "بۇ گۇرۇپپا تارقىلىپ كەتكەن"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "سىز ئەمدى بۇ گۇرۇپپىنىڭ بىر ئەزاسى ئەمەس"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "بىخەتەرلىك نومۇرىنى كۆرۈڭ"
@@ -2895,13 +2913,13 @@
     "messageformat": "باشقىلار سىزگە بىر چىراي ئىپادە چاپلىقى ئەۋەتكەندە، چاپلاق بولىقى مۇشۇ يەردە كۆرۈنىدۇ."
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "يوشۇرۇلغان چاپلاق بولاقلىرى"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "يوشۇرۇلغان چاپلاق بولاقلىرىنى كۆرسىتىش"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "يوشۇرۇلغان چاپلاق بولاقلىرىنى يوشۇرۇش"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "ئورنات"
@@ -4482,7 +4500,7 @@
     "messageformat": "{adminName} {memberName} نى چىقىرىۋەتتى"
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "{adminName} {memberName}نى گۇرۇپپىدىن چىقىرىۋەتتى ۋە ئۈسكۈنىسىدىكى گۇرۇپپا ئۇچۇرلىرىنى ئۆچۈرۈۋەتتى."
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} گۇرۇپپىدىن ئايرىلدى"
@@ -5070,7 +5088,7 @@
     "messageformat": "ئۇچۇرلارنى ئەۋەتەلمەيسىز، چۈنكى بۇ گۇرۇپپا تارقىلىپ كەتكەن."
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "سىز ئەمدى بۇ گۇرۇپپىنىڭ ئەزاسى بولمىغاچقا ئۇچۇر يوللىيالمايسىز."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "بىر قېتىملا كۆرۈش"
@@ -5289,7 +5307,7 @@
     "messageformat": "«{groupName}»نى تارقىتىۋېتىپ، ھەممەيلەن ئۈچۈن گۇرۇپپا ئۇچۇرلىرىنى ئۆچۈرەمسىز؟"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "بۇ مەشغۇلات، گۇرۇپپىدىكى ئۇچۇرلار، تېلېفون خاتىرىلىرى، ھېكايىلەر ۋە ئەزالار تىزىملىكىنى بارلىق ئەزالارنىڭ ئۈسكۈنىلىرىدىن ئۆچۈرۈۋېتىدۇ. گۇرۇپپا نامى ۋە كىمنىڭ گۇرۇپپىنى تارقىتىۋەتكەنلىكى ساقلىنىپ قالىدۇ."
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "بەزى ئەزالار ئۇچۇرلارنى ئۆچۈرەلمەيدۇ"
@@ -5842,7 +5860,7 @@
     "messageformat": "«{name}» نى گۇرۇپپىدىن چىقىرىۋېتەمسىز؟ ئۇلار ئەمدى گۇرۇپپا ئۇلانمىسى بىلەن گۇرۇپپىغا قايتا قوشۇلالمايدۇ."
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "بۇ گۇرۇپپىدىن «{name}» نى چىقىرىۋېتەمسىز؟"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
     "messageformat": "«{name}»نى چىقىرىۋتىپ، ئۇلارنىڭ ئۈسكۈنىسىدىكى گۇرۇپپا ئۇچۇرلىرىنى ئۆچۈرەمسىز؟"
@@ -7452,6 +7470,18 @@
   },
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "قايتا قوزغىتىش"
+  },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "System"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "ئەپ"

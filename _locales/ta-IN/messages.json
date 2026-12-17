@@ -2339,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} வாக்காளர் \"{pollQuestion}\"க்கான வாக்கெடுப்பில் வாக்களித்தார்"
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "You linked a new device"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "View device"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Device unlinked"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "அனுப்புவது தோல்வியுற்றது"
   },
@@ -2499,7 +2517,7 @@
     "messageformat": "இந்தத் தொகுப்பு முடிவடைந்தது"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "நீங்கள் இனி இந்தத் தொகுப்பில் உறுப்பினர் இல்லை"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "பாதுகாப்பு எண்ணைக் காட்டு"
@@ -2895,13 +2913,13 @@
     "messageformat": "நீங்கள் ஒருவரிடமிருந்து ஸ்டிக்கரைப் பெற்றால், ஸ்டிக்கர் பேக் இங்கே தோன்றும்."
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "மறைக்கப்பட்ட ஸ்டிக்கர் பேக்குகள்"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "மறைக்கப்பட்ட ஸ்டிக்கர் பேக்குகளைக் காட்டு"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "மறைக்கப்பட்ட ஸ்டிக்கர் பேக்குகளை மறை"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "நிறுவு"
@@ -4482,7 +4500,7 @@
     "messageformat": "{adminName} அகற்றப்பட்டது{memberName}."
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "{adminName}, {memberName}-ஐ அகற்றி, அவர்களின் சாதனத்திலிருந்த தொகுப்புச் செய்திகளை நீக்கிவிட்டார்."
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} அவர்கள் குழுவிலிருந்து வெளியேறினர்."
@@ -5070,7 +5088,7 @@
     "messageformat": "தொகுப்பு முடிவடைந்ததால் உங்களால் செய்திகளை அனுப்ப முடியாது."
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "நீங்கள் இனி இந்தத் தொகுப்பில் உறுப்பினர் அல்ல என்பதால் உங்களால் செய்திகளை அனுப்ப முடியாது."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "ஒருமுறை மட்டும் காண்க"
@@ -5274,7 +5292,7 @@
     "messageformat": "விலகு"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "End “{groupName}”?"
+    "messageformat": "“{groupName}” தொகுப்பை முடித்து வைக்கவா?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
     "messageformat": "உறுப்பினர்களால் இனி இந்தத் தொகுப்பில் மெசேஜ்களை அனுப்பவோ அழைப்புகளை மேற்கொள்ளவோ முடியாது. நீங்கள் தொகுப்பை முடித்து வைத்துவிட்டீர்கள் என்பது அவர்களுக்குத் தெரிவிக்கப்படும்."
@@ -5286,10 +5304,10 @@
     "messageformat": "தொகுப்பை முடித்து வைத்துச் செய்திகளை நீக்கு"
   },
   "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
-    "messageformat": "End “{groupName}” and delete the group messages for everybody?"
+    "messageformat": "“{groupName}” தொகுப்பை முடித்து வைத்து, அனைவருக்குமான தொகுப்புச் செய்திகளை நீக்கவா?"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "இது அனைத்து உறுப்பினர்களுக்கும் தொகுப்பின் செய்திகள், அழைப்புப் பதிவுகள், ஸ்டோரிகள் மற்றும் உறுப்பினர் பட்டியலை நீக்கும். தொகுப்பின் பெயரும் தொகுப்பை முடித்து வைத்தவர் யார் என்ற விவரமும் அப்படியே இருக்கும்."
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "சில உறுப்பினர்களால் செய்திகளை நீக்க முடியாது"
@@ -5842,10 +5860,10 @@
     "messageformat": "குழுவிலிருந்து \"{name}\"-ஐ அகற்றவதா? குழு இணைப்பு மூலம் அவர்களால் மீண்டும் சேர முடியாது."
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "{name}ஐ தொகுப்பிலிருந்து அகற்ற வேண்டுமா?"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
-    "messageformat": "Remove “{name}” and delete group messages from their device?"
+    "messageformat": "“{name}”-ஐ அகற்றி, அவர்களின் சாதனத்திலுள்ள தொகுப்புச் செய்திகளை நீக்கவா?"
   },
   "icu:RemoveGroupMemberConfirmation__description-2": {
     "messageformat": "தொகுப்பிலிருந்து அவர்களை நீங்கள் அகற்றிவிட்டீர்கள் என்பது அவர்களுக்குத் தெரிவிக்கப்படும்."
@@ -5854,7 +5872,7 @@
     "messageformat": "தொகுப்பிலிருந்து அவர்களை நீங்கள் அகற்றிவிட்டீர்கள் என்பது அவர்களுக்குத் தெரிவிக்கப்படும். அவர்களால் தொகுப்பு இணைப்பு வழியாக மீண்டும் இணைய முடியாது."
   },
   "icu:RemoveGroupMemberConfirmation__description--super-remove": {
-    "messageformat": "This will delete all messages, call logs, stories, and the member list from “{groupName}” on their device. The group name and who removed them will remain."
+    "messageformat": "இது அவர்களின் சாதனத்திலுள்ள “{groupName}” தொகுப்பின் அனைத்துச் செய்திகள், அழைப்புப் பதிவுகள், ஸ்டோரிகள் மற்றும் உறுப்பினர் பட்டியலை நீக்கும். தொகுப்பின் பெயரும் அவர்களை அகற்றியவர் யார் என்ற விவரமும் அப்படியே இருக்கும்."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "செய்தியைத் தொடர சரிபார்க்கவும்"
@@ -7452,6 +7470,18 @@
   },
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "ரீஸ்டார்ட்"
+  },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "System"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "செயலி"

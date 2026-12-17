@@ -2339,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} vastas küsitlusele „{pollQuestion}“"
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "You linked a new device"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "View device"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Device unlinked"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "Saatmine ei õnnestunud"
   },
@@ -2499,7 +2517,7 @@
     "messageformat": "See grupp on lõpetatud"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "Sa pole enam selle grupi liige"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Näita turvanumbrit"
@@ -2895,13 +2913,13 @@
     "messageformat": "Kui kelleltki kleebise saad, kuvatakse kleebiste komplekt siin."
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "Peidetud kleebiste komplektid"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "Näita peidetud kleebiste komplekte"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "Peida peidetud kleebiste komplektid"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Paigalda"
@@ -4482,7 +4500,7 @@
     "messageformat": "{adminName} eemaldas kasutaja {memberName}."
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "Kasutaja {adminName} eemaldas liikme {memberName} ja kustutas tema seadmest grupis saadetud sõnumid."
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} lahkus grupist."
@@ -5070,7 +5088,7 @@
     "messageformat": "Sa ei saa sõnumeid saata, sest grupp on lõpetatud."
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "Sa ei saa sõnumeid saata, sest sa ei ole enam selle grupi liige."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Ühekordne vaatamine"
@@ -5274,7 +5292,7 @@
     "messageformat": "Lahku"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "End “{groupName}”?"
+    "messageformat": "Kas lõpetada grupp „{groupName}“?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
     "messageformat": "Liikmetel pole enam võimalik sõnumeid saata ega grupis kõnesid alustada. Neid teavitatakse sellest, et sa grupi lõpetasid."
@@ -5286,10 +5304,10 @@
     "messageformat": "Lõpeta grupp ja kustuta sõnumid"
   },
   "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
-    "messageformat": "End “{groupName}” and delete the group messages for everybody?"
+    "messageformat": "Kas lõpetada grupp „{groupName}“ ja kustutada kõigi jaoks grupis saadetud sõnumid?"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "Sellega kustutatakse kõigi liikmete jaoks grupis saadetud sõnumid, kõnelogid, lood ja liikmete nimekiri. Alles jääb grupi nimi ja info, kes grupi lõpetas."
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "Mõned liikmed ei saa sõnumeid kustutada"
@@ -5842,10 +5860,10 @@
     "messageformat": "Kas eemaldada kasutaja {name} grupist? Pärast seda ei saa ta uuesti grupilingi kaudu liituda."
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "Kas eemaldada {name} grupist?"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
-    "messageformat": "Remove “{name}” and delete group messages from their device?"
+    "messageformat": "Kas eemaldada liige {name} ja kustutada tema seadmest grupis saadetud sõnumid?"
   },
   "icu:RemoveGroupMemberConfirmation__description-2": {
     "messageformat": "Teda teavitatakse, et sa ta grupist eemaldasid."
@@ -5854,7 +5872,7 @@
     "messageformat": "Teda teavitatakse, et sa ta grupist eemaldasid. Ta ei saa grupilingi kaudu uuesti liituda."
   },
   "icu:RemoveGroupMemberConfirmation__description--super-remove": {
-    "messageformat": "This will delete all messages, call logs, stories, and the member list from “{groupName}” on their device. The group name and who removed them will remain."
+    "messageformat": "Sellega kustutatakse tema seadmest kõik grupis „{groupName}“ saadetud sõnumid, kõnelogid, lood ja liikmete nimekiri. Alles jääb grupi nimi ja info, kes grupi lõpetas."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Sõnumite saatmise jätkamiseks kinnita"
@@ -7452,6 +7470,18 @@
   },
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "Taaskäivita"
+  },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "System"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Rakendus"

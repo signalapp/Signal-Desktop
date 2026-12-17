@@ -2339,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} alipiga kura ya maoni: \"{pollQuestion}\""
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "You linked a new device"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "View device"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Device unlinked"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "Kutuma kumeshindwa"
   },
@@ -2499,7 +2517,7 @@
     "messageformat": "Kikundi hiki kimefungwa"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "Wewe si mwanachama wa kikundi hiki tena"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Tazama Nambari za Usalama"
@@ -2895,13 +2913,13 @@
     "messageformat": "Ukipokea kibandiko kutoka kwa mtu mwingine, pakiti ya vibandiko kitaonekana hapa."
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "Pakiti ya vibandiko iliyofichwa"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "Onyesha pakiti ya vibandiko iliyofichwa"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "Ficha pakiti ya vibandiko iliyofichwa"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Simika"
@@ -4482,7 +4500,7 @@
     "messageformat": "{adminName} amemwondoa {memberName}."
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "{adminName} amemwondoa {memberName} kisha kufuta jumbe za kikundi kwenye kifaa chake."
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} ameondoka kwenye kikundi."
@@ -5070,7 +5088,7 @@
     "messageformat": "Huwezi kutuma jumbe kwa sababu kikundi kimefungwa."
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "Huwezi kutuma jumbe kwa sababu wewe si mwanakikundi wa kikundi hiki tena."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Angalia mara moja"
@@ -5274,7 +5292,7 @@
     "messageformat": "Ondoka"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "End “{groupName}”?"
+    "messageformat": "Ungependa kufunga kikundi cha “{groupName}”?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
     "messageformat": "Wanakikundi hawataweza tena kutuma ujumbe au kupiga simu kwenye kikundi hiki. Watataarifiwa kuwa umefunga kikundi."
@@ -5286,10 +5304,10 @@
     "messageformat": "Funga kikundi na ufute jumbe"
   },
   "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
-    "messageformat": "End “{groupName}” and delete the group messages for everybody?"
+    "messageformat": "Funga “{groupName}” kisha ufute jumbe za kikundi kwa kila mtu?"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "Kitendo hiki kitafuta jumbe za kikundi, kumbukumbu za simu, stori na orodha ya wanakikundi kwa wanachama wote. Jina la kikundi na aliyefunga kikundi atabakia."
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "Baadhi ya wanakikundi hawawezi kufuta jumbe"
@@ -5842,10 +5860,10 @@
     "messageformat": "Ondoa \"{name}\" kutoka kwa kikundi? Hawataweza kujiunga tena kupitia kwa kiungo cha kikundi."
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "Mwondoe {name} kutoka kwenye kikundi hiki?"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
-    "messageformat": "Remove “{name}” and delete group messages from their device?"
+    "messageformat": "Mwondoe “{name}” kisha ufute jumbe za kikundi kwenye kifaa chake?"
   },
   "icu:RemoveGroupMemberConfirmation__description-2": {
     "messageformat": "Atataarifiwa kuwa umemwondoa kwenye kikundi."
@@ -5854,7 +5872,7 @@
     "messageformat": "Atataarifiwa kuwa umemwondoa kwenye kikundi. Hataweza kujiunga upya kupitia kiungo cha kikundi."
   },
   "icu:RemoveGroupMemberConfirmation__description--super-remove": {
-    "messageformat": "This will delete all messages, call logs, stories, and the member list from “{groupName}” on their device. The group name and who removed them will remain."
+    "messageformat": "Kitendo hiki kitafuta jumbe zote, kumbukumbu za simu, stori na orodha ya wanakikundi kutoka kikundi cha \"{groupName}\" kwenye kifaa chake. Jina la kikundi na mtu aliyemwondoa atabakia."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Thibitisha ili uendelee kutuma ujumbe"
@@ -7452,6 +7470,18 @@
   },
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "Anzisha tena"
+  },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "System"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Programu"

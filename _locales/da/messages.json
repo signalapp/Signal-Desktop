@@ -2339,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} stemte i afstemningen: \"{pollQuestion}\""
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "You linked a new device"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "View device"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Device unlinked"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "Send mislykkedes"
   },
@@ -2499,7 +2517,7 @@
     "messageformat": "Denne gruppe er afsluttet"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "Du er ikke længere medlem af gruppen"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Vis sikkerhedsnummer"
@@ -2895,13 +2913,13 @@
     "messageformat": "Når du modtager et klistermærke fra nogen, vises klistermærkepakken her."
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "Skjulte klistermærkepakker"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "Vis skjulte klistermærkepakker"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "Skjul skjulte klistermærkepakker"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Installér"
@@ -4482,7 +4500,7 @@
     "messageformat": "{adminName} fjernede {memberName}."
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "{adminName} har fjernet {memberName} fra gruppen og slettet gruppebeskederne på personens enhed."
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} forlod gruppen."
@@ -5070,7 +5088,7 @@
     "messageformat": "Du kan ikke sende beskeder, fordi denne gruppe er afsluttet."
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "Du kan ikke sende beskeder, da du ikke længere er medlem af gruppen."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Engangsvisning"
@@ -5289,7 +5307,7 @@
     "messageformat": "Vil du afslutte \"{groupName}\" og slette alles gruppebeskeder?"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "Dette sletter gruppens beskeder, opkaldshistorik, historier, og medlemsliste for alle medlemmer. Gruppenavnet og oplysninger om, hvem der afsluttede gruppen, bevares."
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "Beskederne kan ikke slettes for alle medlemmer"
@@ -5842,7 +5860,7 @@
     "messageformat": "Fjern \"{name}\" fra gruppen? Personen vil ikke kunne tilslutte sig igen via gruppelinket."
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "Vil du fjerne \"{name}\" fra gruppen?"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
     "messageformat": "Vil du fjerne \"{name}\" og slette gruppebeskeder fra personens enhed?"
@@ -7452,6 +7470,18 @@
   },
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "Genstart"
+  },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "System"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Applikation"

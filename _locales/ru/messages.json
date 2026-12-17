@@ -2339,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} проголосовал(а) в опросе «{pollQuestion}»"
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "You linked a new device"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "View device"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Device unlinked"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "Отправка не удалась"
   },
@@ -2499,7 +2517,7 @@
     "messageformat": "Эта группа закрыта"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "Вы больше не являетесь участником этой группы"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Посмотреть код безопасности"
@@ -2895,13 +2913,13 @@
     "messageformat": "Когда вы получаете от кого-то стикер, набор стикеров появляется здесь."
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "Скрытые наборы стикеров"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "Показать скрытые наборы стикеров"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "Скрыть скрытые наборы стикеров"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Установить"
@@ -4482,7 +4500,7 @@
     "messageformat": "{adminName} удалил(-а) {memberName}."
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "{adminName} удалил(-а) участника {memberName} и сообщения группы на его устройстве."
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} покинул(-а) группу."
@@ -5070,7 +5088,7 @@
     "messageformat": "Вы не можете отправлять сообщения в группе, поскольку она закрыта."
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "Вы не можете отправлять сообщения, потому что больше не являетесь участником группы."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Одноразовый просмотр"
@@ -5289,7 +5307,7 @@
     "messageformat": "Закрыть «{groupName}» и удалить сообщения группы у всех?"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "Это приведёт к удалению сообщений группы, журналов звонков, историй и списка участников — для всех её участников. Имя группы и информация о том, кто её закрыл, сохранятся."
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "Некоторые участники не могут удалять сообщения"
@@ -5842,7 +5860,7 @@
     "messageformat": "Удалить «{name}» из группы? Этот пользователь не сможет заново присоединиться к группе по ссылке."
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "Удалить «{name}» из группы?"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
     "messageformat": "Удалить участника «{name}» и сообщения группы с его устройства?"
@@ -7452,6 +7470,18 @@
   },
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "Перезапустить"
+  },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "System"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Приложение"

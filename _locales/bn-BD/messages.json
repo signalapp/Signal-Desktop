@@ -2339,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} \"{pollQuestion}\" জরিপে ভোট দিয়েছেন"
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "You linked a new device"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "View device"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Device unlinked"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "পাঠাতে ব্যর্থ হয়েছে"
   },
@@ -2499,7 +2517,7 @@
     "messageformat": "এই গ্রুপটি বন্ধ হয়ে গিয়েছে"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "আপনি আর এই গ্ৰুপটির সদস্য নন"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "নিরাপত্তা নম্বর দেখুন"
@@ -2895,13 +2913,13 @@
     "messageformat": "যখন আপনি কারো কাছ থেকে স্টিকার পাবেন, তখন স্টিকার প্যাকটি এখানে দেখা যাবে।"
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "লুকানো স্টিকার প্যাক"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "লুকানো স্টিকার প্যাকগুলি দেখান"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "লুকানো স্টিকার প্যাকগুলি লুকান"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "ইনস্টল করুন"
@@ -4482,7 +4500,7 @@
     "messageformat": "{adminName} {memberName}-কে সরিয়ে দিয়েছেন।"
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "{adminName} {memberName}-কে বাদ দিয়েছেন এবং তাদের ডিভাইস থেকে গ্রুপ মেসেজগুলি মুছে ফেলেছেন।"
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} গ্রুপটি ছেড়ে চলে গেছেন।"
@@ -5070,7 +5088,7 @@
     "messageformat": "আপনি এই গ্রুপে মেসেজ পাঠাতে পারবেন না, কারণ গ্রুপটি বন্ধ হয়ে গিয়েছে।"
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "আপনি মেসেজ পাঠাতে পারবেন না, কারণ আপনি আর এই গ্রুপের সদস্য নন।"
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "একবার দেখুন"
@@ -5289,7 +5307,7 @@
     "messageformat": "“{groupName}” গ্রুপটি কি বন্ধ করে সবার জন্য গ্রুপের মেসেজগুলি মুছে ফেলবেন?"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "এটি সকল সদস্যের জন্য গ্রুপের মেসেজ, কলের লগ, স্টোরি এবং সদস্যদের লিস্ট মুছে ফেলবে। গ্রুপের নাম এবং কে গ্রুপটি বন্ধ করেছেন, সেই তথ্য থেকে যাবে।"
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "কিছু সদস্য মেসেজ মুছে ফেলতে পারবেন না"
@@ -5842,7 +5860,7 @@
     "messageformat": "\"{name}\"-কে গ্রুপ থেকে সরিয়ে দিতে চান? তিনি গ্রুপ লিংকের মাধ্যমে আর যোগ দিতে পারবেন না।"
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "\"{name}\"-কে গ্রুপ থেকে বাদ দিবেন?"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
     "messageformat": "“{name}”-কে সরিয়ে দেবেন এবং তার ডিভাইস থেকে গ্রুপের মেসেজগুলি মুছে ফেলবেন?"
@@ -7452,6 +7470,18 @@
   },
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "পুনরায় চালু করুন"
+  },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "System"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "অ্যাপ্লিকেশন"

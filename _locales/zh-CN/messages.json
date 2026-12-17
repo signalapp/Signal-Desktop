@@ -2339,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} 参与了投票“{pollQuestion}”"
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "You linked a new device"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "View device"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Device unlinked"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "发送失败"
   },
@@ -2499,7 +2517,7 @@
     "messageformat": "此群组已解散"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "您已不再是此群组的成员"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "查看安全码"
@@ -2895,13 +2913,13 @@
     "messageformat": "当您收到其他用户发送的贴纸后，贴纸包将会在这里显示。"
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "隐藏的贴纸包"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "显示隐藏的贴纸包"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "收起隐藏的贴纸包"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "安装"
@@ -4482,7 +4500,7 @@
     "messageformat": "{adminName}移除了{memberName}。"
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "{adminName} 已移除 {memberName} 并删除其设备上的群组消息。"
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} 已离开该群组。"
@@ -5070,7 +5088,7 @@
     "messageformat": "您无法发送消息，因为此群组已解散。"
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "您已不是此群组的成员，因此不能发送消息。"
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "阅后即焚"
@@ -5289,7 +5307,7 @@
     "messageformat": "要解散“{groupName}”并删除所有人的群组消息吗？"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "此操作将删除所有成员的群组消息、通话记录、动态和成员列表。群组名称以及解散群组的人将会保留。"
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "部分成员无法删除消息"
@@ -5842,7 +5860,7 @@
     "messageformat": "要将“{name}”移除出群组吗？对方将无法通过群组链接重新加入群组。"
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "将 {name} 从群组移除？"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
     "messageformat": "要移除“{name}”并删除其设备上的群组消息吗？"
@@ -7452,6 +7470,18 @@
   },
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "重启"
+  },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "System"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "应用程序"

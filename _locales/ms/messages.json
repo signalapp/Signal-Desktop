@@ -2339,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} mengundi dalam undian \"{pollQuestion}\""
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "You linked a new device"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "View device"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Device unlinked"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "Penghantaran gagal"
   },
@@ -2499,7 +2517,7 @@
     "messageformat": "Kumpulan ini telah ditamatkan"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "Anda bukan lagi ahli kumpulan ini"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Lihat Nombor Keselamatan"
@@ -2895,13 +2913,13 @@
     "messageformat": "Apabila anda menerima pelekat daripada seseorang, pek pelekat akan muncul di sini."
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "Pek pelekat tersembunyi"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "Tunjukkan pek pelekat tersembunyi"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "Sembunyikan pek pelekat tersembunyi"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Memasang"
@@ -4482,7 +4500,7 @@
     "messageformat": "{adminName} telah mengalih keluar {memberName}."
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "{adminName} telah mengalih keluar {memberName} dan memadamkan mesej kumpulan daripada peranti mereka."
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} telah meninggalkan kumpulan."
@@ -5070,7 +5088,7 @@
     "messageformat": "Anda tidak boleh menghantar mesej kerana kumpulan ini telah ditamatkan."
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "Anda tidak boleh menghantar mesej kerana anda bukan lagi ahli kumpulan ini."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Lihat sekali"
@@ -5289,7 +5307,7 @@
     "messageformat": "Tamatkan \"{groupName}\" dan padam mesej kumpulan untuk semua orang?"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "Tindakan ini akan memadamkan mesej, log panggilan, cerita dan senarai ahli kumpulan untuk semua ahli. Nama kumpulan dan maklumat tentang pihak yang menamatkan kumpulan akan kekal."
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "Sesetengah ahli tidak dapat memadamkan mesej"
@@ -5842,7 +5860,7 @@
     "messageformat": "Alih keluar \"{name}\" daripada kumpulan? Mereka tidak akan dapat menyertai semula melalui pautan kumpulan."
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "Alih keluar \"{name}\" daripada kumpulan?"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
     "messageformat": "Alih keluar \"{name}\" dan padam mesej kumpulan daripada peranti mereka?"
@@ -7452,6 +7470,18 @@
   },
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "Mulakan semula"
+  },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "System"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Aplikasi"

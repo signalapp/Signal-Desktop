@@ -2339,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "\"{pollQuestion}\" పోల్‌లో {sender} ఓటు వేశారు"
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "You linked a new device"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "View device"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Device unlinked"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "పంపడం విఫలమైంది"
   },
@@ -2499,7 +2517,7 @@
     "messageformat": "ఈ గ్రూప్ ముగిసింది"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "మీరు ఇకపై ఈ గ్రూప్‌లో సభ్యులు కాదు"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "భద్రతా సంఖ్యను వీక్షించండి"
@@ -2895,13 +2913,13 @@
     "messageformat": "మీకు ఎవరి నుండైనా స్టిక్కర్ అందినప్పుడు, స్టిక్కర్ ప్యాక్ ఇక్కడ కనిపిస్తుంది."
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "దాచిన స్టిక్కర్ ప్యాక్ లు"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "దాచిన స్టిక్కర్ ప్యాక్ లను చూపించండి"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "దాచిన స్టిక్కర్ ప్యాక్ లను కనిపించకుండా చేయండి"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "వ్యవస్థాపన"
@@ -4482,7 +4500,7 @@
     "messageformat": "{memberName}ను {adminName} తొలిగించారు"
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "{adminName} {memberName} ను తొలగించి వారి పరికరంలోని గ్రూప్ సందేశాలను తొలగించారు."
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} గుంపును విడిచిపెట్టారు."
@@ -5070,7 +5088,7 @@
     "messageformat": "గ్రూప్ ముగిసినందున మీరు సందేశాలు పంపలేరు."
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "మీరు ఇకపై ఈ గ్రూప్ లో సభ్యులు కానందున సందేశాలను పంపలేరు."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "ఒకసారి వీక్షించండి"
@@ -5274,7 +5292,7 @@
     "messageformat": "వదిలి"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "End “{groupName}”?"
+    "messageformat": "\"{groupName}\" ను ముగించాలా?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
     "messageformat": "సభ్యులు ఇకపై గ్రూప్‌లో సందేశాలు పంపడం లేదా కాల్స్ ప్రారంభించడం చేయలేరు. మీరు గ్రూప్ ను ముగించినట్లు వారికి నోటిఫికేషన్ అందుతుంది."
@@ -5286,10 +5304,10 @@
     "messageformat": "గ్రూప్‌ను ముగించండి మరియు సందేశాలను తొలగించండి"
   },
   "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
-    "messageformat": "End “{groupName}” and delete the group messages for everybody?"
+    "messageformat": "\"{groupName}\" ముగించి అందరి గ్రూప్ సందేశాలనూ తొలగించాలా?"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "దీనివల్ల గ్రూప్ లోని సందేశాలు, కాల్ లాగ్ లు, కథలు, మరియు సభ్యుల జాబితా సభ్యులందరికీ తొలగించబడతాయి. గ్రూప్ పేరు మరియు గ్రూప్ ను ఎవరు ముగించారనే వివరాలు అలాగే ఉంటాయి."
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "కొంతమంది సభ్యులు సందేశాలు తొలగించలేరు"
@@ -5842,10 +5860,10 @@
     "messageformat": "గ్రూప్ నుంచి \"{name}\" ను తొలగించేదా? వారు గ్రూప్ లింక్ ద్వారా తిరిగి చేరలేరు."
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "గ్రూప్ నుండి \"{name}\" ను తొలగించాలా?"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
-    "messageformat": "Remove “{name}” and delete group messages from their device?"
+    "messageformat": "\"{name}\" ను తొలగించి వారి పరికరంలోని గ్రూప్ సందేశాలను తొలగించాలా?"
   },
   "icu:RemoveGroupMemberConfirmation__description-2": {
     "messageformat": "మీరు వారిని గ్రూప్ నుండి తొలగించినట్లు వారికి సమాచారం అందుతుంది."
@@ -5854,7 +5872,7 @@
     "messageformat": "మీరు వారిని గ్రూప్ నుండి తొలగించినట్లు వారికి సమాచారం అందుతుంది. గ్రూప్ లింక్ ద్వారా వారు మళ్ళీ గ్రూప్ లోకి చేరలేరు."
   },
   "icu:RemoveGroupMemberConfirmation__description--super-remove": {
-    "messageformat": "This will delete all messages, call logs, stories, and the member list from “{groupName}” on their device. The group name and who removed them will remain."
+    "messageformat": "దీనివల్ల వారి పరికరంలోని \"{groupName}\" నుండి అన్ని సందేశాలు, కాల్ లాగ్ లు, కథలు, మరియు సభ్యుల జాబితా తొలగించబడతాయి. గ్రూప్ పేరు మరియు వాటిని ఎవరు ముగించారనే వివరాలు అలాగే ఉంటాయి."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "సందేశాన్ని కొనసాగించడానికి ధృవీకరించండి"
@@ -7452,6 +7470,18 @@
   },
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "రీస్టార్ట్ చేయండి"
+  },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "System"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "అప్లికేషన్"

@@ -2339,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender}が「{pollQuestion}」に投票しました"
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "You linked a new device"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "View device"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Device unlinked"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "送信できませんでした"
   },
@@ -2499,7 +2517,7 @@
     "messageformat": "このグループは閉じられました"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "あなたはこのグループのメンバーではなくなりました"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "安全番号の検証"
@@ -2895,13 +2913,13 @@
     "messageformat": "誰かからステッカーを受け取ると、ステッカーパックの内容がここに表示されます。"
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "非表示のステッカーパック"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "非表示のステッカーパックを表示する"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "非表示にしたステッカーパックを隠す"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "インストール"
@@ -4482,7 +4500,7 @@
     "messageformat": "{adminName} が {memberName} を退出させました。"
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "{adminName}が{memberName}を削除して、そのメンバーの端末上のグループメッセージを消去しました。"
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} がグループを抜けました。"
@@ -5070,7 +5088,7 @@
     "messageformat": "グループは閉じられたのでメッセージを送信できません。"
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "あなたはこのグループのメンバーではなくなったため、メッセージを送信することはできません。"
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "一度きりの表示"
@@ -5289,7 +5307,7 @@
     "messageformat": "「{groupName}」を閉じて、全メンバーのグループ内メッセージを消去しますか？"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "グループを閉じると全メンバーに対して、グループ内のメッセージ、通話ログ、ストーリー、メンバーリストが消去されます。グループ名と、誰がグループを閉じたかの情報は残ります。"
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "一部のメンバーのメッセージを消去できません"
@@ -5842,7 +5860,7 @@
     "messageformat": "「{name}」を、グループから削除しますか？このユーザーは、グループリンクからもう一度このグループに入ることができなくなります。"
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "このグループから{name}を削除しますか？"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
     "messageformat": "「{name}」をグループから削除して、メンバーの端末からグループメッセージを消去しますか？"
@@ -7452,6 +7470,18 @@
   },
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "再起動"
+  },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "System"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "アプリ"
