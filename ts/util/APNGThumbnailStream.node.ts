@@ -156,7 +156,12 @@ export class APNGThumbnailStream extends Transform {
         case 'fctl': {
           const num = data.readUInt16BE(20);
           const denum = data.readUInt16BE(22) || 100;
-          this.#duration += num / denum;
+          // See https://chromium.googlesource.com/chromium/src/+/refs/heads/main/third_party/blink/renderer/platform/graphics/deferred_image_decoder.cc#306
+          let frameDuration = num / denum;
+          if (frameDuration <= 0.01) {
+            frameDuration = 0.1;
+          }
+          this.#duration += frameDuration;
           this.push(data);
           this.#state = { type: 'crc', length: 4 };
           break;

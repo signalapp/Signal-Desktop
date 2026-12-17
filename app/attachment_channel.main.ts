@@ -204,11 +204,16 @@ async function safeDecryptToSink(
 
       const controller = new AbortController();
 
-      await Promise.race([
-        // Same as above usage of the once() pattern
-        once(sink, 'non-error-event', { signal: controller.signal }),
-        decryptAttachmentV2ToSink(options, digester),
-      ]);
+      try {
+        await Promise.race([
+          // Same as above usage of the once() pattern
+          once(sink, 'non-error-event', { signal: controller.signal }),
+          decryptAttachmentV2ToSink(options, digester),
+        ]);
+      } catch (error) {
+        sink.destroy(error);
+        throw error;
+      }
 
       // Stop handling errors on sink
       controller.abort();
@@ -721,6 +726,13 @@ export async function handleAttachmentRequest(req: Request): Promise<Response> {
     disposition = parseLoose(dispositionSchema, dispositionParam);
   }
 
+  // Transform
+  let transformType: z.infer<typeof transformSchema> = 'none';
+  const transformParam = url.searchParams.get('transform');
+  if (transformParam != null) {
+    transformType = parseLoose(transformSchema, transformParam);
+  }
+
   strictAssert(attachmentsDir != null, 'not initialized');
   strictAssert(tempDir != null, 'not initialized');
   strictAssert(downloadsDir != null, 'not initialized');
@@ -795,6 +807,12 @@ export async function handleAttachmentRequest(req: Request): Promise<Response> {
     return new Response('Access denied', { status: 401 });
   }
 
+  // Easy case - just check for file existence
+  if (req.method === 'HEAD' && transformType === 'none') {
+    const fileExists = await pathExists(path);
+    return new Response(null, { status: fileExists ? 200 : 404 });
+  }
+
   if (req.method === 'DELETE') {
     try {
       await unlink(path);
@@ -820,13 +838,6 @@ export async function handleAttachmentRequest(req: Request): Promise<Response> {
         status: 404,
       });
     }
-  }
-
-  // Transform
-  let transformType: z.infer<typeof transformSchema> = 'none';
-  const transformParam = url.searchParams.get('transform');
-  if (transformParam != null) {
-    transformType = parseLoose(transformSchema, transformParam);
   }
 
   let transform: Duplex;
@@ -925,14 +936,10 @@ export async function handleAttachmentRequest(req: Request): Promise<Response> {
   }
 
   if (req.method === 'HEAD') {
+    strictAssert(transformType !== 'none', 'none should be handled above');
     const fileExists = await pathExists(path);
     if (!fileExists) {
       return new Response(null, { status: 404 });
-    }
-
-    // Easy case - just check for file existence
-    if (transformType === 'none') {
-      return new Response(null, { status: 200 });
     }
 
     // Read the file fully to get the metadata
