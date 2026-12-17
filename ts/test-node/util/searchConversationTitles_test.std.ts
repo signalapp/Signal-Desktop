@@ -49,6 +49,21 @@ describe('searchContactTitles', () => {
     assertSearchEquals([], []);
   });
 
+  it('matches accented and unaccented prefixes consistently', () => {
+    const contact = getDefaultConversation({ title: 'Élodie Noël' });
+    const contacts = [contact, ...conversations];
+
+    for (const term of ['Elodie', 'Élodie', 'E\u0301lo', 'NOËL']) {
+      assert.deepEqual(searchConversationTitles(contacts, [term]), [contact]);
+    }
+  });
+
+  it('normalizes each term before checking its length', () => {
+    const contact = getDefaultConversation({ title: 'Élodie' });
+    assert.isEmpty(searchConversationTitles([contact], ['E\u0301']));
+    assertSearchEquals(['Áll', 'Bétty'], ['Ally Apple', 'Betty Banana']);
+  });
+
   it('only returns prefix matches', () => {
     assertSearchEquals(['lly'], []);
     assertSearchEquals(['anana'], []);

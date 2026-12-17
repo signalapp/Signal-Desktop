@@ -3,6 +3,7 @@
 import type { IFuseOptions, Expression } from 'fuse.js';
 import type { ConversationType } from '../state/ducks/conversations.preload.ts';
 import { fuseGetFnRemoveDiacritics, getCachedFuseIndex } from './fuse.std.ts';
+import { removeDiacritics } from './removeDiacritics.std.ts';
 
 const CONVERSATION_TITLE = 'title';
 const MIN_SEARCH_TERM_LENGTH = 2;
@@ -29,10 +30,10 @@ export function searchConversationTitles(
   conversations: ReadonlyArray<ConversationType>,
   searchTerms: Array<string>
 ): Array<ConversationType> {
-  // Searches all conversation titles where
   const index = getCachedFuseIndex(conversations, FUSE_OPTIONS);
   const searchQuery: Expression = {
     $or: searchTerms
+      .map(removeDiacritics)
       .filter(term => term.length >= MIN_SEARCH_TERM_LENGTH)
       .map(term => ({ [CONVERSATION_TITLE]: term })),
   };
