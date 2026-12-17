@@ -604,6 +604,7 @@ function replyToStory(
       {
         storyId: story.messageId,
         timestamp,
+        dontClearDraft: true,
       }
     );
 
