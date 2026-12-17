@@ -86,6 +86,18 @@ export namespace BodyRange {
     // satisfies keyof DisplayOnly
     return ('displayStyle' as const) in node;
   }
+
+  export function overlaps(
+    first: BodyRange<object>,
+    second: BodyRange<object>
+  ): boolean {
+    const overlapStart = Math.max(first.start, second.start);
+    const overlapEnd = Math.min(
+      first.start + first.length,
+      second.start + second.length
+    );
+    return overlapStart < overlapEnd;
+  }
 }
 
 // Used exclusive in CompositionArea and related conversation_view.tsx calls.
@@ -173,6 +185,26 @@ const STYLE_FLAG: Partial<Record<BodyRange.Style, SimpleStyle>> = {
   [BodyRange.Style.MONOSPACE]: 'isMonospace',
   [BodyRange.Style.STRIKETHROUGH]: 'isStrikethrough',
 };
+
+/**
+ * Drops links that overlap a range whose text isn't shown, so a partly
+ * visible link is never rendered as a link.
+ */
+export function removeHiddenLinks<Link extends BodyRange<object>>(
+  links: ReadonlyArray<Link>,
+  hiddenRanges: ReadonlyArray<BodyRange<object>>
+): ReadonlyArray<Link> {
+  const visibleLinks: Array<Link> = [];
+  for (const link of links) {
+    const isHidden = hiddenRanges.some(range =>
+      BodyRange.overlaps(link, range)
+    );
+    if (!isHidden) {
+      visibleLinks.push(link);
+    }
+  }
+  return visibleLinks;
+}
 
 export function collapseRangesToDisplayNodes(
   text: string,

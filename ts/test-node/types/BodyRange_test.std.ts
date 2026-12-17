@@ -13,6 +13,7 @@ import {
   applyRangesToText,
   collapseRangesToDisplayNodes,
   processBodyRangesForSearchResult,
+  removeHiddenLinks,
   trimMessageWhitespace,
 } from '../../types/BodyRange.std.ts';
 import { generateAci } from '../../test-helpers/serviceIdUtils.std.ts';
@@ -495,6 +496,27 @@ describe('BodyRanges', () => {
           }),
           composeNode({ text: 'e', start: 4, length: 1 }),
         ]
+      );
+    });
+  });
+
+  describe('removeHiddenLinks', () => {
+    const links = [{ start: 4, length: 36, url: 'https://example.com/login' }];
+
+    it('drops a link whose end is hidden', () => {
+      assert.deepEqual(
+        removeHiddenLinks(links, [{ start: 20, length: 20 }]),
+        []
+      );
+    });
+
+    it('keeps a link that only touches hidden ranges', () => {
+      assert.deepEqual(
+        removeHiddenLinks(links, [
+          { start: 0, length: 4 },
+          { start: 40, length: 4 },
+        ]),
+        links
       );
     });
   });
