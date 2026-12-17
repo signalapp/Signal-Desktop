@@ -17,6 +17,11 @@ describe('formatDuration', () => {
     assert.strictEqual(formatDuration(59 * 60 + 59), '59:59');
   });
 
+  it('keeps elapsed hours beyond the first day', () => {
+    assert.strictEqual(formatDuration(24 * 3600), '24:00:00');
+    assert.strictEqual(formatDuration(25 * 3600 + 65), '25:01:05');
+  });
+
   it('includes hours for durations of an hour or more', () => {
     assert.strictEqual(formatDuration(60 * 60), '1:00:00');
     assert.strictEqual(formatDuration(60 * 60 + 65), '1:01:05');
@@ -29,6 +34,14 @@ describe('formatDurationInMs', () => {
     assert.strictEqual(formatDurationInMs(0), '0:00');
     assert.strictEqual(formatDurationInMs(65 * SECOND), '1:05');
     assert.strictEqual(formatDurationInMs(HOUR - SECOND), '59:59');
+  });
+
+  it('keeps elapsed hours beyond the first day', () => {
+    assert.strictEqual(formatDurationInMs(24 * HOUR), '24:00:00');
+    assert.strictEqual(
+      formatDurationInMs(25 * HOUR + MINUTE + 5 * SECOND),
+      '25:01:05'
+    );
   });
 
   it('includes hours for durations of an hour or more', () => {
