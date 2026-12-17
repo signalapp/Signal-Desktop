@@ -319,6 +319,7 @@ export const actions = {
 };
 
 function incrementSendCounter(conversationId: string): IncrementSendActionType {
+  cancelPendingDraft(conversationId);
   return {
     type: INCREMENT_SEND_COUNTER,
     payload: {
@@ -338,6 +339,7 @@ function onClearDraft(conversationId: string): SyncStateThunk<NoopActionType> {
       throw new Error('onClearDraft: No conversation found');
     }
 
+    cancelPendingDraft(conversationId);
     conversation.set({
       draft: '',
       draftBodyRanges: [],
@@ -1328,6 +1330,11 @@ function onEditorStateChange({
       return;
     }
 
+    // Only coalesce edits within the same conversation.
+    if (pendingDraftId !== conversationId) {
+      debouncedSaveDraft.flush();
+      pendingDraftId = conversationId;
+    }
     debouncedSaveDraft(conversationId, messageText, bodyRanges);
 
     // If we have attachments, don't add link preview
@@ -1679,16 +1686,27 @@ export function resetComposer(conversationId: string): ResetComposerActionType {
     },
   };
 }
+
+let pendingDraftId: string | undefined;
 const debouncedSaveDraft = debounce(saveDraft, 100);
+
+function cancelPendingDraft(conversationId: string): void {
+  if (pendingDraftId === conversationId) {
+    debouncedSaveDraft.cancel();
+    pendingDraftId = undefined;
+  }
+}
 
 function saveDraft(
   conversationId: string,
   messageText: string,
   bodyRanges: DraftBodyRanges
 ) {
+  pendingDraftId = undefined;
   const conversation = window.ConversationController.get(conversationId);
   if (!conversation) {
-    throw new Error('saveDraft: Unable to find conversation');
+    log.warn('saveDraft: Unable to find conversation');
+    return;
   }
 
   const trimmed =
