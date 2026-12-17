@@ -3,7 +3,6 @@
 
 import lodash from 'lodash';
 
-import { DAY, HOUR, MINUTE } from '../util/durations/index.std.ts';
 import { strictAssert } from '../util/assert.std.ts';
 
 import type { StorageServiceFieldsType } from '../sql/Interface.std.ts';
@@ -153,7 +152,7 @@ export function findNextProfileEvent({
     const isEnabled =
       isProfileEnabledBySchedule({
         time,
-        timeForSchedule: time - DAY,
+        timeForSchedule: getMidnight(time, -1),
         profile,
       }) ||
       isProfileEnabledBySchedule({
@@ -320,8 +319,7 @@ export function getStartTime(
   return scheduleStart;
 }
 
-// For a schedule like start: 8pm, end: 8am, it's an overnight schedule. It ends with
-// the stated start time, 24 hours added.
+// Overnight schedules end on the following local calendar day.
 export function getEndTime(
   midnight: number,
   {
@@ -329,15 +327,9 @@ export function getEndTime(
     scheduleEndTime,
   }: { scheduleStartTime: number; scheduleEndTime: number }
 ): number {
-  const scheduleStart = scheduleToTime(midnight, scheduleStartTime);
-  const scheduleEnd = scheduleToTime(midnight, scheduleEndTime);
-
-  // The normal case, where the end comes after the start.
-  if (scheduleEnd > scheduleStart) {
-    return scheduleEnd;
-  }
-
-  return scheduleEnd + DAY;
+  const endDay =
+    scheduleEndTime > scheduleStartTime ? midnight : getMidnight(midnight, 1);
+  return scheduleToTime(endDay, scheduleEndTime);
 }
 
 // Find the profile that should be active right, based on schedules
@@ -352,7 +344,7 @@ function areAnyProfilesEnabledBySchedule({
   for (const profile of profiles) {
     const enabledYesterday = isProfileEnabledBySchedule({
       time,
-      timeForSchedule: time - DAY,
+      timeForSchedule: getMidnight(time, -1),
       profile,
     });
     if (enabledYesterday) {
@@ -511,15 +503,15 @@ export function scheduleToTime(midnight: number, scheduleTime: number): number {
   const hours = Math.floor(scheduleTime / 100);
   const minutes = scheduleTime % 100;
 
-  return midnight + hours * HOUR + minutes * MINUTE;
+  return new Date(midnight).setHours(hours, minutes, 0, 0);
 }
 
-export function getMidnight(time: number): number {
+export function getMidnight(time: number, dayOffset = 0): number {
   const now = new Date(time);
   const midnight = new Date(
     now.getFullYear(),
     now.getMonth(),
-    now.getDate(),
+    now.getDate() + dayOffset,
     0
   );
   return midnight.getTime();
@@ -545,7 +537,7 @@ export function loopThroughWeek({
     if (indexDay > DayOfWeek.SUNDAY) {
       indexDay -= DayOfWeek.SUNDAY;
     }
-    const startOfDay = todayAtMidnight + DAY * index;
+    const startOfDay = index === 0 ? todayAtMidnight : getMidnight(time, index);
     const result = check({ startOfDay, day: indexDay });
     if (result) {
       return;
