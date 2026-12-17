@@ -1473,7 +1473,7 @@ async function startApp(): Promise<void> {
     const fallbackPassword = itemStorage.get('fallbackPassword');
     if (
       credentials != null &&
-      itemStorage.get('password') !== credentials.password
+      itemStorage.user.getWebAPICredentials().password !== credentials.password
     ) {
       log.warn('out-of-date password, retrying');
     } else if (fallbackPassword == null) {
