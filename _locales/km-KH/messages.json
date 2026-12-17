@@ -2339,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} បានបោះឆ្នោតនៅក្នុងការស្ទង់មតិ \"{pollQuestion}\""
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "អ្នកបានភ្ជាប់ឧបករណ៍ថ្មី"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "មើលឧបករណ៍"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "ឧបករណ៍ត្រូវបានផ្ដាច់"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "ផ្ញើបរាជ័យ"
   },
@@ -7452,6 +7470,18 @@
   },
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "ចាប់ផ្ដើមឡើងវិញ"
+  },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "ប្រព័ន្ធ"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "កម្មវិធី"
