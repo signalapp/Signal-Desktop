@@ -49,6 +49,18 @@ const toMediaItem = (id: string, date: Date): MediaItemType => {
 };
 
 describe('groupMediaItemsByDate', () => {
+  it('includes local midnight in the new section', () => {
+    const now = testDate(2024, 4, 12, 18, 0).getTime();
+    const items = [12, 11, 5, 1].map(day =>
+      toMediaItem(String(day), testDate(2024, 4, day, 0, 0))
+    );
+
+    assert.deepEqual(
+      groupMediaItemsByDate(now, items).map(section => section.type),
+      ['today', 'yesterday', 'thisWeek', 'thisMonth']
+    );
+  });
+
   it('should group mediaItems', () => {
     const referenceTime = testDate(2024, 4, 12, 18, 0, 0).getTime(); // Friday
     const input: Array<MediaItemType> = shuffle([
