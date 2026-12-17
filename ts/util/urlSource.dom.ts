@@ -3,8 +3,17 @@
 
 import { UrlSource } from 'mediabunny';
 
+import { createLogger } from '../logging/log.std.ts';
+import { toLogFormat } from '../types/errors.std.ts';
+
+const log = createLogger('urlSource');
+
 export function createUrlSource(url: string): UrlSource {
   return new UrlSource(url, {
+    getRetryDelay: () => null,
+    handleUnhandledError: error => {
+      log.warn('Unhandled UrlSource error:', toLogFormat(error));
+    },
     fetchFn: (...args) => {
       const req = new Request(...args);
       if (req.url !== url) {
