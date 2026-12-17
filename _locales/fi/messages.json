@@ -2499,7 +2499,7 @@
     "messageformat": "Tämä ryhmä on suljettu."
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "Et ole enää ryhmän jäsen"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Näytä turvanumero"
@@ -2895,13 +2895,13 @@
     "messageformat": "Kun saat tarrapaketin toiselta, paketti näkyy täällä."
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "Piilotetut tarrapaketit"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "Näytä piilotetut tarrapaketit"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "Kätke piilotetut tarrapaketit"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Asenna"
@@ -4482,7 +4482,7 @@
     "messageformat": "{adminName} poisti käyttäjän {memberName}."
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "{adminName} poisti käyttäjän {memberName} ja hänen laitteellaan olevat ryhmäviestit."
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} poistui ryhmästä."
@@ -5070,7 +5070,7 @@
     "messageformat": "Et voi lähettää viestejä tälle ryhmälle, koska se on suljettu."
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "Et voi lähettää viestejä, koska et ole enää ryhmän jäsen."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Kerran katsottava sisältö"
@@ -5289,7 +5289,7 @@
     "messageformat": "Suljetaanko ryhmä {groupName} ja poistetaanko ryhmäviestit kaikilta jäseniltä?"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "Toiminto poistaa ryhmän viestit, puhelulokit, tarinat sekä jäsenluettelon kaikilta ryhmän jäseniltä. Ryhmän nimi ja ryhmän päättänyt käyttäjä jäävät jäljelle."
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "Jotkut ryhmän jäsenet eivät voi poistaa viestejä"
@@ -5842,7 +5842,7 @@
     "messageformat": "Poistetaanko {name} ryhmästä? He eivät voi liittyä ryhmälinkin välityksellä uudelleen."
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "Poistetaanko {name} ryhmästä?"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
     "messageformat": "Poistetaanko käyttäjä {name} ja ryhmäviestit hänen laitteeltaan?"

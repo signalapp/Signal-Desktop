@@ -2499,7 +2499,7 @@
     "messageformat": "Deze groep is beëindigd"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "Je bent geen lid meer van deze groep"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Veiligheidsnummer weergeven"
@@ -2895,13 +2895,13 @@
     "messageformat": "Als je een sticker van iemand ontvangt, verschijnt hier het stickerpakket."
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "Verborgen stickerpakketten"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "Verborgen stickerpakketten weergeven"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "Verborgen stickerpakketten verbergen"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Installeren"
@@ -2952,7 +2952,7 @@
     "messageformat": "Verbergen"
   },
   "icu:stickers--StickerManagerPackContextMenu--Unhide": {
-    "messageformat": "Niet verbergen"
+    "messageformat": "Niet langer verbergen"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Sleep om stickerpakketten te herschikken"
@@ -4482,7 +4482,7 @@
     "messageformat": "{adminName} heeft {memberName} verwijderd."
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "{adminName} heeft {memberName} en de groepsberichten op het apparaat van deze persoon verwijderd."
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} heeft de groep verlaten."
@@ -5070,7 +5070,7 @@
     "messageformat": "Je kunt geen berichten sturen omdat de groep is beëindigd."
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "Je kunt geen berichten sturen, omdat je geen lid meer bent van deze groep."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Eenmalige weergave"
@@ -5289,10 +5289,10 @@
     "messageformat": "‘{groupName}’ opheffen en de groepsberichten voor iedereen verwijderen?"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "Hiermee worden alle berichten, de oproepgeschiedenis, verhalen en de lijst met groepsleden voor iedereen verwijderd. De groepsnaam en de naam van degene die de groep heeft beëindigd, blijven behouden."
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
-    "messageformat": "Berichten verwijderen niet voor iedereen mogelijk "
+    "messageformat": "Berichten verwijderen niet voor iedereen mogelijk"
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
     "messageformat": "Berichten verwijderen is niet beschikbaar voor sommige groepsleden. Wil je de berichten toch verwijderen voor alle anderen?"
@@ -5842,7 +5842,7 @@
     "messageformat": "Wil je {name} verwijderen uit de groep? Als je dit doet kan deze persoon niet opnieuw via de groepslink lid worden van de groep."
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "‘{name}’ verwijderen uit de groep?"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
     "messageformat": "‘{name}’ en de groepsberichten op het apparaat van dit groepslid verwijderen?"

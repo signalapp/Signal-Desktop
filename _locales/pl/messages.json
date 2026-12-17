@@ -2499,7 +2499,7 @@
     "messageformat": "Ta grupa została rozwiązana"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "Nie należysz już do tej grupy"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Wyświetl numer bezpieczeństwa"
@@ -2895,13 +2895,13 @@
     "messageformat": "Gdy otrzymasz od kogoś naklejkę, pakiet naklejek pojawi się tutaj."
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "Ukryte pakiety naklejek"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "Pokaż ukryte pakiety naklejek"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "Ukryj ukryte pakiety naklejek"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Zainstaluj"
@@ -4482,7 +4482,7 @@
     "messageformat": "{adminName} usuwa tę osobę: {memberName}."
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "{adminName} usuwa z grupy tę osobę: {memberName}. Wszystkie wiadomości grupowe zostały usunięte z jej urządzenia."
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} opuszcza grupę."
@@ -5070,7 +5070,7 @@
     "messageformat": "Nie możesz wysyłać wiadomości, ponieważ grupa została rozwiązana."
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "Nie możesz wysyłać wiadomości, ponieważ nie należysz już do tej grupy."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Wyświetlanie jednorazowe"
@@ -5289,7 +5289,7 @@
     "messageformat": "Rozwiązać grupę „{groupName}” i usunąć jej wiadomości u wszystkich osób?"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "Spowoduje to usunięcie wiadomości, historii połączeń, relacji i listy osób należących do grupy u wszystkich osób. Nazwa grupy i informacja o tym, kto ją rozwiązał, pozostaną widoczne."
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "U niektórych osób nie można usunąć wiadomości"
@@ -5842,7 +5842,7 @@
     "messageformat": "Czy {name} ma przestać należeć do grupy? Osoba ta nie będzie mogła ponownie dołączyć do grupy za pomocą linku."
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "Czy {name} ma przestać należeć do grupy?"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
     "messageformat": "Czy {name} ma przestać należeć do grupy i mieć usunięte wszystkie wiadomości grupowe ze swojego urządzenia?"

@@ -2499,7 +2499,7 @@
     "messageformat": "กลุ่มนี้ถูกปิดแล้ว"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "คุณไม่ได้เป็นสมาชิกในกลุ่มนี้แล้ว"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "ดูหมายเลขความปลอดภัย"
@@ -2895,13 +2895,13 @@
     "messageformat": "เมื่อคุณได้รับสติกเกอร์จากผู้ติดต่อ ชุดสติกเกอร์นั้นจะปรากฏในรายการนี้"
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "ชุดสติกเกอร์ที่ถูกซ่อน"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "แสดงชุดสติกเกอร์ที่ถูกซ่อน"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "ซ่อนชุดสติกเกอร์ที่ถูกซ่อน"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "ติดตั้ง"
@@ -4482,7 +4482,7 @@
     "messageformat": "{adminName} ลบ {memberName} ออก"
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "{adminName} ลบ {memberName} ออกจากกลุ่มและลบข้อความในกลุ่มบนอุปกรณ์ของผู้ใช้"
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} ได้ออกจากกลุ่ม"
@@ -5070,7 +5070,7 @@
     "messageformat": "คุณไม่สามารถส่งข้อความได้เนื่องจากกลุ่มนี้ถูกปิดแล้ว"
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "ไม่สามารถส่งข้อความได้เนื่องจากคุณไม่ได้เป็นสมาชิกในกลุ่มนี้แล้ว"
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "ดูได้ครั้งเดียว"
@@ -5289,7 +5289,7 @@
     "messageformat": "ปิด “{groupName}” และลบข้อความในกลุ่มของทุกคนใช่หรือไม่"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "ระบบจะลบข้อความในกลุ่ม รวมถึงบันทึกการโทร สตอรี่ และรายชื่อสมาชิกออกจากอุปกรณ์ของทุกคนในกลุ่ม โดยจะยังคงเหลือชื่อกลุ่มและข้อมูลของผู้ปิดกลุ่มเอาไว้"
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "ไม่สามารถลบข้อความบนอุปกรณ์ของสมาชิกบางคน"
@@ -5842,7 +5842,7 @@
     "messageformat": "ลบ \"{name}\" ออกจากกลุ่มหรือไม่ ผู้ใช้รายนี้จะไม่สามารถกลับเข้ากลุ่มอีกครั้งผ่านลิงก์กลุ่มนี้"
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "ลบ “{name}” ออกจากกลุ่มใช่หรือไม่"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
     "messageformat": "ลบ “{name}” ออกจากกลุ่มและลบข้อความในกลุ่มออกจากอุปกรณ์ของผู้ใช้คนนี้ใช่หรือไม่"

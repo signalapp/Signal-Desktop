@@ -2499,7 +2499,7 @@
     "messageformat": "Táto skupina bola ukončená"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "Už nie ste členom tejto skupiny"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Zobraziť bezpečnostné číslo"
@@ -2895,13 +2895,13 @@
     "messageformat": "Keď od niekoho dostanete nálepku, daný balíček nálepiek sa zobrazí tu."
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "Skryté balíčky nálepiek"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "Zobraziť skryté balíčky nálepiek"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "Skryť skryté balíčky nálepiek"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Inštalovať"
@@ -4482,7 +4482,7 @@
     "messageformat": "{adminName} odstránil/a používateľa {memberName}."
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "Používateľ {adminName} odstránil používateľa {memberName} a vymazal skupinové správy na jeho zariadení."
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} opustil/a skupinu."
@@ -5070,7 +5070,7 @@
     "messageformat": "Nemôžete posielať správy, pretože skupina bola ukončená."
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "Nemôžete odosielať správy, pretože už nie ste členom tejto skupiny."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Pozrieť raz"
@@ -5274,7 +5274,7 @@
     "messageformat": "Opustiť"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "Zrušiť „{groupName}“?"
+    "messageformat": "Ukončiť „{groupName}“?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
     "messageformat": "Členovia už nebudú môcť v skupine posielať správy ani uskutočňovať hovory. Dostanú upozornenie, že ste skupinu ukončili."
@@ -5289,7 +5289,7 @@
     "messageformat": "Ukončiť „{groupName}“ a vymazať skupinové správy pre všetkých?"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "Týmto sa pre všetkých členov vymažú správy skupiny, záznamy hovorov, príbehy a zoznam členov. Názov skupiny a kto skupinu ukončil, zostanú."
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "Niektorí členovia nemôžu mazať správy"
@@ -5842,7 +5842,7 @@
     "messageformat": "Odstrániť používateľa „{name}“ zo skupiny? Nebude sa môcť znova pripojiť prostredníctvom odkazu na skupinu."
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "Odstrániť používateľa „{name}“ zo skupiny?"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
     "messageformat": "Odstrániť používateľa „{name}“ a vymazať skupinové správy z jeho zariadenia?"

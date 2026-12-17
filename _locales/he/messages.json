@@ -2499,7 +2499,7 @@
     "messageformat": "הקבוצה הזו נסגרה"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "אינך חלק מהקבוצה הזו יותר."
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "הצגת מספר בטיחות"
@@ -2895,13 +2895,13 @@
     "messageformat": "כשמקבלים סטיקר ממישהו או מישהי, חבילת הסטיקרים תופיע כאן."
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "חבילות סטיקרים מוסתרות"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "הצגת חבילות סטיקרים מוסתרות"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "הסתרת חבילות סטיקרים מוסתרות"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "התקן"
@@ -4482,7 +4482,7 @@
     "messageformat": "{adminName} הסיר/ה את {memberName}."
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "{memberName} הוסר/ה על ידי {adminName}, וההודעות הקבוצתיות נמחקו מהמכשיר שלו או שלה."
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} עזב/ה את הקבוצה."
@@ -5070,7 +5070,7 @@
     "messageformat": "אי אפשר לשלוח הודעות כי הקבוצה הזו נסגרה."
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "אין לך אפשרות לשלוח הודעות בגלל שאינך חלק מהקבוצה הזו יותר."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "צפייה חד–פעמית"
@@ -5289,7 +5289,7 @@
     "messageformat": "לסגור את ״{groupName}״ ולמחוק את כל ההודעות הקבוצתיות עבור כולם?"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "זה ימחק את הודעות הקבוצה, יומני השיחות, הסטוריז ורשימת החברים עבור כל מי שבקבוצה. שם הקבוצה ומי שסגר אותה יישארו."
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "לא ניתן למחוק הודעות עבור חלק מהחברים"
@@ -5842,7 +5842,7 @@
     "messageformat": "להסיר את \"{name}\" מהקבוצה? הוא/היא לא יוכל/תוכל להצטרף מחדש באמצעות קישור הקבוצה."
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "להסיר את ״{name}״ מהקבוצה?"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
     "messageformat": "להסיר את ״{name}״ ולמחוק את ההודעות הקבוצתיות מהמכשיר שלו או שלה?"

@@ -2499,7 +2499,7 @@
     "messageformat": "Ez a csoport megszűnt"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "Már nem vagy tagja ennek a csoportnak"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Biztonsági szám megjelenítése"
@@ -2895,13 +2895,13 @@
     "messageformat": "Amikor matricát kapsz valakitől, a matricacsomag itt jelenik meg."
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "Rejtett matricacsomagok"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "Rejtett matricacsomagok megjelenítése"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "Rejtett matricacsomagok elrejtése"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Telepítés"
@@ -4482,7 +4482,7 @@
     "messageformat": "{adminName} eltávolította {memberName} felhasználót."
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "{adminName} eltávolította {memberName} felhasználót és törölte a csoport üzeneteit az eszközén."
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} kilépett a csoportból."
@@ -5070,7 +5070,7 @@
     "messageformat": "Nem tudsz üzenetet küldeni, mert ez a csoport megszűnt."
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "Nem küldhetsz üzeneteket, mert már nem vagy tagja ennek a csoportnak."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Megtekintés egyszer"
@@ -5289,7 +5289,7 @@
     "messageformat": "Lezárod a(z) „{groupName}” csoportot, és törlöd a csoportüzeneteket mindenki számára?"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "Ez törli a csoport üzeneteit, hívásnaplóit, történeteit és taglistáját az összes tag számára. A csoport neve és a csoportot lezáró személy neve megmarad."
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "Néhány tag nem tud üzeneteket törölni"
@@ -5842,7 +5842,7 @@
     "messageformat": "Eltávolítod „{name}\" felhasználót a csoportból? A jövőben nem lesz képes csatlakozni a csoporthivatkozás segítségével."
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "Eltávolítod „{name}” felhasználót a csoportból?"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
     "messageformat": "Eltávolítod „{name}” felhasználót és törlöd a csoportos üzeneteket az eszközéről?"

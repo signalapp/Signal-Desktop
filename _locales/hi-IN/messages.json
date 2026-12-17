@@ -2499,7 +2499,7 @@
     "messageformat": "यह ग्रुप बंद हो गया है"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "अब आप इस ग्रुप के मेंबर नहीं हैं"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "सेफ़्टी नंबर देखें"
@@ -2895,13 +2895,13 @@
     "messageformat": "आपको जब भी किसी से कोई स्टिकर मिलेगा, तो स्टिकर पैक यहां दिखाई देगा।"
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "हाइड किए हुए स्टिकर पैक"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "हाइड किए हुए स्टिकर पैक दिखाएं"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "हाइड किए हुए स्टिकर पैक न दिखाएं"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "इंस्टॉल करें"
@@ -4482,7 +4482,7 @@
     "messageformat": "{adminName} ने {memberName} को हटा दिया है।"
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "{adminName} ने {memberName} को हटा दिया है और उनके डिवाइस से ग्रुप मैसेज डिलीट कर दिए हैं।"
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} ने ग्रुप छोड़ दिया है।"
@@ -5070,7 +5070,7 @@
     "messageformat": "मैसेज भेज पाना संभव नहीं है, क्योंकि यह ग्रुप बंद हो गया है।"
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "अब आप इस ग्रुप में मेंबर नहीं हैं, इसलिए आपके पास मैसेज भेजने का विकल्प मौजूद नहीं है।"
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "व्यू वन्स"
@@ -5289,7 +5289,7 @@
     "messageformat": "क्या “{groupName}” को बंद करना है और सभी के लिए ग्रुप मैसेज डिलीट करने हैं?"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "इससे ग्रुप के मैसेज, कॉल लॉग, स्टोरी, और सभी मेंबर की मेंबर लिस्ट डिलीट हो जाएगी। ग्रुप का नाम और ग्रुप किसने बंद किया, यह जानकारी बनी रहेगी।"
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "कुछ मेंबर मैसेज डिलीट नहीं कर सकते"
@@ -5842,7 +5842,7 @@
     "messageformat": "\"{name}\" को ग्रुप से हटाना है? वे ग्रुप लिंक की मदद से फिर से जॉइन नहीं कर पाएंगे।"
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "''{name}' को ग्रुप से हटाना है?"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
     "messageformat": "क्या “{name}” को हटाना है और उनके डिवाइस से ग्रुप मैसेज डिलीट करने हैं?"

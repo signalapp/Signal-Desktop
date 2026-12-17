@@ -2499,7 +2499,7 @@
     "messageformat": "Tá deireadh curtha leis an ngrúpa seo"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "Ní tú i do bhall den ghrúpa seo a thuilleadh"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Féach ar an Uimhir Shábháilteachta"
@@ -2895,13 +2895,13 @@
     "messageformat": "Nuair a fhaigheann tú greamán ó dhuine, taispeánfar an beart greamán anseo."
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "Bearta greamán folaithe"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "Taispeáin bearta greamán folaithe"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "Folaigh bearta greamán folaithe"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Suiteáil"
@@ -4482,7 +4482,7 @@
     "messageformat": "Bhain {adminName} {memberName} den ghrúpa."
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "Bhain {adminName} {memberName} agus scrios teachtaireachtaí an ghrúpa ar an ngléas aige/aici."
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "D'fhág {memberName} an grúpa."
@@ -5070,7 +5070,7 @@
     "messageformat": "Ní féidir leat teachtaireachtaí a sheoladh toisc go bhfuil deireadh curtha leis an ngrúpa."
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "Ní féidir leat teachtaireachtaí a sheoladh toisc nach bhfuil tú i do bhall den ghrúpa seo a thuilleadh."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Amharc aonuaire"
@@ -5289,7 +5289,7 @@
     "messageformat": "Cuir deireadh le “{groupName}” agus scrios teachtaireachtaí an ghrúpa i gcas gach duine?"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "Scriosfar teachtaireachtaí, logaí glaonna, scéalta agus liosta na mball den ghrúpa i gcás gach ball leis sin. Fanfaidh ainm an ghrúpa agus ainm an duine a chuir deireadh leis an ngrúpa."
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "Ní féidir teachtaireachtaí a scriosadh i gcás roinnt ball"
@@ -5842,7 +5842,7 @@
     "messageformat": "Bain \"{name}\" den ghrúpa? Ní bheidh an duine sin in ann dul isteach arís tríd an nasc grúpa."
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "Bain “{name}” den ghrúpa?"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
     "messageformat": "Bain \"{name}\" agus scrios teachtaireachtaí an ghrúpa óna ngléas?"

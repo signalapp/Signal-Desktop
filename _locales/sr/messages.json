@@ -2499,7 +2499,7 @@
     "messageformat": "Ова група је угашена"
   },
   "icu:ConversationDetails__NoLongerMemberBanner": {
-    "messageformat": "You’re no longer a member of this group"
+    "messageformat": "Више нисте члан ове групе"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Прикажи сигурносни број"
@@ -2895,13 +2895,13 @@
     "messageformat": "Када примите налепницу од некога, тај пакет налепница ће се појавити овде."
   },
   "icu:stickers--StickerManager--HiddenPacks": {
-    "messageformat": "Hidden sticker packs"
+    "messageformat": "Скривени пакети налепница"
   },
   "icu:stickers--StickerManager--ShowHiddenPacks": {
-    "messageformat": "Show hidden sticker packs"
+    "messageformat": "Прикажи скривене пакете налепница"
   },
   "icu:stickers--StickerManager--HideHiddenPacks": {
-    "messageformat": "Hide hidden sticker packs"
+    "messageformat": "Сакриј скривене пакете налепница"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Инсталирај"
@@ -4482,7 +4482,7 @@
     "messageformat": "{adminName} је уклонио/ла корисника {memberName}."
   },
   "icu:GroupV2--member-super-remove--other--other": {
-    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device."
+    "messageformat": "Корисник {adminName} је уклонио члана {memberName} и избрисао групне поруке на његовом уређају."
   },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} је напустио/ла групу."
@@ -5070,7 +5070,7 @@
     "messageformat": "Не можете да шаљете поруке у овој групи јер је група угашена."
   },
   "icu:CompositionArea--group-no-longer-member": {
-    "messageformat": "You can’t send messages because you’re no longer a member of this group."
+    "messageformat": "Не можете да шаљете поруке јер више нисте члан ове групе."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Једнократни преглед"
@@ -5289,7 +5289,7 @@
     "messageformat": "Желите ли да угасите „{groupName}“ и избришете групне поруке за све?"
   },
   "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
-    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain."
+    "messageformat": "Овиме ће групне поруке, историјат позива, приче и листа чланова бити избрисани за све чланове. Остаће информације о имену групе и ономе ко је угасио групу."
   },
   "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
     "messageformat": "Неки чланови не могу да бришу поруке"
@@ -5842,7 +5842,7 @@
     "messageformat": "Желите ли да уклоните корисника {name} из групе? Неће моћи поново да се придружи групи преко линка."
   },
   "icu:RemoveGroupMemberConfirmation__title": {
-    "messageformat": "Remove “{name}” from the group?"
+    "messageformat": "Желите ли да уклоните корисника {name} из групе?"
   },
   "icu:RemoveGroupMemberConfirmation__title--super-remove": {
     "messageformat": "Желите ли да уклоните корисника „{name}“ и избришете групне поруке с његовог уређаја?"
