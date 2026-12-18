@@ -146,7 +146,6 @@ $inline-emoji-container-name: inline-emoji;
   font-size: var(--fun-inline-emoji-size, round(1.4em, 1px));
   line-height: var(--fun-inline-emoji-size, round(1em, 1px));
   letter-spacing: inherit;
-  content-visibility: auto;
   vertical-align: bottom;
   font-style: normal;
   color: hsl(from currentColor h s l / 100%);
