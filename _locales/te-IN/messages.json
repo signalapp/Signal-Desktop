@@ -2340,7 +2340,7 @@
     "messageformat": "\"{pollQuestion}\" పోల్‌లో {sender} ఓటు వేశారు"
   },
   "icu:notification--YouLinkedDevice--title": {
-    "messageformat": "You linked a new device"
+    "messageformat": "మీరు కొత్త పరికరాన్ని లింక్ చేశారు"
   },
   "icu:notification--YouLinkedDevice--body": {
     "messageformat": "A new device was linked to your account at {time}. Click to view."
@@ -2349,10 +2349,10 @@
     "messageformat": "A new device was linked to your account at {time}"
   },
   "icu:notification--YouLinkedDevice--view-button": {
-    "messageformat": "View device"
+    "messageformat": "పరికరాన్ని వీక్షించండి"
   },
   "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
-    "messageformat": "Device unlinked"
+    "messageformat": "పరికరం యొక్క లింక్ తొలగించబడింది"
   },
   "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
     "messageformat": "The device that was linked on {day} at {time} is no longer linked."
@@ -7475,7 +7475,7 @@
     "messageformat": "Time format"
   },
   "icu:Preferences__TimeFormat__System": {
-    "messageformat": "System"
+    "messageformat": "వ్యవస్థ"
   },
   "icu:Preferences__TimeFormat__12Hour": {
     "messageformat": "12-hour"

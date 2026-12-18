@@ -2340,7 +2340,7 @@
     "messageformat": "{sender} \"{pollQuestion}\" জরিপে ভোট দিয়েছেন"
   },
   "icu:notification--YouLinkedDevice--title": {
-    "messageformat": "You linked a new device"
+    "messageformat": "আপনি একটি নতুন ডিভাইস লিংক করেছেন"
   },
   "icu:notification--YouLinkedDevice--body": {
     "messageformat": "A new device was linked to your account at {time}. Click to view."
@@ -2349,10 +2349,10 @@
     "messageformat": "A new device was linked to your account at {time}"
   },
   "icu:notification--YouLinkedDevice--view-button": {
-    "messageformat": "View device"
+    "messageformat": "ডিভাইস দেখুন"
   },
   "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
-    "messageformat": "Device unlinked"
+    "messageformat": "ডিভাইস আনলিংক করা হয়েছে"
   },
   "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
     "messageformat": "The device that was linked on {day} at {time} is no longer linked."
@@ -7475,7 +7475,7 @@
     "messageformat": "Time format"
   },
   "icu:Preferences__TimeFormat__System": {
-    "messageformat": "System"
+    "messageformat": "সিস্টেম"
   },
   "icu:Preferences__TimeFormat__12Hour": {
     "messageformat": "12-hour"

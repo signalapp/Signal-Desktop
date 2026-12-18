@@ -2340,7 +2340,7 @@
     "messageformat": "Si {sender} ay bumoto sa poll na: \"{pollQuestion}\""
   },
   "icu:notification--YouLinkedDevice--title": {
-    "messageformat": "You linked a new device"
+    "messageformat": "Nag-link ka ng bagong device"
   },
   "icu:notification--YouLinkedDevice--body": {
     "messageformat": "A new device was linked to your account at {time}. Click to view."
@@ -2349,10 +2349,10 @@
     "messageformat": "A new device was linked to your account at {time}"
   },
   "icu:notification--YouLinkedDevice--view-button": {
-    "messageformat": "View device"
+    "messageformat": "Tignan ang device"
   },
   "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
-    "messageformat": "Device unlinked"
+    "messageformat": "Naka-unlink ang device"
   },
   "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
     "messageformat": "The device that was linked on {day} at {time} is no longer linked."
@@ -7475,7 +7475,7 @@
     "messageformat": "Time format"
   },
   "icu:Preferences__TimeFormat__System": {
-    "messageformat": "System"
+    "messageformat": "Sistema"
   },
   "icu:Preferences__TimeFormat__12Hour": {
     "messageformat": "12-hour"

@@ -2340,7 +2340,7 @@
     "messageformat": "{sender} đã bình chọn trong cuộc hỏi ý kiến: \"{pollQuestion}\""
   },
   "icu:notification--YouLinkedDevice--title": {
-    "messageformat": "You linked a new device"
+    "messageformat": "Bạn đã liên kết một thiết bị mới"
   },
   "icu:notification--YouLinkedDevice--body": {
     "messageformat": "A new device was linked to your account at {time}. Click to view."
@@ -2349,10 +2349,10 @@
     "messageformat": "A new device was linked to your account at {time}"
   },
   "icu:notification--YouLinkedDevice--view-button": {
-    "messageformat": "View device"
+    "messageformat": "Xem thiết bị"
   },
   "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
-    "messageformat": "Device unlinked"
+    "messageformat": "Đã hủy liên kết thiết bị"
   },
   "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
     "messageformat": "The device that was linked on {day} at {time} is no longer linked."
@@ -7475,7 +7475,7 @@
     "messageformat": "Time format"
   },
   "icu:Preferences__TimeFormat__System": {
-    "messageformat": "System"
+    "messageformat": "Hệ thống"
   },
   "icu:Preferences__TimeFormat__12Hour": {
     "messageformat": "12-hour"

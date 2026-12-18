@@ -2340,7 +2340,7 @@
     "messageformat": "Ο χρήστης {sender} ψήφισε στη δημοσκόπηση \"{pollQuestion}\""
   },
   "icu:notification--YouLinkedDevice--title": {
-    "messageformat": "You linked a new device"
+    "messageformat": "Έχεις συνδέσει μια νέα συσκευή"
   },
   "icu:notification--YouLinkedDevice--body": {
     "messageformat": "A new device was linked to your account at {time}. Click to view."
@@ -2349,10 +2349,10 @@
     "messageformat": "A new device was linked to your account at {time}"
   },
   "icu:notification--YouLinkedDevice--view-button": {
-    "messageformat": "View device"
+    "messageformat": "Προβολή συσκευής"
   },
   "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
-    "messageformat": "Device unlinked"
+    "messageformat": "Η συσκευή αποσυνδέθηκε"
   },
   "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
     "messageformat": "The device that was linked on {day} at {time} is no longer linked."
@@ -7475,7 +7475,7 @@
     "messageformat": "Time format"
   },
   "icu:Preferences__TimeFormat__System": {
-    "messageformat": "System"
+    "messageformat": "Σύστημα"
   },
   "icu:Preferences__TimeFormat__12Hour": {
     "messageformat": "12-hour"

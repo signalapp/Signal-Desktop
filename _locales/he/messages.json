@@ -2340,22 +2340,22 @@
     "messageformat": "{sender} הצביע/ה בסקר: ״{pollQuestion}״"
   },
   "icu:notification--YouLinkedDevice--title": {
-    "messageformat": "You linked a new device"
+    "messageformat": "קישרת מכשיר חדש"
   },
   "icu:notification--YouLinkedDevice--body": {
-    "messageformat": "A new device was linked to your account at {time}. Click to view."
+    "messageformat": "מכשיר חדש קושר לחשבון שלך בשעה {time}. יש ללחוץ להצגה."
   },
   "icu:megaphone--YouLinkedDevice--body": {
-    "messageformat": "A new device was linked to your account at {time}"
+    "messageformat": "מכשיר חדש קושר לחשבון שלך בשעה {time}"
   },
   "icu:notification--YouLinkedDevice--view-button": {
-    "messageformat": "View device"
+    "messageformat": "הצגת מכשיר"
   },
   "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
-    "messageformat": "Device unlinked"
+    "messageformat": "קישור המכשיר בוטל"
   },
   "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
-    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+    "messageformat": "המכשיר שקושר ביום {day} בשעה {time} כבר לא מקושר."
   },
   "icu:sendFailed": {
     "messageformat": "שליחה נכשלה"
@@ -7472,16 +7472,16 @@
     "messageformat": "הפעלה מחדש"
   },
   "icu:Preferences__TimeFormat__Label": {
-    "messageformat": "Time format"
+    "messageformat": "פורמט שעון"
   },
   "icu:Preferences__TimeFormat__System": {
-    "messageformat": "System"
+    "messageformat": "מערכת"
   },
   "icu:Preferences__TimeFormat__12Hour": {
-    "messageformat": "12-hour"
+    "messageformat": "12 שעות"
   },
   "icu:Preferences__TimeFormat__24Hour": {
-    "messageformat": "24-hour"
+    "messageformat": "24 שעות"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "אפליקציה"
