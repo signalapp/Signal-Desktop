@@ -146,7 +146,9 @@ $inline-emoji-container-name: inline-emoji;
   font-size: var(--fun-inline-emoji-size, round(1.4em, 1px));
   line-height: var(--fun-inline-emoji-size, round(1em, 1px));
   letter-spacing: inherit;
-  content-visibility: auto;
+  // No `content-visibility: auto` here: on a size container it can leave a
+  // skipped container recalc behind when the element is display-locked, which
+  // Electron 45.8.2+ turns into a renderer CHECK crash on the next style flush.
   vertical-align: bottom;
   font-style: normal;
   color: hsl(from currentColor h s l / 100%);
