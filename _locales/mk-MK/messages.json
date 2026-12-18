@@ -2343,10 +2343,10 @@
     "messageformat": "Поврзавте нов уред"
   },
   "icu:notification--YouLinkedDevice--body": {
-    "messageformat": "A new device was linked to your account at {time}. Click to view."
+    "messageformat": "Нов уред беше поврзан со вашата корисничка сметка во {time}. Кликнете за да видите."
   },
   "icu:megaphone--YouLinkedDevice--body": {
-    "messageformat": "A new device was linked to your account at {time}"
+    "messageformat": "Нов уред беше поврзан со вашата корисничка сметка во {time}"
   },
   "icu:notification--YouLinkedDevice--view-button": {
     "messageformat": "Види го уредот"
@@ -2355,7 +2355,7 @@
     "messageformat": "Поврзувањето со уредот е отстрането"
   },
   "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
-    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+    "messageformat": "Уредот што беше поврзан на {day} во {time} повеќе не е поврзан."
   },
   "icu:sendFailed": {
     "messageformat": "Испраќањето е неуспешно"
@@ -7472,16 +7472,16 @@
     "messageformat": "Рестартирај"
   },
   "icu:Preferences__TimeFormat__Label": {
-    "messageformat": "Time format"
+    "messageformat": "Формат на време"
   },
   "icu:Preferences__TimeFormat__System": {
     "messageformat": "Систем"
   },
   "icu:Preferences__TimeFormat__12Hour": {
-    "messageformat": "12-hour"
+    "messageformat": "12-часовен формат"
   },
   "icu:Preferences__TimeFormat__24Hour": {
-    "messageformat": "24-hour"
+    "messageformat": "24-часовен формат"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Апликација"

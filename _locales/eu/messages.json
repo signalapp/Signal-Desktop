@@ -2343,10 +2343,10 @@
     "messageformat": "Gailu berri bat lotu duzu"
   },
   "icu:notification--YouLinkedDevice--body": {
-    "messageformat": "A new device was linked to your account at {time}. Click to view."
+    "messageformat": "Gailu berri bat lotu da kontuarekin ({time}). Egin klik ikusteko."
   },
   "icu:megaphone--YouLinkedDevice--body": {
-    "messageformat": "A new device was linked to your account at {time}"
+    "messageformat": "Gailu berri bat lotu da kontuarekin ({time})"
   },
   "icu:notification--YouLinkedDevice--view-button": {
     "messageformat": "Ikusi gailua"
@@ -2355,7 +2355,7 @@
     "messageformat": "Kendu zaio lotura gailuari"
   },
   "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
-    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+    "messageformat": "Data eta ordu hauetan lotutako gailua jada ez dago lotuta: {day} ({time})."
   },
   "icu:sendFailed": {
     "messageformat": "Bidaltzeak huts egin du"
@@ -7472,16 +7472,16 @@
     "messageformat": "Berrabiarazi"
   },
   "icu:Preferences__TimeFormat__Label": {
-    "messageformat": "Time format"
+    "messageformat": "Ordu-formatua"
   },
   "icu:Preferences__TimeFormat__System": {
     "messageformat": "Sistema"
   },
   "icu:Preferences__TimeFormat__12Hour": {
-    "messageformat": "12-hour"
+    "messageformat": "12 ordu"
   },
   "icu:Preferences__TimeFormat__24Hour": {
-    "messageformat": "24-hour"
+    "messageformat": "24 ordu"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Aplikazioa"

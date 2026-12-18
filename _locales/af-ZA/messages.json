@@ -2343,10 +2343,10 @@
     "messageformat": "Jy het 'n nuwe toestel gekoppel"
   },
   "icu:notification--YouLinkedDevice--body": {
-    "messageformat": "A new device was linked to your account at {time}. Click to view."
+    "messageformat": "'n Nuwe toestel is om {time} aan jou rekening gekoppel. Klik om daarna te kyk."
   },
   "icu:megaphone--YouLinkedDevice--body": {
-    "messageformat": "A new device was linked to your account at {time}"
+    "messageformat": "'n Nuwe toestel is om {time} aan jou rekening gekoppel"
   },
   "icu:notification--YouLinkedDevice--view-button": {
     "messageformat": "Bekyk toestel"
@@ -2355,7 +2355,7 @@
     "messageformat": "Toestel ontkoppel"
   },
   "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
-    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+    "messageformat": "Die toestel wat om {time} op {day} gekoppel is, is nie meer gekoppel nie."
   },
   "icu:sendFailed": {
     "messageformat": "Kon nie stuur nie"
@@ -7472,16 +7472,16 @@
     "messageformat": "Herlaai"
   },
   "icu:Preferences__TimeFormat__Label": {
-    "messageformat": "Time format"
+    "messageformat": "Tydformaat"
   },
   "icu:Preferences__TimeFormat__System": {
     "messageformat": "Stelsel"
   },
   "icu:Preferences__TimeFormat__12Hour": {
-    "messageformat": "12-hour"
+    "messageformat": "12 uur"
   },
   "icu:Preferences__TimeFormat__24Hour": {
-    "messageformat": "24-hour"
+    "messageformat": "24 uur"
   },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Toepassing"
