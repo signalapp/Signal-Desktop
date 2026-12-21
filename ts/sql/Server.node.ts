@@ -3370,7 +3370,7 @@ function saveMessage(
       : undefined;
     dataToSaveAsJSON.contact = message.contact?.map(contact => ({
       ...contact,
-      avatar: omit(contact.avatar, 'avatar'),
+      avatar: contact.avatar ? omit(contact.avatar, 'avatar') : undefined,
     }));
     dataToSaveAsJSON.sticker = message.sticker
       ? omit(message.sticker, 'data')
