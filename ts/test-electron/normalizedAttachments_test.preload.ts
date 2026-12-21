@@ -397,6 +397,29 @@ describe('normalizes attachment references', () => {
     assert.deepEqual(messageFromDB, message);
   });
 
+  it('roundtrips contacts without an avatar', async () => {
+    const message = composeMessage(Date.now(), {
+      contact: [
+        {
+          name: { givenName: 'Alice' },
+          aci: generateAci(),
+          note: 'note',
+          nickname: { givenName: 'nick', familyName: 'name' },
+        },
+      ],
+    });
+
+    await DataWriter.saveMessage(message, {
+      forceSave: true,
+      ourAci: generateAci(),
+      postSaveUpdates: () => Promise.resolve(),
+    });
+
+    const messageFromDB = await DataReader.getMessageById(message.id);
+    assert(messageFromDB, 'message was saved');
+    assert.deepEqual(messageFromDB.contact, message.contact);
+  });
+
   it('handles quote attachments with copied thumbnail', async () => {
     const referencedAttachment = composeAttachment('quotedattachment', {
       thumbnail: composeThumbnail(0),

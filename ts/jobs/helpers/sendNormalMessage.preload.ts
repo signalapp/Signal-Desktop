@@ -1124,7 +1124,7 @@ async function uploadMessageContacts(
     const loaded = contacts.at(index);
     if (contact.avatar?.avatar == null) {
       strictAssert(
-        loaded?.avatar === undefined,
+        loaded?.avatar?.avatar == null,
         `${logId}: Avatar erased in the message`
       );
       return contact;
