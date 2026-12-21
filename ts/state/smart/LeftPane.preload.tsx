@@ -18,6 +18,7 @@ import { LeftPaneMode } from '../../types/leftPane.std.ts';
 import { getUsernameFromSearch } from '../../util/Username.std.ts';
 import { getCountryDataForLocale } from '../../util/getCountryData.dom.ts';
 import { lookupConversationWithoutServiceId } from '../../util/lookupConversationWithoutServiceId.preload.ts';
+import { isShallowEqual } from '../../util/isShallowEqual.std.ts';
 import { missingCaseError } from '../../util/missingCaseError.std.ts';
 import { isDone as isRegistrationDone } from '../../util/registration.dom.ts';
 import { drop } from '../../util/drop.std.ts';
@@ -328,7 +329,7 @@ export const SmartLeftPane = memo(function SmartLeftPane({
   const hasUpdateDialog = useSelector(isUpdateDialogVisible);
   const i18n = useSelector(getIntl);
   const isUpdateDownloaded = useSelector(getIsUpdateDownloaded);
-  const modeSpecificProps = useSelector(getModeSpecificProps);
+  const modeSpecificProps = useSelector(getModeSpecificProps, isShallowEqual);
   const navTabsCollapsed = useSelector(getNavTabsCollapsed);
   const preferredWidthFromStorage = useSelector(getPreferredLeftPaneWidth);
   const selectedChatFolder = useSelector(getSelectedChatFolder);
