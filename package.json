@@ -251,7 +251,7 @@
     "dashdash": "2.0.0",
     "debug": "4.4.3",
     "direction": "2.0.1",
-    "electron": "45.8.0",
+    "electron": "45.8.2",
     "electron-builder": "26.11.1",
     "electron-mocha": "13.1.0",
     "emoji-regex-xs": "2.0.1",
