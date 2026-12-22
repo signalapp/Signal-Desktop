@@ -43,4 +43,20 @@ describe('canvasToBlob', () => {
       IMAGE_PNG
     );
   });
+
+  it('can convert multiple canvases at once', async () => {
+    const [jpeg, png] = await Promise.all([
+      canvasToBlob(canvas, IMAGE_JPEG),
+      canvasToBlob(canvas, IMAGE_PNG),
+    ]);
+
+    assert.strictEqual(jpeg.type, IMAGE_JPEG);
+    assert.strictEqual(png.type, IMAGE_PNG);
+  });
+
+  it('rejects if the canvas is empty', async () => {
+    canvas.width = 0;
+
+    await assert.isRejected(canvasToBlob(canvas));
+  });
 });

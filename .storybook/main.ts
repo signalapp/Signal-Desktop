@@ -46,6 +46,7 @@ const storybookConfig: StorybookConfig = {
     { from: '../fonts', to: 'fonts' },
     { from: '../images', to: 'images' },
     { from: '../fixtures', to: 'fixtures' },
+    { from: '../bundles/workers', to: 'bundles/workers' },
   ],
 
   swc() {

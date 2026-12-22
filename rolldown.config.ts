@@ -187,6 +187,18 @@ export default defineConfig([
     },
   },
 
+  // Canvas Worker
+  {
+    input: 'ts/workers/canvasToBlob.std.ts',
+    output: {
+      file: 'bundles/workers/canvasToBlob.js',
+      codeSplitting: false,
+    },
+    watch: {
+      clearScreen: false,
+    },
+  },
+
   // Voice Note Worker
   {
     input: 'ts/workers/mp3Encoder.std.ts',

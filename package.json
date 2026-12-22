@@ -83,7 +83,7 @@
     "dev:styles:tailwind": "pnpm run build:styles:tailwind --watch",
     "dev:icu-types": "chokidar ./_locales/en/messages.json --initial --command \"pnpm run build:icu-types\"",
     "dev:protobuf": "chokidar ./protos/**/*.proto --command \"pnpm run build:protobuf\"",
-    "build:storybook": "pnpm run build:protobuf && pnpm run build:emoji-data && cross-env SIGNAL_ENV=storybook storybook build",
+    "build:storybook": "pnpm run build:protobuf && pnpm run build:emoji-data && pnpm run build:rolldown && cross-env SIGNAL_ENV=storybook storybook build",
     "test:storybook:serve": "http-server storybook-static --port 6006 --silent",
     "test:storybook:test": "wait-on http://127.0.0.1:6006/ --timeout 5000 && test-storybook --testTimeout 60000",
     "build": "run-s --print-label generate build:rolldown:prod build:release",

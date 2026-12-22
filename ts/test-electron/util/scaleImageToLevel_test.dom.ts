@@ -18,13 +18,13 @@ describe('scaleImageToLevel', () => {
   it("doesn't scale images that are already small enough", async () => {
     const testCases = [
       {
-        path: '../fixtures/kitten-1-64-64.jpg',
+        path: 'fixtures/kitten-1-64-64.jpg',
         contentType: IMAGE_JPEG,
         expectedWidth: 64,
         expectedHeight: 64,
       },
       {
-        path: '../fixtures/20x200-yellow.png',
+        path: 'fixtures/20x200-yellow.png',
         contentType: IMAGE_PNG,
         expectedWidth: 20,
         expectedHeight: 200,
@@ -55,7 +55,7 @@ describe('scaleImageToLevel', () => {
   });
 
   it('removes EXIF data from small images', async () => {
-    const original = await getBlob('../fixtures/kitten-2-64-64.jpg');
+    const original = await getBlob('fixtures/kitten-2-64-64.jpg');
     assert.isDefined(
       (await loadImage(original, { meta: true, orientation: true })).exif,
       'Test setup failure: expected fixture to have EXIF data'
