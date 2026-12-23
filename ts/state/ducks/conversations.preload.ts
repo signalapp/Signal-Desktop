@@ -3875,7 +3875,7 @@ function blockAndReportSpam(
     const conversationForSpam =
       getDirectConversationForReportSpam(conversationOrGroup);
     const conversationModel = window.ConversationController.get(
-      conversationForSpam?.id
+      conversationOrGroup.id
     );
     if (!conversationForSpam || !conversationModel) {
       log.error(
@@ -3890,47 +3890,51 @@ function blockAndReportSpam(
       ? conversationOrGroup.id
       : undefined;
 
-    if (conversationModel.getAci()) {
-      drop(
-        longRunningTaskWrapper({
-          name: 'blockAndReportSpam',
-          idForLogging,
-          task: async () => {
-            await Promise.all([
-              syncMessageRequestResponse(
-                conversationModel,
-                messageRequestEnum.BLOCK_AND_SPAM
-              ),
-              addReportSpamJob({
-                directConversation: conversationForSpam,
-                getMessageServerGuidsForSpam:
-                  DataReader.getMessageServerGuidsForSpam,
-                groupConversationId,
-                jobQueue: reportSpamJobQueue,
-              }),
-            ]);
+    drop(
+      longRunningTaskWrapper({
+        name: 'blockAndReportSpam',
+        idForLogging,
+        task: async () => {
+          await Promise.all([
+            syncMessageRequestResponse(
+              conversationModel,
+              messageRequestEnum.BLOCK_AND_SPAM
+            ),
+            addReportSpamJob({
+              directConversation: conversationForSpam,
+              getMessageServerGuidsForSpam:
+                DataReader.getMessageServerGuidsForSpam,
+              groupConversationId,
+              jobQueue: reportSpamJobQueue,
+            }),
+          ]);
 
-            dispatch({
-              type: SHOW_TOAST,
-              payload: {
-                toastType: ToastType.ReportedSpamAndBlocked,
-              },
-            });
-          },
-        })
-      );
-    } else if (window.ConversationController.doWeHaveOtherDevices()) {
-      try {
-        await singleProtoJobQueue.add(
-          MessageSender.getBlockSync(itemStorage.blocked.getBlockedData())
-        );
-      } catch (error) {
-        log.error(
-          `blockAndReportSpam/${idForLogging}: Failed to queue block sync message`,
-          Errors.toLogFormat(error)
-        );
-      }
-    }
+          // Message request syncs need an ACI, so groups are synced as blocked instead
+          if (
+            !conversationModel.getAci() &&
+            window.ConversationController.doWeHaveOtherDevices()
+          ) {
+            try {
+              await singleProtoJobQueue.add(
+                MessageSender.getBlockSync(itemStorage.blocked.getBlockedData())
+              );
+            } catch (error) {
+              log.error(
+                `blockAndReportSpam/${idForLogging}: Failed to queue block sync message`,
+                Errors.toLogFormat(error)
+              );
+            }
+          }
+
+          dispatch({
+            type: SHOW_TOAST,
+            payload: {
+              toastType: ToastType.ReportedSpamAndBlocked,
+            },
+          });
+        },
+      })
+    );
   };
 }
 
