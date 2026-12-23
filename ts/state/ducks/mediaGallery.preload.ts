@@ -87,6 +87,7 @@ type LoadMoreActionType = ReadonlyDeep<{
   type: typeof LOAD_MORE;
   payload: {
     conversationId: string;
+    tab: MediaTabType;
     media: ReadonlyArray<MediaItemType>;
     audio: ReadonlyArray<MediaItemType>;
     links: ReadonlyArray<LinkPreviewMediaItemType>;
@@ -501,6 +502,7 @@ function loadMore(
       type: LOAD_MORE,
       payload: {
         conversationId,
+        tab: type,
         media,
         audio,
         documents,
@@ -591,7 +593,8 @@ export function reducer(
   }
 
   if (action.type === LOAD_MORE) {
-    const { conversationId, media, audio, documents, links } = action.payload;
+    const { conversationId, tab, media, audio, documents, links } =
+      action.payload;
     if (state.conversationId !== conversationId) {
       return state;
     }
@@ -599,10 +602,14 @@ export function reducer(
     return {
       ...state,
       loading: false,
-      haveOldestMedia: media.length === 0,
-      haveOldestAudio: audio.length === 0,
-      haveOldestDocument: documents.length === 0,
-      haveOldestLink: links.length === 0,
+      haveOldestMedia:
+        tab === 'media' ? media.length === 0 : state.haveOldestMedia,
+      haveOldestAudio:
+        tab === 'audio' ? audio.length === 0 : state.haveOldestAudio,
+      haveOldestDocument:
+        tab === 'documents' ? documents.length === 0 : state.haveOldestDocument,
+      haveOldestLink:
+        tab === 'links' ? links.length === 0 : state.haveOldestLink,
       media: _sortItems(media.concat(state.media), state.sortOrder),
       audio: _sortItems(audio.concat(state.audio), state.sortOrder),
       links: _sortItems(links.concat(state.links), 'date'),
