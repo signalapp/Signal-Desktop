@@ -162,6 +162,8 @@ import {
   initiateMigrationToGroupV2 as doInitiateMigrationToGroupV2,
 } from '../../groups.preload.ts';
 import { getMessageById } from '../../messages/getMessageById.dom.ts';
+import { copyAttachmentsToClipboard } from '../../util/copyAttachmentsToClipboard.preload.ts';
+import { confirmPlaintextFileCopy } from '../../util/confirmPlaintextFileCopy.dom.ts';
 import type { PanelArgsType } from '../../types/Panels.std.ts';
 import type { ConversationQueueJobData } from '../../jobs/conversationJobQueue.preload.ts';
 import { areWeAdmin } from '../../util/areWeAdmin.dom.ts';
@@ -1238,6 +1240,7 @@ export const actions = {
   resetAllChatColors,
   resetAllNotificationSettings,
   copyMessageText,
+  copyMessageAttachments,
   retryDeleteForEveryone,
   retryMessageSend,
   reviewConversationNameCollision,
@@ -2629,6 +2632,36 @@ function copyMessageText(messageId: string): AsyncStateThunk<NoopActionType> {
     await navigator.clipboard.writeText(body);
 
     dispatch(noopAction('copyMessageText'));
+  };
+}
+
+function copyMessageAttachments(
+  messageId: string
+): AsyncStateThunk<ShowToastActionType | NoopActionType> {
+  return async dispatch => {
+    try {
+      const message = await getMessageById(messageId);
+      if (!message) {
+        throw new Error(
+          `copyMessageAttachments: Message ${messageId} missing!`
+        );
+      }
+      const result = await copyAttachmentsToClipboard(
+        message.attributes,
+        confirmPlaintextFileCopy
+      );
+      if (result === 'dangerous') {
+        dispatch({
+          type: SHOW_TOAST,
+          payload: { toastType: ToastType.DangerousFileType },
+        });
+        return;
+      }
+      dispatch(noopAction('copyMessageAttachments'));
+    } catch (error) {
+      log.error('copyMessageAttachments failed', Errors.toLogFormat(error));
+      dispatch({ type: SHOW_TOAST, payload: { toastType: ToastType.Error } });
+    }
   };
 }
 
