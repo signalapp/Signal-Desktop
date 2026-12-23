@@ -24,6 +24,7 @@ import {
   getMessageQueryFromTarget,
 } from './syncIdentifiers.dom.ts';
 import { itemStorage } from '../textsecure/Storage.dom.ts';
+import { isNotNil } from './isNotNil.std.ts';
 
 const { last, sortBy } = lodash;
 
@@ -242,7 +243,7 @@ async function getMostRecentMatchingMessage(
     queries.map(query => findMatchingMessage(conversationId, query))
   );
 
-  const sorted = sortBy(found, 'received_at');
+  const sorted = sortBy(found.filter(isNotNil), 'received_at');
   return last(sorted);
 }
 
