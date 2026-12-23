@@ -222,9 +222,14 @@ async function processReceiptsForMessage(
   ]);
 
   // Confirm/remove receipts, and delete sent protos
+  await removeSyncTasks(
+    validReceipts.map(item => {
+      const { syncTaskId } = item;
+      cachedReceipts.delete(syncTaskId);
+      return syncTaskId;
+    })
+  );
   for (const receipt of validReceipts) {
-    // oxlint-disable-next-line no-await-in-loop
-    await remove(receipt);
     drop(addToDeleteSentProtoBatcher(receipt, message.attributes));
   }
 

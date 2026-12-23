@@ -113,6 +113,54 @@ describe('MessageReceipts', () => {
     assert.equal(savedSendState?.dddd?.status, SendStatus.Sent, 'dddd');
   });
 
+  it('removes sync tasks of processed receipts', async () => {
+    const sentAt = Date.now();
+    const sendState = { status: SendStatus.Sent, updatedAt: sentAt };
+
+    await window.MessageCache.saveMessage(
+      {
+        conversationId: uuid(),
+        id: uuid(),
+        received_at: 1,
+        sent_at: sentAt,
+        timestamp: sentAt,
+        type: 'outgoing',
+        sendStateByConversationId: { aaaa: sendState, bbbb: sendState },
+      },
+      { forceSave: true }
+    );
+
+    const { Delivery, Read } = messageReceiptTypeSchema.enum;
+    const receipts = [
+      generateReceipt('aaaa', sentAt, Delivery),
+      generateReceipt('bbbb', sentAt, Delivery),
+      generateReceipt('bbbb', sentAt, Read),
+    ];
+    const receiptWithoutMessage = generateReceipt('aaaa', sentAt + 1, Read);
+
+    await DataWriter.saveSyncTasks(
+      [...receipts, receiptWithoutMessage].map(receipt => ({
+        id: receipt.syncTaskId,
+        attempts: 0,
+        createdAt: sentAt,
+        data: receipt.receiptSync,
+        envelopeId: receipt.envelopeId,
+        sentAt,
+        type: receipt.receiptSync.type,
+      }))
+    );
+
+    await Promise.all([...receipts, receiptWithoutMessage].map(onReceipt));
+
+    const { tasks } = await DataWriter.dequeueOldestSyncTasks({
+      previousRowId: null,
+    });
+    assert.deepEqual(
+      tasks.map(task => task.id),
+      [receiptWithoutMessage.syncTaskId]
+    );
+  });
+
   it('updates sendStateByConversationId for edits', async () => {
     const id = uuid();
     const sentAt = Date.now();
