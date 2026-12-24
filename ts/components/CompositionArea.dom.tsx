@@ -1446,6 +1446,7 @@ export const CompositionArea = memo(function CompositionArea({
             {!dirty ? micButtonFragment : null}
             {editMessageFragment}
             {composerAddMenuButton}
+            {canSend ? sendButtonFragment : null}
           </>
         )}
       </div>
