@@ -4,6 +4,7 @@
 import type { RefObject, JSX } from 'react';
 import { useCallback, memo } from 'react';
 import { useSelector } from 'react-redux';
+import { isEqual } from 'lodash';
 
 import { TimelineItem } from '../../components/conversation/TimelineItem.dom.tsx';
 import type { WidthBreakpoint } from '../../components/_util.std.ts';
@@ -346,4 +347,4 @@ export const SmartTimelineItem = memo(function SmartTimelineItem(
       toggleSelectMessage={toggleSelectMessage}
     />
   );
-});
+}, isEqual);
