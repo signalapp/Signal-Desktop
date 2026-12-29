@@ -39,7 +39,9 @@ export const useRestoreFocus = (): [CallbackType] => {
       // On unmount, returned focus to element focused before we set the focus
       focusLastElementTimeoutRef.current = setTimeout(() => {
         if (lastFocusedRef.current && lastFocusedRef.current.focus) {
-          lastFocusedRef.current.focus();
+          // Restoring focus to an element that scrolled out of view must not
+          // scroll it back into view.
+          lastFocusedRef.current.focus({ preventScroll: true });
         }
       });
     };
