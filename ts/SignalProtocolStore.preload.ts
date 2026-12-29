@@ -1211,23 +1211,25 @@ export class SignalProtocolStore {
 
     this.#enterZone(zone, name);
 
-    let result: T;
     try {
-      result = await body();
-    } catch (error) {
-      if (this.#isInTopLevelZone()) {
-        await this.#revertZoneChanges(name, error);
+      let result: T;
+      try {
+        result = await body();
+      } catch (error) {
+        if (this.#isInTopLevelZone()) {
+          await this.#revertZoneChanges(name, error);
+        }
+        throw error;
       }
+
+      if (this.#isInTopLevelZone()) {
+        await this.#commitZoneChanges(name);
+      }
+
+      return result;
+    } finally {
       this.#leaveZone(zone);
-      throw error;
     }
-
-    if (this.#isInTopLevelZone()) {
-      await this.#commitZoneChanges(name);
-    }
-    this.#leaveZone(zone);
-
-    return result;
   }
 
   async #commitZoneChanges(name: string): Promise<void> {
@@ -1251,8 +1253,8 @@ export class SignalProtocolStore {
 
     log.info(
       `commitZoneChanges(${name}): ` +
-        `pending kyberPreKeysToRemove ${pendingPreKeysToRemove.size}, ` +
-        `pending preKeysToRemove ${pendingKyberPreKeysToRemove.size}, ` +
+        `pending kyberPreKeysToRemove ${pendingKyberPreKeysToRemove.size}, ` +
+        `pending preKeysToRemove ${pendingPreKeysToRemove.size}, ` +
         `pending senderKeys ${pendingSenderKeys.size}, ` +
         `pending sessions ${pendingSessions.size}, ` +
         `pending unprocessed ${pendingUnprocessed.size}, ` +
@@ -1342,7 +1344,8 @@ export class SignalProtocolStore {
         `pending preKeysToRemove size ${this.#pendingPreKeysToRemove.size}, ` +
         `pending senderKeys size ${this.#pendingSenderKeys.size}, ` +
         `pending sessions size ${this.#pendingSessions.size}, ` +
-        `pending unprocessed size ${this.#pendingUnprocessed.size}`,
+        `pending unprocessed size ${this.#pendingUnprocessed.size}, ` +
+        `pending kyberTriples size ${this.#pendingKyberTriples.size}`,
       Errors.toLogFormat(error)
     );
     this.#pendingKyberPreKeysToRemove.clear();
@@ -1350,6 +1353,7 @@ export class SignalProtocolStore {
     this.#pendingSenderKeys.clear();
     this.#pendingSessions.clear();
     this.#pendingUnprocessed.clear();
+    this.#pendingKyberTriples.clear();
   }
 
   #isInTopLevelZone(): boolean {
