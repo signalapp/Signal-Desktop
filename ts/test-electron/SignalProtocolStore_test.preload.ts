@@ -1556,6 +1556,103 @@ describe('SignalProtocolStore', () => {
       );
     });
 
+    it('leaves zone and unblocks waiters when commitZoneChanges rejects', async () => {
+      const id = new QualifiedAddress(ourAci, new Address(theirAci, 1));
+      const testSession = getSessionRecord();
+      const failedSession = getSessionRecord();
+      const testSenderKey = getSenderKeyRecord();
+      const failedSenderKey = getSenderKeyRecord();
+
+      await store.storeSession(id, testSession);
+      await store.saveSenderKey(id, distributionId, testSenderKey);
+
+      let waitingPromise: Promise<string> | undefined;
+
+      DataWriter.commitDecryptResult = async () => {
+        throw new Error('SQLITE_FULL');
+      };
+
+      try {
+        await assert.isRejected(
+          store.withZone(zone, 'test', async () => {
+            await store.storeSession(id, failedSession, { zone });
+            await store.saveSenderKey(id, distributionId, failedSenderKey, {
+              zone,
+            });
+            await store.addUnprocessed(
+              {
+                ...unprocessedDefaults,
+                id: 'commit-fail',
+                content: Bytes.fromString('commit-fail'),
+                receivedAtDate: ReceivedTimestampMs.fromNumber(3),
+              },
+              { zone }
+            );
+
+            // Queue another zone while `zone` still holds the lock.
+            waitingPromise = store.withZone(
+              GLOBAL_ZONE,
+              'after-commit-failure',
+              async () => 'unblocked'
+            );
+          }),
+          'SQLITE_FULL'
+        );
+      } finally {
+        Reflect.deleteProperty(DataWriter, 'commitDecryptResult');
+      }
+
+      if (!waitingPromise) {
+        throw new Error('Expected waitingPromise to be assigned');
+      }
+      assert.strictEqual(await waitingPromise, 'unblocked');
+
+      // In-memory state must remain at the last committed values.
+      assert.equal(await store.loadSession(id), testSession);
+      assert.equal(await store.getSenderKey(id, distributionId), testSenderKey);
+
+      // Subsequent zone commits should continue working normally.
+      await store.withZone(zone, 'recovery', async () => {
+        await store.storeSession(id, failedSession, { zone });
+      });
+      assert.equal(await store.loadSession(id), failedSession);
+    });
+
+    it('reverts pending kyber triples on error', async () => {
+      const keyId = 999;
+      await store.storeKyberPreKeys(ourAci, [
+        {
+          createdAt: Date.now(),
+          data: generateKyberPreKey(identityKey, keyId).serialize(),
+          isConfirmed: true,
+          isLastResort: true,
+          keyId,
+          ourServiceId: ourAci,
+        },
+      ]);
+
+      const tripleParams = {
+        keyId,
+        signedPreKeyId: 1,
+        baseKey: testKey.publicKey,
+      };
+
+      try {
+        await assert.isRejected(
+          store.withZone(zone, 'test', async () => {
+            await store.maybeRemoveKyberPreKey(ourAci, tripleParams, { zone });
+            throw new Error('Failure');
+          }),
+          'Failure'
+        );
+
+        // The reverted triple must not be flagged as a duplicate on retry.
+        await store.maybeRemoveKyberPreKey(ourAci, tripleParams);
+      } finally {
+        await store.removeKyberPreKeys(ourAci, [keyId]);
+      }
+    });
+
     it('can be re-entered', async () => {
       const id = new QualifiedAddress(ourAci, new Address(theirAci, 1));
       const testRecord = getSessionRecord();
