@@ -589,6 +589,31 @@ export const cancelPresentingRoute = _route('cancelPresenting', {
 });
 
 /**
+ * Open the share picker with items shared from the macOS share extension.
+ * @example
+ * ```ts
+ * shareRoute.toAppUrl({ requestId: "abc" })
+ * // URL { "sgnl://share?requestId=abc" }
+ * ```
+ */
+export const shareRoute = _route('share', {
+  patterns: [_pattern('sgnl:', 'share', '{/}?', { search: ':params' })],
+  schema: z.object({
+    requestId: paramSchema,
+  }),
+  parse(result) {
+    const params = new URLSearchParams(result.search.groups.params);
+    return {
+      requestId: params.get('requestId'),
+    };
+  },
+  toAppUrl(args) {
+    const params = new URLSearchParams({ requestId: args.requestId });
+    return new URL(`sgnl://share?${params.toString()}`);
+  },
+});
+
+/**
  * Resume donation workflow after completing 3ds validation
  * @example
  * ```ts
@@ -720,6 +745,7 @@ const _allSignalRoutes = [
   startCallLobbyRoute,
   showWindowRoute,
   cancelPresentingRoute,
+  shareRoute,
   donationPaypalApprovedRoute,
   donationPaypalCanceledRoute,
   donationValidationCompleteRoute,

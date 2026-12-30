@@ -15,6 +15,7 @@ import type {
   UserNotFoundModalStateType,
 } from '../state/ducks/globalModals.preload.ts';
 import type { LocalizerType, ThemeType } from '../types/Util.std.ts';
+import type { SharePickerItemsType } from '../types/Share.std.ts';
 import {
   type ContactModalStateType,
   PinReminderState,
@@ -96,6 +97,9 @@ export type PropsType = {
   // ForwardMessageModal
   forwardMessagesProps: ForwardMessagesPropsType | undefined;
   renderForwardMessagesModal: () => JSX.Element;
+  // SharePickerModal
+  sharePickerProps: SharePickerItemsType | undefined;
+  renderSharePickerModal: () => JSX.Element;
   // GroupMemberLabelInfoModal
   groupMemberLabelInfoModalState: GroupMemberLabelInfoPropsType | undefined;
   renderGroupMemberLabelInfoModal: () => JSX.Element;
@@ -243,6 +247,9 @@ export function GlobalModalContainer({
   // ForwardMessageModal
   forwardMessagesProps,
   renderForwardMessagesModal,
+  // SharePickerModal
+  sharePickerProps,
+  renderSharePickerModal,
   // GroupMemberLabelInfoModal
   groupMemberLabelInfoModalState,
   renderGroupMemberLabelInfoModal,
@@ -372,6 +379,11 @@ export function GlobalModalContainer({
   // Forward Modal
   if (forwardMessagesProps) {
     return renderForwardMessagesModal();
+  }
+
+  // Share Picker Modal
+  if (sharePickerProps) {
+    return renderSharePickerModal();
   }
 
   // Media Permissions Modal

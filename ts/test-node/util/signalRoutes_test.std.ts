@@ -224,4 +224,14 @@ describe('signalRoutes', () => {
     check('sgnl://cancel-presenting/', result);
     check('sgnl://cancel-presenting', result);
   });
+
+  it('share', () => {
+    const result: ParsedSignalRoute = {
+      key: 'share',
+      args: { requestId: foo },
+    };
+    const check = createCheck({ isRoute: true, hasWebUrl: false });
+    check(`sgnl://share?requestId=${foo}`, result);
+    check(`sgnl://share/?requestId=${foo}`, result);
+  });
 });

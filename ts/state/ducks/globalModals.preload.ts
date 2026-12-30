@@ -55,6 +55,7 @@ import {
   type GetConversationByIdType,
 } from '../selectors/conversations.dom.ts';
 import { missingCaseError } from '../../util/missingCaseError.std.ts';
+import type { SharePickerItemsType } from '../../types/Share.std.ts';
 import { ForwardMessagesModalType } from '../../components/ForwardMessagesModal.dom.tsx';
 import type { CallLinkType } from '../../types/CallLink.std.ts';
 import type { LocalizerType } from '../../types/I18N.std.ts';
@@ -189,6 +190,7 @@ export type GlobalModalsStateType = ReadonlyDeep<{
   };
   safetyNumberChangedBlockingData?: SafetyNumberChangedBlockingDataType;
   safetyNumberModalContactId?: string;
+  sharePickerProps?: SharePickerItemsType;
   stickerPackPreviewId?: string;
   tapToViewNotAvailableModalData: TapToViewNotAvailableModalData | null;
   terminateGroupFailedModal: {
@@ -232,6 +234,7 @@ const TOGGLE_DRAFT_GIF_MESSAGE_SEND_MODAL =
   'globalModals/TOGGLE_DRAFT_GIF_MESSAGE_SEND_MODAL';
 const TOGGLE_FORWARD_MESSAGES_MODAL =
   'globalModals/TOGGLE_FORWARD_MESSAGES_MODAL';
+const TOGGLE_SHARE_PICKER = 'globalModals/TOGGLE_SHARE_PICKER';
 const TOGGLE_NOTE_PREVIEW_MODAL = 'globalModals/TOGGLE_NOTE_PREVIEW_MODAL';
 const TOGGLE_PROFILE_NAME_WARNING_MODAL =
   'globalModals/TOGGLE_PROFILE_NAME_WARNING_MODAL';
@@ -383,6 +386,11 @@ type ToggleDraftGifMessageSendModalActionType = ReadonlyDeep<{
 type ToggleForwardMessagesModalActionType = ReadonlyDeep<{
   type: typeof TOGGLE_FORWARD_MESSAGES_MODAL;
   payload: ForwardMessagesPropsType | undefined;
+}>;
+
+type ToggleSharePickerActionType = ReadonlyDeep<{
+  type: typeof TOGGLE_SHARE_PICKER;
+  payload: SharePickerItemsType | null;
 }>;
 
 export type ToggleConfirmLeaveCallModalActionType = ReadonlyDeep<{
@@ -671,6 +679,7 @@ export type GlobalModalsActionType = ReadonlyDeep<
   | ToggleDraftGifMessageSendModalActionType
   | ToggleEditNicknameAndNoteModalActionType
   | ToggleForwardMessagesModalActionType
+  | ToggleSharePickerActionType
   | ToggleGroupMemberLabelInfoModalActionType
   | ToggleGroupV2JoinDialogActionType
   | ToggleMessageRequestActionsConfirmationActionType
@@ -746,6 +755,7 @@ export const actions = {
   toggleForwardMessagesModal,
   toggleGroupMemberLabelInfoModal,
   toggleGroupV2JoinDialog,
+  toggleSharePicker,
   toggleMessageRequestActionsConfirmation,
   toggleNotePreviewModal,
   togglePinReminder,
@@ -1112,6 +1122,17 @@ function toggleForwardMessagesModal(
     dispatch({
       type: TOGGLE_FORWARD_MESSAGES_MODAL,
       payload: { type: payload.type, messageDrafts, onForward },
+    });
+  };
+}
+
+function toggleSharePicker(
+  payload: SharePickerItemsType | null
+): SyncStateThunk<ToggleSharePickerActionType> {
+  return dispatch => {
+    dispatch({
+      type: TOGGLE_SHARE_PICKER,
+      payload,
     });
   };
 }
@@ -1997,6 +2018,13 @@ export function reducer(
     return {
       ...state,
       forwardMessagesProps: action.payload,
+    };
+  }
+
+  if (action.type === TOGGLE_SHARE_PICKER) {
+    return {
+      ...state,
+      sharePickerProps: action.payload ?? undefined,
     };
   }
 

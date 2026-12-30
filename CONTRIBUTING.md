@@ -232,6 +232,44 @@ NODE_APP_INSTANCE=alice pnpm start
 
 This changes the `userData` directory from `%appData%/Signal` to `%appData%/Signal-aliceProfile`.
 
+## macOS share extension
+
+Signal Desktop ships a native macOS share extension so it can appear in the
+macOS **Share** menu (for example, when sharing a file from Finder or the
+screenshot tool). The extension copies the shared items into an App Group
+container and opens the app via the `sgnl://share` URL scheme; the app then
+shows a conversation picker and attaches the files.
+
+The extension is a native App Extension (`.appex`) written in Swift, located in
+[`share-extension/`](./share-extension/). It is compiled with `swiftc` from the
+Xcode command line tools (no full Xcode installation is required for local
+development), embedded into `Signal.app/Contents/PlugIns/`, and signed as part
+of the normal macOS signing pipeline.
+
+To build just the extension:
+
+```
+pnpm run build:share-extension
+```
+
+The output is `build/share-extension/SignalShareExtension.appex`. It is embedded
+automatically when packaging a macOS app (`pnpm run build`). For release
+builds, the existing macOS signing script re-signs the embedded extension.
+
+Notes and limitations:
+
+- App Extensions must be signed and provisioned with the
+  `com.apple.security.application-groups` entitlement (`U68MSDN6DR.org.whispersystems.signal-desktop`).
+  Local development uses ad-hoc signing, which is not enough for the extension
+  to appear in the Share menu on a machine without the Signal team's
+  provisioning profile. Full testing requires building/signing with Xcode.
+- The extension and the app communicate through
+  `~/Library/Group Containers/U68MSDN6DR.org.whispersystems.signal-desktop/share/<requestId>/`.
+  This path can be overridden with the `SIGNAL_SHARE_APP_GROUP` environment
+  variable for both the extension and the app.
+- Text and URL shares are delivered as `.txt` attachments in this first
+  version.
+
 # Making changes
 
 So you're in the process of preparing that pull request. Here's how to make that go

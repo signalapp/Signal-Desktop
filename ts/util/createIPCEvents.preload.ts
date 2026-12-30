@@ -42,6 +42,7 @@ import type { PDFWindowPropsType } from '../windows/pdf/types.std.ts';
 import OS from './os/osPreload.dom.ts';
 import { NotificationType } from '../types/notifications.std.ts';
 import { NavTab, SettingsPage } from '../types/Nav.std.ts';
+import type { SharePickerItemsType } from '../types/Share.std.ts';
 
 const { noop } = lodash;
 
@@ -79,6 +80,7 @@ export type IPCEventsCallbacksType = {
   showKeyboardShortcuts: () => void;
   showGroupViaLink: (value: string) => Promise<void>;
   showReleaseNotes: () => void;
+  showSharePicker: (items: SharePickerItemsType) => void;
   showStickerPack: (packId: string, key: string) => void;
   shutdown: () => Promise<void>;
   startCallingLobbyViaToken: (token: string) => void;
@@ -470,6 +472,14 @@ export function createIPCEvents(
         return;
       }
       window.reduxActions.globalModals.showStickerPackPreview(packId, key);
+    },
+    showSharePicker: items => {
+      // We can get these events even if the user has never linked this instance.
+      if (!Registration.everDone()) {
+        log.warn('showSharePicker: Not registered, returning early');
+        return;
+      }
+      window.reduxActions.globalModals.toggleSharePicker(items);
     },
     shutdown: () => Promise.resolve(),
     startCallingLobbyViaToken(token: string) {
