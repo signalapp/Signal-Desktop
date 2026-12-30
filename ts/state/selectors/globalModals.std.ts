@@ -72,6 +72,11 @@ export const getContactModalState = createSelector(
   ({ contactModalState }) => contactModalState
 );
 
+export const getSharePickerProps = createSelector(
+  getGlobalModalsState,
+  ({ sharePickerProps }) => sharePickerProps
+);
+
 export const getIsStoriesSettingsVisible = createSelector(
   getGlobalModalsState,
   ({ isStoriesSettingsVisible }) => isStoriesSettingsVisible

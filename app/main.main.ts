@@ -60,6 +60,7 @@ import { explodePromise } from '../ts/util/explodePromise.std.ts';
 import './startup_config.main.ts';
 
 import type { RendererConfigType } from '../ts/types/RendererConfig.std.ts';
+import { SHARE_ATTACHMENT_SCHEME } from '../ts/types/Share.std.ts';
 import type { TestElectronArgs } from '../ts/types/TestElectronArgs.std.ts';
 import { rendererConfigSchema } from '../ts/types/RendererConfig.std.ts';
 import config from './config.main.ts';
@@ -78,6 +79,7 @@ import * as userConfig from './user_config.main.ts';
 //   data directory has been set.
 import * as attachments from './attachments.node.ts';
 import * as attachmentChannel from './attachment_channel.main.ts';
+import * as shareChannel from './share_channel.main.ts';
 import * as bounce from '../ts/services/bounce.main.ts';
 import * as updater from '../ts/updater/index.main.ts';
 import { updateDefaultSession } from './updateDefaultSession.main.ts';
@@ -2256,6 +2258,15 @@ electronProtocol.registerSchemesAsPrivileged([
       stream: true,
     },
   },
+  {
+    scheme: SHARE_ATTACHMENT_SCHEME,
+    privileges: {
+      standard: true,
+      supportFetchAPI: true,
+      corsEnabled: true,
+      stream: true,
+    },
+  },
 ]);
 
 // This method will be called when Electron has finished
@@ -2517,6 +2528,7 @@ app.on('ready', async () => {
     sql,
     configDir: userDataPath,
   });
+  shareChannel.initialize();
   sqlChannels.initialize(sql);
   PowerChannel.initialize({
     send(event) {
@@ -3242,6 +3254,17 @@ function handleSignalRoute(route: ParsedSignalRoute) {
     mainWindow.webContents.send('show-window');
   } else if (route.key === 'cancelPresenting') {
     mainWindow.webContents.send('cancel-presenting');
+  } else if (route.key === 'share') {
+    const { requestId } = route.args;
+    drop(
+      shareChannel.readSharedItems(requestId).then(items => {
+        if (items == null) {
+          log.warn('handleSignalRoute: Unable to read shared items');
+          return;
+        }
+        mainWindow?.webContents.send('show-share-picker', items);
+      })
+    );
   } else if (route.key === 'captcha') {
     challengeHandler.handleCaptcha(route.args.captchaId);
     // Show window after handling captcha

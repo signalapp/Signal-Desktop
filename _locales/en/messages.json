@@ -7691,6 +7691,14 @@
     "messageformat": "Forward To",
     "description": "Title for the forward a message modal dialog"
   },
+  "icu:SharePickerModal__title": {
+    "messageformat": "Share to",
+    "description": "Title for the dialog shown when sharing files into Signal from the macOS share extension"
+  },
+  "icu:SharePickerModal__send": {
+    "messageformat": "Send",
+    "description": "Label for the button that shares the selected files with a conversation"
+  },
   "icu:ForwardMessageModal__ShareCallLink": {
     "messageformat": "Share call link",
     "description": "Title for the forward a message modal dialog in share call link mode"

@@ -300,6 +300,10 @@ ipc.on('show-sticker-pack', (_event, info) => {
   window.Events.showStickerPack?.(info.packId, info.packKey);
 });
 
+ipc.on('show-share-picker', (_event, info) => {
+  window.Events.showSharePicker?.(info);
+});
+
 ipc.on('show-group-via-link', (_event, info) => {
   strictAssert(typeof info.value === 'string', 'Got an invalid value over IPC');
   drop(window.Events.showGroupViaLink?.(info.value));

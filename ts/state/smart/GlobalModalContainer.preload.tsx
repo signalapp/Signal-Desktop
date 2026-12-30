@@ -13,6 +13,7 @@ import { SmartAddUserToAnotherGroupModal } from './AddUserToAnotherGroupModal.pr
 import { SmartContactModal } from './ContactModal.preload.tsx';
 import { SmartEditHistoryMessagesModal } from './EditHistoryMessagesModal.preload.tsx';
 import { SmartForwardMessagesModal } from './ForwardMessagesModal.preload.tsx';
+import { SmartSharePickerModal } from './SharePickerModal.preload.tsx';
 import { SmartUsernameOnboardingModal } from './UsernameOnboardingModal.preload.tsx';
 import { SmartSafetyNumberModal } from './SafetyNumberModal.preload.tsx';
 import { SmartSendAnywayDialog } from './SendAnywayDialog.preload.tsx';
@@ -110,6 +111,10 @@ function renderForwardMessagesModal(): JSX.Element {
   return <SmartForwardMessagesModal />;
 }
 
+function renderSharePickerModal(): JSX.Element {
+  return <SmartSharePickerModal />;
+}
+
 function renderGroupMemberLabelInfoModal(): JSX.Element {
   return <SmartGroupMemberLabelInfoModal />;
 }
@@ -195,6 +200,7 @@ export const SmartGlobalModalContainer = memo(
       editNicknameAndNoteModalProps,
       errorModalProps,
       forwardMessagesProps,
+      sharePickerProps,
       groupMemberLabelInfoModalState,
       groupV2JoinDialogOpen,
       lowDiskSpaceBackupImportModal,
@@ -319,6 +325,8 @@ export const SmartGlobalModalContainer = memo(
         discardDraftDialogProps={discardDraftDialogProps}
         draftGifMessageSendModalProps={draftGifMessageSendModalProps}
         forwardMessagesProps={forwardMessagesProps}
+        sharePickerProps={sharePickerProps}
+        renderSharePickerModal={renderSharePickerModal}
         groupMemberLabelInfoModalState={groupMemberLabelInfoModalState}
         hideCriticalIdlePrimaryDeviceModal={hideCriticalIdlePrimaryDeviceModal}
         hideLowDiskSpaceBackupImportModal={hideLowDiskSpaceBackupImportModal}
